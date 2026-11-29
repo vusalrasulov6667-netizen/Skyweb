@@ -116,9 +116,9 @@ $forceHost = isset($_GET['host']) && $canHost;
     .lq-guide[open] summary::after { content:'−'; }
     .lq-guide-icon { width:36px; height:36px; flex:0 0 auto; border-radius:11px; display:grid; place-items:center; font-weight:800; background:linear-gradient(120deg,#0891b2,#7c3aed); box-shadow:0 8px 20px rgba(124,58,237,.28); }
     .lq-guide-body { padding:0 20px 20px; }
-    .lq-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .lq-step { display:flex; gap:12px; padding:14px; border-radius:15px; background:rgba(8,11,22,.55); border:1px solid var(--lq-line); min-width:0; }
-    .lq-step-num { flex:0 0 auto; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-weight:800; font-size:.78rem; color:#a5f3fc; border:1px solid rgba(34,211,238,.25); background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(139,92,246,.2)); }
+    .lq-steps { display:grid; grid-template-columns:1fr; gap:10px; }
+    .lq-step { display:grid; grid-template-columns:30px minmax(0,1fr); align-items:start; gap:12px; padding:12px 14px; border-radius:15px; background:rgba(8,11,22,.55); border:1px solid var(--lq-line); min-width:0; }
+    .lq-step-num { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; line-height:1; font-weight:800; font-size:.8rem; color:#a5f3fc; border:1px solid rgba(34,211,238,.25); background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(139,92,246,.2)); }
     .lq-step strong { display:block; font-size:.88rem; margin-bottom:3px; }
     .lq-step span { display:block; color:var(--lq-muted); font-size:.8rem; line-height:1.5; }
     .lq-guide-foot { margin-top:13px; padding-top:13px; border-top:1px solid var(--lq-line); color:var(--lq-muted); font-size:.82rem; }
