@@ -43,27 +43,15 @@ ob_start(static function (string $html): string { return sky_translate_document_
       width:300px; height:300px; border-radius:50%;
       background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
     }
-    .games-hero-badge {
-      display:inline-flex;align-items:center;gap:0.5rem;
-      background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);
-      color:#6ee7b7;border-radius:999px;padding:0.3rem 1rem;
-      font-size:0.78rem;font-weight:600;margin-bottom:0.75rem;
-    }
     .games-hero-title { font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;line-height:1.2;margin-bottom:0.75rem; overflow-wrap:anywhere; }
     .games-hero-desc { color:var(--text-muted);font-size:0.95rem;line-height:1.7;max-width:500px; }
-    .games-hero-right { display:flex;flex-direction:column;gap:1rem;flex-shrink:0; }
+    .games-hero-note { color:#6ee7b7;font-size:0.85rem;line-height:1.6;margin-top:0.6rem;max-width:520px; }
     @media (max-width: 900px) {
       .games-hero { padding: 2rem 1.5rem; gap: 1.5rem; }
-      .games-hero-right { width: 100%; flex-direction: row; flex-wrap: wrap; }
-      .games-hero-right .hero-stat { flex: 1 1 140px; }
     }
     @media (max-width: 600px) {
       .games-hero { padding: 1.5rem 1.1rem; margin-bottom: 2rem; }
-      .games-hero-right { flex-direction: column; }
     }
-    .hero-stat { text-align:center; }
-    .hero-stat-val { font-size:2rem;font-weight:900;color:var(--neon-green); }
-    .hero-stat-label { font-size:0.75rem;color:var(--text-muted);font-weight:500; }
 
     /* Game Cards Grid */
     .games-grid {
@@ -570,17 +558,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
     <!-- Hero -->
     <div class="games-hero">
       <div style="flex:1;min-width:250px;">
-        <div class="games-hero-badge">🎮 Gamification Xidmətləri</div>
         <h1 class="games-hero-title">Brendinizə <span class="gradient-text">Mini Oyun</span> Sifariş Edin</h1>
         <p class="games-hero-desc">Müştərilərinizi darıxdırmayın: mini oyunlarla vaxtlarını əyləncəli keçirin, xidmətlərinizdən endirim qazanmaq şansı verin — müştəri sayınızı artırın.</p>
+        <p class="games-hero-note">Brendinizə uyğun mini oyun sifarişləri hazırlayırıq — burada göstərilən oyunlar yalnız nümunədir.</p>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.5rem;">
           <a href="#gamesGrid" class="btn-ghost"><span>Oyunlara Bax</span></a>
         </div>
-      </div>
-      <div class="games-hero-right">
-        <div class="hero-stat"><div class="hero-stat-val">120+</div><div class="hero-stat-label">Tamamlanan layihə</div></div>
-        <div class="hero-stat"><div class="hero-stat-val">98%</div><div class="hero-stat-label">Müştəri məmnuniyyəti</div></div>
-        <div class="hero-stat"><div class="hero-stat-val">3-7</div><div class="hero-stat-label">Günlük çatdırılma</div></div>
       </div>
     </div>
 
