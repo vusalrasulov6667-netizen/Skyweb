@@ -2,7 +2,73 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-11-27 (Brend Tapmacaları: günlük limitlər, qeydiyyat gate, canlı reytinq cədvəli, səviyyə rütbələri ✅)**
+Son yenilənmə: **2026-11-29 (Telefonda qalan xəta — köhnə Service Worker / xarici JS ✅)**
+
+## 2026-11-29 (3) — Ekran şəkli: əsl səbəb köhnə SW, helper yüklənmir ✅
+
+**Şəkildən (OCR):** `vusalrasulov6667@gmail.com`, `+994507692566`, `VUSAL666` / `VUSAL666` («Şifrələr eynidir»), yenə «Şəbəkə xətası baş verdi. Zəhmət olmasa yenidən cəhd edin.». `scratch/auth_check_user.php`: `matches=0 total=2` — heç bir hesab yaranmayıb.
+
+**Kök səbəb:** əvvəlki düzəlişdə helper yeni xarici `assets/js/auth-ajax.js` idi. Telefondakı **köhnə Service Worker** (v2, keş-first davranışı ola bilər) və ya brauzer keşi bu yeni faylı `Response.error()` kimi qaytara bilər. Onda `window.skyAuthPost` təyin olunmur, submit `catch`-ə düşür və `skyAuthError()` yenə fallback olan «şəbəkə» mesajını göstərir. Təzə CDP profilində hər şey PASS idi; xarici helper-i `Fetch.failRequest` ilə bloklayanda problem təkrarlandı.
+
+**Düzəliş:**
+- Yeni `config/auth-ajax-inline.php` — helper-in **inline** surəti. Üç auth səhifəsində `<script>` blokunun içində `<?php require __DIR__ . '/../config/auth-ajax-inline.php'; ?>` çağrılır. Xarici fayl 404/ERR_FAILED olsa belə helper işləyir.
+- Üç auth səhifəsinə `Cache-Control: no-cache, no-store, must-revalidate`, `Pragma: no-cache`, `Expires: 0` meta etiketləri əlavə olundu.
+- `sw.js`: `CACHE_NAME = 'skyweb-shell-v3'`, `ASSETS_TO_CACHE`-ə `./assets/js/auth-ajax.js` əlavə olundu; aktivasiyada köhnə `skyweb-*` keşləri silinir. Ehtiyat: `_backup_apps/sw.js.before_20261129_mobile_inline.bak`.
+- Xarici `assets/js/auth-ajax.js` saxlanıldı (digər səhifələr üçün), lakin auth axını artıq ona asılı deyil.
+
+**Yoxlama:**
+- `scratch/auth_browser_probe.js` + `BLOCK_HELPER=1` (Chrome CDP, iPhone UA, LAN IP `192.168.100.253`): xarici helper bloklanmasına baxmayaraq `helper: "function"`, `POST ...register-process.php → 200 application/json`, ekranda real server mesajı «Bu e-poçt ünvanı ilə artıq qeydiyyatdan keçilib.», `ERR_FAILED` yalnız bloklanmış xarici fayldadır.
+- `scratch/auth_client_assets_check.php` hər 3 səhifədə `skyAuthPost` inline olmasını təsdiqləyir. `auth_phone_login_e2e.php`, `auth_http_smoke.php`, `auth_mobile_reg_probe.php`, `parity.php` 0/0/0, `pages_smoke.php` 20/20, `php -l` + `node --check` — hamısı PASS.
+
+**Təhlükəsizlik:** heç nə silinmədi; DB hələ də 2 istifadəçi, ekrandakı e-poçt/telefon üçün uyğun sətir yoxdur.
+
+## 2026-11-29 (2) — Telefondan qeydiyyat: «Şəbəkə xətası» maskalanması ✅
+
+**Problem:** telefondan qeydiyyatda «Şəbəkə xətası baş verdi. Yenidən cəhd edin.» çıxır, əsl səbəb görünmür.
+
+**Kök səbəb:** `auth/*.php` səhifələrində `fetch('...-process.php')` + `await response.json()` istifadə olunurdu. Server 403, HTML, PHP warning və ya gecikmiş/boş cavab qaytaran kimi `JSON.parse` xəta verir və `catch` bunu hər zaman «şəbəkə» kimi etiketləyirdi. `APP_ENV=development` olduğu üçün `display_errors=1`; Apache error.log-da `config/lang.php` warning-ləri qeyd olunmuşdu — bir belə warning JSON gövdəsini korlayırdı. Relative fetch URL və timeout yox idi.
+
+**Düzəliş:**
+- Yeni `assets/js/auth-ajax.js`: `window.skyAuthPost(url, formData, 15000)` və `window.skyAuthError(err, fallback)`.
+  - endpoint `SITE_URL` ilə **absolute** qurulur (mobil brauzerlərdə relative path sürprizi yox);
+  - `credentials: 'same-origin'` + `X-Requested-With` — CSRF cookie həmişə gedir;
+  - `AbortController` ilə 15 s timeout;
+  - `response.text()` → `JSON.parse`; JSON deyilsə HTML tagları təmizlənib server çıxışı göstərilir;
+  - HTTP xətalarda serverin lokal `message`-i qorunur; fallback yalnız real transport xətasında işləyir.
+- `auth/register.php`, `auth/login.php`, `auth/forgot-password.php` bu helper-ə keçirildi; üçündə də helper `<script defer>` ilə əlavə olundu.
+- `auth/register-process.php`, `login-process.php`, `forgot-password-process.php`: `$_sky_json_buffer_level` ilə yalnız öz bufferini təmizləyir, `display_errors=0`, `catch (Throwable)`, detal `error_log()`-a, istifadəçiyə isə mövcud i18n açarları ilə ümumi mesaj (`sky_literal_translate('Sistem xətası baş verdi: ') . sky_literal_translate('Yenidən cəhd edin!')`). Yeni i18n açarı əlavə olunmadı.
+
+**Yoxlama (hamısı PASS):**
+- `php scratch/auth_mobile_reg_probe.php` — iPhone UA, düzgün CSRF/dublikat, yanlış telefon, CSRF-siz 403, LAN Host: bütün cavablar `application/json` və `json=YES`.
+- `php scratch/auth_client_assets_check.php` — 3 səhifədə helper + absolute endpoint, JS faylı servis olunur.
+- `php scratch/auth_phone_login_e2e.php`, `php scratch/auth_http_smoke.php`, `php scratch/parity.php` (0/0/0), `php scratch/pages_smoke.php` (20/20), `php -l` + `node --check`.
+
+**Təhlükəsizlik:** heç nə silinmədi; backup `_backup_apps/{register,login,forgot-password}{,-process}.php.before_20261129_mobile_network.bak`.
+
+## 2026-11-29 — Telefonla giriş, qeydiyyat və CSRF xətaları ✅
+
+**Problem (istifadəçi şikayəti):** «telefonla giris etmek isteyirem sehv verir, yeni qeydiyyat yanlış deyir».
+
+**Kök səbəblər:**
+1. `auth/login-process.php` telefonu `preg_replace('/[^0-9+]/', '', ...)` ilə təmizləyib `WHERE phone = ?` ilə **dəqiq** axtarırdı. Qeydiyyatda da format sabit deyildi: `+994 55…`, `055…`, `99455…` eyni abonent üçün müxtəlif sətirlər olurdu. Canlı bazadakı istifadəçi `05527…` (yerli format) saxlanmışdı; `+994 55…` ilə giriş uğursuz olurdu.
+2. `auth/register-process.php` dublikatı `WHERE email = ? OR phone = ?` ilə yoxlayırdı — eyni nömrə fərqli formatda yazıldıqda dublikat görünmür, ikinci hesab yaranırdı (`users.phone` UNIQUE olsa da dəyərlər fərqli idi).
+3. `config/config.php` → `csrf_verify()` boş tokeni boş `$_SESSION['csrf_token']` ilə `hash_equals()` edirdi — sessiya açılmamış sorğuda boş CSRF qəbul olunurdu.
+
+**Düzəliş:**
+- Yeni `config/phone.php`: `sky_phone_normalize()` nömrəni `994XXXXXXXXX` (xarici nömrələri rəqəm) formatına salır; `sky_phone_variants()`DB-də ola bilən bütün yazılışları (`994…`, `+994…`, `00 994…`, `0XXXXXXXXX`, `XXXXXXXXX`, çiy daxil etmə) qaytarır.
+- `auth/login-process.php`: telefon branch-i `WHERE phone IN (?,…)` ilə axtarır, bütün namizədlər üçün `password_verify()` edir (köhnə dublikatlar olsa belə doğru hesab tapılır); yanlış/ etibarsız nömrə → mövcud lokal mesaj.
+- `auth/register-process.php`: dublikat yoxlaması eyni variantlarla `OR phone IN (?,…)`; yeni sətir kanonik formada yazılır; e-poçt/telefon mesajları ayrı qalır. Yeni tərcümə əlavə olunmadı (`parity.php` 0/0/0).
+- `config/config.php`: `csrf_verify()` indi `$stored !== '' && $token !== '' && hash_equals(...)` qaytarır. Bütün 10 çağrı nöqtəsi (auth, admin, beauty panel, oyun API-ləri) faydalanır.
+
+**Təhlükəsizlik:** heç nə silinmədi. Testlər `auth_case_runner.php` vasitəsilə `BEGIN TRANSACTION` → `rollBack()` içində işləyir, CLI sessiyası `sys_get_temp_dir()`-də saxlanır. Backup: `_backup_apps/login-process.php.before_20261129_auth_phone.bak`, `register-process.php.before_…`, `config.php.before_…`.
+
+**Yoxlama:**
+- `php scratch/auth_phone_login_e2e.php` — 6 giriş formatı, köhnə yerli nömrə, yerli qeydiyyat→beynəlxalq giriş, e-poçtla giriş, format fərqli dublikatın rəddi, qısa nömrənin rəddi → **hamısı PASS**.
+- `php scratch/auth_http_smoke.php` — 4 dil × login/register səhifəsi, CSRF-siz 403, yanlış nömrə JSON, admin boş CSRF rəddi və düzgün CSRF ilə yanlış şifrə mesajı → **hamısı PASS**.
+- `php scratch/parity.php` **0/0/0**; `php scratch/pages_smoke.php` **20/20**; `php -l` (phone.php, login-, register-process, config.php) təmiz.
+- `scratch/auth_incident_diag.php` (read-only): canlı `id=3` → `canonical=994552702125`, `readable=YES`; dublikat/yeni istifadəçi yoxdur.
+
+**Qeyd:** handoff qeydləri `ab9008f`-dən sonrakı 6 commit-i (`438c570` HEAD) hələ əks etdirmir: Brend Ovçusu / Cüt Ovla / SkyWeb Macərası platformeri və onun düzəlişləri. Kodda hamısı var, iş ağacı təmiz.
 
 ## 2026-11-27 — Brend Tapmacaları: limitlər, qeydiyyat və reytinq cədvəli ✅
 

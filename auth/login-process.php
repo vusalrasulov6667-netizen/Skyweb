@@ -1,10 +1,16 @@
 <?php
+$_sky_json_buffer_level = ob_get_level();
+ob_start(); // JSON endpoint: include-time warnings must never corrupt the body.
 /**
  * SKYWEB.AZ — Giriş Prosesi
  */
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/phone.php';
 
+// Discard anything printed while loading config/lang and keep JSON clean.
+while (ob_get_level() > $_sky_json_buffer_level) { ob_end_clean(); }
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -39,16 +45,31 @@ try {
     if ($is_email) {
         $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
         $stmt->execute([strtolower($email_or_phone)]);
+        $candidates = $stmt->fetchAll();
     } else {
-        // Telefon nömrəsindən simvolları təmizləmək
-        $phone_cleaned = preg_replace('/[^0-9+]/', '', $email_or_phone);
-        $stmt = $pdo->prepare("SELECT * FROM users WHERE phone = ?");
-        $stmt->execute([$phone_cleaned]);
+        // +994…, 050…, 99450… və boşluqlu yazılışlar eyni nömrədir.
+        // Köhnə sətirlər yerli formatda saxlandığı üçün bütün variantları axtarırıq.
+        $variants = sky_phone_variants($email_or_phone);
+        if (!$variants) {
+            echo json_encode(['success' => false, 'message' => sky_literal_translate('E-poçt/telefon və ya şifrə yanlışdır.')]);
+            exit;
+        }
+        $placeholders = implode(',', array_fill(0, count($variants), '?'));
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE phone IN ($placeholders)");
+        $stmt->execute($variants);
+        $candidates = $stmt->fetchAll();
     }
-    
-    $user = $stmt->fetch();
-    
-    if (!$user || !password_verify($password, $user['password_hash'])) {
+
+    // Şifrəsi uyğun gələn hesabı tap (köhnə dublikat sətirləri olsa belə).
+    $user = null;
+    foreach ($candidates as $candidate) {
+        if (password_verify($password, $candidate['password_hash'])) {
+            $user = $candidate;
+            break;
+        }
+    }
+
+    if (!$user) {
         echo json_encode(['success' => false, 'message' => sky_literal_translate('E-poçt/telefon və ya şifrə yanlışdır.')]);
         exit;
     }
@@ -70,6 +91,7 @@ try {
         'redirect' => SITE_URL . '/index.php'
     ]);
     
-} catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => sky_literal_translate('Giriş zamanı xəta baş verdi: ') . $e->getMessage()]);
+} catch (Throwable $e) {
+    error_log('[auth/login] ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => sky_literal_translate('Giriş zamanı xəta baş verdi: ') . sky_literal_translate('Yenidən cəhd edin!')]);
 }

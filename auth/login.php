@@ -11,6 +11,9 @@ if (isLoggedIn()) redirect('');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title><?= e(__('auth_login_title', 'Daxil ol')) ?> — <?= SITE_NAME ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -277,8 +280,10 @@ if (isLoggedIn()) redirect('');
     </div>
   </div>
 </div>
+<script src="../assets/js/auth-ajax.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script>
+<?php require __DIR__ . '/../config/auth-ajax-inline.php'; ?>
   window.skyLang = {
       logging_in: "<?= e(__('auth_logging_in', 'Daxil edilir...')) ?>",
       login_failed: "<?= e(__('auth_login_failed', 'Giriş uğursuz oldu.')) ?>",
@@ -299,13 +304,11 @@ if (isLoggedIn()) redirect('');
         const formData = new FormData(loginForm);
         
         try {
-          const response = await fetch('login-process.php', {
-            method: 'POST',
-            body: formData
-          });
-          
-          const result = await response.json();
-          
+          const result = await window.skyAuthPost(
+            <?= json_encode(SITE_URL . '/auth/login-process.php', JSON_UNESCAPED_SLASHES) ?>,
+            formData
+          );
+
           if (result.success) {
             window.skyToast(result.message, '✅');
             setTimeout(() => {
@@ -317,7 +320,7 @@ if (isLoggedIn()) redirect('');
             btn.innerHTML = originalContent;
           }
         } catch (error) {
-          window.skyToast(window.skyLang.network_error, '❌');
+          window.skyToast(window.skyAuthError(error, window.skyLang.network_error), '❌');
           btn.disabled = false;
           btn.innerHTML = originalContent;
         }

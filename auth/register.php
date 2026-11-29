@@ -11,6 +11,9 @@ if (isLoggedIn()) redirect('');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title><?= e(__('auth_register_title', 'Yeni Hesab Yarat')) ?> — <?= SITE_NAME ?></title>
   
   <!-- Preconnect and Fonts -->
@@ -483,8 +486,10 @@ if (isLoggedIn()) redirect('');
 </div><!-- /.auth-wrap -->
 
 <!-- Scripts -->
+<script src="../assets/js/auth-ajax.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script>
+<?php require __DIR__ . '/../config/auth-ajax-inline.php'; ?>
   // Ensure Password Visibility Toggle is available immediately
   window.togglePasswordVisibility = window.togglePasswordVisibility || function(id) {
     const input = document.getElementById(id);
@@ -593,13 +598,11 @@ if (isLoggedIn()) redirect('');
         const formData = new FormData(regForm);
         
         try {
-          const response = await fetch('register-process.php', {
-            method: 'POST',
-            body: formData
-          });
-          
-          const result = await response.json();
-          
+          const result = await window.skyAuthPost(
+            <?= json_encode(SITE_URL . '/auth/register-process.php', JSON_UNESCAPED_SLASHES) ?>,
+            formData
+          );
+
           if (result.success) {
             showToast(result.message, '✅');
             setTimeout(() => {
@@ -611,7 +614,10 @@ if (isLoggedIn()) redirect('');
             btn.innerHTML = originalContent;
           }
         } catch (error) {
-          showToast(getMsg('auth_network_error', 'Şəbəkə xətası baş verdi. Zəhmət olmasa yenidən cəhd edin.'), '❌');
+          showToast(
+            window.skyAuthError(error, getMsg('auth_network_error', 'Şəbəkə xətası baş verdi. Zəhmət olmasa yenidən cəhd edin.')),
+            '❌'
+          );
           btn.disabled = false;
           btn.innerHTML = originalContent;
         }

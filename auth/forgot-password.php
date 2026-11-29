@@ -12,6 +12,9 @@ ob_start(static function (string $html): string { return sky_translate_document_
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title><?= e(__('auth_forgot_title', 'Şifrəni bərpa et')) ?> — <?= SITE_NAME ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -378,11 +381,14 @@ ob_start(static function (string $html): string { return sky_translate_document_
   </div>
 </div>
 
+<script src="../assets/js/auth-ajax.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script>
+<?php require __DIR__ . '/../config/auth-ajax-inline.php'; ?>
   let recoveryEmail = '';
   let resendTimer = null;
   let secondsRemaining = 0;
+  const skyAuthEndpoint = <?= json_encode(SITE_URL . '/auth/forgot-password-process.php', JSON_UNESCAPED_SLASHES) ?>;
 
   function goToStep(stepNumber) {
     document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
@@ -478,12 +484,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     formData.append('email', recoveryEmail);
     
     try {
-      const response = await fetch('forgot-password-process.php', {
-        method: 'POST',
-        body: formData
-      });
-      
-      const result = await response.json();
+      const result = await window.skyAuthPost(skyAuthEndpoint, formData);
       
       if (result.success) {
         window.skyToast(result.message, '✅');
@@ -494,7 +495,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         window.skyToast(result.message || 'Xəta baş verdi.', '❌');
       }
     } catch (err) {
-      window.skyToast('Şəbəkə xətası baş verdi. Yenidən cəhd edin.', '❌');
+      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalContent;
@@ -515,12 +516,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     formData.append('email', recoveryEmail);
     
     try {
-      const response = await fetch('forgot-password-process.php', {
-        method: 'POST',
-        body: formData
-      });
-      
-      const result = await response.json();
+      const result = await window.skyAuthPost(skyAuthEndpoint, formData);
       
       if (result.success) {
         window.skyToast('Yeni kod göndərildi.', '✅');
@@ -531,7 +527,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         btn.innerHTML = 'Yenidən göndər';
       }
     } catch (err) {
-      window.skyToast('Şəbəkə xətası baş verdi. Yenidən cəhd edin.', '❌');
+      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
       btn.disabled = false;
       btn.innerHTML = 'Yenidən göndər';
     }
@@ -563,12 +559,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     formData.append('code', code);
     
     try {
-      const response = await fetch('forgot-password-process.php', {
-        method: 'POST',
-        body: formData
-      });
-      
-      const result = await response.json();
+      const result = await window.skyAuthPost(skyAuthEndpoint, formData);
       
       if (result.success) {
         window.skyToast(result.message, '✅');
@@ -586,7 +577,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         inputs[0].focus();
       }
     } catch (err) {
-      window.skyToast('Şəbəkə xətası baş verdi. Yenidən cəhd edin.', '❌');
+      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalContent;
@@ -624,12 +615,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     formData.append('password_confirm', confirm);
     
     try {
-      const response = await fetch('forgot-password-process.php', {
-        method: 'POST',
-        body: formData
-      });
-      
-      const result = await response.json();
+      const result = await window.skyAuthPost(skyAuthEndpoint, formData);
       
       if (result.success) {
         window.skyToast(result.message, '✅');
@@ -640,7 +626,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         window.skyToast(result.message || 'Xəta baş verdi.', '❌');
       }
     } catch (err) {
-      window.skyToast('Şəbəkə xətası baş verdi. Yenidən cəhd edin.', '❌');
+      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalContent;

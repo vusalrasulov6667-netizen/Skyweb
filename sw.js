@@ -1,11 +1,14 @@
 // sw.js — app-shell cache for static assets only.
 // HTML/PHP pages are NEVER cached: a cached demo page could replay an old
 // language switcher long after it was removed from the source.
-const CACHE_NAME = 'skyweb-shell-v2';
+// v3: auth-ajax.js is now part of the shell; bumping the name also forces
+// phones with an old cache-first worker to drop their stale assets.
+const CACHE_NAME = 'skyweb-shell-v3';
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './assets/css/sky.css',
-  './assets/js/main.js'
+  './assets/js/main.js',
+  './assets/js/auth-ajax.js'
 ];
 
 self.addEventListener('install', (event) => {

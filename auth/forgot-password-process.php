@@ -1,10 +1,15 @@
 <?php
+$_sky_json_buffer_level = ob_get_level();
+ob_start(); // JSON endpoint: include-time warnings must never corrupt the body.
 /**
  * SKYWEB.AZ — Şifrə Bərpa Prosesi
  */
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 
+// Discard anything printed while loading config/lang and keep JSON clean.
+while (ob_get_level() > $_sky_json_buffer_level) { ob_end_clean(); }
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -164,6 +169,7 @@ try {
         exit;
     }
     
-} catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => sky_literal_translate('Xəta baş verdi: ') . $e->getMessage()]);
+} catch (Throwable $e) {
+    error_log('[auth/forgot-password] ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => sky_literal_translate('Xəta baş verdi: ') . sky_literal_translate('Yenidən cəhd edin!')]);
 }

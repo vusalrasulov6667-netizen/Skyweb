@@ -1,10 +1,16 @@
 <?php
+$_sky_json_buffer_level = ob_get_level();
+ob_start(); // JSON endpoint: include-time warnings must never corrupt the body.
 /**
  * SKYWEB.AZ — Qeydiyyat Prosesi
  */
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/phone.php';
 
+// Discard anything printed while loading config/lang and keep JSON clean.
+while (ob_get_level() > $_sky_json_buffer_level) { ob_end_clean(); }
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -39,9 +45,10 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// Telefon formatı üçün sadə tənzimləmə (+994 və rəqəmlər)
-$phone_cleaned = preg_replace('/[^0-9+]/', '', $phone);
-if (strlen($phone_cleaned) < 9) {
+// Telefon vahid formata salınır: 994XXXXXXXXX (köhnə formalar oxunur)
+$phone_variants = sky_phone_variants($phone);
+$phone_cleaned = sky_phone_normalize($phone);
+if ($phone_cleaned === '' || !$phone_variants) {
     echo json_encode(['success' => false, 'message' => sky_literal_translate('Düzgün telefon nömrəsi daxil edin (Məs. +994 50 123 45 67).')]);
     exit;
 }
@@ -59,13 +66,14 @@ if ($password !== $password_confirm) {
 try {
     $pdo = db();
     
-    // E-poçt və ya Telefon dublikat yoxlanışı
-    $stmt = $pdo->prepare("SELECT id, email, phone FROM users WHERE email = ? OR phone = ?");
-    $stmt->execute([$email, $phone_cleaned]);
+    // E-poçt və ya Telefon dublikat yoxlanışı (nömrənin bütün yazılışları)
+    $placeholders = implode(',', array_fill(0, count($phone_variants), '?'));
+    $stmt = $pdo->prepare("SELECT email, phone FROM users WHERE email = ? OR phone IN ($placeholders)");
+    $stmt->execute(array_merge([$email], $phone_variants));
     $existingUser = $stmt->fetch();
-    
+
     if ($existingUser) {
-        if ($existingUser['email'] === $email) {
+        if (strcasecmp((string) $existingUser['email'], $email) === 0) {
             echo json_encode(['success' => false, 'message' => sky_literal_translate('Bu e-poçt ünvanı ilə artıq qeydiyyatdan keçilib.')]);
         } else {
             echo json_encode(['success' => false, 'message' => sky_literal_translate('Bu telefon nömrəsi ilə artıq qeydiyyatdan keçilib.')]);
@@ -104,6 +112,7 @@ try {
         'redirect' => SITE_URL . '/index.php'
     ]);
     
-} catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => sky_literal_translate('Sistem xətası baş verdi: ') . $e->getMessage()]);
+} catch (Throwable $e) {
+    error_log('[auth/register] ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => sky_literal_translate('Sistem xətası baş verdi: ') . sky_literal_translate('Yenidən cəhd edin!')]);
 }

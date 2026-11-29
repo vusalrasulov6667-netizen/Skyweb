@@ -107,7 +107,9 @@ function csrf_token(): string {
 }
 
 function csrf_verify(string $token): bool {
-    return hash_equals($_SESSION['csrf_token'] ?? '', $token);
+    $stored = $_SESSION['csrf_token'] ?? '';
+    // Boş token boş sessiya ilə üst-üstə düşməsin — bu, CSRF qorumasını keçirdi.
+    return $stored !== '' && $token !== '' && hash_equals($stored, $token);
 }
 
 // Multi-Language (i18n) Engine
