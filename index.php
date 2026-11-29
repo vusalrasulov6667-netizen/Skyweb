@@ -634,11 +634,6 @@ $SKY_WEB_DEMOS = [
         border: 1px solid rgba(129, 140, 248, 0.35);
         color: #a5b4fc;
       }
-      .sky-badge-green {
-        background: rgba(16, 185, 129, 0.1);
-        border: 1px solid rgba(16, 185, 129, 0.35);
-        color: #34d399;
-      }
       .sky-badge-pink {
         background: rgba(236, 72, 153, 0.1);
         border: 1px solid rgba(236, 72, 153, 0.35);
@@ -2484,17 +2479,10 @@ $SKY_WEB_DEMOS = [
           <!-- Panel 3: Mini Oyunlar -->
           <div class="sky-svc-panel" id="panel-svc-games" data-panel="games" role="tabpanel" aria-labelledby="seq-tab-games">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-green" data-i18n="svc_panel3_badge"><?= e(__('svc_panel3_badge', '🎮 Gamification & Əyləncə')) ?></div>
               <h3 class="sky-svc-panel-title" data-i18n="svc_panel3_title"><?= e(__('svc_panel3_title', 'Biznesə Özəl İnteraktiv Mini Oyunlar')) ?></h3>
               <p class="sky-svc-panel-desc">
                 <?= e(__('svc_card3_desc', 'Biznesinizə özəl interaktiv mini oyunlar — iOS, Android, Web & WAP tam uyğun. Gamification ilə müştəri loyallığını artır. Donma, tıxanma yoxdur.')) ?>
               </p>
-              <div class="sky-svc-chips">
-                <span class="sky-svc-chip active-chip">🎡 <?= e(__('svc_chip_wheel', 'Fırlanan Çarx')) ?></span>
-                <span class="sky-svc-chip active-chip">❓ <?= e(__('svc_chip_quiz', 'Viktorina')) ?></span>
-                <span class="sky-svc-chip active-chip">🎰 <?= e(__('svc_chip_slot', 'Mini Slot')) ?></span>
-                <span class="sky-svc-chip active-chip">🧩 <?= e(__('svc_chip_puzzle', 'Tapmaca')) ?></span>
-              </div>
               <a href="modules/games/" class="sky-svc-action-btn" style="color:#34d399; border-color:rgba(16,185,129,0.45); box-shadow:0 0 15px rgba(16,185,129,0.15);">
                 <span><?= e(__('svc_link_order_game', 'Oyun Sifariş Et')) ?></span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
