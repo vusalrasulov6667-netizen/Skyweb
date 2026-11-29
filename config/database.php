@@ -88,26 +88,52 @@ if (!defined('DB_CHARSET'))  define('DB_CHARSET',  $skyDbCharset);
 function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        if (DB_DRIVER === 'pgsql') {
-            $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', DB_HOST, DB_PORT, DB_NAME);
-        } else {
-            $dsn = sprintf(
-                'mysql:host=%s;port=%s;dbname=%s;charset=%s',
-                DB_HOST, DB_PORT, DB_NAME, DB_CHARSET
-            );
-        }
-        try {
-            $options = [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            ];
-            if (DB_DRIVER === 'mysql') {
-                $options[PDO::ATTR_EMULATE_PREPARES] = false;
+        $drivers   = PDO::getAvailableDrivers();
+        $lastError = '';
+        $options   = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ];
+
+        /* 1) Əsas bağlantı (MySQL / Postgres). Railway PHP-sində pdo_mysql
+              olmadığı üçün driver yoxlanır və lazımsız xəta atılmır. */
+        if (in_array(DB_DRIVER, $drivers, true)) {
+            try {
+                if (DB_DRIVER === 'pgsql') {
+                    $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', DB_HOST, DB_PORT, DB_NAME);
+                } else {
+                    $dsn = sprintf(
+                        'mysql:host=%s;port=%s;dbname=%s;charset=%s',
+                        DB_HOST, DB_PORT, DB_NAME, DB_CHARSET
+                    );
+                    $options[PDO::ATTR_EMULATE_PREPARES] = false;
+                }
+                $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+            } catch (PDOException $e) {
+                $lastError = $e->getMessage();
             }
-            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
-        } catch (PDOException $e) {
+        } else {
+            $lastError = 'PDO driver "' . DB_DRIVER . '" is not available.';
+        }
+
+        /* 2) Deploy fallback: MySQL mövcud deyilsə və ya bağlantı kəsilibsə,
+              repoya daxil edilmiş SQLite bazasından istifadə edirik.
+              Bu, Railway üzərində qeydiyyat/girişin işləməsini təmin edir. */
+        if ($pdo === null && in_array('sqlite', $drivers, true)) {
+            $sqliteFile = __DIR__ . '/../database/skyweb.sqlite';
+            if (is_file($sqliteFile)) {
+                try {
+                    $pdo = new PDO('sqlite:' . $sqliteFile, null, null, $options);
+                    error_log('[Skyweb DB] SQLite fallback in use: ' . basename($sqliteFile));
+                } catch (PDOException $e) {
+                    $lastError .= ' | SQLite: ' . $e->getMessage();
+                }
+            }
+        }
+
+        if ($pdo === null) {
             // Production-da log-a yaz, istifadəçiyə ümumi mesaj göstər
-            error_log('[Skyweb DB Error] ' . $e->getMessage());
+            error_log('[Skyweb DB Error] ' . $lastError);
 
             /* API / AJAX sorğuları JSON gözləyir — onlara JSON qaytarırıq.
                Adi brauzer səhifələri isə oxunaqlı mesaj görür (əvvəl raw JSON çıxırdı). */

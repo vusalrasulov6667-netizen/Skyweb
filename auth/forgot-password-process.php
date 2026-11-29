@@ -102,9 +102,10 @@ try {
             exit;
         }
         
-        // Verify code in DB
-        $stmt = $pdo->prepare("SELECT id FROM password_resets WHERE email = ? AND code = ? AND expires_at > NOW()");
-        $stmt->execute([$email, $code]);
+        // Verify code in DB. PHP-side "now" works with both MySQL and the
+        // SQLite fallback used on deployments without pdo_mysql.
+        $stmt = $pdo->prepare("SELECT id FROM password_resets WHERE email = ? AND code = ? AND expires_at > ?");
+        $stmt->execute([$email, $code, date('Y-m-d H:i:s')]);
         $reset = $stmt->fetch();
         
         if (!$reset) {

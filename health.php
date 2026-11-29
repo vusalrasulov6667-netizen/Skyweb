@@ -49,6 +49,7 @@ echo json_encode([
     'ok' => true,
     'php' => PHP_VERSION,
     'driver' => DB_DRIVER,
+    'db_backend' => in_array(DB_DRIVER, PDO::getAvailableDrivers(), true) ? DB_DRIVER : 'sqlite-fallback',
     'secrets_file' => is_file(__DIR__ . '/config/secrets.php'),
     'db_host_set' => (DB_HOST !== '' && DB_HOST !== 'localhost'),
     'db_name_set' => (DB_NAME !== ''),
