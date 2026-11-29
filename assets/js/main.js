@@ -536,7 +536,7 @@
     .replace(/\/assets\/js\/main\.js(?:\?.*)?$/, '') || (location.origin + '/sky');
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register(skyBasePath + '/sw.js', { scope: skyBasePath + '/' })
+      navigator.serviceWorker.register(skyBasePath + '/sw.js', { scope: skyBasePath + '/', updateViaCache: 'none' })
         .then((reg) => console.log('Service Worker qeydiyyatdan keçdi.', reg))
         .catch((err) => console.error('Service Worker xətası:', err));
     });

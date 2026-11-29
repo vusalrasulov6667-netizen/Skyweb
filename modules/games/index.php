@@ -72,6 +72,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
       content:'';position:absolute;inset:0;
       background:linear-gradient(to bottom, transparent 40%, var(--sky-card) 100%);
     }
+    /* Canlı Viktorina — modern yayın nişanı */
+    .game-live-mark { position:relative;z-index:2;width:86px;height:86px;filter:drop-shadow(0 10px 26px rgba(139,92,246,.45)); }
+    .game-live-mark .lq-ring { transform-origin:32px 32px;animation:lq-spin 9s linear infinite; }
+    .game-live-mark .lq-ring.two { animation-duration:13s;animation-direction:reverse; }
+    @keyframes lq-spin { to { transform:rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .game-live-mark .lq-ring { animation:none; } }
     .game-badge {
       position:absolute;top:0.75rem;left:0.75rem;z-index:2;
       padding:0.2rem 0.7rem;border-radius:999px;font-size:0.7rem;font-weight:700;
@@ -595,8 +601,14 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
 
       <div class="game-card">
-        <div class="game-card-preview" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(244,63,94,0.08));">
-          <span style="position:relative;z-index:2;">🧠</span>
+        <div class="game-card-preview" style="background:linear-gradient(135deg,rgba(34,211,238,0.12),rgba(139,92,246,0.10),rgba(244,114,182,0.08));">
+          <svg class="game-live-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs><linearGradient id="skyLiveMark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+            <g class="lq-ring"><path d="M12 20a26 26 0 0 1 0 24" stroke="url(#skyLiveMark)" stroke-width="3.5" stroke-linecap="round"/><path d="M52 20a26 26 0 0 0 0 24" stroke="url(#skyLiveMark)" stroke-width="3.5" stroke-linecap="round"/></g>
+            <g class="lq-ring two"><path d="M20 25a16 16 0 0 1 0 14" stroke="url(#skyLiveMark)" stroke-width="3" stroke-linecap="round" opacity=".75"/><path d="M44 25a16 16 0 0 0 0 14" stroke="url(#skyLiveMark)" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+            <rect x="24" y="24" width="16" height="16" rx="6" fill="url(#skyLiveMark)"/>
+            <circle cx="32" cy="32" r="3.5" fill="#fff" opacity=".92"/>
+          </svg>
           <div class="game-badge badge-new">Yeni</div>
         </div>
         <div class="game-card-body">
@@ -607,7 +619,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
             <span class="game-feat-tag">İnstagram uyumlu</span>
             <span class="game-feat-tag">Moderasiya paneli</span>
           </div>
-          <button class="game-demo-btn" type="button">Oyuna daxil ol</button>
+          <button class="game-demo-btn" id="liveQuizBtn" type="button">Oyuna daxil ol</button>
         </div>
       </div>
 
@@ -646,8 +658,8 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="game-name">Brend Ovçusu</div>
           <div class="game-desc">Üç oyun, bir arena: hədəf vur, cüt tap, SkyWeb Macərasında şahzadəni xilas et. Rəngli, sürətli və mobil uyumlu.</div>
           <div class="game-features">
-            <span class="game-feat-tag">H?d?f Ov?usu</span>
-            <span class="game-feat-tag">C?t Ovla</span>
+            <span class="game-feat-tag">Hədəf Ovçusu</span>
+            <span class="game-feat-tag">Cüt Ovla</span>
             <span class="game-feat-tag">Macəra</span>
             <span class="game-feat-tag">Reytinq</span>
           </div>
@@ -902,6 +914,15 @@ var quizAuth = <?= json_encode([
   'loginUrl' => SITE_URL . '/auth/login.php',
   'csrf' => csrf_token()
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+
+// Canlı Viktorina Müsabiqəsi — ikinci ekran oyununa keçid.
+(function () {
+  var btn = document.getElementById('liveQuizBtn');
+  if (btn) btn.addEventListener('click', function () {
+    location.href = '<?= SITE_URL ?>/modules/games/live.php';
+  });
+})();
+
 (function () {
   var overlay     = document.getElementById('quizOverlay');
   var openBtn     = document.getElementById('quizDemoBtn');

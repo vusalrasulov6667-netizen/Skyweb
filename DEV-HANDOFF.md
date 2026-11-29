@@ -2,7 +2,39 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-11-29 (Telefonda qalan xəta — köhnə Service Worker / xarici JS ✅)**
+Son yenilənmə: **2026-11-29 (Canlı Viktorina Müsabiqəsi — ikinci ekran ✅)**
+
+## 2026-11-29 (5) — Canlı Viktorina Müsabiqəsi (ikinci ekran) ✅
+
+**Tələb:** «müasir və sadə, üç platformaya da tətbiq olunsun, canlı viktorina loqosu daha müasir olsun».
+
+**Həll:** yayın TikTok / YouTube / Instagram-da qalır; oyun, canlı liderlik cədvəli və müştəri bazası saytda toplanır. Aparıcı otaq yaradıb 6 hərflik kod + qoşulma linkini yayına qoyur, izləyici telefonundan anonim qoşulur. 2 saniyəlik polling realtime hissi verir (WebSocket/API açarı yoxdur).
+
+**Yeni fayllar:**
+- `config/live-quiz.php` — saf biznes qat: JSON saxlama (`LOCK_EX`/`ftruncate`), 25 sual, variant fırlanması, room code, platforma domen allowlist'i, razılıq+telefon/e-poçt normalizasiyası, public state (şəxsi məlumat və düz cavab yoxdur), bütün `state/join/answer/create/start/next/finish/list` əməliyyatları.
+- `api/live-quiz.php` — HTTP qabı; JSON, aparıcı əməliyyatlarında giriş + CSRF + otaq sahibi yoxlanışı.
+- `modules/games/live.php` — müasir, responsive oyun/aparıcı UI; 4 dil, SSR + `qt()` tərcüməsi, platforma düymələri, WhatsApp paylaşımı, link kopyalama, yeni gradient SVG loqo.
+- `scratch/live_quiz_e2e.php`, `scratch/cdp_live_quiz_seed.php`, `scratch/cdp_live_quiz_check.js` — biznes və real brauzer regresiyaları.
+
+**Dəyişən fayllar:** `modules/games/index.php` (kart loqosu `.game-live-mark`, `#liveQuizBtn`), `config/i18n-literals.php` (~38 yeni 4-dil literası), `sw.js` (`skyweb-shell-v4`, `sky-i18n.js` shell-ə daxil), `assets/js/main.js` (`updateViaCache: 'none'`). Ehtiyatlar: `_backup_apps/games_index.php.before_live_quiz_20261129.bak`, `_backup_apps/i18n-literals.php.before_live_quiz_20261129.bak`, `_backup_apps/sw.js.before_live_quiz_20261129.bak`, `_backup_apps/main.js.before_live_quiz_20261129.bak`.
+
+**Görünməmə səbəbi:** dəyişikliklər əvvəlcə yalnız lokal iş ağacında idi; istifadəçinin açdığı ünvan `https://skyweb-production.up.railway.app` olduğundan dəyişikliklər push edilənə qədər görünmürdü. SW keşi də ehtimal olunan ikinci səbəb olduğu üçün v4-ə qaldırıldı.
+
+**Təhlükəsizlik:** mükafat kodu yalnız bitmiş otaqda görünür; telefon/e-poçt yalnız açıq razılıqla saxlanılır və heç vaxt ictimai state-də qaytarılmır; yayın linkləri yalnız `youtube.com/youtu.be`, `instagram.com`, `tiktok.com/vm.tiktok.com` domenlərindən qəbul olunur.
+
+**Yoxlama (hamısı PASS):**
+- `php -l` bütün dəyişən fayllarda təmiz; render edilmiş inline JS `node --check` təmiz.
+- `php scratch/live_quiz_e2e.php` → **ALL PASS** (rol/CSRF, razılıq, 25 sual, fırlanan variant, bal, təkrar cavab, bitirmə, promo, liderlik).
+- CDP (Təzə Chrome profili): **29/29** yoxlama, **0 JS xətası**; `?room=CODE`, `?host=1`, az/en/ru/tr, 1440/390/320px daşma yox, kart loqosu + `Hədəf Ovçusu`/`Cüt Ovla` və düymə keçidi təsdiqləndi. Şəkillər: `scratch/live_quiz-*.png`.
+- `data/live-quiz.json` testlərdən sonra əvvəlki vəziyyətinə qaytarıldı.
+
+## 2026-11-29 (4) — Brend Ovçusu: kart etiketlərində herif xətası ✅
+
+**Problem:** oyun kartındakı xüsusiyyət etiketləri `H?d?f Ov?usu` və `C?t Ovla` kimi görünürdü (AZ heriflər `?` ilə əvəz olunmuşdu).
+
+**Düzəliş:** `modules/games/index.php` (649–650) → `Hədəf Ovçusu` və `Cüt Ovla`. Ehtiyat: `_backup_apps/games_index.php.before_hunt_tag_typo_20261129.bak`. Başqa sınmış herif tapılmadı; yeni tərcümə açarı əlavə olunmadı (digər kart etiketləri kimi sabit mətn qalır).
+
+**Yoxlama:** `php -l` təmiz; HTTP render → hər iki düzgün mətn var, `?` variantları yox; `parity.php` 0/0/0.
 
 ## 2026-11-29 (3) — Ekran şəkli: əsl səbəb köhnə SW, helper yüklənmir ✅
 
