@@ -362,16 +362,58 @@ ob_start(static function (string $html): string { return sky_translate_document_
 <nav id="main-navbar" class="navbar" role="navigation" aria-label="Əsas naviqasiya">
   <div class="container nav-inner">
     <?= render_language_switcher('module-lang-switch') ?>
-    <a href="<?= SITE_URL ?>" class="logo" aria-label="Skyweb.az Ana Səhifə">
+    <a href="<?= SITE_URL ?>" class="logo" id="logo-link" aria-label="Skyweb.az Ana Səhifə">
       <div class="logo-icon" aria-hidden="true">
         <svg class="sky-logo-svg" viewBox="0 0 142 96" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="skySGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#0284c7"/>
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
             </linearGradient>
+            <filter id="skyLogoGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
-          <path d="M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z" fill="url(#skySGrad)"/>
+          <path d="M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z" fill="url(#skySGrad)" />
+          <g filter="url(#skyLogoGlow)">
+            <path d="M48,20 Q64,13 80,13 L110,13" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+            <circle cx="110" cy="13" r="2.2" fill="var(--neon-cyan)" />
+            <path d="M54,32 Q70,30 84,30 L110,30" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+            <circle cx="110" cy="30" r="2.2" fill="var(--neon-cyan)" />
+            <path d="M60,48 L110,48" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+            <circle cx="110" cy="48" r="2.2" fill="var(--neon-cyan)" />
+            <path d="M54,64 Q70,66 84,66 L110,66" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+            <circle cx="110" cy="66" r="2.2" fill="var(--neon-cyan)" />
+            <path d="M48,76 Q64,83 80,83 L110,83" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+            <circle cx="110" cy="83" r="2.2" fill="var(--neon-cyan)" />
+            <g transform="translate(122, 5)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M2.5,12 h10 a2.5,2.5 0 0,0 2.2,-3.7 a3.5,3.5 0 0,0 -6.2,-2.3 a3,3 0 0,0 -5.3,1.5 a2,2 0 0,0 -0.7,4.5 z" />
+            </g>
+            <g transform="translate(122, 22)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <rect x="1" y="2" width="13" height="4.5" rx="1" />
+              <rect x="1" y="8.5" width="13" height="4.5" rx="1" />
+              <circle cx="3.5" cy="4.25" r="0.5" fill="var(--neon-cyan)" />
+              <circle cx="3.5" cy="10.75" r="0.5" fill="var(--neon-cyan)" />
+            </g>
+            <g transform="translate(122, 40)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M1,2 L7.5,0.5 L14,2 L14,6 C14,10 11,12.5 7.5,14.5 C4,12.5 1,10 1,6 Z" />
+              <path d="M4.5,7.5 L6.5,9.5 L10.5,5.5" />
+            </g>
+            <g transform="translate(122, 58.5)" stroke="var(--neon-cyan)" stroke-width="1.5" fill="none">
+              <circle cx="7.5" cy="7.5" r="7" />
+              <ellipse cx="7.5" cy="7.5" rx="2.5" ry="7" />
+              <line x1="0.5" y1="7.5" x2="14.5" y2="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <g transform="translate(122, 75.5)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M 7.5,0 L 14,3.5 L 14,11.5 L 7.5,15 L 1,11.5 L 1,3.5 Z" />
+              <path d="M 1,3.5 L 7.5,7.5 L 14,3.5" />
+              <path d="M 7.5,7.5 L 7.5,15" />
+            </g>
+          </g>
         </svg>
       </div>
       <span class="logo-text"><span class="logo-sky">sky</span><span class="logo-web">web</span><span class="dot-az">.az</span></span>
