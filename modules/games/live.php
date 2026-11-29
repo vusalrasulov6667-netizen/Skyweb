@@ -152,9 +152,20 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     .lq-sample-q { display:block; color:#e2e8f0; font-size:.82rem; line-height:1.45; }
     .lq-sample-opts { display:flex; flex-wrap:wrap; gap:6px; padding:0 13px 12px 45px; }
     .lq-sample-opts span { border:1px solid var(--lq-line); border-radius:8px; padding:5px 9px; font-size:.74rem; color:var(--lq-muted); background:rgba(148,163,184,.06); }
+    /* Qalib hədiyyəsi üçün qısa əlaqə forması — oyun bitdikdən sonra */
+    .lq-claim { margin-top:14px; border:1px solid var(--lq-line); border-radius:14px; background:rgba(8,11,22,.5); overflow:hidden; }
+    .lq-claim summary { cursor:pointer; list-style:none; padding:11px 13px; font-size:.82rem; font-weight:700; color:#a5f3fc; }
+    .lq-claim summary::-webkit-details-marker { display:none; }
+    .lq-claim-body { padding:0 13px 13px; }
+    /* Sifarişçinin öz sualını əlavə etməsi */
+    .lq-qform { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .lq-qform .span { grid-column:1 / -1; }
+    .lq-custom-list { margin-top:10px; max-height:190px; overflow:auto; }
+    .lq-custom-list .lq-row { align-items:flex-start; gap:8px; }
+    .lq-custom-list .lq-name { white-space:normal; line-height:1.4; }
     [hidden] { display:none !important; }
     @media (max-width:820px) { .lq-play { grid-template-columns:1fr; } }
-    @media (max-width:560px) { .lq-wrap { padding:16px 13px 40px; } .lq-panel { padding:18px 15px; border-radius:19px; } .lq-grid { grid-template-columns:1fr; } .lq-actions .lq-btn { flex:1; } .lq-brand span { display:none; } .lq-steps { grid-template-columns:1fr; } .lq-guide summary { padding:14px 15px; } .lq-guide-body { padding:0 15px 15px; } .lq-sample-opts { padding-left:13px; } }
+    @media (max-width:560px) { .lq-wrap { padding:16px 13px 40px; } .lq-panel { padding:18px 15px; border-radius:19px; } .lq-grid { grid-template-columns:1fr; } .lq-actions .lq-btn { flex:1; } .lq-brand span { display:none; } .lq-steps { grid-template-columns:1fr; } .lq-guide summary { padding:14px 15px; } .lq-guide-body { padding:0 15px 15px; } .lq-sample-opts { padding-left:13px; } .lq-qform { grid-template-columns:1fr; } }
   </style>
 </head>
 <body class="lq-body">
@@ -206,7 +217,7 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
           <h1 class="lq-h1"><?= e(__('Canlı Viktorina Müsabiqəsi', 'Canlı Viktorina Müsabiqəsi')) ?></h1>
           <p class="lq-lead"><?= e(__('İzləyicilər real vaxtda iştirak edir', 'İzləyicilər real vaxtda iştirak edir')) ?>. TikTok, YouTube və Instagram-da olan canlı yayına qoşul, oyunda iştirak et.</p>
           <div class="lq-grid">
-            <div class="lq-field span">
+            <div class="lq-field">
               <label for="lqCode">Otaq kodu</label>
               <input class="lq-input" id="lqCode" maxlength="6" autocomplete="off" placeholder="AB12CD" value="<?= e($roomCode) ?>">
             </div>
@@ -214,18 +225,9 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
               <label for="lqName">Oyunçu adı</label>
               <input class="lq-input" id="lqName" maxlength="24" autocomplete="name" placeholder="Adınız">
             </div>
-            <div class="lq-field">
-              <label for="lqPhone">Telefon (istəyə bağlı)</label>
-              <input class="lq-input" id="lqPhone" maxlength="24" inputmode="tel" placeholder="+994 50 000 00 00">
-            </div>
-            <div class="lq-field span">
-              <label for="lqEmail">E-poçt (istəyə bağlı)</label>
-              <input class="lq-input" id="lqEmail" maxlength="90" inputmode="email" placeholder="mail@example.com">
-            </div>
-            <label class="lq-check"><input type="checkbox" id="lqConsent"><span>Mükafat və yeniliklər üçün məlumatlarımın saxlanmasına razıyam</span></label>
           </div>
           <div class="lq-actions"><button class="lq-btn primary" id="lqJoinBtn" type="button">Otağa qoşul</button></div>
-          <div class="lq-hint">Kodu daxil et → adını yaz → «Otağa qoşul» düyməsini bas. Oyun başlayanda suallar burada görünəcək.</div>
+          <div class="lq-hint"><?= e(__('Kodu yaz → adını qoy → «Otağa qoşul». Oyun başlayanda sual ekranda görünür.', 'Kodu yaz → adını qoy → «Otağa qoşul». Oyun başlayanda sual ekranda görünür.')) ?></div>
           <div class="lq-err" id="lqJoinErr"></div>
         </div>
 
@@ -256,6 +258,16 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
                 <ul class="lq-list" id="lqWinners"></ul>
                 <p class="lq-lead" style="margin-top:18px">Mükafat kodun <strong class="lq-code" id="lqPromo"></strong></p>
                 <div class="lq-platforms" id="finishPlatforms" style="margin-top:14px"></div>
+                <details class="lq-claim" id="lqClaim">
+                  <summary><?= e(__('Hədiyyəni almaq üçün əlaqə', 'Hədiyyəni almaq üçün əlaqə')) ?></summary>
+                  <div class="lq-claim-body">
+                    <div class="lq-field"><label for="lqClaimPhone">Telefon</label><input class="lq-input" id="lqClaimPhone" maxlength="24" inputmode="tel" placeholder="+994 50 000 00 00"></div>
+                    <div class="lq-field" style="margin-top:8px"><label for="lqClaimEmail">E-poçt</label><input class="lq-input" id="lqClaimEmail" maxlength="90" inputmode="email" placeholder="mail@example.com"></div>
+                    <label class="lq-check"><input type="checkbox" id="lqClaimConsent"><span><?= e(__('Hədiyyə üçün məlumatlarımın saxlanmasına razıyam', 'Hədiyyə üçün məlumatlarımın saxlanmasına razıyam')) ?></span></label>
+                    <div class="lq-actions" style="margin-top:8px"><button class="lq-btn small primary" id="lqClaimBtn" type="button">Göndər</button></div>
+                    <div class="lq-err" id="lqClaimErr"></div>
+                  </div>
+                </details>
               </div>
             </div>
             <aside class="lq-side">
@@ -327,6 +339,22 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
           </div>
           <div class="lq-hint">Aparıcı sırası: otaq yarat → linki yayına qoy → «Başla» → «Növbəti sual» → «Yayını bitir». Linki kopyalayıb paylaşmağı unutma.</div>
           <div class="lq-err" id="hConsoleErr"></div>
+          <div class="lq-box" style="margin-top:18px" id="hQuestionsBox">
+            <div class="lq-eyebrow"><?= e(__('Suallar', 'Suallar')) ?> · <span id="hQuestionTotal">25</span></div>
+            <div class="lq-hint" style="margin-top:6px"><?= e(__('Müştərinin öz sualını əlavə etməsi üçün', 'Müştərinin öz sualını əlavə etməsi üçün')) ?></div>
+            <div class="lq-actions" style="margin-top:8px"><button class="lq-btn small" id="hQuestionToggle" type="button">Sual əlavə et</button></div>
+            <div class="lq-qform" id="hQuestionForm" hidden>
+              <div class="lq-field span"><label for="hQText">Sual</label><input class="lq-input" id="hQText" maxlength="240" placeholder="Məsələn: Salonumuz harada yerləşir?"></div>
+              <div class="lq-field"><label for="hQOpt1">Variant 1</label><input class="lq-input" id="hQOpt1" maxlength="120"></div>
+              <div class="lq-field"><label for="hQOpt2">Variant 2</label><input class="lq-input" id="hQOpt2" maxlength="120"></div>
+              <div class="lq-field"><label for="hQOpt3">Variant 3</label><input class="lq-input" id="hQOpt3" maxlength="120"></div>
+              <div class="lq-field"><label for="hQOpt4">Variant 4</label><input class="lq-input" id="hQOpt4" maxlength="120"></div>
+              <div class="lq-field"><label for="hQAnswer">Düz cavab</label><select class="lq-input" id="hQAnswer"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div>
+              <div class="lq-field span"><button class="lq-btn small primary" id="hQAddBtn" type="button">Əlavə et</button></div>
+              <div class="lq-err span" id="hQErr"></div>
+            </div>
+            <ul class="lq-list lq-custom-list" id="hCustomList"><li class="lq-empty">—</li></ul>
+          </div>
           <div class="lq-box" style="margin-top:18px">
             <div class="lq-eyebrow">Liderlik cədvəli</div>
             <ul class="lq-list" id="hBoard"></ul>
@@ -366,7 +394,10 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
       join_required: 'Otağa qoşul', not_live: 'Oyun başlamayıb',
       wrong_question: 'Növbəti sualı gözlə', already_answered: 'Növbəti sualı gözlə',
       login_required: 'Daxil ol', csrf: 'Xəta baş verdi', room_full: 'Xəta baş verdi',
-      not_owner: 'Xəta baş verdi', storage: 'Xəta baş verdi'
+      not_owner: 'Xəta baş verdi', storage: 'Xəta baş verdi',
+      not_finished: 'Oyun bitməyib', contact_required: 'Telefon və ya e-poçt yazın',
+      game_running: 'Oyun zamanı sual əlavə edilə bilməz', too_many_questions: 'Limitə çatdınız',
+      question_invalid: 'Sual və 4 variant doldurun', answer_invalid: 'Düz cavab seçin'
     };
     return t(map[code] || 'Xəta baş verdi');
   }
@@ -392,6 +423,7 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
   var lastIndex = -1;
   var pollTimer = null;
   var chosen = -1;
+  var questionsLoaded = false;
 
   function tokenKey(c) { return 'skyweb_live_token_' + c; }
   function setError(id, msg) { $(id).textContent = msg || ''; }
@@ -516,6 +548,13 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
       });
       $('lqPromo').textContent = room.promo || '—';
     }
+    var claim = $('lqClaim');
+    if (claim) {
+      claim.hidden = room.status !== 'finished';
+      var saved = !!(room.me && room.me.contact_saved);
+      $('lqClaimBtn').hidden = saved;
+      claim.querySelector('summary').textContent = saved ? t('Əlaqə göndərildi') : t('Hədiyyəni almaq üçün əlaqə');
+    }
     renderQuestion(room);
   }
 
@@ -533,6 +572,8 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     renderBoard($('hBoard'), room.board);
     $('hNextBtn').disabled = room.status !== 'live';
     $('hFinishBtn').disabled = room.status === 'finished';
+    $('hQuestionToggle').disabled = room.status === 'live';
+    if (!questionsLoaded) { questionsLoaded = true; loadQuestions(); }
   }
 
   async function refresh() {
@@ -606,6 +647,31 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     });
   }
 
+  function renderCustomList(res) {
+    $('hQuestionTotal').textContent = String(res.total || 25);
+    var ul = $('hCustomList');
+    ul.innerHTML = '';
+    var rows = (res.custom || []).slice().reverse();
+    if (!rows.length) {
+      var li0 = document.createElement('li'); li0.className = 'lq-empty'; li0.textContent = '—'; ul.appendChild(li0);
+      return;
+    }
+    rows.forEach(function (q, i) {
+      var li = document.createElement('li');
+      li.className = 'lq-row';
+      var rank = document.createElement('span'); rank.className = 'lq-rank'; rank.textContent = String(rows.length - i);
+      var name = document.createElement('span'); name.className = 'lq-name'; name.textContent = q.q;
+      li.appendChild(rank); li.appendChild(name); ul.appendChild(li);
+    });
+  }
+
+  async function loadQuestions() {
+    if (!HOST || !code) return;
+    var res = await call('questions', { room: code }, true);
+    if (!res.ok) { setError('hQErr', errMsg(res.error)); return; }
+    renderCustomList(res);
+  }
+
   $('lqJoinBtn').addEventListener('click', async function () {
     var c = $('lqCode').value.trim().toUpperCase();
     if (!/^[A-Z0-9]{6}$/.test(c)) { setError('lqJoinErr', t('Otaq tapılmadı')); return; }
@@ -613,10 +679,7 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     $('lqCode').value = c;
     var name = $('lqName').value.trim();
     if (name.length < 2) { setError('lqJoinErr', errMsg('name_required')); return; }
-    var res = await call('join', {
-      room: c, name: name, phone: $('lqPhone').value.trim(),
-      email: $('lqEmail').value.trim(), consent: $('lqConsent').checked
-    }, false);
+    var res = await call('join', { room: c, name: name }, false);
     if (!res.ok) { setError('lqJoinErr', errMsg(res.error)); return; }
     token = res.token;
     localStorage.setItem(tokenKey(c), token);
@@ -640,6 +703,7 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     setError('hCreateErr', '');
     code = res.code;
     token = '';
+    questionsLoaded = false;
     renderHost(res.room);
     startPoll();
     loadRooms();
@@ -657,9 +721,51 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
   $('hStartBtn').addEventListener('click', function () { hostAction('start'); });
   $('hNextBtn').addEventListener('click', function () { hostAction('next'); });
   $('hFinishBtn').addEventListener('click', function () { hostAction('finish'); });
+
+  $('hQuestionToggle').addEventListener('click', function () {
+    var form = $('hQuestionForm');
+    form.hidden = !form.hidden;
+    if (!form.hidden) $('hQText').focus();
+  });
+
+  $('hQAddBtn').addEventListener('click', async function () {
+    if (!code) return;
+    var body = {
+      room: code,
+      question: $('hQText').value.trim(),
+      option1: $('hQOpt1').value.trim(),
+      option2: $('hQOpt2').value.trim(),
+      option3: $('hQOpt3').value.trim(),
+      option4: $('hQOpt4').value.trim(),
+      answer: Number($('hQAnswer').value)
+    };
+    var res = await call('add-question', body, true);
+    if (!res.ok) { setError('hQErr', errMsg(res.error)); return; }
+    setError('hQErr', '');
+    ['hQText', 'hQOpt1', 'hQOpt2', 'hQOpt3', 'hQOpt4'].forEach(function (id) { $(id).value = ''; });
+    $('hQuestionForm').hidden = true;
+    toast(t('Sual əlavə edildi'));
+    loadQuestions();
+  });
+
+  $('lqClaimBtn').addEventListener('click', async function () {
+    if (!code || !token) return;
+    var res = await call('contact', {
+      room: code, token: token,
+      phone: $('lqClaimPhone').value.trim(),
+      email: $('lqClaimEmail').value.trim(),
+      consent: $('lqClaimConsent').checked
+    }, false);
+    if (!res.ok) { setError('lqClaimErr', errMsg(res.error)); return; }
+    setError('lqClaimErr', '');
+    $('lqClaim').querySelector('summary').textContent = t('Əlaqə göndərildi');
+    $('lqClaimBtn').hidden = true;
+    toast(t('Əlaqə göndərildi'));
+    if (res.room) state = res.room;
+  });
   $('hNewBtn').addEventListener('click', function () {
     if (pollTimer) clearInterval(pollTimer);
-    code = ''; state = null; lastIndex = -1;
+    code = ''; state = null; lastIndex = -1; questionsLoaded = false;
     $('hostConsole').hidden = true;
     $('hostCreate').hidden = false;
     loadRooms();

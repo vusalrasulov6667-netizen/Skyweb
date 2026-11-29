@@ -2,7 +2,24 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-11-29 (Canlı Viktorina Müsabiqəsi — ikinci ekran ✅)**
+Son yenilənmə: **2026-11-29 (Canlı Viktorina — sadə qoşulma + öz sual + qalib əlaqəsi ✅)**
+
+## 2026-11-29 (6) — Canlı Viktorina: sadə qoşulma, öz sualı, qalib əlaqəsi ✅
+
+**Tələb:** «burda çox qarışıqdır, daha sadə compact olsun», «sirf girib oynayıb çıxırlar», «suallar bölməsində sifarişçi istədiyi sualı əlavə etməsi üçün *Sual əlavə et* bölməsi olsun».
+
+**Həll:**
+- İzləyici qoşulması indi yalnız **Otaq kodu + Oyunçu adı** sahələrindən ibarətdir. Telefon/e-poçt/razılıq qoşulma ekranından çıxarıldı; backend `join` köhnə E2E/uyğunluq üçün bu sahələri qəbul etsə də, UI onları göndərmir.
+- Qalib əlaqəsi bitmiş oyun ekranına daşındı (`#lqClaim`): telefon/e-poçt + açıq razılıq. `contact` əməliyyatı yalnız `status=finished` olduqda, izləyici tokeni ilə işləyir; `phone/email/consent/contact_at` saxlanılır, ictimai state-də isə yalnız `me.contact_saved` görünür.
+- Aparıcı konsolunda **Suallar** bloku: `Sual əlavə et`, 4 variant + düz cavab, əlavə olunmuş sualların siyahısı və ümumi sual sayı. `questions` / `add-question` əməliyyatları giriş + CSRF + otaq sahibi tələb edir; oyun zamanı əlavə bloklanır (`game_running`), limit 50, öz sualları 25 standart sualdan sonra əlavə olunur və variant fırlanması yalnız daxili suallarda qalır.
+
+**Fayllar:** `modules/games/live.php` (compact join, `#lqClaim`, host question form + JS), `config/live-quiz.php` (`sky_live_all_questions()`, room-aware question count/rotation, `contact`, `questions`, `add-question`), `api/live-quiz.php` (comment), `config/i18n-literals.php` (yeni AZ/EN/RU/TR literası). Ehtiyatlar: `_backup_apps/*.before_compact_20261129.bak`.
+
+**Yoxlama (hamısı PASS):**
+- `php -l` dəyişən PHP fayllarında təmiz; `node --check` təmiz; `scratch/parity.php` → en/ru/tr `missing 0, extra 0`.
+- `php scratch/live_quiz_e2e.php` → **ALL PASS**: rol/CSRF, 25 sual, fırlanan variant, bal, bitirmə, promo, öz sualının əlavəsi/siyahısı/gizliliyi, oyun zamanı blok, qalib əlaqəsinin saxlanması və məxfilik.
+- CDP (təzə Chrome profili): **47/47** yoxlama, **0 JS xətası**; compact join, `#lqClaim`, `#hQuestionsBox`, 1440/390/320px, az/en/ru/tr, qoşulma linki və kart düyməsi təsdiqləndi.
+- `data/live-quiz.json` testlərdən sonra əvvəlki vəziyyətinə qaytarıldı.
 
 ## 2026-11-29 (5) — Canlı Viktorina Müsabiqəsi (ikinci ekran) ✅
 

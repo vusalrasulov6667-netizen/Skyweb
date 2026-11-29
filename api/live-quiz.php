@@ -3,7 +3,7 @@
  * SKYWEB.AZ — Canlı Viktorina API
  *
  * GET  ?action=state&room=CODE          → otağın ictimai vəziyyəti
- * POST JSON {action, room, ...}        → join / answer / create / start / next / finish / list
+ * POST JSON {action, room, ...}        → join / answer / contact / create / questions / add-question / start / next / finish / list
  *
  * Aparıcı əməliyyatları giriş + CSRF + otaq sahibi yoxlanışı tələb edir.
  * Biznes qatı config/live-quiz.php-dədir; bu fayl yalnız HTTP qabıdır.

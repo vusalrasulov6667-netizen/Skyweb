@@ -112,15 +112,55 @@ function sky_live_questions(): array {
     ];
 }
 
-function sky_live_question_count(): int {
-    return count(sky_live_questions());
+/** Sifarişçinin otağına əlavə etdiyi suallar da oyun dəstəsinə daxil olur. */
+function sky_live_all_questions(array $room = []): array {
+    $all = sky_live_questions();
+    $custom = $room['custom_questions'] ?? [];
+    if (!is_array($custom)) return $all;
+    foreach ($custom as $c) {
+        if (!is_array($c)) continue;
+        $q = sky_live_clean($c['q'] ?? '', 240);
+        $rawOptions = $c['options'] ?? [];
+        if ($q === '' || !is_array($rawOptions) || count($rawOptions) !== 4) continue;
+        $options = [];
+        foreach ($rawOptions as $option) {
+            $option = sky_live_clean($option, 120);
+            if ($option === '') { $options = []; break; }
+            $options[] = $option;
+        }
+        if (count($options) !== 4) continue;
+        $answer = (int) ($c['answer'] ?? 0);
+        if ($answer < 0 || $answer > 3) $answer = 0;
+        $all[] = [
+            'topic' => 'Öz sualın',
+            'q' => $q,
+            'options' => $options,
+            'answer' => $answer,
+            'custom' => true,
+        ];
+    }
+    return $all;
 }
 
-/** Ekranda göstərilən 4 variant — indeksə görə fırlanır (düz cavab həmişə birinci deyil). */
-function sky_live_question(int $index): ?array {
-    $all = sky_live_questions();
+function sky_live_question_count(array $room = []): int {
+    return count(sky_live_all_questions($room));
+}
+
+/** Ekranda göstərilən 4 variant — daxili suallarda indeksə görə fırlanır. */
+function sky_live_question(int $index, array $room = []): ?array {
+    $all = sky_live_all_questions($room);
     if ($index < 0 || $index >= count($all)) return null;
     $item = $all[$index];
+    if (!empty($item['custom'])) {
+        return [
+            'index' => $index,
+            'total' => count($all),
+            'topic' => 'Öz sualın',
+            'q' => $item['q'],
+            'options' => $item['options'],
+            'correct' => (int) $item['answer'],
+        ];
+    }
     $shift = $index % 4;
     $options = [];
     foreach ($item['options'] as $j => $option) {
@@ -200,7 +240,7 @@ function sky_live_public(array $room, string $token = ''): array {
     $index = max(0, (int) ($room['index'] ?? 0));
     $question = null;
     if ($status === 'live') {
-        $q = sky_live_question($index);
+        $q = sky_live_question($index, $room);
         if ($q !== null) unset($q['correct']);
         $question = $q;
     }
@@ -212,7 +252,7 @@ function sky_live_public(array $room, string $token = ''): array {
         'title' => sky_live_clean($room['title'] ?? 'Canlı Viktorina', 60),
         'status' => $status,
         'index' => $index,
-        'total' => sky_live_question_count(),
+        'total' => sky_live_question_count($room),
         'question' => $question,
         'platforms' => $room['platforms'] ?? ['instagram' => '', 'youtube' => '', 'tiktok' => ''],
         'promo' => $status === 'finished' ? sky_live_clean($room['promo'] ?? '', 24) : '',
@@ -226,6 +266,7 @@ function sky_live_public(array $room, string $token = ''): array {
             'score' => max(0, (int) ($mine['score'] ?? 0)),
             'correct' => max(0, (int) ($mine['correct'] ?? 0)),
             'answered' => is_array($mine['answers'] ?? null) && array_key_exists($index, $mine['answers']),
+            'contact_saved' => !empty($mine['contact_at']),
         ],
         'board' => sky_live_board($room, $token),
         'updated_at' => (string) ($room['updated_at'] ?? ''),
@@ -295,6 +336,7 @@ function sky_live_handle(string $action, array $body, array $ctx): array {
             'status' => 'idle',
             'index' => 0,
             'participants' => [],
+            'custom_questions' => [],
             'created_at' => date('c'),
             'started_at' => '',
             'updated_at' => date('c'),
@@ -357,7 +399,7 @@ function sky_live_handle(string $action, array $body, array $ctx): array {
         if (!is_array($answers)) $answers = [];
         if (isset($answers[$index])) return sky_live_err(409, 'already_answered');
 
-        $q = sky_live_question($index);
+        $q = sky_live_question($index, $room);
         if ($q === null) return sky_live_err(409, 'not_live');
         $correct = $choice === (int) $q['correct'];
         $answers[$index] = $choice;
@@ -377,12 +419,72 @@ function sky_live_handle(string $action, array $body, array $ctx): array {
         ]];
     }
 
+    // Qalib hədiyyəsini almaq üçün əlaqə — yalnız oyun bitdikdən sonra.
+    if ($action === 'contact') {
+        if (!$post) return sky_live_err(405, 'method');
+        if ($token === '' || !isset($room['participants'][$token]) || !is_array($room['participants'][$token])) {
+            return sky_live_err(401, 'join_required');
+        }
+        if (($room['status'] ?? '') !== 'finished') return sky_live_err(409, 'not_finished');
+        $phone = sky_phone_normalize(trim((string) ($body['phone'] ?? '')));
+        $email = strtolower(trim((string) ($body['email'] ?? '')));
+        if ($phone === '' && $email === '') return sky_live_err(422, 'contact_required');
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) return sky_live_err(422, 'email_invalid');
+        if (empty($body['consent'])) return sky_live_err(422, 'consent_required');
+        $room['participants'][$token]['phone'] = $phone;
+        $room['participants'][$token]['email'] = $email;
+        $room['participants'][$token]['consent'] = true;
+        $room['participants'][$token]['contact_at'] = date('c');
+        $room['updated_at'] = date('c');
+        $data['rooms'][$code] = $room;
+        if (!sky_live_save($data)) return sky_live_err(500, 'storage');
+        return [200, ['ok' => true, 'room' => sky_live_public($room, $token)]];
+    }
+
     // Aparıcı əməliyyatları: giriş + CSRF + otaq sahibi
-    if (in_array($action, ['start', 'next', 'finish'], true)) {
+    if (in_array($action, ['start', 'next', 'finish', 'questions', 'add-question'], true)) {
         if (!$post) return sky_live_err(405, 'method');
         if (!$hostId) return sky_live_err(401, 'login_required');
         if (empty($ctx['csrf_ok'])) return sky_live_err(403, 'csrf');
         if ((int) ($room['owner_id'] ?? 0) !== $hostId) return sky_live_err(403, 'not_owner');
+
+        if ($action === 'questions') {
+            $custom = [];
+            foreach (($room['custom_questions'] ?? []) as $c) {
+                if (!is_array($c)) continue;
+                $custom[] = [
+                    'q' => sky_live_clean($c['q'] ?? '', 240),
+                    'options' => array_values(array_map(static function ($o): string {
+                        return sky_live_clean($o, 120);
+                    }, is_array($c['options'] ?? null) ? $c['options'] : [])),
+                    'answer' => (int) ($c['answer'] ?? 0),
+                ];
+            }
+            return [200, ['ok' => true, 'custom' => $custom, 'total' => sky_live_question_count($room)]];
+        }
+
+        if ($action === 'add-question') {
+            if (($room['status'] ?? '') === 'live') return sky_live_err(409, 'game_running');
+            if (!is_array($room['custom_questions'] ?? null)) $room['custom_questions'] = [];
+            if (count($room['custom_questions']) >= 50) return sky_live_err(429, 'too_many_questions');
+            $q = sky_live_clean($body['question'] ?? '', 240);
+            $options = [];
+            for ($i = 1; $i <= 4; $i++) {
+                $options[] = sky_live_clean($body['option' . $i] ?? '', 120);
+            }
+            $answer = (int) ($body['answer'] ?? 0);
+            if ($q === '' || count(array_filter($options, 'strlen')) !== 4) return sky_live_err(422, 'question_invalid');
+            if ($answer < 0 || $answer > 3) return sky_live_err(422, 'answer_invalid');
+            $room['custom_questions'][] = [
+                'q' => $q,
+                'options' => $options,
+                'answer' => $answer,
+            ];
+            $room['updated_at'] = date('c');
+            $data['rooms'][$code] = $room;
+            if (!sky_live_save($data)) return sky_live_err(500, 'storage');
+            return [200, ['ok' => true, 'total' => sky_live_question_count($room)]];
+        }
 
         if ($action === 'start') {
             if (($room['status'] ?? '') === 'live') return [200, ['ok' => true, 'room' => sky_live_public($room)]];
@@ -399,8 +501,8 @@ function sky_live_handle(string $action, array $body, array $ctx): array {
         } elseif ($action === 'next') {
             if (($room['status'] ?? '') !== 'live') return sky_live_err(409, 'not_live');
             $room['index'] = (int) ($room['index'] ?? 0) + 1;
-            if ($room['index'] >= sky_live_question_count()) {
-                $room['index'] = sky_live_question_count() - 1;
+            if ($room['index'] >= sky_live_question_count($room)) {
+                $room['index'] = sky_live_question_count($room) - 1;
                 $room['status'] = 'finished';
             }
         } else { // finish
