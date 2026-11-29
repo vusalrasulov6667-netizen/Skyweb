@@ -15,6 +15,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/json-store.php';
+
 const BB_SLOTS    = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00'];
 const BB_STATUSES = ['pending', 'confirmed', 'completed', 'no_show', 'cancelled'];
 
@@ -35,20 +37,9 @@ function bb_read_json(string $file, array $default = []): array {
     return array_replace($default, $data) + $default;
 }
 
-/** Atomik JSON yazısı (tmp + rename). */
+/** Atomik JSON yazısı — shared sky_json_write() helper. */
 function bb_write_json(string $file, array $data): bool {
-    $path = bb_json_path($file);
-    $dir  = dirname($path);
-    if (!is_dir($dir) && !mkdir($dir, 0775, true)) return false;
-    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    if ($json === false) return false;
-    $tmp = $path . '.tmp' . bin2hex(random_bytes(4));
-    if (file_put_contents($tmp, $json, LOCK_EX) === false) return false;
-    if (!rename($tmp, $path)) {
-        @unlink($tmp);
-        return false;
-    }
-    return true;
+    return sky_json_write(bb_json_path($file), $data);
 }
 
 /* ───────────────────────── Bron anbarı ───────────────────────── */

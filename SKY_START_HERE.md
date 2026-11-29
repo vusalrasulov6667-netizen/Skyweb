@@ -3,9 +3,16 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-11-29 (Əsl səbəb: Railway-də DB yox idi — 503 → «Şəbəkə xətası» ✅)**
+> Son yenilənmə: **2026-11-30 (Bütün sayt audit təmizliyi — compact + təhlükəsizlik ✅)**
 >
 > Aşağıdakı studiya və təqdimat bölmələri **tarixi qeyd** olaraq qalır; aktual vəziyyət bu bölmədədir.
+
+### 2026-11-30 qeydi — Bütün sayt audit təmizliyi ✅
+
+- Təkrar `e()` definisiyaları, `?v=time()`, dublikat font/nav-actions CSS, ölü typewriter kodu və təkrar leaderboard/JSON yazma funksiyaları aradan qaldırıldı; heçbir funksiya silinmədi.
+- 450 KB-lıq i18n lüğəti indi cacheable `assets/js/sky-i18n-data.js` faylıdır (yazıla bilməyən mühitdə inline fallback qalır); `sky_asset_ver()` versiyanı yalnız fayl dəyişəndə dəyişir.
+- Contact/CV API-lərində CSRF yenidən aktiv; `?lang[]=x` PHP 8 TypeError vermir; live quiz xətaları görünən yerə çıxır və platforma linkləri bir dəfə qurulur.
+- Yoxlamalar: `php -l` 35 fayl, E2E **ALL PASS**, CDP **47/47 + 0 JS xətası**, `pages_smoke` **20/20**, parity **0/0/0**, literal **1023/0 bad**. Təfərrüat: `DEV-HANDOFF.md`.
 
 ### 2026-11-29 qeydi (4) — Telefonun əsl serveri Railway idi, orada DB çatışmırdı ✅
 

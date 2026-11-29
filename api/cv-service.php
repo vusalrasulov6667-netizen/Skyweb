@@ -28,20 +28,20 @@ if ($user_id) {
 
 $base_dir = __DIR__ . '/../uploads/cvs/' . $folder_name;
 if (!is_dir($base_dir)) {
-    mkdir($base_dir, 0777, true);
+    @mkdir($base_dir, 0755, true);
 }
 
 $transparent_path = '/uploads/cvs/' . $folder_name . '/';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $action = $_GET['action'] ?? $_POST['action'] ?? 'list';
+$input = [];
 
 if ($method === 'POST') {
     $raw = file_get_contents('php://input');
-    $input = json_decode($raw, true);
-    if (is_array($input) && isset($input['action'])) {
-        $action = $input['action'];
-    }
+    $decoded = json_decode($raw, true);
+    if (is_array($decoded)) $input = $decoded;
+    if (isset($input['action'])) $action = $input['action'];
 }
 
 // ── 1. LIST ACTION ──
@@ -79,6 +79,11 @@ if ($action === 'list') {
 
 // ── 2. SAVE ACTION ──
 if ($action === 'save') {
+    if ($method !== 'POST' || !csrf_verify((string) ($input['csrf'] ?? $_POST['csrf'] ?? ''))) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => sky_literal_translate('Təhlükəsizlik xətası')]);
+        exit;
+    }
     $payload = $input['cv'] ?? $_POST['cv'] ?? null;
     if (!$payload) {
         http_response_code(400);
@@ -148,7 +153,12 @@ if ($action === 'save') {
 
 // ── 3. DELETE ACTION ──
 if ($action === 'delete') {
-    $id = preg_replace('/[^a-zA-Z0-9_-]/', '', $input['id'] ?? $_POST['id'] ?? $_GET['id'] ?? '');
+    if ($method !== 'POST' || !csrf_verify((string) ($input['csrf'] ?? $_POST['csrf'] ?? ''))) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => sky_literal_translate('Təhlükəsizlik xətası')]);
+        exit;
+    }
+    $id = preg_replace('/[^a-zA-Z0-9_-]/', '', $input['id'] ?? $_POST['id'] ?? '');
     if (!$id) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => sky_literal_translate('Fayl ID göstərilməyib.')]);

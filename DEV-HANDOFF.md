@@ -2,7 +2,28 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-11-29 (Canlı Viktorina — sadə qoşulma + öz sual + qalib əlaqəsi ✅)**
+Son yenilənmə: **2026-11-30 (Bütün sayt audit təmizliyi — compact + təhlükəsizlik ✅)**
+
+## 2026-11-30 (1) — Bütün sayt audit təmizliyi: təkrar kod, bloat və xətalı yollar ✅
+
+**Tələb:** saytı başdan ayağa yoxlayıb səhvleri düzəlt, eyni kodu bir dəfəyə endir, heçbir funksiyanı silmədən yükü azalt.
+
+**Həll:**
+- `e()` artıq yalnız `config/lang.php`-də təyin olunur; `config/config.php` və 11 demo səhifəsindəki surətlər çıxarıldı. `config/config.php` session_start()-u qorumalı çağırır; `?lang[]=x` kimi dəyərlər PHP 8 TypeError verməsin deyə dil parametrləri scalar string-ə normallaşdırıldı.
+- `sky_asset_ver()` bütün CSS/JS `?v=time()` çağırışlarını əvəz etdi (36 yer): versiya fayl dəyişəndə dəyişir, hər request-də yox. `render_i18n_script()` 450 KB-lıq lüğəti inline HTML əvəzinə `assets/js/sky-i18n-data.js` olaraq yaradır (cacheable); yazıla bilməyən mühitdə köhnə inline scripte fallback edir. Fayl `.gitignore`-da, Runtime-da generasiya olunur.
+- Atomik JSON yazması `config/json-store.php` (`sky_json_write()`) üzərində birləşdirildi; `config/partners.php`, `config/beauty-bookings.php`, `modules/web-demos/beauty-panel.php` öz surətlərini silib shared helper-i çağırır. Riddles/adventure leaderboard-u `config/score-store.php` (`sky_scores_*()`) üzərində birləşdirildi; köhnə `ftruncate`siz yazma səbəbindən qalan trailing-byte xətası aradan qalxdı.
+- `api/contact.php` CSRF-i yenidən aktiv etdi və DB xətasında artıq `success:false` + HTTP 500 qaytarır. `api/cv-service.php` `$input` boş olma xətasını, `0777` mkdir və save/delete CSRF boşluğunu aradan qaldırdı; `modules/cv-builder/index.php` hər iki fetch-də `SKY_CSRF` göndərir.
+- Frontend bloat: `sky.css`-də təkrar Google Fonts linkləri (sky.css @import artıq eyni fontları yükləyir) və `.nav-actions` blokları təmizləndi; `main.js`-də istifadə olunmayan typewriter kodu silindi, `skyToast()` `innerHTML` əvəzinə `textContent` span-lar istifadə edir; live səhifəsində təkrar global `box-sizing` çıxarıldı.
+- `modules/games/live.php`: `errMsg()` real API kodlarını (csrf, room_full, storage, network, email/consent, choice/method/unknown_action) xüsusi 4-dil mesajlarına çevirir; poll/cavab xətaları gizli `lqJoinErr` əvəzinə görünən toast/feedback/hConsoleErr-ə yönləndirilir və təkrar toast spamı əngəllənir. Platforma linkləri hər poll-da yenidən qurulmaq əvəzinə bir dəfə template kimi hazırlanıb 4 konteynerə clone edilir.
+
+**Fayllar:** `config/lang.php`, `config/config.php`, `config/json-store.php` (yeni), `config/score-store.php` (yeni), `config/i18n-literals.php`, `config/partners.php`, `config/beauty-bookings.php`, `api/contact.php`, `api/cv-service.php`, `api/riddles-scores.php`, `api/adventure-scores.php`, `modules/cv-builder/index.php`, `modules/games/live.php`, `assets/css/sky.css`, `assets/js/main.js`, `.gitignore`, 11 `modules/web-demos/demo-*.php`, 23 səhifədə versiya/fount link düzəlişi. Ehtiyatlar: `_backup_apps/*.before_audit_compact_20261130.bak`.
+
+**Yoxlama (hamısı PASS):**
+- `php -l` 35 dəyişən PHP faylında təmiz; `node --check` `assets/js/main.js` və render edilmiş live inline JS-də təmiz; `v=time()` qalmayıb.
+- `scratch/parity.php` → en/ru/tr `missing 0, extra 0`; literal bütövlüyü: **1023** sətir, `bad=0`; yeni 11 literal 4 dilin hamısında mövcud.
+- Render edilən səhifələrdə inline lüğət yox, `sky-i18n-data.js` script-i var; demo və modul səhifələri (11 + 7) `warn=0`.
+- `php scratch/live_quiz_e2e.php` → **ALL PASS**; CDP `cdp_live_quiz_check.js` → **47/47**, **0 JS xətası**; `scratch/pages_smoke.php` → **20/20**; `scratch/cdp_errors.js` → **4/4**; riddles/adventure score API-ləri `200`; CSRF-siz contact/CV istekləri `403`.
+- Test məlumatları (`data/live-quiz.json`) əvvəlki vəziyyətinə qaytarıldı.
 
 ## 2026-11-29 (6) — Canlı Viktorina: sadə qoşulma, öz sualı, qalib əlaqəsi ✅
 

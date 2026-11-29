@@ -200,19 +200,9 @@ function bp_payload(array $state): array {
     ];
 }
 
-/** Atomik JSON yazısı (tmp + rename). */
+/** Atomik JSON yazısı — shared sky_json_write() helper. */
 function bp_save(string $path, array $data): bool {
-    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    if ($json === false) return false;
-    $dir = dirname($path);
-    if (!is_dir($dir) && !mkdir($dir, 0775, true)) return false;
-    $tmp = $path . '.tmp' . bin2hex(random_bytes(4));
-    if (file_put_contents($tmp, $json, LOCK_EX) === false) return false;
-    if (!rename($tmp, $path)) {
-        @unlink($tmp);
-        return false;
-    }
-    return true;
+    return sky_json_write($path, $data);
 }
 
 /* ───────────────────────── Giriş / çıxış ───────────────────────── */

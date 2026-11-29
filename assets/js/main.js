@@ -141,35 +141,6 @@
     animEls.forEach(el => observer.observe(el));
   }
 
-  /* ── 5. TYPEWRITER EFFECT ───────────────────────────────── */
-  const typeEl = document.getElementById('typewriter-text');
-  if (typeEl) {
-    const words = typeEl.dataset.words ? JSON.parse(typeEl.dataset.words) : [];
-    let wordIndex = 0, charIndex = 0, deleting = false;
-    const SPEED_TYPE = 80, SPEED_DEL = 45, PAUSE = 2000;
-
-    function type() {
-      const current = words[wordIndex];
-      if (!deleting) {
-        typeEl.textContent = current.slice(0, ++charIndex);
-        if (charIndex === current.length) {
-          deleting = true;
-          setTimeout(type, PAUSE);
-          return;
-        }
-      } else {
-        typeEl.textContent = current.slice(0, --charIndex);
-        if (charIndex === 0) {
-          deleting = false;
-          wordIndex = (wordIndex + 1) % words.length;
-        }
-      }
-      setTimeout(type, deleting ? SPEED_DEL : SPEED_TYPE);
-    }
-
-    if (words.length) type();
-  }
-
   /* ── 6. COUNTER ANIMATION ───────────────────────────────── */
   const counters = document.querySelectorAll('[data-count]');
   if (counters.length) {
@@ -208,7 +179,14 @@
       toast.className = 'toast';
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${msg}</span>`;
+    toast.textContent = '';
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'toast-icon';
+    iconSpan.textContent = icon;
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = msg;
+    toast.appendChild(iconSpan);
+    toast.appendChild(msgSpan);
     if (icon === '❌') {
       toast.classList.add('toast-error');
     } else {

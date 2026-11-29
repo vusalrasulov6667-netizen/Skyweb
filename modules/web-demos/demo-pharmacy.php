@@ -1,11 +1,7 @@
 <?php require_once __DIR__ . '/../../config/lang.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
 
-if (!function_exists('e')) {
-    function e(string $str): string {
-        return htmlspecialchars($str, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    }
-} ?>
+// e() is provided once by config/lang.php. ?>
 <?php
 $demo_texts = [
   'az' => [
@@ -1508,7 +1504,7 @@ $medicines = [
   </style>
   <link rel="stylesheet" href="assets/demo-kit.css">
   <?= render_i18n_script() ?>
-  <script src="../../assets/js/sky-i18n.js?v=<?= time() ?>"></script>
+  <script src="../../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <!-- Favicon (inline SVG) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
 </head>

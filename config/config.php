@@ -67,7 +67,9 @@ ini_set('session.use_strict_mode', 1);
 ini_set('session.gc_maxlifetime', '86400');
 ini_set('session.cookie_lifetime', '86400');
 ini_set('session.cookie_samesite', 'Lax');
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Xəta bildirimi (dev mode)
 if (APP_ENV === 'development') {
@@ -81,11 +83,7 @@ if (APP_ENV === 'development') {
 // Zaman zonası
 date_default_timezone_set('Asia/Baku');
 
-// Köməkçi funksiyalar
-function e(string $str): string {
-    return htmlspecialchars($str, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-}
-
+// Köməkçi funksiyalar — e() və sky_asset_ver() config/lang.php-də təyin olunur.
 function redirect(string $path): void {
     header('Location: ' . SITE_URL . '/' . ltrim($path, '/'));
     exit;

@@ -37,14 +37,12 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
   <title><?= e(__('Canlı Viktorina Müsabiqəsi', 'Canlı Viktorina Müsabiqəsi')) ?> — <?= SITE_NAME ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= time() ?>">
+  <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
   <?= render_i18n_script() ?>
-  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= time() ?>"></script>
+  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322d3ee'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3Cpath d='M18 18a20 20 0 0 0 0 28M46 18a20 20 0 0 1 0 28' stroke='url(%23g)' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root { --lq-bg:#080b16; --lq-card:rgba(20,26,48,.82); --lq-line:rgba(148,163,184,.16); --lq-text:#eef2ff; --lq-muted:#98a2b8; }
-    * { box-sizing:border-box; }
     body.lq-body { margin:0; min-height:100vh; background:var(--lq-bg); color:var(--lq-text); font-family:'Outfit',system-ui,sans-serif; font-size:15px; line-height:1.55; overflow-x:hidden; }
     .lq-bg { position:fixed; inset:0; pointer-events:none; z-index:0; background:radial-gradient(900px 520px at 12% -8%,rgba(34,211,238,.16),transparent 62%),radial-gradient(760px 500px at 92% 8%,rgba(139,92,246,.19),transparent 64%),radial-gradient(600px 420px at 50% 102%,rgba(244,114,182,.11),transparent 60%); }
     .lq-bg:after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,#000,transparent 78%); }
@@ -390,11 +388,13 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
   function errMsg(code) {
     var map = {
       room_not_found: 'Otaq tapılmadı', name_required: 'Ad ən az 2 simvol olmalıdır',
-      email_invalid: 'Xəta baş verdi', consent_required: 'Xəta baş verdi',
+      email_invalid: 'E-poçt ünvanı düzgün deyil', consent_required: 'Razılıq tələb olunur',
       join_required: 'Otağa qoşul', not_live: 'Oyun başlamayıb',
       wrong_question: 'Növbəti sualı gözlə', already_answered: 'Növbəti sualı gözlə',
-      login_required: 'Daxil ol', csrf: 'Xəta baş verdi', room_full: 'Xəta baş verdi',
-      not_owner: 'Xəta baş verdi', storage: 'Xəta baş verdi',
+      login_required: 'Daxil ol', csrf: 'Təhlükəsizlik xətası', room_full: 'Otaq doludur',
+      not_owner: 'Bu əməliyyat yalnız otaq sahibi üçündür', storage: 'Yadda saxlama xətası',
+      method: 'Method Not Allowed', unknown_action: 'Naməlum əməliyyat',
+      network: 'Şəbəkə xətası', choice_invalid: 'Yanlış seçim',
       not_finished: 'Oyun bitməyib', contact_required: 'Telefon və ya e-poçt yazın',
       game_running: 'Oyun zamanı sual əlavə edilə bilməz', too_many_questions: 'Limitə çatdınız',
       question_invalid: 'Sual və 4 variant doldurun', answer_invalid: 'Düz cavab seçin'
@@ -428,9 +428,42 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
   function tokenKey(c) { return 'skyweb_live_token_' + c; }
   function setError(id, msg) { $(id).textContent = msg || ''; }
 
-  function renderPlatforms(node, platforms) {
-    if (!node) return;
-    node.innerHTML = '';
+  var lastPollError = '';
+
+  function clearPollError() {
+    if (!lastPollError) return;
+    if ($('hostConsole') && !$('hostConsole').hidden) setError('hConsoleErr', '');
+    var fb = $('lqFeedback');
+    if (fb && fb.classList.contains('poll-error')) {
+      fb.hidden = true;
+      fb.className = 'lq-feedback';
+    }
+    lastPollError = '';
+  }
+
+  function showVisibleError(msg, tracked) {
+    if ($('playScreen') && !$('playScreen').hidden) {
+      toast(msg);
+      var fb = $('lqFeedback');
+      if (fb) {
+        fb.hidden = false;
+        fb.className = 'lq-feedback bad' + (tracked ? ' poll-error' : '');
+        fb.textContent = msg;
+      }
+      return;
+    }
+    if ($('hostConsole') && !$('hostConsole').hidden) {
+      setError('hConsoleErr', msg);
+      return;
+    }
+    setError('lqJoinErr', msg);
+  }
+
+  var platformSig = null;
+  var platformTemplate = null;
+
+  function buildPlatformTemplate(platforms) {
+    var frag = document.createDocumentFragment();
     var pairs = [['youtube', 'YouTube', '#ef4444'], ['instagram', 'Instagram', '#ec4899'], ['tiktok', 'TikTok', '#22d3ee']];
     pairs.forEach(function (p) {
       var url = platforms && platforms[p[0]];
@@ -444,14 +477,27 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
       dot.style.background = p[2];
       a.appendChild(dot);
       a.appendChild(document.createTextNode(t('Yayına get') + ' · ' + t(p[1])));
-      node.appendChild(a);
+      frag.appendChild(a);
     });
-    if (!node.children.length) {
+    if (!frag.childNodes.length) {
       var span = document.createElement('span');
       span.className = 'lq-empty';
       span.textContent = '—';
-      node.appendChild(span);
+      frag.appendChild(span);
     }
+    return frag;
+  }
+
+  function renderPlatforms(node, platforms) {
+    if (!node) return;
+    var lang = (document.documentElement && document.documentElement.lang) || 'az';
+    var sig = lang + '|' + JSON.stringify(platforms || {});
+    if (sig !== platformSig) {
+      platformSig = sig;
+      platformTemplate = buildPlatformTemplate(platforms);
+    }
+    node.textContent = '';
+    if (platformTemplate) node.appendChild(platformTemplate.cloneNode(true));
   }
 
   function renderBoard(node, board) {
@@ -580,9 +626,14 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     if (!code) return;
     var res = await call('state', { room: code, token: token }, false);
     if (!res.ok || !res.room) {
-      setError('lqJoinErr', errMsg(res.error));
+      var msg = errMsg(res.error);
+      if (msg !== lastPollError) {
+        lastPollError = msg;
+        showVisibleError(msg, true);
+      }
       return;
     }
+    clearPollError();
     state = res.room;
     if (token && !state.me) { token = ''; localStorage.removeItem(tokenKey(code)); }
     if (FORCEHOST && HOST) {
@@ -605,7 +656,7 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     chosen = i;
     if (btns[i]) btns[i].classList.add('pick');
     var res = await call('answer', { room: code, token: token, index: state.index, choice: i }, false);
-    if (!res.ok) { setError('lqJoinErr', errMsg(res.error)); return; }
+    if (!res.ok) { showVisibleError(errMsg(res.error), false); return; }
     var fb = $('lqFeedback');
     fb.hidden = false;
     fb.className = 'lq-feedback' + (res.correct ? '' : ' bad');

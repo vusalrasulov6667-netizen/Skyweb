@@ -5,11 +5,7 @@ require_once __DIR__ . '/../../config/beauty-reviews.php';
 require_once __DIR__ . '/../../config/beauty-staff.php';
 require_once __DIR__ . '/../../config/beauty-media.php';
 
-if (!function_exists('e')) {
-    function e(string $str): string {
-        return htmlspecialchars($str, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    }
-} ?>
+// e() is provided once by config/lang.php. ?>
 <?php
 $demo_texts = [
   'az' => [
@@ -2207,7 +2203,7 @@ $og_locales = ['az' => 'az_AZ', 'en' => 'en_US', 'ru' => 'ru_RU', 'tr' => 'tr_TR
   </style>
   <link rel="stylesheet" href="assets/demo-kit.css">
   <?= render_i18n_script() ?>
-  <script src="../../assets/js/sky-i18n.js?v=<?= time() ?>"></script>
+  <script src="../../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
 </head>
 <body data-dk-demo="beauty" data-theme="<?= htmlspecialchars($themeKey) ?>" data-dk-accent="<?= htmlspecialchars($theme['primary']) ?>" data-dk-phone="<?= htmlspecialchars($waPhone) ?>">
   <script src="assets/demo-kit.js"></script>

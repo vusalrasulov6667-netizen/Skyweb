@@ -15,10 +15,9 @@ ob_start(static function (string $html): string { return sky_translate_document_
   <title><?= e(__('cv_panel_title', 'CV Hazırlama Paneli')) ?> — <?= SITE_NAME ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= time() ?>">
+  <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
   <?= render_i18n_script() ?>
-  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= time() ?>"></script>
+  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <style>
     /* ── Base ── */
     *, *::before, *::after { box-sizing: border-box; }
@@ -2410,6 +2409,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
 <script src="<?= SITE_URL ?>/assets/js/main.js"></script>
 <script>
+const SKY_CSRF = <?= json_encode(csrf_token()) ?>;
 
 // ── i18n for JS-rendered content (Saved CVs folder) ─────────────
 // SkyI18n applies keyed translations to server markup; nodes injected here are
@@ -2890,7 +2890,7 @@ async function persistCvRecord(payload, status) {
     const res = await fetch('<?= SITE_URL ?>/api/cv-service.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'save', cv: payload })
+      body: JSON.stringify({ action: 'save', csrf: SKY_CSRF, cv: payload })
     });
     const result = await res.json();
 
@@ -3329,7 +3329,7 @@ async function deleteSavedCv(id) {
     const res = await fetch('<?= SITE_URL ?>/api/cv-service.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete', id: id })
+      body: JSON.stringify({ action: 'delete', csrf: SKY_CSRF, id: id })
     });
     const result = await res.json();
     if (result.success) {

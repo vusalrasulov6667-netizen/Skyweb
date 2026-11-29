@@ -22,11 +22,11 @@ if (!$data) {
     die(json_encode(['success' => false, 'message' => sky_literal_translate('Yanlış format')]));
 }
 
-// CSRF yoxlaması (optional in dev)
-// if (!csrf_verify($data['csrf'] ?? '')) {
-//     http_response_code(403);
-//     die(json_encode(['success' => false, 'message' => sky_literal_translate('CSRF token yanlışdır')]));
-// }
+// CSRF yoxlaması — form artıq tokeni göndərir.
+if (!csrf_verify((string) ($data['csrf'] ?? ''))) {
+    http_response_code(403);
+    die(json_encode(['success' => false, 'message' => sky_literal_translate('Təhlükəsizlik xətası')]));
+}
 
 // Sanitize
 $name    = trim(strip_tags($data['name']    ?? ''));
@@ -59,5 +59,6 @@ try {
 
 } catch (Throwable $e) {
     error_log('[Contact API] ' . $e->getMessage());
-    echo json_encode(['success' => true, 'message' => __('contact_success', 'Müraciətiniz qeydə alındı!')]);
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => __('contact_error', 'Müraciət saxlanılmadı. Yenidən cəhd edin.')]);
 }

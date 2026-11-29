@@ -10,6 +10,7 @@
  * Saxlama: `data/partners.json` (atomik yazma, LOCK_EX)
  * Loqolar: `uploads/partners/`
  */
+require_once __DIR__ . '/json-store.php';
 
 if (!defined('SKY_PARTNERS_STORE')) {
     define('SKY_PARTNERS_STORE', dirname(__DIR__) . '/data/partners.json');
@@ -81,11 +82,6 @@ function sky_partners_load(): array {
  * Anbarı atomik şəkildə yazır.
  */
 function sky_partners_save(array $data): bool {
-    $dir = dirname(SKY_PARTNERS_STORE);
-    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
-        return false;
-    }
-
     $items = [];
     foreach (($data['items'] ?? []) as $item) {
         if (!is_array($item)) {
@@ -111,25 +107,7 @@ function sky_partners_save(array $data): bool {
         'items'      => array_values($items),
     ];
 
-    $json = json_encode(
-        $payload,
-        JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
-    );
-    if ($json === false) {
-        return false;
-    }
-
-    $tmp = SKY_PARTNERS_STORE . '.tmp';
-    if (@file_put_contents($tmp, $json, LOCK_EX) === false) {
-        return false;
-    }
-
-    if (!@rename($tmp, SKY_PARTNERS_STORE)) {
-        @unlink($tmp);
-        return false;
-    }
-
-    return true;
+    return sky_json_write(SKY_PARTNERS_STORE, $payload);
 }
 
 /** Bölmə publik olaraq göstərilməlidir? (default: XEYR) */

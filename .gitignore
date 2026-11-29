@@ -21,6 +21,7 @@ sent_emails.txt
 # Runtime data, user uploads, caches and temp files
 /uploads/
 /assets/uploads/
+/assets/js/sky-i18n-data.js
 /data/*.json
 !/data/.htaccess
 /cache/

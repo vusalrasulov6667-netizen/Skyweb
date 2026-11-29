@@ -1108,6 +1108,17 @@ $SKY_LITERAL_I18N = [
     'Sual əlavə edildi' => ['az'=>'Sual əlavə edildi', 'en'=>'Question added', 'ru'=>'Вопрос добавлен', 'tr'=>'Soru eklendi'],
     'Əlaqə göndərildi' => ['az'=>'Əlaqə göndərildi', 'en'=>'Contact sent', 'ru'=>'Контакт отправлен', 'tr'=>'İletişim gönderildi'],
     'Aparıcı sırası: otaq yarat → linki yayına qoy → «Başla» → «Növbəti sual» → «Yayını bitir». Linki kopyalayıb paylaşmağı unutma.' => ['az'=>'Aparıcı sırası: otaq yarat → linki yayına qoy → «Başla» → «Növbəti sual» → «Yayını bitir». Linki kopyalayıb paylaşmağı unutma.', 'en'=>'Host flow: create room → put the link in your stream → “Start” → “Next question” → “End the stream”. Do not forget to copy and share the link.', 'ru'=>'Порядок ведущего: создать комнату → добавить ссылку в эфир → «Начать» → «Следующий вопрос» → «Завершить эфир». Не забудьте скопировать и поделиться ссылкой.', 'tr'=>'Sunucu sırası: oda oluştur → bağlantıyı yayına koy → “Başla” → “Sonraki soru” → “Yayını bitir”. Bağlantıyı kopyalayıp paylaşmayı unutma.'],
+    'Təhlükəsizlik xətası' => ['az'=>'Təhlükəsizlik xətası', 'en'=>'Security error', 'ru'=>'Ошибка безопасности', 'tr'=>'Güvenlik hatası'],
+    'Method Not Allowed' => ['az'=>'Üsul icazə verilmir', 'en'=>'Method not allowed', 'ru'=>'Метод не разрешён', 'tr'=>'Yönteme izin verilmiyor'],
+    'E-poçt ünvanı düzgün deyil' => ['az'=>'E-poçt ünvanı düzgün deyil', 'en'=>'Invalid email address', 'ru'=>'Неверный адрес электронной почты', 'tr'=>'E-posta adresi geçersiz'],
+    'Razılıq tələb olunur' => ['az'=>'Razılıq tələb olunur', 'en'=>'Consent required', 'ru'=>'Требуется согласие', 'tr'=>'Onay gerekli'],
+    'Otaq doludur' => ['az'=>'Otaq doludur', 'en'=>'Room is full', 'ru'=>'Комната заполнена', 'tr'=>'Oda dolu'],
+    'Bu əməliyyat yalnız otaq sahibi üçündür' => ['az'=>'Bu əməliyyat yalnız otaq sahibi üçündür', 'en'=>'Only the room owner can do this', 'ru'=>'Это может сделать только владелец комнаты', 'tr'=>'Bu işlemi yalnızca oda sahibi yapabilir'],
+    'Yadda saxlama xətası' => ['az'=>'Yadda saxlama xətası', 'en'=>'Save error', 'ru'=>'Ошибка сохранения', 'tr'=>'Kayıt hatası'],
+    'Şəbəkə xətası' => ['az'=>'Şəbəkə xətası', 'en'=>'Network error', 'ru'=>'Ошибка сети', 'tr'=>'Ağ hatası'],
+    'Yanlış seçim' => ['az'=>'Yanlış seçim', 'en'=>'Invalid choice', 'ru'=>'Неверный выбор', 'tr'=>'Geçersiz seçim'],
+    'Naməlum əməliyyat' => ['az'=>'Naməlum əməliyyat', 'en'=>'Unknown action', 'ru'=>'Неизвестное действие', 'tr'=>'Bilinmeyen işlem'],
+    'Müraciət saxlanılmadı. Yenidən cəhd edin.' => ['az'=>'Müraciət saxlanılmadı. Yenidən cəhd edin.', 'en'=>'Request was not saved. Please try again.', 'ru'=>'Заявка не сохранена. Попробуйте снова.', 'tr'=>'İstek kaydedilmedi. Lütfen tekrar deneyin.'],
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */
