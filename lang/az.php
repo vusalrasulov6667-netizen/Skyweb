@@ -473,7 +473,7 @@ return array (
   'games_form_note' => 'Qeyd / Xüsusi Tələblər',
   'games_form_phone' => 'Telefon Nömrəsi *',
   'games_hero_badge' => '🎮 Gamification Xidmətləri',
-  'games_hero_desc' => 'İstənilən biznes üçün müştəri cəlb edəcək, loyallığı artıracaq interaktiv mini oyunlar hazırlayırıq. Web & Wap uyumlu, tam hazır çatdırılır.',
+  'games_hero_desc' => 'Müştərilərinizi darıxdırmayın: mini oyunlarla vaxtlarını əyləncəli keçirin, xidmətlərinizdən endirim qazanmaq şansı verin — müştəri sayınızı artırın.',
   'games_hero_title' => 'Brendinizə Mini Oyun Sifariş Edin',
   'games_item2_desc' => 'Məhsul və xidmətlərinizi tanıdan interaktiv sual-cavab oyunu.',
   'games_item2_title' => 'Brend Viktorina (Brand Quiz)',

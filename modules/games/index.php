@@ -572,7 +572,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <div style="flex:1;min-width:250px;">
         <div class="games-hero-badge">🎮 Gamification Xidmətləri</div>
         <h1 class="games-hero-title">Brendinizə <span class="gradient-text">Mini Oyun</span> Sifariş Edin</h1>
-        <p class="games-hero-desc">İstənilən biznes üçün müştəri cəlb edəcək, loyallığı artıracaq interaktiv mini oyunlar hazırlayırıq. Web &amp; Wap uyumlu, tam hazır çatdırılır.</p>
+        <p class="games-hero-desc">Müştərilərinizi darıxdırmayın: mini oyunlarla vaxtlarını əyləncəli keçirin, xidmətlərinizdən endirim qazanmaq şansı verin — müştəri sayınızı artırın.</p>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.5rem;">
           <a href="#gamesGrid" class="btn-ghost"><span>Oyunlara Bax</span></a>
         </div>

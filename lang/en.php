@@ -473,7 +473,7 @@ return array (
   'games_form_note' => 'Notes / Custom Requirements',
   'games_form_phone' => 'Phone Number *',
   'games_hero_badge' => '🎮 Gamification Services',
-  'games_hero_desc' => 'We build interactive mini-games tailored for any business to engage customers and drive sales. Fully Web & Mobile responsive.',
+  'games_hero_desc' => 'Don’t let your customers get bored — entertain them with mini-games, give them a chance to win discounts on your services, and grow your customer base.',
   'games_hero_title' => 'Order a Branded Mini-Game',
   'games_item2_desc' => 'Engaging trivia quiz game introducing your products and services.',
   'games_item2_title' => 'Brand Quiz',
