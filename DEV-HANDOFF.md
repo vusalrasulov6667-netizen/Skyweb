@@ -1767,3 +1767,14 @@ olduğunu orada paylaşsın, istəyən «Müraciət et» etsin.
 - `blog.php` başlığı marka adı olduğu üçün EN/TR-də AZ ilə eyni qalır (audit allowlist-ində).
 
 
+
+
+### 2026-11-29 — Railway auth 503 / "Şəbəkə xətası" — FINAL
+
+- Deployed origin is `https://skyweb-production.up.railway.app`; GitHub Deployments show `railway-app[bot]` deploys each push.
+- Live POST `/auth/register-process.php` returned HTTP 503 because secrets are gitignored, no DB env vars exist, and Railway PHP has no `pdo_mysql` (only `sqlite`).
+- `config/database.php` now supports `DATABASE_URL`, `MYSQLHOST`, `PGHOST`, `DB_*`, a committed SQLite fallback (`database/skyweb.sqlite`), and Railway Volume when mounted.
+- SQLite copy was made from local MySQL with exactly 2 existing users and original password hashes; nothing was deleted. `auth/forgot-password-process.php` no longer uses `NOW()`.
+- Verified live: `health.php` reports `db_backend: sqlite-fallback`; mobile CDP probe gets HTTP 200; fresh registration succeeds and redirects to `/index.php` with no error toast.
+- Limitation: no Railway Volume is configured (`volume_path_set: false`), so new deployed registrations reset on redeploy until a Volume or DB service is added. Code will use a Volume automatically.
+- Commits pushed/deployed: `78a69f5`, `df6978c`, `c351b17`, `e165ec0`, `f676881`.

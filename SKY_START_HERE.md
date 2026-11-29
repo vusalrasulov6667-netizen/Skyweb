@@ -3,9 +3,17 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-11-29 (Telefonda qalan «Şəbəkə xətası» — kök səbəb: köhnə Service Worker ✅)**
+> Son yenilənmə: **2026-11-29 (Əsl səbəb: Railway-də DB yox idi — 503 → «Şəbəkə xətası» ✅)**
 >
 > Aşağıdakı studiya və təqdimat bölmələri **tarixi qeyd** olaraq qalır; aktual vəziyyət bu bölmədədir.
+
+### 2026-11-29 qeydi (4) — Telefonun əsl serveri Railway idi, orada DB çatışmırdı ✅
+
+- **Tapıntı:** GitHub Deployments API hər push-dan sonra `railway-app[bot]` deploy etdiyini göstərir. Telefon açdığı ünvan: `https://skyweb-production.up.railway.app`. Lokal Apache `access.log`-unda telefon sorğusunun olmamasının səbəbi bu idi.
+- **Əsl xəta:** canlı browser probe ilə POST `/auth/register-process.php` → **HTTP 503** (`{"error":"Database service unavailable."}`). Səbəb: `config/secrets.php` `.gitignore`-da olduğu üçün Railway-ə getmir, DB mühit dəyişənləri yoxdur, Railway PHP-sində isə **`pdo_mysql` driver-i yoxdur** (yalnız `sqlite`). Köhnə JS 503-ü «Şəbəkə xətası» kimi göstərirdi.
+- **Düzəliş:** `config/database.php` mühit dəyişənlərini oxuyur, driver/bağlantı yoxdursa repoya daxil edilmiş `database/skyweb.sqlite` üzərinə fallback edir; Railway Volume varsa DB orada saxlanılır. `database/skyweb.sqlite` lokal MySQL-dən köçürülmüş **2 istifadəçini** (heç bir sətir silinmədi) eyni şifrə hash-ləri ilə ehtiva edir. `auth/forgot-password-process.php` `NOW()` əvəzinə PHP `date()` istifadə edir. `health.php` isə secrets olmadan DB vəziyyətini göstərir.
+- **Canlı sübut:** `health.php` → `db_backend: "sqlite-fallback"`; mobil UA ilə CDP probe → POST `200 application/json`, ekranda real server mesajı; yeni test e-poçtu ilə tam qeydiyyat → **success + `index.php` redirect**, heç bir «Şəbəkə xətası» yox.
+- **Qeyd:** Railway Volume qurulmadığı üçün yeni qeydiyyatlar konteyner faylına yazılır və **növbəti deploy-da sıfırlanır**; daimi saxlama üçün Railway-də Volume əlavə edilməlidir (kod avtomatik istifadə edəcək). Lokal MySQL və onun 2 istifadəçisi dəyişməyib.
 
 ### 2026-11-29 qeydi (3) — Ekran şəkli oxundu, əsl səbəb tapıldı ✅
 
