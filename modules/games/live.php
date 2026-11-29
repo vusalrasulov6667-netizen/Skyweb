@@ -108,9 +108,28 @@ $forceHost = isset($_GET['host']) && $canHost;
     .lq-stat span { display:block; color:var(--lq-muted); font-size:.76rem; }
     .lq-stat strong { font-size:1.35rem; }
     .lq-hint { color:var(--lq-muted); font-size:.8rem; margin-top:14px; }
+    /* Addım-addım təlimat — oyun necə işləyir */
+    .lq-guide { margin:0 0 22px; border:1px solid var(--lq-line); border-radius:22px; overflow:hidden; background:linear-gradient(160deg,rgba(34,211,238,.09),rgba(139,92,246,.07),rgba(244,114,182,.05)); }
+    .lq-guide summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; padding:17px 20px; font-weight:700; }
+    .lq-guide summary::-webkit-details-marker { display:none; }
+    .lq-guide summary::after { content:'+'; margin-left:auto; width:26px; height:26px; border-radius:9px; display:grid; place-items:center; border:1px solid var(--lq-line); background:rgba(148,163,184,.08); color:#67e8f9; font-size:1rem; }
+    .lq-guide[open] summary::after { content:'−'; }
+    .lq-guide-icon { width:36px; height:36px; flex:0 0 auto; border-radius:11px; display:grid; place-items:center; font-weight:800; background:linear-gradient(120deg,#0891b2,#7c3aed); box-shadow:0 8px 20px rgba(124,58,237,.28); }
+    .lq-guide-body { padding:0 20px 20px; }
+    .lq-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .lq-step { display:flex; gap:12px; padding:14px; border-radius:15px; background:rgba(8,11,22,.55); border:1px solid var(--lq-line); min-width:0; }
+    .lq-step-num { flex:0 0 auto; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-weight:800; font-size:.78rem; color:#a5f3fc; border:1px solid rgba(34,211,238,.25); background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(139,92,246,.2)); }
+    .lq-step strong { display:block; font-size:.88rem; margin-bottom:3px; }
+    .lq-step span { display:block; color:var(--lq-muted); font-size:.8rem; line-height:1.5; }
+    .lq-guide-foot { margin-top:13px; padding-top:13px; border-top:1px solid var(--lq-line); color:var(--lq-muted); font-size:.82rem; }
+    .lq-pills { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+    .lq-pill { border-radius:999px; border:1px solid var(--lq-line); background:rgba(148,163,184,.08); padding:5px 10px; font-size:.74rem; color:#cbd5e1; }
+    .lq-game-links { margin-top:10px; }
+    .lq-game-links a { color:#67e8f9; text-decoration:none; }
+    .lq-game-links a:hover { text-decoration:underline; }
     [hidden] { display:none !important; }
     @media (max-width:820px) { .lq-play { grid-template-columns:1fr; } }
-    @media (max-width:560px) { .lq-wrap { padding:16px 13px 40px; } .lq-panel { padding:18px 15px; border-radius:19px; } .lq-grid { grid-template-columns:1fr; } .lq-actions .lq-btn { flex:1; } .lq-brand span { display:none; } }
+    @media (max-width:560px) { .lq-wrap { padding:16px 13px 40px; } .lq-panel { padding:18px 15px; border-radius:19px; } .lq-grid { grid-template-columns:1fr; } .lq-actions .lq-btn { flex:1; } .lq-brand span { display:none; } .lq-steps { grid-template-columns:1fr; } .lq-guide summary { padding:14px 15px; } .lq-guide-body { padding:0 15px 15px; } }
   </style>
 </head>
 <body class="lq-body">
@@ -123,6 +142,26 @@ $forceHost = isset($_GET['host']) && $canHost;
         <span>Canlı Viktorina</span>
       </div>
     </header>
+
+    <!-- Addım-addım təlimat: oyun necə işləyir, necə qoşulmaq və necə başlatmaq lazımdır -->
+    <details class="lq-guide" open>
+      <summary><span class="lq-guide-icon">i</span><span><?= e(__('Oyun necə işləyir? Addım-addım təlimat', 'Oyun necə işləyir? Addım-addım təlimat')) ?></span></summary>
+      <div class="lq-guide-body">
+        <div class="lq-steps">
+          <div class="lq-step"><span class="lq-step-num">1</span><div><strong>Aparıcı otaq yaradır</strong><span>«Aparıcı paneli» düyməsinə kliklə, hesabına daxil ol, «Yeni otaq yarat» seç. Otaq kodunu və qoşulma linkini kopyala.</span></div></div>
+          <div class="lq-step"><span class="lq-step-num">2</span><div><strong>Linki canlı yayına qoy</strong><span>Otaq kodunu və ya linki TikTok, YouTube və Instagram canlı yayınına, pinli şərhə və ya story-yə yaz.</span></div></div>
+          <div class="lq-step"><span class="lq-step-num">3</span><div><strong>İzləyici otağa qoşulur</strong><span>Bu səhifəyə qayıt, kodu daxil et, adını yaz və «Otağa qoşul» düyməsini bas. Telefon və e-poçt isteyə bağlıdır.</span></div></div>
+          <div class="lq-step"><span class="lq-step-num">4</span><div><strong>Aparıcı oyunu başladır</strong><span>Aparıcı konsolunda «Başla» düyməsini bas. Hər sualdan sonra «Növbəti sual» ilə davam et.</span></div></div>
+          <div class="lq-step"><span class="lq-step-num">5</span><div><strong>İzləyici cavab verir</strong><span>Ekranda 4 variantdan birini seç. Düz cavab +4 bal; liderlik cədvəli 2 saniyədə yenilənir.</span></div></div>
+          <div class="lq-step"><span class="lq-step-num">6</span><div><strong>Yayını bitir, qalibləri gör</strong><span>«Yayını bitir» düyməsi ilə oyunu tamamla. Qaliblər və promo kodu ekranda görünür.</span></div></div>
+        </div>
+        <div class="lq-guide-foot">
+          Oyun bundan ibarətdir: 5 mövzu, 25 sual.
+          <div class="lq-pills"><span class="lq-pill">Coğrafiya</span><span class="lq-pill">Tarix</span><span class="lq-pill">İdman</span><span class="lq-pill">İncəsənət</span><span class="lq-pill">Təbiət</span></div>
+          <div class="lq-game-links">Digər mini oyunlar: <a href="<?= SITE_URL ?>/modules/games/">Brend Viktorinası</a> · <a href="<?= SITE_URL ?>/modules/games/">Brend Tapmacaları</a> · <a href="<?= SITE_URL ?>/modules/games/">Brend Ovçusu (Hədəf Ovçusu, Cüt Ovla)</a></div>
+        </div>
+      </div>
+    </details>
 
     <main>
       <!-- ============ İZLƏYİCİ ============ -->
@@ -151,6 +190,7 @@ $forceHost = isset($_GET['host']) && $canHost;
             <label class="lq-check"><input type="checkbox" id="lqConsent"><span>Mükafat və yeniliklər üçün məlumatlarımın saxlanmasına razıyam</span></label>
           </div>
           <div class="lq-actions"><button class="lq-btn primary" id="lqJoinBtn" type="button">Otağa qoşul</button></div>
+          <div class="lq-hint">Kodu daxil et → adını yaz → «Otağa qoşul» düyməsini bas. Oyun başlayanda suallar burada görünəcək.</div>
           <div class="lq-err" id="lqJoinErr"></div>
         </div>
 
@@ -250,6 +290,7 @@ $forceHost = isset($_GET['host']) && $canHost;
             <button class="lq-btn" id="hNextBtn" type="button">Növbəti sual</button>
             <button class="lq-btn ghost" id="hFinishBtn" type="button">Yayını bitir</button>
           </div>
+          <div class="lq-hint">Aparıcı sırası: otaq yarat → linki yayına qoy → «Başla» → «Növbəti sual» → «Yayını bitir». Linki kopyalayıb paylaşmağı unutma.</div>
           <div class="lq-err" id="hConsoleErr"></div>
           <div class="lq-box" style="margin-top:18px">
             <div class="lq-eyebrow">Liderlik cədvəli</div>
