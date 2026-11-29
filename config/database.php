@@ -5,16 +5,82 @@
  */
 
 // Real dəyərlər git-ə daxil olmayan config/secrets.php faylından gəlir.
+// Railway kimi hostlarda secrets.php deploy olunmur (.gitignore), buna görə
+// mühit dəyişənləri də dəstəklənir — əks halda qeydiyyat/giriş 503 verir.
 if (is_file(__DIR__ . '/secrets.php')) {
     require_once __DIR__ . '/secrets.php';
 }
 
-if (!defined('DB_HOST'))     define('DB_HOST',     defined('SKY_SECRET_DB_HOST')    ? SKY_SECRET_DB_HOST    : 'localhost');
-if (!defined('DB_PORT'))     define('DB_PORT',     defined('SKY_SECRET_DB_PORT')    ? SKY_SECRET_DB_PORT    : '3306');
-if (!defined('DB_NAME'))     define('DB_NAME',     defined('SKY_SECRET_DB_NAME')    ? SKY_SECRET_DB_NAME    : 'skyweb_db');
-if (!defined('DB_USER'))     define('DB_USER',     defined('SKY_SECRET_DB_USER')    ? SKY_SECRET_DB_USER    : 'root');
-if (!defined('DB_PASS'))     define('DB_PASS',     defined('SKY_SECRET_DB_PASS')    ? SKY_SECRET_DB_PASS    : '');
-if (!defined('DB_CHARSET'))  define('DB_CHARSET',  defined('SKY_SECRET_DB_CHARSET') ? SKY_SECRET_DB_CHARSET : 'utf8mb4');
+/**
+ * Mühit dəyişənini oxuyur (getenv / $_ENV / $_SERVER).
+ * Dəyər yoxdursa boş string qaytarır; heç vaxt parolu çölə vermir.
+ */
+function sky_db_env(array $names): string {
+    foreach ($names as $name) {
+        $sources = [getenv($name), $_ENV[$name] ?? null, $_SERVER[$name] ?? null];
+        foreach ($sources as $value) {
+            if (is_string($value) && trim($value) !== '') {
+                return trim($value);
+            }
+        }
+    }
+    return '';
+}
+
+$skyDbDriver = 'mysql';
+$skyDbHost   = defined('SKY_SECRET_DB_HOST') ? (string) SKY_SECRET_DB_HOST : 'localhost';
+$skyDbPort   = defined('SKY_SECRET_DB_PORT') ? (string) SKY_SECRET_DB_PORT : '3306';
+$skyDbName   = defined('SKY_SECRET_DB_NAME') ? (string) SKY_SECRET_DB_NAME : 'skyweb_db';
+$skyDbUser   = defined('SKY_SECRET_DB_USER') ? (string) SKY_SECRET_DB_USER : 'root';
+$skyDbPass   = defined('SKY_SECRET_DB_PASS') ? (string) SKY_SECRET_DB_PASS : '';
+$skyDbCharset= defined('SKY_SECRET_DB_CHARSET') ? (string) SKY_SECRET_DB_CHARSET : 'utf8mb4';
+
+// 1) Bir URL ilə gələn bağlantı (Railway DATABASE_URL, JawsDB, ClearDB və s.)
+$skyDbUrl = sky_db_env(['DATABASE_URL', 'MYSQL_PUBLIC_URL', 'JAWSDB_URL', 'CLEARDB_DATABASE_URL']);
+$skyDbUrlUsed = false;
+if ($skyDbUrl !== '') {
+    $parts = parse_url($skyDbUrl);
+    if (is_array($parts) && !empty($parts['host'])) {
+        $scheme = strtolower((string) ($parts['scheme'] ?? 'mysql'));
+        $skyDbDriver = in_array($scheme, ['postgres', 'postgresql', 'pgsql'], true) ? 'pgsql' : 'mysql';
+        $skyDbHost = (string) $parts['host'];
+        $skyDbPort = !empty($parts['port']) ? (string) $parts['port'] : ($skyDbDriver === 'pgsql' ? '5432' : '3306');
+        $skyDbUser = isset($parts['user']) ? rawurldecode((string) $parts['user']) : '';
+        $skyDbPass = isset($parts['pass']) ? rawurldecode((string) $parts['pass']) : '';
+        $skyDbName = !empty($parts['path']) ? ltrim((string) $parts['path'], '/') : $skyDbName;
+        if ($skyDbDriver === 'pgsql') {
+            $skyDbCharset = 'utf8';
+        }
+        $skyDbUrlUsed = true;
+    }
+}
+
+// 2) Ayrı-ayrı dəyişənlər (Railway MySQL/Postgres plugin-ləri bunları verir)
+if (!$skyDbUrlUsed) {
+    $envHost = sky_db_env(['MYSQLHOST', 'PGHOST', 'DB_HOST']);
+    $envPort = sky_db_env(['MYSQLPORT', 'PGPORT', 'DB_PORT']);
+    $envName = sky_db_env(['MYSQLDATABASE', 'PGDATABASE', 'DB_NAME']);
+    $envUser = sky_db_env(['MYSQLUSER', 'PGUSER', 'DB_USER']);
+    $envPass = sky_db_env(['MYSQLPASSWORD', 'PGPASSWORD', 'DB_PASS', 'DB_PASSWORD']);
+    if ($envHost !== '') { $skyDbHost = $envHost; }
+    if ($envPort !== '') { $skyDbPort = $envPort; }
+    if ($envName !== '') { $skyDbName = $envName; }
+    if ($envUser !== '') { $skyDbUser = $envUser; }
+    if ($envPass !== '') { $skyDbPass = $envPass; }
+    if (sky_db_env(['PGHOST']) !== '' && !defined('SKY_SECRET_DB_HOST')) {
+        $skyDbDriver = 'pgsql';
+        $skyDbPort = $envPort !== '' ? $envPort : '5432';
+        $skyDbCharset = 'utf8';
+    }
+}
+
+if (!defined('DB_DRIVER'))   define('DB_DRIVER',   $skyDbDriver);
+if (!defined('DB_HOST'))     define('DB_HOST',     $skyDbHost);
+if (!defined('DB_PORT'))     define('DB_PORT',     $skyDbPort);
+if (!defined('DB_NAME'))     define('DB_NAME',     $skyDbName);
+if (!defined('DB_USER'))     define('DB_USER',     $skyDbUser);
+if (!defined('DB_PASS'))     define('DB_PASS',     $skyDbPass);
+if (!defined('DB_CHARSET'))  define('DB_CHARSET',  $skyDbCharset);
 
 /**
  * Tək PDO instansiyası qaytarır (Singleton)
@@ -22,16 +88,23 @@ if (!defined('DB_CHARSET'))  define('DB_CHARSET',  defined('SKY_SECRET_DB_CHARSE
 function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        $dsn = sprintf(
-            'mysql:host=%s;port=%s;dbname=%s;charset=%s',
-            DB_HOST, DB_PORT, DB_NAME, DB_CHARSET
-        );
+        if (DB_DRIVER === 'pgsql') {
+            $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', DB_HOST, DB_PORT, DB_NAME);
+        } else {
+            $dsn = sprintf(
+                'mysql:host=%s;port=%s;dbname=%s;charset=%s',
+                DB_HOST, DB_PORT, DB_NAME, DB_CHARSET
+            );
+        }
         try {
-            $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+            $options = [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES   => false,
-            ]);
+            ];
+            if (DB_DRIVER === 'mysql') {
+                $options[PDO::ATTR_EMULATE_PREPARES] = false;
+            }
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
         } catch (PDOException $e) {
             // Production-da log-a yaz, istifadəçiyə ümumi mesaj göstər
             error_log('[Skyweb DB Error] ' . $e->getMessage());
