@@ -10,7 +10,7 @@ Son yenilənmə: **2026-11-29 (Canlı Viktorina Müsabiqəsi — ikinci ekran �
 
 **Həll:** yayın TikTok / YouTube / Instagram-da qalır; oyun, canlı liderlik cədvəli və müştəri bazası saytda toplanır. Aparıcı otaq yaradıb 6 hərflik kod + qoşulma linkini yayına qoyur, izləyici telefonundan anonim qoşulur. 2 saniyəlik polling realtime hissi verir (WebSocket/API açarı yoxdur).
 
-**Təlimat (son əlavə):** `modules/games/live.php` səhifəsinin yuxarısında açıq `.lq-guide` paneli var — 6 addımda: otaq yarat → linki TikTok/YouTube/Instagram yayına qoy → izləyici kodu yazıb qoşul → aparıcı `Başla`/`Növbəti sual` → izləyici 4 variantdan birini seçir (+4 bal) → `Yayını bitir` ilə qaliblər və promo kodu görünür. Həmçinin “5 mövzu, 25 sual” çipləri, digər mini oyunlara keçidlər, qoşulma və aparıcı konsolunda qısa sıra göstərişləri var. hamısı 4 dilə tərcümə olundu. Addım nömrələri tək sütunda, sabit 30px xanada və üstə hizalanır (2 sütunlu görünüşdə nömrələr xətdən çıxırdı).
+**Təlimat (son əlavə):** `modules/games/live.php` səhifəsinin yuxarısında açıq `.lq-guide` paneli var — 6 addımda: otaq yarat → linki TikTok/YouTube/Instagram yayına qoy → izləyici kodu yazıb qoşul → aparıcı `Başla`/`Növbəti sual` → izləyici 4 variantdan birini seçir (+4 bal) → `Yayını bitir` ilə qaliblər və promo kodu görünür. Həmçinin “5 mövzu, 25 sual” çipləri, **hər mövzudan bir aktiv nümunə sualı** (kliklə 4 variant açılır), qoşulma və aparıcı konsolunda qısa sıra göstərişləri var. Digər mini oyunlar haqqında keçidlər təlimatdan silindi. hamısı 4 dilə tərcümə olundu. Addım nömrələri tək sütunda, sabit 30px xanada, `display:block`/`line-height:30px` ilə dəqiq üstə hizalanır (2 sütunlu görünüşdə nömrələr xətdən çıxırdı).
 
 **Yeni fayllar:**
 - `config/live-quiz.php` — saf biznes qat: JSON saxlama (`LOCK_EX`/`ftruncate`), 25 sual, variant fırlanması, room code, platforma domen allowlist'i, razılıq+telefon/e-poçt normalizasiyası, public state (şəxsi məlumat və düz cavab yoxdur), bütün `state/join/answer/create/start/next/finish/list` əməliyyatları.
@@ -27,7 +27,7 @@ Son yenilənmə: **2026-11-29 (Canlı Viktorina Müsabiqəsi — ikinci ekran �
 **Yoxlama (hamısı PASS):**
 - `php -l` bütün dəyişən fayllarda təmiz; render edilmiş inline JS `node --check` təmiz.
 - `php scratch/live_quiz_e2e.php` → **ALL PASS** (rol/CSRF, razılıq, 25 sual, fırlanan variant, bal, təkrar cavab, bitirmə, promo, liderlik).
-- CDP (Təzə Chrome profili): **37/37** yoxlama, **0 JS xətası**; `?room=CODE`, `?host=1`, az/en/ru/tr, addım-addım təlimat (6 addım + 5 mövzu çipi), 1440/390/320px daşma yox, kart loqosu + `Hədəf Ovçusu`/`Cüt Ovla` və düymə keçidi təsdiqləndi. Şəkillər: `scratch/live_quiz-*.png`.
+- CDP (Təzə Chrome profili): **44/44** yoxlama, **0 JS xətası**; `?room=CODE`, `?host=1`, az/en/ru/tr, addım-addım təlimat (6 addım + 5 mövzu çipi + 5 aktiv nümunə sualı), digər oyun keçidlərinin silinməsi, 1440/390/320px daşma yox, kart loqosu + `Hədəf Ovçusu`/`Cüt Ovla` və düymə keçidi təsdiqləndi. Şəkillər: `scratch/live_quiz-*.png`.
 - `data/live-quiz.json` testlərdən sonra əvvəlki vəziyyətinə qaytarıldı.
 
 ## 2026-11-29 (4) — Brend Ovçusu: kart etiketlərində herif xətası ✅

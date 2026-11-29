@@ -11,6 +11,22 @@ $rawCode = strtoupper((string) ($_GET['room'] ?? ''));
 $roomCode = preg_match('/^[A-Z0-9]{6}$/', $rawCode) ? $rawCode : '';
 $canHost = isLoggedIn();
 $forceHost = isset($_GET['host']) && $canHost;
+
+// Bir mövzudan bir nümunə sual — təlimatdakı "Suallar" bölməsi üçün.
+$sampleQuestions = [];
+$topicLabels = [
+  'Azərbaycan coğrafiyası' => 'Coğrafiya',
+  'Azərbaycan tarixi' => 'Tarix',
+  'Azərbaycan idmanı' => 'İdman',
+  'Azərbaycan incəsənəti' => 'İncəsənət',
+  'Azərbaycan təbiəti' => 'Təbiət',
+];
+foreach (sky_live_questions() as $sqIndex => $sq) {
+  if (isset($sampleQuestions[$sq['topic']])) continue;
+  $demo = sky_live_question($sqIndex);
+  $demo['label'] = $topicLabels[$sq['topic']] ?? $sq['topic'];
+  $sampleQuestions[$sq['topic']] = $demo;
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= current_lang() ?>">
@@ -118,18 +134,27 @@ $forceHost = isset($_GET['host']) && $canHost;
     .lq-guide-body { padding:0 20px 20px; }
     .lq-steps { display:grid; grid-template-columns:1fr; gap:10px; }
     .lq-step { display:grid; grid-template-columns:30px minmax(0,1fr); align-items:start; gap:12px; padding:12px 14px; border-radius:15px; background:rgba(8,11,22,.55); border:1px solid var(--lq-line); min-width:0; }
-    .lq-step-num { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; line-height:1; font-weight:800; font-size:.8rem; color:#a5f3fc; border:1px solid rgba(34,211,238,.25); background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(139,92,246,.2)); }
+    .lq-step-num { width:30px; height:30px; border-radius:9px; display:block; text-align:center; line-height:30px; font-weight:800; font-size:.82rem; font-variant-numeric:tabular-nums; color:#e0fbff; border:1px solid rgba(34,211,238,.45); background:linear-gradient(120deg,rgba(8,145,178,.85),rgba(124,58,237,.85)); box-shadow:0 4px 12px rgba(34,211,238,.18); }
     .lq-step strong { display:block; font-size:.88rem; margin-bottom:3px; }
     .lq-step span { display:block; color:var(--lq-muted); font-size:.8rem; line-height:1.5; }
     .lq-guide-foot { margin-top:13px; padding-top:13px; border-top:1px solid var(--lq-line); color:var(--lq-muted); font-size:.82rem; }
     .lq-pills { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
     .lq-pill { border-radius:999px; border:1px solid var(--lq-line); background:rgba(148,163,184,.08); padding:5px 10px; font-size:.74rem; color:#cbd5e1; }
-    .lq-game-links { margin-top:10px; }
-    .lq-game-links a { color:#67e8f9; text-decoration:none; }
-    .lq-game-links a:hover { text-decoration:underline; }
+    .lq-sample-head { margin-top:13px; font-size:.78rem; font-weight:800; color:#cbd5e1; }
+    .lq-samples { display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+    .lq-sample { border:1px solid var(--lq-line); border-radius:13px; background:rgba(8,11,22,.6); overflow:hidden; }
+    .lq-sample summary { cursor:pointer; list-style:none; display:flex; align-items:flex-start; gap:10px; padding:11px 13px; }
+    .lq-sample summary::-webkit-details-marker { display:none; }
+    .lq-sample summary::after { content:'+'; margin-left:auto; flex:0 0 auto; width:22px; height:22px; border-radius:7px; display:grid; place-items:center; border:1px solid var(--lq-line); color:#67e8f9; font-size:.9rem; }
+    .lq-sample[open] summary::after { content:'−'; }
+    .lq-sample-body { flex:1; min-width:0; }
+    .lq-sample-topic { display:block; color:#67e8f9; font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; margin-bottom:3px; }
+    .lq-sample-q { display:block; color:#e2e8f0; font-size:.82rem; line-height:1.45; }
+    .lq-sample-opts { display:flex; flex-wrap:wrap; gap:6px; padding:0 13px 12px 45px; }
+    .lq-sample-opts span { border:1px solid var(--lq-line); border-radius:8px; padding:5px 9px; font-size:.74rem; color:var(--lq-muted); background:rgba(148,163,184,.06); }
     [hidden] { display:none !important; }
     @media (max-width:820px) { .lq-play { grid-template-columns:1fr; } }
-    @media (max-width:560px) { .lq-wrap { padding:16px 13px 40px; } .lq-panel { padding:18px 15px; border-radius:19px; } .lq-grid { grid-template-columns:1fr; } .lq-actions .lq-btn { flex:1; } .lq-brand span { display:none; } .lq-steps { grid-template-columns:1fr; } .lq-guide summary { padding:14px 15px; } .lq-guide-body { padding:0 15px 15px; } }
+    @media (max-width:560px) { .lq-wrap { padding:16px 13px 40px; } .lq-panel { padding:18px 15px; border-radius:19px; } .lq-grid { grid-template-columns:1fr; } .lq-actions .lq-btn { flex:1; } .lq-brand span { display:none; } .lq-steps { grid-template-columns:1fr; } .lq-guide summary { padding:14px 15px; } .lq-guide-body { padding:0 15px 15px; } .lq-sample-opts { padding-left:13px; } }
   </style>
 </head>
 <body class="lq-body">
@@ -158,7 +183,17 @@ $forceHost = isset($_GET['host']) && $canHost;
         <div class="lq-guide-foot">
           Oyun bundan ibarətdir: 5 mövzu, 25 sual.
           <div class="lq-pills"><span class="lq-pill">Coğrafiya</span><span class="lq-pill">Tarix</span><span class="lq-pill">İdman</span><span class="lq-pill">İncəsənət</span><span class="lq-pill">Təbiət</span></div>
-          <div class="lq-game-links">Digər mini oyunlar: <a href="<?= SITE_URL ?>/modules/games/">Brend Viktorinası</a> · <a href="<?= SITE_URL ?>/modules/games/">Brend Tapmacaları</a> · <a href="<?= SITE_URL ?>/modules/games/">Brend Ovçusu (Hədəf Ovçusu, Cüt Ovla)</a></div>
+          <div class="lq-sample-head"><?= e(__('Nümunə suallar', 'Nümunə suallar')) ?></div>
+          <div class="lq-samples">
+            <?php foreach ($sampleQuestions as $demo): ?>
+              <details class="lq-sample">
+                <summary><span class="lq-sample-body"><span class="lq-sample-topic"><?= e(__($demo['label'], $demo['label'])) ?></span><span class="lq-sample-q"><?= e($demo['q']) ?></span></span></summary>
+                <div class="lq-sample-opts">
+                  <?php foreach ($demo['options'] as $opt): ?><span><?= e($opt) ?></span><?php endforeach; ?>
+                </div>
+              </details>
+            <?php endforeach; ?>
+          </div>
         </div>
       </div>
     </details>
