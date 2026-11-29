@@ -467,18 +467,28 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .adv-msg .adv-motto{font-size:.76rem;color:#fde68a;background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(99,102,241,.1));border:1px solid rgba(251,191,36,.2);padding:.45rem .65rem;border-radius:10px;max-width:360px}
     .adv-btn{padding:.55rem 1rem;border-radius:10px;border:none;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .2s}
     .adv-btn.primary{background:linear-gradient(135deg,#818cf8,#6366f1);color:#fff}.adv-btn.primary:hover{filter:brightness(1.08)}
-    .adv-controls{display:none;gap:.4rem;justify-content:center;margin-top:.5rem;user-select:none}
-    .adv-ctrl{width:52px;height:44px;border-radius:10px;border:1px solid rgba(99,102,241,.25);background:rgba(99,102,241,.1);color:#c7d2fe;font-size:1.1rem;font-weight:700;touch-action:manipulation}
-    .adv-ctrl:active,.adv-ctrl.on{background:rgba(99,102,241,.28);border-color:rgba(99,102,241,.5)}
-    .adv-ctrl.jump{width:72px}
+    .adv-controls{display:none;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.6rem;padding:.15rem .35rem;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}
+    .adv-joystick{position:relative;width:112px;height:112px;flex:0 0 112px;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(99,102,241,.2),rgba(15,23,42,.8));border:1px solid rgba(129,140,248,.38);box-shadow:inset 0 0 22px rgba(99,102,241,.16),0 8px 22px rgba(2,6,23,.45);touch-action:none;display:flex;align-items:center;justify-content:center;cursor:grab}
+    .adv-joystick::before,.adv-joystick::after{content:"";position:absolute;background:rgba(165,180,252,.16);border-radius:2px;pointer-events:none}
+    .adv-joystick::before{width:2px;height:58px;top:27px;left:55px}
+    .adv-joystick::after{height:2px;width:58px;left:27px;top:55px}
+    .adv-jstick-arrows{position:absolute;bottom:13px;font-size:.58rem;letter-spacing:.18em;color:rgba(199,210,254,.5);pointer-events:none}
+    .adv-jstick-knob{position:relative;z-index:2;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#c7d2fe,#6366f1);border:2px solid rgba(255,255,255,.4);box-shadow:0 6px 16px rgba(79,70,229,.55),inset 0 2px 4px rgba(255,255,255,.3);will-change:transform;pointer-events:none;transition:box-shadow .12s}
+    .adv-joystick.active{cursor:grabbing}
+    .adv-joystick.active .adv-jstick-knob{box-shadow:0 0 0 7px rgba(129,140,248,.16),0 6px 18px rgba(79,70,229,.65)}
+    .adv-jump{width:92px;height:92px;flex:0 0 92px;border-radius:50%;border:1px solid rgba(251,191,36,.5);background:radial-gradient(circle at 35% 28%,#fde68a,#f59e0b);color:#451a03;font-size:1.5rem;font-weight:800;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;box-shadow:0 8px 22px rgba(245,158,11,.28),inset 0 2px 5px rgba(255,255,255,.5);touch-action:none;transition:transform .08s,filter .12s}
+    .adv-jump span{font-size:.56rem;letter-spacing:.08em;font-weight:800}
+    .adv-jump:active,.adv-jump.on{transform:scale(.93);filter:brightness(1.12)}
     .adv-board{margin-top:.55rem;background:rgba(255,255,255,.02);border:1px solid rgba(99,102,241,.12);border-radius:12px;padding:.55rem}
     .adv-board-head{display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-muted);margin-bottom:.35rem}
     .adv-board ol{list-style:none;padding:0;margin:0;display:grid;gap:.2rem}
     .adv-board li{display:flex;justify-content:space-between;font-size:.74rem;color:#cbd5e1;padding:.2rem .35rem;border-radius:6px}
     .adv-board li.me{background:rgba(99,102,241,.14);color:#c7d2fe}
     .adv-board-note{font-size:.68rem;color:var(--text-muted);margin-top:.3rem}
-    @media(max-width:700px){.adv-controls{display:flex}.adv-hud{grid-template-columns:repeat(5,1fr)}}
-    @media(max-width:480px){.adv-box{padding:.55rem}.adv-stat span{font-size:.52rem}.adv-stat strong{font-size:.74rem}.adv-ctrl{width:46px;height:42px}.adv-ctrl.jump{width:62px}}
+    @media(max-width:700px){.adv-hud{grid-template-columns:repeat(5,1fr)}}
+    @media(max-width:700px),(hover:none) and (pointer:coarse){.adv-controls{display:flex}}
+    @media(max-width:480px){.adv-box{padding:.55rem}.adv-stat span{font-size:.52rem}.adv-stat strong{font-size:.74rem}.adv-joystick{width:100px;height:100px;flex-basis:100px}.adv-jump{width:84px;height:84px;flex-basis:84px}}
+    @media(max-height:520px){.hunt-overlay{align-items:flex-start;overflow-y:auto}.adv-joystick{width:88px;height:88px;flex-basis:88px}.adv-jump{width:76px;height:76px;flex-basis:76px}}
   </style>
   <!-- Favicon (inline SVG) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
@@ -745,14 +755,16 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <canvas class="adv-canvas" id="advCanvas" width="960" height="540"></canvas>
       <div class="adv-msg" id="advMsg">
         <h3 id="advMsgTitle">SkyWeb Macərası</h3>
-        <p id="advMsgText">Ox düymələri ilə hərəkət et, boşluq/↑ ilə tullan. Ulduzları topla, maneələrdən qaç, şahzadəni xilas et!</p>
+        <p id="advMsgText">Telefonda jostiklə hərəkət et, sarı düymə ilə tullan. Kompyuterdə ox düymələri və boşluq/↑ istifadə et. Ulduzları topla, maneələrdən qaç, şahzadəni xilas et!</p>
         <button class="adv-btn primary" id="advStart" type="button">Başla</button>
       </div>
     </div>
     <div class="adv-controls" id="advControls" aria-label="Mobil idarəetmə">
-      <button class="adv-ctrl" id="advLeft" type="button" aria-label="Sol">◀</button>
-      <button class="adv-ctrl jump" id="advJump" type="button" aria-label="Tullan">▲</button>
-      <button class="adv-ctrl" id="advRight" type="button" aria-label="Sağ">▶</button>
+      <div class="adv-joystick" id="advJoystick" role="group" aria-label="Hərəkət jostiki">
+        <span class="adv-jstick-arrows" aria-hidden="true">◀ ▶</span>
+        <span class="adv-jstick-knob" id="advJoystickKnob" aria-hidden="true"></span>
+      </div>
+      <button class="adv-jump" id="advJump" type="button" aria-label="Tullan">▲<span>TULLAN</span></button>
     </div>
     <div class="adv-board">
       <div class="adv-board-head"><span>Reytinq cədvəli</span><span id="advMyRank"></span></div>
@@ -2432,7 +2444,9 @@ var advAuth = <?= json_encode([
   var msg=document.getElementById('advMsg'), msgTitle=document.getElementById('advMsgTitle'), msgText=document.getElementById('advMsgText'), startBtn=document.getElementById('advStart');
   var closeBtn=document.getElementById('advClose'), subEl=document.getElementById('advSub');
   var boardListEl=document.getElementById('advBoardList'), myRankEl=document.getElementById('advMyRank'), boardNoteEl=document.getElementById('advBoardNote');
-  var btnL=document.getElementById('advLeft'), btnR=document.getElementById('advRight'), btnJ=document.getElementById('advJump');
+  var btnJ=document.getElementById('advJump');
+  var stick=document.getElementById('advJoystick'), knob=document.getElementById('advJoystickKnob');
+  var touchState={x:0,y:0,jump:false}, stickPointer=null;
   var STORE='skyweb_adventure_v1';
   function qt(t){ if(window.SkyI18n&&typeof window.SkyI18n.tr==='function') return window.SkyI18n.tr(t,undefined,'az'); return t; }
   var audioCtx=null;
@@ -2534,8 +2548,14 @@ var advAuth = <?= json_encode([
     var p=state.p;
     if(p.inv>0) p.inv-=dt;
     if(p.power>0) p.power-=dt;
-    var left=keys['ArrowLeft']||keys['KeyA'], right=keys['ArrowRight']||keys['KeyD'], jump=keys['ArrowUp']||keys['Space']||keys['KeyW'];
-    var accel=1400, maxV=320, fric=1200;
+    // Keyboard və jostik eyni vaxtda işləyir. Jostikin meyli qismən basılsa,
+    // personaj da yavaş hərəkət edir — bu, ox düymələrindən rahatdır.
+    var kbdLeft=keys['ArrowLeft']||keys['KeyA'], kbdRight=keys['ArrowRight']||keys['KeyD'];
+    var left=kbdLeft||touchState.x < -0.18, right=kbdRight||touchState.x > 0.18;
+    var jump=keys['ArrowUp']||keys['Space']||keys['KeyW']||touchState.jump||touchState.y < -0.7;
+    var kbdAny=kbdLeft||kbdRight||keys['ArrowUp']||keys['Space']||keys['KeyW'];
+    var scale=kbdAny?1:(0.5+0.5*Math.min(1,Math.abs(touchState.x)));
+    var accel=1400*scale, maxV=320*scale, fric=1200;
     if(left){ p.vx-=accel*dt; p.face=-1; }
     if(right){ p.vx+=accel*dt; p.face=1; }
     if(!left&&!right){ if(p.vx>0) p.vx=Math.max(0,p.vx-fric*dt); else if(p.vx<0) p.vx=Math.min(0,p.vx+fric*dt); }
@@ -2744,14 +2764,24 @@ var advAuth = <?= json_encode([
     bestEl.textContent=String(best);
     state=null; reset(); draw();
     msgTitle.textContent=qt('SkyWeb Macərası');
-    msgText.innerHTML=qt('Ox düymələri ilə hərəkət et, boşluq/↑ ilə tullan. Ulduzları topla, maneələrdən qaç, şahzadəni xilas et!');
+    msgText.innerHTML=qt('Telefonda jostiklə hərəkət et, sarı düymə ilə tullan. Kompyuterdə ox düymələri və boşluq/↑ istifadə et. Ulduzları topla, maneələrdən qaç, şahzadəni xilas et!');
     startBtn.textContent=qt('Başla'); msg.hidden=false;
     fetchBoard();
     lastTs=0; if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
   }
+  function resetStick(){
+    stickPointer=null; touchState.x=0; touchState.y=0;
+    if(knob) knob.style.transform='translate(0,0)';
+    if(stick) stick.classList.remove('active');
+  }
+  function resetTouch(){
+    resetStick();
+    touchState.jump=false;
+    if(btnJ) btnJ.classList.remove('on');
+  }
   function deactivate(){
     if(raf) cancelAnimationFrame(raf); raf=null;
-    keys={};
+    keys={}; resetTouch();
   }
   window.skyAdvPanel={activate:activate,deactivate:deactivate};
 
@@ -2765,13 +2795,57 @@ var advAuth = <?= json_encode([
   });
   document.addEventListener('keyup', function(e){ keys[e.code]=false; });
 
-  function bindHold(btn, code){
-    if(!btn) return;
-    var on=function(ev){ ev.preventDefault(); keys[code]=true; btn.classList.add('on'); };
-    var off=function(ev){ ev.preventDefault(); keys[code]=false; btn.classList.remove('on'); };
-    btn.addEventListener('pointerdown',on); btn.addEventListener('pointerup',off); btn.addEventListener('pointerleave',off); btn.addEventListener('pointercancel',off);
+  /* Analoq jostik: barmağı pad-in istənilən yerinə qoyub sürüklə.
+     Pointer capture sayəsində barmaq pad-dən çıksa da idarə kəsilmir. */
+  function applyStick(ev){
+    if(!stick||!knob) return;
+    var r=stick.getBoundingClientRect();
+    var dx=ev.clientX-(r.left+r.width/2), dy=ev.clientY-(r.top+r.height/2);
+    var radius=r.width*0.34;
+    var d=Math.sqrt(dx*dx+dy*dy), k=d>radius?radius/d:1;
+    knob.style.transform='translate('+(dx*k).toFixed(1)+'px,'+(dy*k).toFixed(1)+'px)';
+    touchState.x=Math.max(-1,Math.min(1,dx/radius));
+    touchState.y=Math.max(-1,Math.min(1,dy/radius));
+    stick.classList.toggle('active',d>4);
   }
-  bindHold(btnL,'ArrowLeft'); bindHold(btnR,'ArrowRight'); bindHold(btnJ,'ArrowUp');
+  if(stick){
+    stick.addEventListener('pointerdown',function(ev){
+      if(stickPointer!==null) return;
+      stickPointer=ev.pointerId;
+      try{stick.setPointerCapture(ev.pointerId);}catch(e){}
+      applyStick(ev); ev.preventDefault();
+    });
+    stick.addEventListener('pointermove',function(ev){
+      if(ev.pointerId!==stickPointer) return;
+      applyStick(ev); ev.preventDefault();
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){
+      stick.addEventListener(type,function(ev){ if(ev.pointerId===stickPointer) resetStick(); });
+    });
+  }
+
+  /* Tullan düyməsi jostikdən ayrı barmaqla, eyni vaxtda basıla bilər. */
+  if(btnJ){
+    var jumpPointer=null;
+    var jumpOn=function(ev){
+      if(jumpPointer!==null && jumpPointer!==ev.pointerId) return;
+      jumpPointer=ev.pointerId;
+      try{btnJ.setPointerCapture(ev.pointerId);}catch(e){}
+      touchState.jump=true; btnJ.classList.add('on'); ev.preventDefault();
+    };
+    var jumpOff=function(ev){
+      if(jumpPointer!==null && jumpPointer!==ev.pointerId) return;
+      jumpPointer=null; touchState.jump=false; btnJ.classList.remove('on');
+    };
+    btnJ.addEventListener('pointerdown',jumpOn);
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){ btnJ.addEventListener(type,jumpOff); });
+  }
+  [stick,btnJ].forEach(function(el){
+    if(el){
+      el.addEventListener('contextmenu',function(ev){ ev.preventDefault(); });
+      el.addEventListener('dragstart',function(ev){ ev.preventDefault(); });
+    }
+  });
 
 })();
 </script>
