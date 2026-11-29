@@ -39,7 +39,7 @@ $allEnv = getenv();
 if (!is_array($allEnv)) { $allEnv = []; }
 $allEnv += (isset($_SERVER) && is_array($_SERVER)) ? $_SERVER : [];
 $dbKeys = array_values(array_filter(array_keys($allEnv), static function ($key) {
-    return preg_match('/(DB|DATABASE|MYSQL|POSTGRES|PG|JAWSDB|CLEARDB)/i', (string) $key) === 1;
+    return preg_match('/(DB|DATABASE|MYSQL|POSTGRES|PG|JAWSDB|CLEARDB|VOLUME|MOUNT|PERSIST)/i', (string) $key) === 1;
 }));
 sort($dbKeys);
 
@@ -51,6 +51,7 @@ echo json_encode([
     'driver' => DB_DRIVER,
     'db_backend' => in_array(DB_DRIVER, PDO::getAvailableDrivers(), true) ? DB_DRIVER : 'sqlite-fallback',
     'secrets_file' => is_file(__DIR__ . '/config/secrets.php'),
+    'volume_path_set' => (getenv('RAILWAY_VOLUME_MOUNT_PATH') !== false && getenv('RAILWAY_VOLUME_MOUNT_PATH') !== ''),
     'db_host_set' => (DB_HOST !== '' && DB_HOST !== 'localhost'),
     'db_name_set' => (DB_NAME !== ''),
     'env_present' => $present,

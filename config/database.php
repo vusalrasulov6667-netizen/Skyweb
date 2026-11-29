@@ -121,6 +121,21 @@ function db(): PDO {
               Bu, Railway üzərində qeydiyyat/girişin işləməsini təmin edir. */
         if ($pdo === null && in_array('sqlite', $drivers, true)) {
             $sqliteFile = __DIR__ . '/../database/skyweb.sqlite';
+
+            /* Railway Volume (əgər layihədə qurulubsa) — qeydiyyatlar
+               deploy-lar arasında saxlanılır. Volume yoxdursa repodakı
+               surət istifadə edilir. */
+            $volume = sky_db_env(['RAILWAY_VOLUME_MOUNT_PATH', 'VOLUME_PATH']);
+            if ($volume !== '' && is_dir($volume)) {
+                $persistent = rtrim($volume, '/\\') . DIRECTORY_SEPARATOR . 'skyweb.sqlite';
+                if (!is_file($persistent) && is_file($sqliteFile)) {
+                    @copy($sqliteFile, $persistent);
+                }
+                if (is_file($persistent)) {
+                    $sqliteFile = $persistent;
+                }
+            }
+
             if (is_file($sqliteFile)) {
                 try {
                     $pdo = new PDO('sqlite:' . $sqliteFile, null, null, $options);
