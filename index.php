@@ -676,6 +676,46 @@ $SKY_WEB_DEMOS = [
         border-color: rgba(0, 229, 255, 0.28);
         color: #d8f4fa;
       }
+      .sky-svc-badge svg {
+        width: 13px;
+        height: 13px;
+        flex: 0 0 auto;
+      }
+      .sky-svc-chip svg {
+        width: 12px;
+        height: 12px;
+        flex: 0 0 auto;
+        opacity: 0.9;
+      }
+      .sky-svc-why {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0.5rem 0.65rem;
+        border-radius: 9px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #e6faff;
+        background: rgba(0, 229, 255, 0.075);
+        border-left: 3px solid #00e5ff;
+      }
+      .sky-svc-why svg {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+        margin-top: 1px;
+        color: #00e5ff;
+      }
+      .sky-svc-why.why-pink {
+        background: rgba(236, 72, 153, 0.09);
+        border-left-color: #f472b6;
+        color: #ffe6f3;
+      }
+      .sky-svc-why.why-pink svg {
+        color: #f472b6;
+      }
       .sky-svc-action-btn {
         display: inline-flex;
         align-items: center;
@@ -2375,17 +2415,24 @@ $SKY_WEB_DEMOS = [
           <!-- Panel 1: Web & WAP -->
           <div class="sky-svc-panel active" id="panel-svc-web" data-panel="web" role="tabpanel" aria-labelledby="seq-tab-web">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-cyan" data-i18n="svc_panel1_badge"><?= e(__('svc_panel1_badge', '💻 Web & WAP Platformaları')) ?></div>
+              <div class="sky-svc-badge sky-badge-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span data-i18n="svc_panel1_badge"><?= e(__('svc_panel1_badge', 'Web & WAP Platformaları')) ?></span>
+              </div>
               <h3 class="sky-svc-panel-title" data-i18n="svc_panel1_title"><?= e(__('svc_panel1_title', 'Vebsayt nədir və niyə lazımdır?')) ?></h3>
               <p class="sky-svc-panel-desc" data-i18n="svc_panel1_desc">
                 <?= e(__('svc_panel1_desc', 'Vebsayt sizin 24 saat açıq rəqəmsal vitrininizdir: müştəri sizi internetdə tapır, xidmətlərinizi görür və birbaşa əlaqə saxlayır. Telefon, planşet və kompüterdə eyni sürətlə açılan peşəkar vebsayt etibar qazanmağa və rəqibləriniz arasında seçilməyə kömək edir.')) ?>
               </p>
+              <p class="sky-svc-why">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
+                <span data-i18n="svc_why_web"><?= e(__('svc_why_web', 'Niyə Skyweb ilə işləmək sizə üstünlükdür? Çünki şablon sayt deyil — biznesinizə uyğun sıfırdan hazırlanır, sürətli işləyir və dəstək həmişə yanınızdadır.')) ?></span>
+              </p>
               <div class="sky-svc-chips">
-                <span class="sky-svc-chip active-chip">📱 <?= e(__('svc_chip_ios', 'iOS uyğun')) ?></span>
-                <span class="sky-svc-chip active-chip">🤖 <?= e(__('svc_chip_android', 'Android')) ?></span>
-                <span class="sky-svc-chip active-chip">🌐 <?= e(__('svc_chip_wap', 'WAP')) ?></span>
-                <span class="sky-svc-chip active-chip">📲 <?= e(__('svc_chip_pwa', 'Quraşdırılan tətbiq')) ?></span>
-                <span class="sky-svc-chip active-chip">🖥️ <?= e(__('svc_chip_responsive', 'Bütün ekranlara uyğun')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg><?= e(__('svc_chip_ios', 'iOS uyğun')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.5" r="1.2"/><line x1="9" y1="13" x2="9.01" y2="13"/><line x1="15" y1="13" x2="15.01" y2="13"/></svg><?= e(__('svc_chip_android', 'Android')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><?= e(__('svc_chip_wap', 'WAP')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><?= e(__('svc_chip_pwa', 'Quraşdırılan tətbiq')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96"/><path d="M7 19h5"/><rect x="16" y="12" width="6" height="10" rx="2"/></svg><?= e(__('svc_chip_responsive', 'Bütün ekranlara uyğun')) ?></span>
               </div>
             </div>
             <!-- 2027 Futuristic Animation HUD: Web & WAP -->
@@ -2511,16 +2558,23 @@ $SKY_WEB_DEMOS = [
           <!-- Panel 4: E-Ticarət -->
           <div class="sky-svc-panel" id="panel-svc-biz" data-panel="biz" role="tabpanel" aria-labelledby="seq-tab-biz">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-pink" data-i18n="svc_panel4_badge"><?= e(__('svc_panel4_badge', '🛒 E-Ticarət & Ödəniş')) ?></div>
+              <div class="sky-svc-badge sky-badge-pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span data-i18n="svc_panel4_badge"><?= e(__('svc_panel4_badge', 'E-Ticarət & Ödəniş')) ?></span>
+              </div>
               <h3 class="sky-svc-panel-title" data-i18n="svc_panel4_title"><?= e(__('svc_panel4_title', 'E-ticarət nədir?')) ?></h3>
               <p class="sky-svc-panel-desc" data-i18n="svc_card4_desc">
                 <?= e(__('svc_card4_desc', 'E-ticarət məhsul və ya xidmətin internet üzərindən satılmasıdır: müştəri baxır, seçir, ödəyir və sifariş verir — mağazanız bağlananda da satış davam edir.')) ?>
               </p>
+              <p class="sky-svc-why why-pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
+                <span data-i18n="svc_why_commerce"><?= e(__('svc_why_commerce', 'Niyə Skyweb ilə işləmək sizə üstünlükdür? Çünki mağaza sizin ehtiyacınıza görə qurulur, ödənişdən çatdırılmaya qədər hər şey bir paneldən idarə olunur və texniki dəstək davam edir.')) ?></span>
+              </p>
               <div class="sky-svc-chips">
-                <span class="sky-svc-chip active-chip">🛍️ <?= e(__('svc_chip_online_store', 'Online Mağaza')) ?></span>
-                <span class="sky-svc-chip active-chip">💳 <?= e(__('svc_chip_payment', 'Ödəniş')) ?></span>
-                <span class="sky-svc-chip active-chip">⚙️ <?= e(__('svc_chip_admin_panel', 'Admin Panel')) ?></span>
-                <span class="sky-svc-chip active-chip">📋 <?= e(__('svc_chip_menu_app', 'Menyu App')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><?= e(__('svc_chip_online_store', 'Online Mağaza')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><?= e(__('svc_chip_payment', 'Ödəniş')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><?= e(__('svc_chip_admin_panel', 'Admin Panel')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="13" y2="16"/></svg><?= e(__('svc_chip_menu_app', 'Menyu App')) ?></span>
               </div>
             </div>
             <!-- 2027 Futuristic Animation HUD: E-Commerce -->

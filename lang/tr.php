@@ -747,9 +747,10 @@ return array (
   'partners_footer_title' => 'Partner markalar',
 
   /* ── Hizmet vitrini panelleri (Faz 2) ── */
-  'svc_panel1_badge' => '💻 Web & WAP Platformları',
+  'svc_panel1_badge' => 'Web & WAP Platformları',
   'svc_panel1_title' => 'Vebsayt nedir ve neden gereklidir?',
   'svc_panel1_desc'  => 'Vebsayt 24 saat açık dijital vitrininizdir: müşteri sizi internette bulur, hizmetlerinizi görür ve doğrudan iletişime geçer. Telefon, tablet ve bilgisayarda aynı hızda açılan profesyonel bir site güven kazandırır ve rakipleriniz arasında öne çıkmanıza yardımcı olur.',
+  'svc_why_web'      => 'Skyweb ile çalışmak size neden avantaj sağlar? Çünkü şablon değil — siteniz işletmenize özel sıfırdan hazırlanır, hızlı çalışır ve destek her zaman yanınızdadır.',
   'svc_hud1_a'       => '⚡ 100/100 Hız',
   'svc_hud1_b'       => '🛡️ Yüksek Yerel Performans',
   'svc_panel2_badge' => '📊 Veri & Hedefli Reklam',
@@ -759,8 +760,9 @@ return array (
   'svc_panel3_title' => 'İşletmeye Özel İnteraktif Mini Oyunlar',
   'svc_hud3_a'       => '🎮 60 FPS Akıcı Performans',
   'svc_hud3_b'       => '🏆 +500 XP Sadakat',
-  'svc_panel4_badge' => '🛒 E-Ticaret & Ödeme',
+  'svc_panel4_badge' => 'E-Ticaret & Ödeme',
   'svc_panel4_title' => 'E-ticaret nedir?',
+  'svc_why_commerce' => 'Skyweb ile çalışmak size neden avantaj sağlar? Çünkü mağaza ihtiyacınıza göre kurulur, ödemeden teslimata kadar her şey tek panelden yönetilir ve teknik destek devam eder.',
   'svc_hud4_a'       => '✔ 3D Korumalı Ödeme',
   'svc_hud4_b'       => '⚡ Tek Tıkla Sipariş',
   'svc_info_popup_text' => '<strong>Örnek Projeler:</strong> Bu bölümde gösterilen hizmetler ve proje türleri yalnızca sunduğumuz örneklerdir. İşletmenizin bireysel ihtiyaçlarına ve özel taleplerine uygun olarak <strong>her türlü özel proje kabul edilir ve sıfırdan özel olarak tasarlanır.</strong>',

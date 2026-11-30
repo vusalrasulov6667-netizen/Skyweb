@@ -747,9 +747,10 @@ return array (
   'partners_footer_title' => 'Partner brands',
 
   /* ── Service showcase panels (Phase 2) ── */
-  'svc_panel1_badge' => '💻 Web & WAP Platforms',
+  'svc_panel1_badge' => 'Web & WAP Platforms',
   'svc_panel1_title' => 'What is a website and why do you need one?',
   'svc_panel1_desc'  => 'A website is your digital shopfront, open 24/7: customers find you online, see your services and contact you directly. A professional site that opens equally fast on phone, tablet and desktop builds trust and helps you stand out from competitors.',
+  'svc_why_web'      => 'Why is working with Skyweb an advantage for you? Because it is not a template — your site is built from scratch for your business, runs fast, and support is always by your side.',
   'svc_hud1_a'       => '⚡ 100/100 Speed',
   'svc_hud1_b'       => '🛡️ High Native Performance',
   'svc_panel2_badge' => '📊 Data & Targeted Ads',
@@ -759,8 +760,9 @@ return array (
   'svc_panel3_title' => 'Custom Interactive Mini Games for Business',
   'svc_hud3_a'       => '🎮 60 FPS Smooth Performance',
   'svc_hud3_b'       => '🏆 +500 XP Loyalty',
-  'svc_panel4_badge' => '🛒 E-Commerce & Payments',
+  'svc_panel4_badge' => 'E-Commerce & Payments',
   'svc_panel4_title' => 'What is e-commerce?',
+  'svc_why_commerce' => 'Why is working with Skyweb an advantage for you? Because your store is built around your needs, everything from payment to delivery is managed from one panel, and technical support continues after launch.',
   'svc_hud4_a'       => '✔ 3D Secure Payment',
   'svc_hud4_b'       => '⚡ One-Click Order',
   'svc_info_popup_text' => '<strong>Sample Projects:</strong> The services and project types shown in this section are only examples of what we offer. To match your business\'s individual needs and specific requirements, <strong>any custom request is accepted and designed exclusively from scratch.</strong>',

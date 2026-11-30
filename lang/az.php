@@ -747,9 +747,10 @@ return array (
   'partners_footer_title' => 'Partnyor brendlər',
 
   /* ── Xidmət showcase panelləri (Faza 2) ── */
-  'svc_panel1_badge' => '💻 Web & WAP Platformaları',
+  'svc_panel1_badge' => 'Web & WAP Platformaları',
   'svc_panel1_title' => 'Vebsayt nədir və niyə lazımdır?',
   'svc_panel1_desc'  => 'Vebsayt sizin 24 saat açıq rəqəmsal vitrininizdir: müştəri sizi internetdə tapır, xidmətlərinizi görür və birbaşa əlaqə saxlayır. Telefon, planşet və kompüterdə eyni sürətlə açılan peşəkar vebsayt etibar qazanmağa və rəqibləriniz arasında seçilməyə kömək edir.',
+  'svc_why_web'      => 'Niyə Skyweb ilə işləmək sizə üstünlükdür? Çünki şablon sayt deyil — biznesinizə uyğun sıfırdan hazırlanır, sürətli işləyir və dəstək həmişə yanınızdadır.',
   'svc_hud1_a'       => '⚡ 100/100 Sürət',
   'svc_hud1_b'       => '🛡️ Yüksək Yerli Performans',
   'svc_panel2_badge' => '📊 Data & Hədəfli Reklam',
@@ -759,8 +760,9 @@ return array (
   'svc_panel3_title' => 'Biznesə Özəl İnteraktiv Mini Oyunlar',
   'svc_hud3_a'       => '🎮 60 FPS Axıcı Performans',
   'svc_hud3_b'       => '🏆 +500 XP Loyallıq',
-  'svc_panel4_badge' => '🛒 E-Ticarət & Ödəniş',
+  'svc_panel4_badge' => 'E-Ticarət & Ödəniş',
   'svc_panel4_title' => 'E-ticarət nədir?',
+  'svc_why_commerce' => 'Niyə Skyweb ilə işləmək sizə üstünlükdür? Çünki mağaza sizin ehtiyacınıza görə qurulur, ödənişdən çatdırılmaya qədər hər şey bir paneldən idarə olunur və texniki dəstək davam edir.',
   'svc_hud4_a'       => '✔ 3D Qorunan Ödəniş',
   'svc_hud4_b'       => '⚡ 1-Kliklə Sifariş',
   'svc_info_popup_text' => '<strong>Nümunə Layihələr:</strong> Bu bölmədə nümayiş etdirilən xidmətlər və layihə tipləri yalnız təklif etdiyimiz nümunələrdir. Sizin biznesinizin fərdi ehtiyaclarına və xüsusi tələblərinə uyğun olaraq <strong>istənilən fərdi layihə (custom requests) qəbul edilir və sıfırdan eksklüziv dizayn olunur.</strong>',
