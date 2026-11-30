@@ -910,17 +910,6 @@ $SKY_WEB_DEMOS = [
         background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 55%, #c084fc 100%);
         box-shadow: 0 0 14px rgba(0, 240, 255, 0.85);
       }
-      .sky-side-card.sky-side-projects {
-        background: linear-gradient(160deg, rgba(16, 10, 32, 0.95) 0%, rgba(8, 4, 18, 0.98) 100%);
-        border: 1px solid rgba(168, 85, 247, 0.28);
-        box-shadow: 0 12px 35px rgba(0, 10, 15, 0.6), 0 0 25px rgba(168, 85, 247, 0.08);
-        flex: 1;
-        cursor: pointer;
-      }
-      .sky-side-card.sky-side-projects::before {
-        background: linear-gradient(90deg, #a855f7 0%, #c084fc 100%);
-        box-shadow: 0 0 10px #c084fc;
-      }
       .sky-side-card:hover {
         transform: translateY(-3px);
       }
@@ -928,10 +917,6 @@ $SKY_WEB_DEMOS = [
         background: linear-gradient(160deg, rgba(8, 42, 54, 0.98) 0%, rgba(3, 22, 30, 0.99) 100%);
         border-color: rgba(0, 240, 255, 0.55);
         box-shadow: 0 16px 45px rgba(0, 8, 12, 0.8), 0 0 35px rgba(0, 229, 255, 0.25);
-      }
-      .sky-side-card.sky-side-projects:hover {
-        border-color: rgba(168, 85, 247, 0.45);
-        box-shadow: 0 16px 45px rgba(0, 8, 12, 0.8), 0 0 35px rgba(168, 85, 247, 0.22);
       }
 
       /* ── Requirement 4: CV & Autobiography Services (Balanced Horizontal Row) ── */
@@ -1055,11 +1040,6 @@ $SKY_WEB_DEMOS = [
         border-color: #00e5ff;
         background: rgba(0, 229, 255, 0.18);
         box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
-      }
-      .sky-side-card.sky-side-projects:hover .cv-hero-icon {
-        border-color: #c084fc;
-        background: rgba(168, 85, 247, 0.18);
-        box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
       }
       .sky-cv-card:hover .sky-cv-icon-wrap {
         border-color: #00e5ff;
@@ -1776,18 +1756,6 @@ $SKY_WEB_DEMOS = [
         .sky-demos-footer {
           padding: 0.75rem 0.75rem;
         }
-      }
-
-      /* ── Our Projects Modal ── */
-      .sky-proj-modal {
-        background: linear-gradient(135deg, #100a20 0%, #160c2b 50%, #0c0818 100%);
-        border: 1px solid rgba(168, 85, 247, 0.28);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.12);
-        border-radius: 20px;
-        width: 100%;
-        max-width: 640px;
-        overflow: hidden;
-        padding: 0;
       }
 
       /* ── Avtobioqrafiya Modal ── */
@@ -2696,36 +2664,6 @@ $SKY_WEB_DEMOS = [
           </div>
         </div>
 
-        <!-- Sky 3: Təklif Olunan Layihələr (Portfel & Gələcək Layihələr) -->
-        <div class="sky-side-card sky-side-projects" id="card-our-projects" onclick="openOurProjectsModal()" role="button" tabindex="0" aria-label="<?= e(__('hero_tab_projects_title', 'Təklif Olunan Layihələr')) ?>" onkeydown="if(event.key==='Enter'||event.key===' ')openOurProjectsModal()">
-          <div class="cv-hero-widget-head">
-            <div class="cv-hero-icon" style="background:rgba(168,85,247,0.08); border-color:rgba(168,85,247,0.22); width:42px; height:42px;">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
-            </div>
-            <div>
-              <div class="cv-hero-title" data-i18n="hero_tab_projects_title"><?= e(__('hero_tab_projects_title', 'Təklif Olunan Layihələr')) ?></div>
-              <div class="cv-hero-sub" style="color:#c084fc;"><span data-i18n="hero_tab_projects_sub">📁 <?= e(__('hero_tab_projects_sub', 'Portfel & Gələcək Layihələr')) ?></span></div>
-            </div>
-          </div>
-          <p class="cv-hero-desc" data-i18n="hero_tab_projects_desc">
-            <?= e(__('hero_tab_projects_desc', 'Tamamlanan müştəri saytları və gələcək rəqəmsal layihələrimiz tezliklə burada nümayiş olunacaq.')) ?>
-          </p>
-          <div class="cv-hero-chips" style="margin-bottom:0.45rem;">
-            <span class="cv-hero-chip purple-chip">⏳ <span data-i18n="status_coming_soon"><?= e(__('status_coming_soon', 'Hazırlıq Mərhələsində')) ?></span></span>
-            <span class="cv-hero-chip purple-chip" data-i18n="chip_live_cases"><?= e(__('chip_live_cases', 'Real Keyslər')) ?></span>
-            <span class="cv-hero-chip purple-chip" data-i18n="chip_custom_dev"><?= e(__('chip_custom_dev', 'Fərdi Həllər')) ?></span>
-          </div>
-          <div style="margin-top:auto; padding-top:0.4rem;">
-            <span class="cv-hero-btn" onclick="event.stopPropagation(); openOurProjectsModal();" role="button" tabindex="0">
-              <span data-i18n="btn_project_details"><?= e(__('btn_project_details', 'Layihə Məlumatı')) ?></span>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </div>
-        </div>
       </div><!-- /.hero-side-cards-stack -->
     </div><!-- /.hero-main-row -->
 
@@ -4395,59 +4333,8 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════
-     MODAL 2: OUR PROJECTS (PROPOSED / PORTFOLIO)
-══════════════════════════════════════════════ -->
-<div class="sky-demos-modal-overlay" id="our-projects-modal-overlay" aria-modal="true" role="dialog" aria-labelledby="our-projects-modal-title" onclick="if(event.target===this)closeOurProjectsModal()">
-  <div class="sky-demos-modal sky-proj-modal" id="our-projects-modal">
-    <div class="sky-demos-header" style="border-bottom-color: rgba(168, 85, 247, 0.2);">
-      <div>
-        <div style="font-size:0.72rem; font-weight:700; color:#c084fc; letter-spacing:0.08em; text-transform:uppercase;" data-i18n="projects_modal_kicker"><?= e(__('projects_modal_kicker', '🚀 RƏSMİ ARXİV & GƏLƏCƏK LAYİHƏLƏR')) ?></div>
-        <h3 class="sky-demos-title" id="our-projects-modal-title" data-i18n="projects_modal_title"><?= e(__('projects_modal_title', 'Təklif Olunan Layihələr & Portfel')) ?></h3>
-        <p class="sky-demos-desc" data-i18n="projects_modal_desc"><?= e(__('projects_modal_desc', 'Bu bölmə Skyweb tərəfindən tamamlanmış real müştəri vebsaytlarının və fərdi platformaların rəsmi arxivi üçün hazırlanmışdır. Yeni layihələr əlavə olunduqca burada nümayiş ediləcəkdir.')) ?></p>
-      </div>
-      <button class="sky-demos-close" onclick="closeOurProjectsModal()" aria-label="<?= e(__('btn_close', 'Bağla')) ?>">&times;</button>
-    </div>
-
-    <div style="padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
-      <div style="background: rgba(168, 85, 247, 0.05); border: 1px dashed rgba(168, 85, 247, 0.35); border-radius: 14px; padding: 1.5rem; text-align: center;">
-        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📂</div>
-        <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;" data-i18n="hero_tab_projects_title"><?= e(__('hero_tab_projects_title', 'Təklif Olunan Layihələr')) ?></div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; max-width: 480px; margin: 0 auto 1rem auto;" data-i18n="hero_tab_projects_desc">
-          <?= e(__('hero_tab_projects_desc', 'Tamamlanan müştəri saytları və gələcək rəqəmsal layihələrimiz tezliklə burada nümayiş olunacaq.')) ?>
-        </p>
-        <span style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; border-radius: 20px; background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); color: #c084fc; font-size: 0.78rem; font-weight: 600;">
-          ⏳ <span data-i18n="status_coming_soon"><?= e(__('status_coming_soon', 'Hazırlıq Mərhələsində')) ?></span>
-        </span>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem;">
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem;">
-          <div style="color: #c084fc; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;" data-i18n="projects_feat1_title"><?= e(__('projects_feat1_title', '✔️ Real Keyslər')) ?></div>
-          <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.4;" data-i18n="projects_feat1_desc"><?= e(__('projects_feat1_desc', 'Təhvil verilmiş kommersiya platformaları')) ?></div>
-        </div>
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem;">
-          <div style="color: #c084fc; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;" data-i18n="projects_feat2_title"><?= e(__('projects_feat2_title', '✔️ Fərdi Həllər')) ?></div>
-          <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.4;" data-i18n="projects_feat2_desc"><?= e(__('projects_feat2_desc', 'Müştəri tələblərinə uyğun sıfırdan dizayn')) ?></div>
-        </div>
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem;">
-          <div style="color: #c084fc; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;" data-i18n="projects_feat3_title"><?= e(__('projects_feat3_title', '✔️ Dəstək & SLA')) ?></div>
-          <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.4;" data-i18n="projects_feat3_desc"><?= e(__('projects_feat3_desc', '24/7 texniki müşayiət və analitika')) ?></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sky-demos-footer" style="border-top-color: rgba(168, 85, 247, 0.2);">
-      <span style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="projects_modal_footer_text"><?= e(__('projects_modal_footer_text', 'Yeni layihənizi ilk olaraq təqdim etmək üçün:')) ?></span>
-      <button type="button" class="btn-primary" onclick="closeOurProjectsModal(); if(typeof openModal==='function')openModal();" style="background: linear-gradient(135deg, #a855f7, #6366f1); border-color: rgba(168,85,247,0.4); padding:0.55rem 1.25rem; font-size:0.85rem; border-radius:8px;">
-        <span data-i18n="projects_modal_cta"><?= e(__('projects_modal_cta', 'Fərdi Layihə Sifariş Et')) ?></span> →
-      </button>
-    </div>
-  </div>
-</div>
-
 <script>
-/* ── Web Services Showcase & Our Projects Modals JS ── */
+/* ── Web Services Showcase Modal JS ── */
 function openWebServicesModal() {
   var overlay = document.getElementById('web-services-modal-overlay');
   if (overlay) {
@@ -4476,20 +4363,6 @@ function openWebServicesModal() {
 }
 function closeWebServicesModal() {
   var overlay = document.getElementById('web-services-modal-overlay');
-  if (overlay) {
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-}
-function openOurProjectsModal() {
-  var overlay = document.getElementById('our-projects-modal-overlay');
-  if (overlay) {
-    overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-}
-function closeOurProjectsModal() {
-  var overlay = document.getElementById('our-projects-modal-overlay');
   if (overlay) {
     overlay.classList.remove('active');
     document.body.style.overflow = '';
@@ -4526,7 +4399,6 @@ function filterDemoCategories(cat, btn) {
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
     closeWebServicesModal();
-    closeOurProjectsModal();
   }
 });
 </script>

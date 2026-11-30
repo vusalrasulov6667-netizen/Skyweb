@@ -505,13 +505,6 @@ return array (
   'hero_tab_services_sub' => 'Interactive Demos',
   'hero_tab_services_desc' => 'Turnkey sales websites for clothing, food, WhatsApp business, pharmacy & SMEs.',
   'btn_view_demos' => 'Explore 10 Demo Websites',
-  'hero_tab_projects_title' => 'Proposed Projects',
-  'hero_tab_projects_sub' => 'Portfolio & Upcoming Releases',
-  'hero_tab_projects_desc' => 'Completed client websites and upcoming digital projects will be showcased here shortly.',
-  'btn_project_details' => 'Project Details',
-  'status_coming_soon' => 'Coming Soon',
-  'chip_live_cases' => 'Real Cases',
-  'chip_custom_dev' => 'Custom Solutions',
   'demo_cat_clothing' => 'Clothing',
   'demo_cat_food' => 'Food',
   'demo_cat_whatsapp' => 'WhatsApp',
@@ -569,9 +562,6 @@ return array (
   'demos_modal_footer_q' => 'Want a Website Like This for Your Business?',
   'demos_modal_footer_sub' => 'Custom exclusive design and flawless technical execution tailored to your brand.',
   'demos_modal_footer_btn' => 'Contact Us Now →',
-  'projects_modal_title' => 'Our Projects & Portfolio',
-  'projects_modal_desc' => 'This section is reserved for verified client websites and bespoke digital platforms delivered by Skyweb. New completions will be published here upon client release approval.',
-  'projects_modal_cta' => 'Request Custom Project',
   'hero_title_highlight' => 'To Digital Peak',
   'hero_title_prefix' => 'Take Your Business',
   'hero_title_suffix' => 'Right Now',
@@ -785,14 +775,6 @@ return array (
 
   /* ── Modal kickers / feature tiles (Phase 2) ── */
   'demos_modal_kicker'    => '✨ 11 INTERACTIVE DEMO PORTFOLIOS',
-  'projects_modal_kicker' => '🚀 OFFICIAL ARCHIVE & FUTURE PROJECTS',
-  'projects_feat1_title'  => '✔️ Real Cases',
-  'projects_feat1_desc'   => 'Delivered commercial platforms',
-  'projects_feat2_title'  => '✔️ Custom Solutions',
-  'projects_feat2_desc'   => 'Designed from scratch to client requirements',
-  'projects_feat3_title'  => '✔️ Support & SLA',
-  'projects_feat3_desc'   => '24/7 technical support and analytics',
-  'projects_modal_footer_text' => 'To present your new project first:',
 
   /* ── Form placeholder + aria ── */
   'contact_name_ph'      => 'John Smith',

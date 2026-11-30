@@ -505,13 +505,6 @@ return array (
   'hero_tab_services_sub' => 'İnteraktif Demo',
   'hero_tab_services_desc' => 'Giyim, yemek, WhatsApp ticareti, eczane ve KOBİ\'ler için anahtar teslim siteler.',
   'btn_view_demos' => '10 Demo Web Sitesini İncele',
-  'hero_tab_projects_title' => 'Önerilen Projeler',
-  'hero_tab_projects_sub' => 'Portföy & Yaklaşan Projeler',
-  'hero_tab_projects_desc' => 'Tamamlanan müşteri web siteleri ve gelecek dijital projelerimiz yakında burada sergilenecektir.',
-  'btn_project_details' => 'Proje Detayları',
-  'status_coming_soon' => 'Hazırlık Aşamasında',
-  'chip_live_cases' => 'Gerçek Vakalar',
-  'chip_custom_dev' => 'Özel Çözümler',
   'demo_cat_clothing' => 'Giyim',
   'demo_cat_food' => 'Yemek',
   'demo_cat_whatsapp' => 'WhatsApp',
@@ -569,9 +562,6 @@ return array (
   'demos_modal_footer_q' => 'İşletmeniz İçin Böyle Bir Site İster misiniz?',
   'demos_modal_footer_sub' => 'Sıfırdan markanıza özel şık tasarım ve kusursuz teknik altyapı.',
   'demos_modal_footer_btn' => 'Bizimle İletişime Geçin →',
-  'projects_modal_title' => 'Projelerimiz & Portföy',
-  'projects_modal_desc' => 'Bu bölüm, Skyweb tarafından tamamlanan gerçek müşteri web siteleri ve özel platformların resmi arşivi için ayrılmıştır. Yeni projeler tamamlandıkça burada sergilenecektir.',
-  'projects_modal_cta' => 'Özel Proje Başlat',
   'hero_title_highlight' => 'Dijital Zirveye',
   'hero_title_prefix' => 'İşinizi',
   'hero_title_suffix' => 'Taşıyın',
@@ -785,14 +775,6 @@ return array (
 
   /* ── Modal başlıkları / özellik kartları (Faz 2) ── */
   'demos_modal_kicker'    => '✨ 11 İNTERAKTİF DEMO PORTFOLYO',
-  'projects_modal_kicker' => '🚀 RESMÎ ARŞİV & GELECEK PROJELER',
-  'projects_feat1_title'  => '✔️ Gerçek Projeler',
-  'projects_feat1_desc'   => 'Teslim edilmiş ticari platformalar',
-  'projects_feat2_title'  => '✔️ Bireysel Çözümler',
-  'projects_feat2_desc'   => 'Müşteri taleplerine göre sıfırdan tasarım',
-  'projects_feat3_title'  => '✔️ Destek & SLA',
-  'projects_feat3_desc'   => '7/24 teknik destek ve analitik',
-  'projects_modal_footer_text' => 'Yeni projenizi ilk olarak sunmak için:',
 
   /* ── Form placeholder + aria ── */
   'contact_name_ph'      => 'Ali Hasanov',

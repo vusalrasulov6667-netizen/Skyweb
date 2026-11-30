@@ -505,13 +505,6 @@ return array (
   'hero_tab_services_sub' => 'İnteraktiv Demo',
   'hero_tab_services_desc' => 'Geyim, yemək, WhatsApp ticarət, aptek və kiçik bizneslər üçün hazır satış saytları.',
   'btn_view_demos' => '10 Demo Sayta Bax',
-  'hero_tab_projects_title' => 'Təklif Olunan Layihələr',
-  'hero_tab_projects_sub' => 'Portfel & Gələcək Layihələr',
-  'hero_tab_projects_desc' => 'Tamamlanan müştəri saytları və gələcək rəqəmsal layihələrimiz tezliklə burada nümayiş olunacaq.',
-  'btn_project_details' => 'Layihə Məlumatı',
-  'status_coming_soon' => 'Hazırlıq Mərhələsində',
-  'chip_live_cases' => 'Real Keyslər',
-  'chip_custom_dev' => 'Fərdi Həllər',
   'demo_cat_clothing' => 'Geyim',
   'demo_cat_food' => 'Yemək',
   'demo_cat_whatsapp' => 'WhatsApp',
@@ -569,9 +562,6 @@ return array (
   'demos_modal_footer_q' => 'Öz Biznesiniz Üçün Belə Bir Sayt İstəyirsiniz?',
   'demos_modal_footer_sub' => 'Sıfırdan brendinizə uyğun eksklüziv dizayn və texniki icra.',
   'demos_modal_footer_btn' => 'Bizimlə Əlaqə Saxlayın →',
-  'projects_modal_title' => 'Təklif Olunan Layihələr & Portfel',
-  'projects_modal_desc' => 'Bu bölmə Skyweb tərəfindən tamamlanmış real müştəri vebsaytlarının və fərdi platformaların rəsmi arxivi üçün hazırlanmışdır. Yeni layihələr əlavə olunduqca burada nümayiş ediləcəkdir.',
-  'projects_modal_cta' => 'Fərdi Layihə Sifariş Et',
   'hero_title_highlight' => 'Rəqəmsal Zirvəyə',
   'hero_title_prefix' => 'Biznesinizi',
   'hero_title_suffix' => 'Daşıyın',
@@ -785,14 +775,6 @@ return array (
 
   /* ── Modal kickers / xüsusiyyətlər (Faza 2) ── */
   'demos_modal_kicker'    => '✨ 11 İNTERAKTİV DEMO PORTFELİ',
-  'projects_modal_kicker' => '🚀 RƏSMİ ARXİV & GƏLƏCƏK LAYİHƏLƏR',
-  'projects_feat1_title'  => '✔️ Real Keyslər',
-  'projects_feat1_desc'   => 'Təhvil verilmiş kommersiya platformaları',
-  'projects_feat2_title'  => '✔️ Fərdi Həllər',
-  'projects_feat2_desc'   => 'Müştəri tələblərinə uyğun sıfırdan dizayn',
-  'projects_feat3_title'  => '✔️ Dəstək & SLA',
-  'projects_feat3_desc'   => '24/7 texniki müşayiət və analitika',
-  'projects_modal_footer_text' => 'Yeni layihənizi ilk olaraq təqdim etmək üçün:',
 
   /* ── Forma placeholder + aria ── */
   'contact_name_ph'      => 'Əli Həsənov',
