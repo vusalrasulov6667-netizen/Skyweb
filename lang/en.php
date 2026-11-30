@@ -631,7 +631,7 @@ return array (
   'svc_card3_desc' => 'Custom interactive mini games for your business — fully compatible with iOS, Android, Web & WAP. Boost customer loyalty with gamification.',
   'svc_card3_sub' => 'Web · WAP · iOS · Android',
   'svc_card3_title' => 'Mini Games',
-  'svc_card4_desc' => 'Online store, reservation system, menu app — tailored e-commerce solutions for any business. Includes payment integration and admin panel.',
+  'svc_card4_desc' => 'E-commerce means selling products or services over the internet: customers browse, choose, pay and order — your shop keeps selling even after closing time.',
   'svc_card4_sub' => 'Business Solutions',
   'svc_card4_title' => 'E-Commerce',
   'svc_chip_admin_panel' => 'Admin Panel',
@@ -748,8 +748,8 @@ return array (
 
   /* ── Service showcase panels (Phase 2) ── */
   'svc_panel1_badge' => '💻 Web & WAP Platforms',
-  'svc_panel1_title' => 'Modern Websites & Mobile Platforms',
-  'svc_panel1_desc'  => 'Fully responsive, fast-loading, premium websites and mobile apps for iOS, Android, Web and WAP. No freezing, no lag — high native performance.',
+  'svc_panel1_title' => 'What is a website and why do you need one?',
+  'svc_panel1_desc'  => 'A website is your digital shopfront, open 24/7: customers find you online, see your services and contact you directly. A professional site that opens equally fast on phone, tablet and desktop builds trust and helps you stand out from competitors.',
   'svc_hud1_a'       => '⚡ 100/100 Speed',
   'svc_hud1_b'       => '🛡️ High Native Performance',
   'svc_panel2_badge' => '📊 Data & Targeted Ads',
@@ -760,7 +760,7 @@ return array (
   'svc_hud3_a'       => '🎮 60 FPS Smooth Performance',
   'svc_hud3_b'       => '🏆 +500 XP Loyalty',
   'svc_panel4_badge' => '🛒 E-Commerce & Payments',
-  'svc_panel4_title' => 'Online Sales & Business Platforms',
+  'svc_panel4_title' => 'What is e-commerce?',
   'svc_hud4_a'       => '✔ 3D Secure Payment',
   'svc_hud4_b'       => '⚡ One-Click Order',
   'svc_info_popup_text' => '<strong>Sample Projects:</strong> The services and project types shown in this section are only examples of what we offer. To match your business\'s individual needs and specific requirements, <strong>any custom request is accepted and designed exclusively from scratch.</strong>',

@@ -631,7 +631,7 @@ return array (
   'svc_card3_desc' => 'İşletmenize özel etkileşimli mini oyunlar — iOS, Android, Web ve WAP ile tam uyumlu. Oyunlaştırma ile müşteri sadakatini artırın.',
   'svc_card3_sub' => 'Web · WAP · iOS · Android',
   'svc_card3_title' => 'Mini Oyunlar',
-  'svc_card4_desc' => 'Çevrimiçi mağaza, rezervasyon sistemi, menü uygulaması — her türlü işletme için özel e-ticaret çözümleri. Ödeme entegrasyonu ve admin paneli dahil.',
+  'svc_card4_desc' => 'E-ticaret, ürün veya hizmetin internet üzerinden satılmasıdır: müşteri bakar, seçer, öder ve sipariş verir — mağazanız kapandıktan sonra da satış devam eder.',
   'svc_card4_sub' => 'İş Çözümleri',
   'svc_card4_title' => 'E-Ticaret',
   'svc_chip_admin_panel' => 'Yönetici Paneli',
@@ -748,8 +748,8 @@ return array (
 
   /* ── Hizmet vitrini panelleri (Faz 2) ── */
   'svc_panel1_badge' => '💻 Web & WAP Platformları',
-  'svc_panel1_title' => 'Modern Web Siteleri & Mobil Platformlar',
-  'svc_panel1_desc'  => 'iOS, Android, Web ve WAP için tam uyumlu, hızlı yüklenen, premium tasarımlı web siteleri ve mobil uygulamalar. Donma, gecikme yok — yüksek yerel performans.',
+  'svc_panel1_title' => 'Vebsayt nedir ve neden gereklidir?',
+  'svc_panel1_desc'  => 'Vebsayt 24 saat açık dijital vitrininizdir: müşteri sizi internette bulur, hizmetlerinizi görür ve doğrudan iletişime geçer. Telefon, tablet ve bilgisayarda aynı hızda açılan profesyonel bir site güven kazandırır ve rakipleriniz arasında öne çıkmanıza yardımcı olur.',
   'svc_hud1_a'       => '⚡ 100/100 Hız',
   'svc_hud1_b'       => '🛡️ Yüksek Yerel Performans',
   'svc_panel2_badge' => '📊 Veri & Hedefli Reklam',
@@ -760,7 +760,7 @@ return array (
   'svc_hud3_a'       => '🎮 60 FPS Akıcı Performans',
   'svc_hud3_b'       => '🏆 +500 XP Sadakat',
   'svc_panel4_badge' => '🛒 E-Ticaret & Ödeme',
-  'svc_panel4_title' => 'Online Satış & İş Platformları',
+  'svc_panel4_title' => 'E-ticaret nedir?',
   'svc_hud4_a'       => '✔ 3D Korumalı Ödeme',
   'svc_hud4_b'       => '⚡ Tek Tıkla Sipariş',
   'svc_info_popup_text' => '<strong>Örnek Projeler:</strong> Bu bölümde gösterilen hizmetler ve proje türleri yalnızca sunduğumuz örneklerdir. İşletmenizin bireysel ihtiyaçlarına ve özel taleplerine uygun olarak <strong>her türlü özel proje kabul edilir ve sıfırdan özel olarak tasarlanır.</strong>',

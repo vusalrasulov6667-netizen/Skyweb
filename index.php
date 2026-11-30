@@ -2376,9 +2376,9 @@ $SKY_WEB_DEMOS = [
           <div class="sky-svc-panel active" id="panel-svc-web" data-panel="web" role="tabpanel" aria-labelledby="seq-tab-web">
             <div class="sky-svc-info">
               <div class="sky-svc-badge sky-badge-cyan" data-i18n="svc_panel1_badge"><?= e(__('svc_panel1_badge', '💻 Web & WAP Platformaları')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_panel1_title"><?= e(__('svc_panel1_title', 'Müasir Vebsayt & Mobil Platformalar')) ?></h3>
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel1_title"><?= e(__('svc_panel1_title', 'Vebsayt nədir və niyə lazımdır?')) ?></h3>
               <p class="sky-svc-panel-desc" data-i18n="svc_panel1_desc">
-                <?= e(__('svc_panel1_desc', 'iOS, Android, Web və WAP platformaları üçün tam uyğun, sürətli yüklənən, premium dizaynlı vebsayt və mobil tətbiqlər. Donma, gecikmə yoxdur — Yüksək yerli performans.')) ?>
+                <?= e(__('svc_panel1_desc', 'Vebsayt sizin 24 saat açıq rəqəmsal vitrininizdir: müştəri sizi internetdə tapır, xidmətlərinizi görür və birbaşa əlaqə saxlayır. Telefon, planşet və kompüterdə eyni sürətlə açılan peşəkar vebsayt etibar qazanmağa və rəqibləriniz arasında seçilməyə kömək edir.')) ?>
               </p>
               <div class="sky-svc-chips">
                 <span class="sky-svc-chip active-chip">📱 <?= e(__('svc_chip_ios', 'iOS uyğun')) ?></span>
@@ -2387,10 +2387,6 @@ $SKY_WEB_DEMOS = [
                 <span class="sky-svc-chip active-chip">📲 <?= e(__('svc_chip_pwa', 'Quraşdırılan tətbiq')) ?></span>
                 <span class="sky-svc-chip active-chip">🖥️ <?= e(__('svc_chip_responsive', 'Bütün ekranlara uyğun')) ?></span>
               </div>
-              <a href="#services" class="sky-svc-action-btn" onclick="if(typeof openWebServicesModal==='function'){openWebServicesModal();return false;}">
-                <span><?= e(__('svc_link_examples', 'Nümunələrə bax')) ?></span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
             </div>
             <!-- 2027 Futuristic Animation HUD: Web & WAP -->
             <div class="sky-hud-stage">
@@ -2516,9 +2512,9 @@ $SKY_WEB_DEMOS = [
           <div class="sky-svc-panel" id="panel-svc-biz" data-panel="biz" role="tabpanel" aria-labelledby="seq-tab-biz">
             <div class="sky-svc-info">
               <div class="sky-svc-badge sky-badge-pink" data-i18n="svc_panel4_badge"><?= e(__('svc_panel4_badge', '🛒 E-Ticarət & Ödəniş')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_panel4_title"><?= e(__('svc_panel4_title', 'Online Satış & Biznes Platformaları')) ?></h3>
-              <p class="sky-svc-panel-desc">
-                <?= e(__('svc_card4_desc', 'Online mağaza, rezervasiya sistemi, menyu tətbiqi — istənilən biznes növü üçün fərdi e-ticarət həlləri. Ödəniş inteqrasiyası, admin panel daxildir.')) ?>
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel4_title"><?= e(__('svc_panel4_title', 'E-ticarət nədir?')) ?></h3>
+              <p class="sky-svc-panel-desc" data-i18n="svc_card4_desc">
+                <?= e(__('svc_card4_desc', 'E-ticarət məhsul və ya xidmətin internet üzərindən satılmasıdır: müştəri baxır, seçir, ödəyir və sifariş verir — mağazanız bağlananda da satış davam edir.')) ?>
               </p>
               <div class="sky-svc-chips">
                 <span class="sky-svc-chip active-chip">🛍️ <?= e(__('svc_chip_online_store', 'Online Mağaza')) ?></span>
@@ -2526,10 +2522,6 @@ $SKY_WEB_DEMOS = [
                 <span class="sky-svc-chip active-chip">⚙️ <?= e(__('svc_chip_admin_panel', 'Admin Panel')) ?></span>
                 <span class="sky-svc-chip active-chip">📋 <?= e(__('svc_chip_menu_app', 'Menyu App')) ?></span>
               </div>
-              <a href="#services" class="sky-svc-action-btn" style="color:#f472b6; border-color:rgba(236,72,153,0.45); box-shadow:0 0 15px rgba(236,72,153,0.15);" onclick="if(typeof openWebServicesModal==='function'){openWebServicesModal();return false;}">
-                <span><?= e(__('svc_link_projects', 'Layihələrə bax')) ?></span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
             </div>
             <!-- 2027 Futuristic Animation HUD: E-Commerce -->
             <div class="sky-hud-stage" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.04) 0%, rgba(26, 6, 20, 0.88) 100%); border-color: rgba(236, 72, 153, 0.22);">
