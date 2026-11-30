@@ -756,6 +756,7 @@ return array (
   'svc_panel2_badge' => 'Reklam & Analitik',
   'svc_panel2_title' => 'SMM ve hedefli reklam nedir?',
   'svc_why_smm'      => 'Skyweb ile çalışmak size neden avantaj sağlar? Çünkü reklam bütçesi tahminle değil, gerçek rakamlarla yönetilir: her bütçe biriminin ne kazandırdığını görürsünüz ve kampanyayı bu verilere göre güçlendiririz.',
+  'svc_platform_note' => 'Instagram, TikTok, Facebook ve YouTube dünya platformlarıdır — ne zaman sona ereceklerini kimse bilmez; her şeyin bir başlangıcı olduğu gibi sonu da var. Siteniz ise adı üstünde sizindir: kimseye bağlı değildir ve tüm yenilikler orada sizin adınızla kalır. İşletmenizi kendiniz yönetir, sonuçlara göre değişiklik yapar ve yenilikleri istediğiniz zaman uygularsınız.',
   'svc_hud2_a'       => '📈 +%248 Satış Artışı',
   'svc_hud2_b'       => '🎯 ROI: 5.2x Hedef',
   'svc_panel3_title' => 'İşletmeye Özel İnteraktif Mini Oyunlar',

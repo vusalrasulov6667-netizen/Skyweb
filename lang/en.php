@@ -756,6 +756,7 @@ return array (
   'svc_panel2_badge' => 'Ads & Analytics',
   'svc_panel2_title' => 'What are SMM and targeted ads?',
   'svc_why_smm'      => 'Why is working with Skyweb an advantage for you? Because your ad budget is driven by real numbers, not guesswork — you see what every unit of budget produced and we scale the campaign accordingly.',
+  'svc_platform_note' => 'Instagram, TikTok, Facebook and YouTube are global platforms — nobody knows when they will end, and everything that begins also ends. Your website, however, is yours by name: it depends on no one, and every update stays there under your brand. You manage your business yourself, adjust based on the results and apply new features whenever you want.',
   'svc_hud2_a'       => '📈 +248% Sales Growth',
   'svc_hud2_b'       => '🎯 ROI: 5.2x Target',
   'svc_panel3_title' => 'Custom Interactive Mini Games for Business',

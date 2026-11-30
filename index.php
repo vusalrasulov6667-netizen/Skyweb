@@ -724,6 +724,24 @@ $SKY_WEB_DEMOS = [
       .sky-svc-why.why-purple svg {
         color: #a5b4fc;
       }
+      .sky-svc-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin: 0;
+        padding-top: 0.55rem;
+        border-top: 1px dashed rgba(129, 140, 248, 0.28);
+        font-size: 0.75rem;
+        line-height: 1.55;
+        color: rgba(203, 210, 245, 0.82);
+      }
+      .sky-svc-note svg {
+        width: 14px;
+        height: 14px;
+        flex: 0 0 auto;
+        margin-top: 2px;
+        color: #8b93f8;
+      }
       .sky-svc-action-btn {
         display: inline-flex;
         align-items: center;
@@ -2486,6 +2504,10 @@ $SKY_WEB_DEMOS = [
               <h3 class="sky-svc-panel-title" data-i18n="svc_panel2_title"><?= e(__('svc_panel2_title', 'SMM və hədəfli reklam nədir?')) ?></h3>
               <p class="sky-svc-panel-desc" data-i18n="svc_card2_desc">
                 <?= e(__('svc_card2_desc', 'SMM — biznesinizi Facebook, Instagram və TikTok-da tanıtmaqdır: məzmun hazırlanır, auditoriya ilə əlaqə qurulur. Hədəfli reklam isə elanı hər kəsə deyil, məhz sizin müştərinizə göstərir — yaşa, şəhərə və marağa görə. Nəticəni canlı paneldə görürsünüz: neçə nəfər baxdı, neçəsi müraciət etdi və reklam nə qədər gəlir gətirdi.')) ?>
+              </p>
+              <p class="sky-svc-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span data-i18n="svc_platform_note"><?= e(__('svc_platform_note', 'Instagram, TikTok, Facebook və YouTube dünya platformalarıdır — nə vaxt sonlanacaqları bəlli deyil, hər şeyin başlanğıcı olduğu kimi sonu da var. Saytınız isə adı üstündə sizindir: heç kimdən asılı deyil və bütün yeniliklər orada sizin adınızla qalır. Biznesinizi özünüz idarə edir, nəticələrə uyğun dəyişiklik edir və yenilikləri istədiyiniz vaxt tətbiq edirsiniz.')) ?></span>
               </p>
               <p class="sky-svc-why why-purple">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
