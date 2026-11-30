@@ -855,6 +855,20 @@ $SKY_WEB_DEMOS = [
         z-index: 4;
         white-space: nowrap;
       }
+      .hud-metric-pill svg {
+        width: 12px;
+        height: 12px;
+        flex: 0 0 auto;
+      }
+      .hud-metric-pill.hud-wrap {
+        align-items: flex-start;
+        white-space: normal;
+        max-width: calc(100% - 28px);
+        line-height: 1.35;
+      }
+      .hud-metric-pill.hud-wrap svg {
+        margin-top: 1px;
+      }
 
       /* ── Side Cards Stack (Sky 2 & Sky 3) ── */
       .hero-side-cards-stack {
@@ -2527,10 +2541,12 @@ $SKY_WEB_DEMOS = [
             <!-- 2027 Futuristic Animation HUD: SMM & Data -->
             <div class="sky-hud-stage" style="background: linear-gradient(135deg, rgba(129, 140, 248, 0.04) 0%, rgba(12, 10, 32, 0.88) 100%); border-color: rgba(129, 140, 248, 0.22);">
               <div class="hud-metric-pill" style="top: 14px; left: 14px; border-color: rgba(129,140,248,0.45); color:#c7d2fe;">
-                <span data-i18n="svc_hud2_a"><?= e(__('svc_hud2_a', '📈 +248% Satış Artımı')) ?></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span data-i18n="svc_hud2_a"><?= e(__('svc_hud2_a', '50–80% Satış Artımı')) ?></span>
               </div>
-              <div class="hud-metric-pill" style="bottom: 14px; right: 14px; border-color: rgba(168,85,247,0.45); color:#d8b4fe;">
-                <span data-i18n="svc_hud2_b"><?= e(__('svc_hud2_b', '🎯 ROI: 5.2x Hədəf')) ?></span>
+              <div class="hud-metric-pill hud-wrap" style="bottom: 14px; right: 14px; border-color: rgba(168,85,247,0.45); color:#d8b4fe;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                <span data-i18n="svc_hud2_b"><?= e(__('svc_hud2_b', 'ROI — xərcin geri qayıtması: 1 manat → 2–3 manat')) ?></span>
               </div>
               <svg width="220" height="110" viewBox="0 0 220 110" fill="none" style="filter: drop-shadow(0 0 15px rgba(129, 140, 248, 0.35));">
                 <defs>
