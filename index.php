@@ -716,6 +716,14 @@ $SKY_WEB_DEMOS = [
       .sky-svc-why.why-pink svg {
         color: #f472b6;
       }
+      .sky-svc-why.why-purple {
+        background: rgba(129, 140, 248, 0.09);
+        border-left-color: #818cf8;
+        color: #e8eaff;
+      }
+      .sky-svc-why.why-purple svg {
+        color: #a5b4fc;
+      }
       .sky-svc-action-btn {
         display: inline-flex;
         align-items: center;
@@ -2471,16 +2479,23 @@ $SKY_WEB_DEMOS = [
           <!-- Panel 2: SMM & Data -->
           <div class="sky-svc-panel" id="panel-svc-smm" data-panel="smm" role="tabpanel" aria-labelledby="seq-tab-smm">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-purple" data-i18n="svc_panel2_badge"><?= e(__('svc_panel2_badge', '📊 Data & Hədəfli Reklam')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_panel2_title"><?= e(__('svc_panel2_title', 'SMM & Real-Time Data Analitika')) ?></h3>
-              <p class="sky-svc-panel-desc">
-                <?= e(__('svc_card2_desc', 'Sosial şəbəkələrdə hədəfli reklam kampaniyaları, məzmun planlaması və real-time data analitika. Brendinizi gücləndir, satışları artır.')) ?>
+              <div class="sky-svc-badge sky-badge-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="20" x2="4" y2="12"/><line x1="10" y1="20" x2="10" y2="7"/><line x1="16" y1="20" x2="16" y2="14"/><line x1="21" y1="20" x2="21" y2="4"/></svg>
+                <span data-i18n="svc_panel2_badge"><?= e(__('svc_panel2_badge', 'Reklam & Analitika')) ?></span>
+              </div>
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel2_title"><?= e(__('svc_panel2_title', 'SMM və hədəfli reklam nədir?')) ?></h3>
+              <p class="sky-svc-panel-desc" data-i18n="svc_card2_desc">
+                <?= e(__('svc_card2_desc', 'SMM — biznesinizi Facebook, Instagram və TikTok-da tanıtmaqdır: məzmun hazırlanır, auditoriya ilə əlaqə qurulur. Hədəfli reklam isə elanı hər kəsə deyil, məhz sizin müştərinizə göstərir — yaşa, şəhərə və marağa görə. Nəticəni canlı paneldə görürsünüz: neçə nəfər baxdı, neçəsi müraciət etdi və reklam nə qədər gəlir gətirdi.')) ?>
+              </p>
+              <p class="sky-svc-why why-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
+                <span data-i18n="svc_why_smm"><?= e(__('svc_why_smm', 'Niyə Skyweb ilə işləmək sizə üstünlükdür? Çünki reklam büdcəsi təxminlə deyil, real rəqəmlərlə idarə olunur: hər manatın hansı nəticə verdiyini görür və kampaniyanı buna uyğun gücləndiririk.')) ?></span>
               </p>
               <div class="sky-svc-chips">
-                <span class="sky-svc-chip active-chip">🎯 <?= e(__('svc_chip_meta_ads', 'Meta Ads')) ?></span>
-                <span class="sky-svc-chip active-chip">📈 <?= e(__('svc_chip_google_ads', 'Google Ads')) ?></span>
-                <span class="sky-svc-chip active-chip">📱 <?= e(__('svc_chip_tiktok', 'TikTok')) ?></span>
-                <span class="sky-svc-chip active-chip">📊 <?= e(__('svc_chip_dashboard', 'Dashboard')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><?= e(__('svc_chip_meta_ads', 'Meta Ads')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><?= e(__('svc_chip_google_ads', 'Google Ads')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><?= e(__('svc_chip_tiktok', 'TikTok reklamı')) ?></span>
+                <span class="sky-svc-chip active-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><?= e(__('svc_chip_dashboard', 'Canlı panel')) ?></span>
               </div>
               <a href="modules/analytics/" class="sky-svc-action-btn" style="color:#a5b4fc; border-color:rgba(129,140,248,0.45); box-shadow:0 0 15px rgba(129,140,248,0.15);">
                 <span><?= e(__('svc_link_analytics', 'Analitika Paneli')) ?></span>
