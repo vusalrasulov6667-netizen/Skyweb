@@ -638,11 +638,6 @@ $SKY_WEB_DEMOS = [
         border: 1px solid rgba(236, 72, 153, 0.35);
         color: #f472b6;
       }
-      .sky-badge-emerald {
-        background: rgba(16, 185, 129, 0.1);
-        border: 1px solid rgba(16, 185, 129, 0.35);
-        color: #34d399;
-      }
 
       .sky-svc-panel-title {
         font-size: 1.15rem;
@@ -704,51 +699,6 @@ $SKY_WEB_DEMOS = [
         color: #ffffff;
         box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
         transform: translateY(-2px);
-      }
-
-      /* ── Informational facts column (replaces demo HUD) ── */
-      .sky-svc-facts {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        padding: 0.85rem;
-        border-radius: 12px;
-        background: linear-gradient(160deg, var(--svc-accent-soft, rgba(0,229,255,0.1)) 0%, rgba(2, 17, 24, 0.55) 100%);
-        border: 1px solid var(--svc-accent-line, rgba(0,229,255,0.28));
-      }
-      .sky-svc-fact {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.6rem;
-        padding: 0.4rem 0.45rem;
-        border-radius: 9px;
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-      .sky-svc-fact:hover {
-        background: rgba(255, 255, 255, 0.045);
-        transform: translateX(2px);
-      }
-      .sky-svc-fact-ico {
-        flex: 0 0 auto;
-        width: 27px;
-        height: 27px;
-        border-radius: 8px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--svc-accent, #00e5ff);
-        background: var(--svc-accent-soft, rgba(0, 229, 255, 0.12));
-        border: 1px solid var(--svc-accent-line, rgba(0, 229, 255, 0.32));
-      }
-      .sky-svc-fact-ico svg {
-        width: 14px;
-        height: 14px;
-      }
-      .sky-svc-fact-text {
-        font-size: 0.75rem;
-        line-height: 1.45;
-        color: rgba(214, 235, 250, 0.88);
-        font-weight: 500;
       }
 
       /* ── 2027 Futuristic Animation Stage Widgets ── */
@@ -2358,198 +2308,254 @@ $SKY_WEB_DEMOS = [
             </h2>
             <button type="button" class="hsvc-info-btn" aria-label="<?= e(__('aria_svc_info', 'Xidmətlər haqqında ətraflı')) ?>" onclick="openSvcInfoPopup();" title="<?= e(__('svc_info_title', 'Məlumat')) ?>">i</button>
           </div>
-          <p class="sky-svc-desc" data-i18n="svc_hero_desc"><?= e(__('svc_hero_desc', 'Rəqəmsal aləmi sadə dildə izah edirik: vebsayt, tətbiq və e-ticarət biznesinizə nə qazandırır — və Skyweb ilə bunu necə əldə edirsiniz.')) ?></p>
+          <p class="sky-svc-desc" data-i18n="svc_hero_desc"><?= e(__('svc_hero_desc', 'Biznesinizin böyüməsinə, satışların artmasına kömək edən real layihələr.')) ?></p>
         </div>
 
         <!-- Orderly Sequence Navigation: Clean, No Carousels, No Sliding Windows -->
         <div class="sky-svc-seq-nav" role="tablist" aria-label="<?= e(__('aria_svc_seq', 'Xidmətlər Sırası')) ?>">
-          <!-- 01: Vebsayt & Tətbiq -->
+          <!-- 01: Web & WAP -->
           <button type="button" class="sky-seq-btn active" id="seq-tab-web" data-svc="web" onclick="switchSkyService('web')" role="tab" aria-selected="true" aria-controls="panel-svc-web">
             <span class="sky-seq-num">01</span>
             <span class="sky-seq-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
               </svg>
             </span>
             <span class="sky-seq-text">
-              <span class="sky-seq-name" data-i18n="svc_card1_title"><?= e(__('svc_card1_title', 'Vebsayt')) ?></span>
-              <span class="sky-seq-sub" data-i18n="svc_card1_sub"><?= e(__('svc_card1_sub', 'Nədir, nə verir?')) ?></span>
+              <span class="sky-seq-name"><?= e(__('svc_card1_title', 'Web & WAP')) ?></span>
+              <span class="sky-seq-sub"><?= e(__('svc_card1_sub', 'Sayt · Tətbiq')) ?></span>
             </span>
           </button>
 
-          <!-- 02: E-Ticarət -->
-          <button type="button" class="sky-seq-btn" id="seq-tab-commerce" data-svc="commerce" onclick="switchSkyService('commerce')" role="tab" aria-selected="false" aria-controls="panel-svc-commerce">
+          <!-- 02: SMM & Data -->
+          <button type="button" class="sky-seq-btn" id="seq-tab-smm" data-svc="smm" onclick="switchSkyService('smm')" role="tab" aria-selected="false" aria-controls="panel-svc-smm">
             <span class="sky-seq-num">02</span>
             <span class="sky-seq-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
               </svg>
             </span>
             <span class="sky-seq-text">
-              <span class="sky-seq-name" data-i18n="svc_card2_title"><?= e(__('svc_card2_title', 'E-ticarət')) ?></span>
-              <span class="sky-seq-sub" data-i18n="svc_card2_sub"><?= e(__('svc_card2_sub', 'Onlayn satış')) ?></span>
+              <span class="sky-seq-name"><?= e(__('svc_card2_title', 'SMM & Data')) ?></span>
+              <span class="sky-seq-sub"><?= e(__('svc_card2_sub', 'Analitika')) ?></span>
             </span>
           </button>
 
-          <!-- 03: Skyweb üstünlükləri -->
-          <button type="button" class="sky-seq-btn" id="seq-tab-benefits" data-svc="benefits" onclick="switchSkyService('benefits')" role="tab" aria-selected="false" aria-controls="panel-svc-benefits">
+          <!-- 03: Mini Oyunlar -->
+          <button type="button" class="sky-seq-btn" id="seq-tab-games" data-svc="games" onclick="switchSkyService('games')" role="tab" aria-selected="false" aria-controls="panel-svc-games">
             <span class="sky-seq-num">03</span>
             <span class="sky-seq-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/>
               </svg>
             </span>
             <span class="sky-seq-text">
-              <span class="sky-seq-name" data-i18n="svc_card3_title"><?= e(__('svc_card3_title', 'Üstünlüklər')) ?></span>
-              <span class="sky-seq-sub" data-i18n="svc_card3_sub"><?= e(__('svc_card3_sub', 'Skyweb ilə')) ?></span>
+              <span class="sky-seq-name"><?= e(__('svc_card3_title', 'Mini Oyunlar')) ?></span>
+              <span class="sky-seq-sub">iOS · Android · Web</span>
             </span>
           </button>
 
-          <!-- 04: İlk addım -->
-          <button type="button" class="sky-seq-btn" id="seq-tab-start" data-svc="start" onclick="switchSkyService('start')" role="tab" aria-selected="false" aria-controls="panel-svc-start">
+          <!-- 04: E-Ticarət -->
+          <button type="button" class="sky-seq-btn" id="seq-tab-biz" data-svc="biz" onclick="switchSkyService('biz')" role="tab" aria-selected="false" aria-controls="panel-svc-biz">
             <span class="sky-seq-num">04</span>
             <span class="sky-seq-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
               </svg>
             </span>
             <span class="sky-seq-text">
-              <span class="sky-seq-name" data-i18n="svc_card4_title"><?= e(__('svc_card4_title', 'İlk addım')) ?></span>
-              <span class="sky-seq-sub" data-i18n="svc_card4_sub"><?= e(__('svc_card4_sub', 'Necə başlayırıq')) ?></span>
+              <span class="sky-seq-name"><?= e(__('svc_card4_title', 'E-Ticarət')) ?></span>
+              <span class="sky-seq-sub"><?= e(__('svc_card4_sub', 'Biznes Həlləri')) ?></span>
             </span>
           </button>
         </div>
 
         <!-- ── Service Information Display Stage (Clean & Instant Information) ── -->
         <div class="sky-svc-stage">
-          <!-- Panel 1: Vebsayt & Tətbiq -->
-          <div class="sky-svc-panel active" id="panel-svc-web" data-panel="web" role="tabpanel" aria-labelledby="seq-tab-web" style="--svc-accent:#00e5ff; --svc-accent-soft:rgba(0,229,255,0.12); --svc-accent-line:rgba(0,229,255,0.32);">
+          <!-- Panel 1: Web & WAP -->
+          <div class="sky-svc-panel active" id="panel-svc-web" data-panel="web" role="tabpanel" aria-labelledby="seq-tab-web">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-cyan" data-i18n="svc_info1_badge"><?= e(__('svc_info1_badge', '🌐 Vebsayt & Tətbiq')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_info1_title"><?= e(__('svc_info1_title', 'Vebsayt nədir, tətbiq nədir?')) ?></h3>
-              <p class="sky-svc-panel-desc" data-i18n="svc_info1_desc">
-                <?= e(__('svc_info1_desc', 'Vebsayt brauzerdə açılan, gecə-gündüz işləyən rəqəmsal vitrininizdir. Tətbiq (web app) isə müştərinin içində sifariş verdiyi, ödəniş etdiyi və ya qeydiyyatdan keçdiyi canlı sistemdir. Qısası: vebsayt sizi tanıdır, tətbiq sizin üçün işləyir.')) ?>
+              <div class="sky-svc-badge sky-badge-cyan" data-i18n="svc_panel1_badge"><?= e(__('svc_panel1_badge', '💻 Web & WAP Platformaları')) ?></div>
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel1_title"><?= e(__('svc_panel1_title', 'Müasir Vebsayt & Mobil Platformalar')) ?></h3>
+              <p class="sky-svc-panel-desc" data-i18n="svc_panel1_desc">
+                <?= e(__('svc_panel1_desc', 'iOS, Android, Web və WAP platformaları üçün tam uyğun, sürətli yüklənən, premium dizaynlı vebsayt və mobil tətbiqlər. Donma, gecikmə yoxdur — Yüksək yerli performans.')) ?>
               </p>
-              <a href="#contact" class="sky-svc-action-btn">
-                <span data-i18n="svc_info1_cta"><?= e(__('svc_info1_cta', 'Layihəni müzakirə edək')) ?></span>
+              <div class="sky-svc-chips">
+                <span class="sky-svc-chip active-chip">📱 <?= e(__('svc_chip_ios', 'iOS uyğun')) ?></span>
+                <span class="sky-svc-chip active-chip">🤖 <?= e(__('svc_chip_android', 'Android')) ?></span>
+                <span class="sky-svc-chip active-chip">🌐 <?= e(__('svc_chip_wap', 'WAP')) ?></span>
+                <span class="sky-svc-chip active-chip">📲 <?= e(__('svc_chip_pwa', 'Quraşdırılan tətbiq')) ?></span>
+                <span class="sky-svc-chip active-chip">🖥️ <?= e(__('svc_chip_responsive', 'Bütün ekranlara uyğun')) ?></span>
+              </div>
+              <a href="#services" class="sky-svc-action-btn" onclick="if(typeof openWebServicesModal==='function'){openWebServicesModal();return false;}">
+                <span><?= e(__('svc_link_examples', 'Nümunələrə bax')) ?></span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
-            <div class="sky-svc-facts">
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info1_f1"><?= e(__('svc_info1_f1', 'Müştəri internetdə axtaranda sizi ilk tapan olursunuz.')) ?></span>
+            <!-- 2027 Futuristic Animation HUD: Web & WAP -->
+            <div class="sky-hud-stage">
+              <div class="hud-metric-pill" style="top: 14px; left: 14px; border-color: rgba(0,229,255,0.4);">
+                <span data-i18n="svc_hud1_a"><?= e(__('svc_hud1_a', '⚡ 100/100 Sürət')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info1_f2"><?= e(__('svc_info1_f2', 'Telefon, planşet və kompüterdə eyni sürətli görünüş.')) ?></span>
+              <div class="hud-metric-pill" style="bottom: 14px; right: 14px; border-color: rgba(56,189,248,0.4); color:#38bdf8;">
+                <span data-i18n="svc_hud1_b"><?= e(__('svc_hud1_b', '🛡️ Yüksək Yerli Performans')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info1_f3"><?= e(__('svc_info1_f3', 'Sifariş, ödəniş və qeydiyyat bir yerdə — işçiləriniz əl ilə yazmır.')) ?></span>
-              </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info1_f4"><?= e(__('svc_info1_f4', 'Reklamın nəticəsini rəqəmlə görürsünüz — büdcə boşa getmir.')) ?></span>
+              <div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                <!-- Cyber Laptop (2027 Style) -->
+                <svg width="128" height="85" viewBox="0 0 128 85" fill="none" style="animation: cyberDeviceFloat 4s ease-in-out infinite; filter: drop-shadow(0 10px 20px rgba(0, 229, 255, 0.25));">
+                  <rect x="14" y="8" width="100" height="62" rx="6" fill="#04121d" stroke="#00f0ff" stroke-width="2"/>
+                  <rect x="20" y="14" width="88" height="50" rx="3" fill="rgba(0, 229, 255, 0.08)"/>
+                  <path d="M4 72 L124 72 L116 78 L12 78 Z" fill="#061c2d" stroke="#00f0ff" stroke-width="1.8"/>
+                  <!-- Glowing screen UI lines -->
+                  <line x1="28" y1="24" x2="65" y2="24" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="28" y1="34" x2="90" y2="34" stroke="rgba(0, 229, 255, 0.6)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="28" y1="44" x2="80" y2="44" stroke="rgba(0, 229, 255, 0.4)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="28" y1="54" x2="55" y2="54" stroke="rgba(0, 229, 255, 0.5)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="94" cy="50" r="5" fill="#00f0ff" style="filter: drop-shadow(0 0 6px #00f0ff);"/>
+                </svg>
+                <!-- Cyber Phone (Floating alongside) -->
+                <svg width="36" height="60" viewBox="0 0 36 60" fill="none" style="position:absolute; right: 28px; bottom: 20px; animation: cyberPhoneFloat 3.6s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(129, 140, 248, 0.45));">
+                  <rect x="2" y="2" width="32" height="56" rx="6" fill="#08142b" stroke="#818cf8" stroke-width="2"/>
+                  <rect x="6" y="8" width="24" height="44" rx="3" fill="rgba(129, 140, 248, 0.12)"/>
+                  <line x1="12" y1="16" x2="24" y2="16" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="12" y1="24" x2="20" y2="24" stroke="rgba(129, 140, 248, 0.6)" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="18" cy="46" r="2.5" fill="#818cf8"/>
+                </svg>
               </div>
             </div>
           </div>
 
-          <!-- Panel 2: E-Ticarət -->
-          <div class="sky-svc-panel" id="panel-svc-commerce" data-panel="commerce" role="tabpanel" aria-labelledby="seq-tab-commerce" style="--svc-accent:#f472b6; --svc-accent-soft:rgba(236,72,153,0.12); --svc-accent-line:rgba(236,72,153,0.32);">
+          <!-- Panel 2: SMM & Data -->
+          <div class="sky-svc-panel" id="panel-svc-smm" data-panel="smm" role="tabpanel" aria-labelledby="seq-tab-smm">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-pink" data-i18n="svc_info2_badge"><?= e(__('svc_info2_badge', '🛒 E-Ticarət')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_info2_title"><?= e(__('svc_info2_title', 'E-ticarət nədir və nə qazandırır?')) ?></h3>
-              <p class="sky-svc-panel-desc" data-i18n="svc_info2_desc">
-                <?= e(__('svc_info2_desc', 'E-ticarət məhsul və ya xidmətin internet üzərindən satılmasıdır. Mağazanız bağlananda da işləyir: müştəri baxır, seçir, ödəyir və sifariş verir. Anbar, kassa və növbə lazım deyil — sadəcə düzgün qurulmuş sistem lazımdır.')) ?>
+              <div class="sky-svc-badge sky-badge-purple" data-i18n="svc_panel2_badge"><?= e(__('svc_panel2_badge', '📊 Data & Hədəfli Reklam')) ?></div>
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel2_title"><?= e(__('svc_panel2_title', 'SMM & Real-Time Data Analitika')) ?></h3>
+              <p class="sky-svc-panel-desc">
+                <?= e(__('svc_card2_desc', 'Sosial şəbəkələrdə hədəfli reklam kampaniyaları, məzmun planlaması və real-time data analitika. Brendinizi gücləndir, satışları artır.')) ?>
               </p>
-              <a href="#contact" class="sky-svc-action-btn" style="color:#f472b6; border-color:rgba(236,72,153,0.45); box-shadow:0 0 15px rgba(236,72,153,0.15);">
-                <span data-i18n="svc_info2_cta"><?= e(__('svc_info2_cta', 'Onlayn satışa başla')) ?></span>
+              <div class="sky-svc-chips">
+                <span class="sky-svc-chip active-chip">🎯 <?= e(__('svc_chip_meta_ads', 'Meta Ads')) ?></span>
+                <span class="sky-svc-chip active-chip">📈 <?= e(__('svc_chip_google_ads', 'Google Ads')) ?></span>
+                <span class="sky-svc-chip active-chip">📱 <?= e(__('svc_chip_tiktok', 'TikTok')) ?></span>
+                <span class="sky-svc-chip active-chip">📊 <?= e(__('svc_chip_dashboard', 'Dashboard')) ?></span>
+              </div>
+              <a href="modules/analytics/" class="sky-svc-action-btn" style="color:#a5b4fc; border-color:rgba(129,140,248,0.45); box-shadow:0 0 15px rgba(129,140,248,0.15);">
+                <span><?= e(__('svc_link_analytics', 'Analitika Paneli')) ?></span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
-            <div class="sky-svc-facts">
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info2_f1"><?= e(__('svc_info2_f1', 'Satış 24/7 davam edir — gecə, bayram və istirahət günü.')) ?></span>
+            <!-- 2027 Futuristic Animation HUD: SMM & Data -->
+            <div class="sky-hud-stage" style="background: linear-gradient(135deg, rgba(129, 140, 248, 0.04) 0%, rgba(12, 10, 32, 0.88) 100%); border-color: rgba(129, 140, 248, 0.22);">
+              <div class="hud-metric-pill" style="top: 14px; left: 14px; border-color: rgba(129,140,248,0.45); color:#c7d2fe;">
+                <span data-i18n="svc_hud2_a"><?= e(__('svc_hud2_a', '📈 +248% Satış Artımı')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info2_f2"><?= e(__('svc_info2_f2', 'Kartla və ya qapıda ödəniş — müştəri özünə rahat olanı seçir.')) ?></span>
+              <div class="hud-metric-pill" style="bottom: 14px; right: 14px; border-color: rgba(168,85,247,0.45); color:#d8b4fe;">
+                <span data-i18n="svc_hud2_b"><?= e(__('svc_hud2_b', '🎯 ROI: 5.2x Hədəf')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info2_f3"><?= e(__('svc_info2_f3', 'Səbət, sifariş, çatdırılma və stok bir paneldən idarə olunur.')) ?></span>
+              <svg width="220" height="110" viewBox="0 0 220 110" fill="none" style="filter: drop-shadow(0 0 15px rgba(129, 140, 248, 0.35));">
+                <defs>
+                  <linearGradient id="smmWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid background lines -->
+                <line x1="20" y1="20" x2="200" y2="20" stroke="rgba(129,140,248,0.12)" stroke-dasharray="3 3"/>
+                <line x1="20" y1="50" x2="200" y2="50" stroke="rgba(129,140,248,0.12)" stroke-dasharray="3 3"/>
+                <line x1="20" y1="80" x2="200" y2="80" stroke="rgba(129,140,248,0.12)" stroke-dasharray="3 3"/>
+                <!-- Filled growth area -->
+                <path d="M 20 90 Q 60 85, 90 60 T 160 38 T 200 18 L 200 95 L 20 95 Z" fill="url(#smmWaveGrad)"/>
+                <!-- Exponential Growth Curve -->
+                <path d="M 20 90 Q 60 85, 90 60 T 160 38 T 200 18" stroke="#818cf8" stroke-width="3" fill="none" stroke-linecap="round" style="filter: drop-shadow(0 0 8px #818cf8);"/>
+                <!-- Glowing Peak Beacon Dot -->
+                <circle cx="200" cy="18" r="6" fill="#c7d2fe" style="animation: cyberBeaconPulse 2.2s infinite; transform-origin: 200px 18px; filter: drop-shadow(0 0 8px #fff);"/>
+                <circle cx="160" cy="38" r="4" fill="#818cf8"/>
+                <circle cx="90" cy="60" r="4" fill="#818cf8"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Panel 3: Mini Oyunlar -->
+          <div class="sky-svc-panel" id="panel-svc-games" data-panel="games" role="tabpanel" aria-labelledby="seq-tab-games">
+            <div class="sky-svc-info">
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel3_title"><?= e(__('svc_panel3_title', 'Biznesə Özəl İnteraktiv Mini Oyunlar')) ?></h3>
+              <p class="sky-svc-panel-desc">
+                <?= e(__('svc_card3_desc', 'Biznesinizə özəl interaktiv mini oyunlar — iOS, Android, Web & WAP tam uyğun. Gamification ilə müştəri loyallığını artır. Donma, tıxanma yoxdur.')) ?>
+              </p>
+              <a href="modules/games/" class="sky-svc-action-btn" style="color:#34d399; border-color:rgba(16,185,129,0.45); box-shadow:0 0 15px rgba(16,185,129,0.15);">
+                <span><?= e(__('svc_link_order_game', 'Oyun Sifariş Et')) ?></span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+            <!-- 2027 Futuristic Animation HUD: Mini Games -->
+            <div class="sky-hud-stage" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.04) 0%, rgba(5, 24, 18, 0.88) 100%); border-color: rgba(16, 185, 129, 0.22);">
+              <div class="hud-metric-pill" style="top: 14px; left: 14px; border-color: rgba(16,185,129,0.45); color:#a7f3d0;">
+                <span data-i18n="svc_hud3_a"><?= e(__('svc_hud3_a', '🎮 60 FPS Axıcı Performans')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info2_f4"><?= e(__('svc_info2_f4', 'Müştəri bazası sizin əlində qalır — təkrar satış daha asan olur.')) ?></span>
+              <div class="hud-metric-pill" style="bottom: 14px; right: 14px; border-color: rgba(52,211,153,0.45); color:#6ee7b7;">
+                <span data-i18n="svc_hud3_b"><?= e(__('svc_hud3_b', '🏆 +500 XP Loyallıq')) ?></span>
+              </div>
+              <div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                <!-- Cyber Gamepad Engine -->
+                <svg width="105" height="75" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.6" style="animation: cyberGamepadPulse 3.5s ease-in-out infinite; transform-origin: center;">
+                  <rect x="2" y="6" width="20" height="12" rx="6" fill="rgba(16,185,129,0.12)"/>
+                  <path d="M6 12h4M8 10v4" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="15.5" cy="13.5" r="1.5" fill="#34d399" style="filter: drop-shadow(0 0 4px #34d399);"/>
+                  <circle cx="18.5" cy="10.5" r="1.5" fill="#10b981" style="filter: drop-shadow(0 0 4px #10b981);"/>
+                </svg>
+                <!-- 3D Floating Reward Coin / Gem -->
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="position:absolute; right: 35px; top: 22px; animation: cyberCoin3D 3.5s linear infinite;">
+                  <circle cx="12" cy="12" r="10" stroke="#34d399" stroke-width="2.2" fill="rgba(16,185,129,0.2)"/>
+                  <path d="M12 6v12M9 9h6M9 15h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
               </div>
             </div>
           </div>
 
-          <!-- Panel 3: Skyweb üstünlükləri -->
-          <div class="sky-svc-panel" id="panel-svc-benefits" data-panel="benefits" role="tabpanel" aria-labelledby="seq-tab-benefits" style="--svc-accent:#a5b4fc; --svc-accent-soft:rgba(129,140,248,0.12); --svc-accent-line:rgba(129,140,248,0.32);">
+          <!-- Panel 4: E-Ticarət -->
+          <div class="sky-svc-panel" id="panel-svc-biz" data-panel="biz" role="tabpanel" aria-labelledby="seq-tab-biz">
             <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-purple" data-i18n="svc_info3_badge"><?= e(__('svc_info3_badge', '⚡ Skyweb ilə')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_info3_title"><?= e(__('svc_info3_title', 'Skyweb ilə işlədikdə nə qazanırsınız?')) ?></h3>
-              <p class="sky-svc-panel-desc" data-i18n="svc_info3_desc">
-                <?= e(__('svc_info3_desc', 'Biz sadəcə sayt hazırlamırıq — biznesinizin necə göründüyünü və necə satdığını yenidən qururuq. Hər layihə şablon deyil: sizin sahənizə, müştərinizə və büdcənizə uyğun sıfırdan hazırlanır.')) ?>
+              <div class="sky-svc-badge sky-badge-pink" data-i18n="svc_panel4_badge"><?= e(__('svc_panel4_badge', '🛒 E-Ticarət & Ödəniş')) ?></div>
+              <h3 class="sky-svc-panel-title" data-i18n="svc_panel4_title"><?= e(__('svc_panel4_title', 'Online Satış & Biznes Platformaları')) ?></h3>
+              <p class="sky-svc-panel-desc">
+                <?= e(__('svc_card4_desc', 'Online mağaza, rezervasiya sistemi, menyu tətbiqi — istənilən biznes növü üçün fərdi e-ticarət həlləri. Ödəniş inteqrasiyası, admin panel daxildir.')) ?>
               </p>
-              <a href="#contact" class="sky-svc-action-btn" style="color:#a5b4fc; border-color:rgba(129,140,248,0.45); box-shadow:0 0 15px rgba(129,140,248,0.15);">
-                <span data-i18n="svc_info3_cta"><?= e(__('svc_info3_cta', 'Qiymət təklifi al')) ?></span>
+              <div class="sky-svc-chips">
+                <span class="sky-svc-chip active-chip">🛍️ <?= e(__('svc_chip_online_store', 'Online Mağaza')) ?></span>
+                <span class="sky-svc-chip active-chip">💳 <?= e(__('svc_chip_payment', 'Ödəniş')) ?></span>
+                <span class="sky-svc-chip active-chip">⚙️ <?= e(__('svc_chip_admin_panel', 'Admin Panel')) ?></span>
+                <span class="sky-svc-chip active-chip">📋 <?= e(__('svc_chip_menu_app', 'Menyu App')) ?></span>
+              </div>
+              <a href="#services" class="sky-svc-action-btn" style="color:#f472b6; border-color:rgba(236,72,153,0.45); box-shadow:0 0 15px rgba(236,72,153,0.15);" onclick="if(typeof openWebServicesModal==='function'){openWebServicesModal();return false;}">
+                <span><?= e(__('svc_link_projects', 'Layihələrə bax')) ?></span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
-            <div class="sky-svc-facts">
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info3_f1"><?= e(__('svc_info3_f1', 'Fərdi dizayn: rəqibinizdə olmayan görünüş və funksiyalar.')) ?></span>
+            <!-- 2027 Futuristic Animation HUD: E-Commerce -->
+            <div class="sky-hud-stage" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.04) 0%, rgba(26, 6, 20, 0.88) 100%); border-color: rgba(236, 72, 153, 0.22);">
+              <div class="hud-metric-pill" style="top: 14px; left: 14px; border-color: rgba(236,72,153,0.45); color:#fbcfe8;">
+                <span data-i18n="svc_hud4_a"><?= e(__('svc_hud4_a', '✔ 3D Qorunan Ödəniş')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h9a4 4 0 0 1 0 8H5"/><path d="M8 5L5 8l3 3"/><path d="M14 16h5"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info3_f2"><?= e(__('svc_info3_f2', '4 dildə işləyir: Azərbaycan, English, Русский, Türkçe.')) ?></span>
+              <div class="hud-metric-pill" style="bottom: 14px; right: 14px; border-color: rgba(244,114,182,0.45); color:#f472b6;">
+                <span data-i18n="svc_hud4_b"><?= e(__('svc_hud4_b', '⚡ 1-Kliklə Sifariş')) ?></span>
               </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info3_f3"><?= e(__('svc_info3_f3', 'Sürətli, mobil uyğun və SSL ilə qorunan — etibar artır.')) ?></span>
-              </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info3_f4"><?= e(__('svc_info3_f4', 'Öyrədilir və təhvil verilir; sonra da dəstək davam edir.')) ?></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 4: İlk addım -->
-          <div class="sky-svc-panel" id="panel-svc-start" data-panel="start" role="tabpanel" aria-labelledby="seq-tab-start" style="--svc-accent:#34d399; --svc-accent-soft:rgba(16,185,129,0.12); --svc-accent-line:rgba(16,185,129,0.32);">
-            <div class="sky-svc-info">
-              <div class="sky-svc-badge sky-badge-emerald" data-i18n="svc_info4_badge"><?= e(__('svc_info4_badge', '🎯 İlk addım')) ?></div>
-              <h3 class="sky-svc-panel-title" data-i18n="svc_info4_title"><?= e(__('svc_info4_title', 'Rəqibiniz artıq onlayndır — bəs siz?')) ?></h3>
-              <p class="sky-svc-panel-desc" data-i18n="svc_info4_desc">
-                <?= e(__('svc_info4_desc', 'Müştəri qərarı bir neçə saniyədə verir: peşəkar görünənə etibar edir, görünməyəni isə sadəcə seçmir. Bu gün rəqəmsal vitrininiz yoxdursa, müştəri sizi deyil, rəqibinizi tapır. İlk addım çətindir? Xeyr — sadəcə danışmaq kifayətdir.')) ?>
-              </p>
-              <a href="#contact" class="sky-svc-action-btn" style="color:#34d399; border-color:rgba(16,185,129,0.45); box-shadow:0 0 15px rgba(16,185,129,0.15);">
-                <span data-i18n="svc_info4_cta"><?= e(__('svc_info4_cta', 'Pulsuz məsləhət al')) ?></span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-            <div class="sky-svc-facts">
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info4_f1"><?= e(__('svc_info4_f1', '1. Danışıq — ehtiyacınızı birlikdə dəqiqləşdiririk.')) ?></span>
-              </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="13" y2="16"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info4_f2"><?= e(__('svc_info4_f2', '2. Plan — həcm, vaxt və şəffaf qiymət razılaşdırılır.')) ?></span>
-              </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info4_f3"><?= e(__('svc_info4_f3', '3. Hazırlıq — dizayn, kod, test və təhvil.')) ?></span>
-              </div>
-              <div class="sky-svc-fact">
-                <span class="sky-svc-fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
-                <span class="sky-svc-fact-text" data-i18n="svc_info4_f4"><?= e(__('svc_info4_f4', '4. Dəstək — sayt işə düşəndən sonra da yanınızdayıq.')) ?></span>
+              <div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                <!-- Cyber Store Bag / Card -->
+                <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" style="animation: cyberCartFloat 3.8s ease-in-out infinite;">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" fill="rgba(236, 72, 153, 0.12)"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <!-- Glowing Floating Credit Card Element -->
+                <svg width="48" height="32" viewBox="0 0 24 24" fill="rgba(236, 72, 153, 0.85)" style="position:absolute; left: 40px; bottom: 26px; animation: cyberCardSlide3D 3.8s ease-in-out infinite;">
+                  <rect x="1" y="4" width="22" height="16" rx="2" stroke="#fff" stroke-width="1.2"/>
+                  <line x1="1" y1="9" x2="23" y2="9" stroke="#080f26" stroke-width="2.5"/>
+                  <rect x="3" y="14" width="4" height="3" rx="0.5" fill="#fbcfe8"/>
+                </svg>
+                <!-- Verification Pulse Badge -->
+                <div style="position:absolute; top: 32px; right: 42px; background: #ec4899; border-radius: 50%; padding: 5px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 15px #ec4899; animation: cyberCheckBadge 3s ease-in-out infinite;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
               </div>
             </div>
           </div>
@@ -3104,8 +3110,8 @@ $SKY_WEB_DEMOS = [
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <span class="sip-emoji" aria-hidden="true">💡</span>
-        <p class="sip-text" id="sip-title" data-i18n-html="svc_info_popup_text">
-          <?= __('svc_info_popup_text', '<strong>Qeyd:</strong> Bu bölmə ümumi izah xarakteri daşıyır — vebsayt, tətbiq və e-ticarətin biznesinizə nə qazandırdığını sadə dildə göstərir. Hər biznes fərqlidir, ona görə də <strong>layihə şablonla deyil, sizin ehtiyaclarınıza uyğun sıfırdan hazırlanır.</strong>') ?>
+        <p class="sip-text" id="sip-title">
+          <?= __('svc_info_popup_text', '<strong>Nümunə Layihələr:</strong> Bu bölmədə nümayiş etdirilən xidmətlər və layihə tipləri yalnız təklif etdiyimiz nümunələrdir. Sizin biznesinizin fərdi ehtiyaclarına və xüsusi tələblərinə uyğun olaraq <strong>istənilən fərdi layihə (custom requests) qəbul edilir və sıfırdan eksklüziv dizayn olunur.</strong>') ?>
         </p>
       </div>
     </div>
@@ -3135,9 +3141,9 @@ $SKY_WEB_DEMOS = [
   function heroToggleSvc() {}
   function heroToggleCard(id) {
     if (id === 'hsvc-web') switchSkyService('web');
-    else if (id === 'hsvc-commerce') switchSkyService('commerce');
-    else if (id === 'hsvc-benefits') switchSkyService('benefits');
-    else if (id === 'hsvc-start') switchSkyService('start');
+    else if (id === 'hsvc-smm') switchSkyService('smm');
+    else if (id === 'hsvc-games') switchSkyService('games');
+    else if (id === 'hsvc-biz') switchSkyService('biz');
   }
 
   /* ── Hero Left Card: Accordion Folder Toggle ── */
