@@ -188,76 +188,10 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .progress-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
 
     /* Reports Section */
-    .reports-section { margin-bottom: 2rem; }
     .section-label-sm {
       font-size: 0.78rem; font-weight: 700; color: var(--neon-cyan);
       text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;
     }
-    .reports-header {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;
-    }
-    .reports-title { font-size: 1.15rem; font-weight: 700; }
-    @media (max-width: 720px) {
-      .reports-header { flex-direction: column; align-items: stretch; }
-      .search-filter-row { width: 100%; }
-      .search-input, .filter-select { width: 100%; min-width: 0; }
-    }
-    .search-filter-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
-    .search-input {
-      padding: 0.5rem 1rem; background: rgba(255,255,255,0.04);
-      border: 1px solid var(--sky-border); border-radius: var(--radius-sm);
-      color: var(--text-primary); font-size: 0.85rem; outline: none;
-      transition: var(--transition); font-family: var(--font-main); min-width: 200px;
-    }
-    .search-input:focus { border-color: var(--neon-cyan); background: rgba(56,189,248,0.05); }
-    .search-input::placeholder { color: var(--text-muted); }
-    .filter-select {
-      padding: 0.5rem 1rem; background: rgba(255,255,255,0.04);
-      border: 1px solid var(--sky-border); border-radius: var(--radius-sm);
-      color: var(--text-primary); font-size: 0.85rem; outline: none;
-      cursor: pointer; transition: var(--transition); font-family: var(--font-main);
-    }
-    .filter-select:focus { border-color: var(--neon-cyan); }
-    .filter-select option { background: #0d1127; }
-
-    .reports-table-wrap {
-      background: var(--sky-card); border: 1px solid var(--sky-border);
-      border-radius: var(--radius-md); overflow: hidden;
-    }
-    .reports-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    .reports-table th {
-      padding: 0.9rem 1.25rem; text-align: left; font-size: 0.75rem;
-      font-weight: 700; color: var(--text-muted); text-transform: uppercase;
-      letter-spacing: 0.5px; background: rgba(255,255,255,0.02);
-      border-bottom: 1px solid var(--sky-border);
-    }
-    .reports-table td {
-      padding: 0.9rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.04);
-      color: var(--text-secondary); vertical-align: middle;
-    }
-    .reports-table tr:last-child td { border-bottom: none; }
-    .reports-table tr:hover td { background: rgba(56,189,248,0.04); }
-    .report-name { font-weight: 600; color: var(--text-primary); }
-
-    .status-badge {
-      display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 700;
-    }
-    .status-badge.active  { background: rgba(16,185,129,0.15); color: var(--neon-green); }
-    .status-badge.paused  { background: rgba(245,158,11,0.15); color: var(--neon-amber); }
-    .status-badge.ended   { background: rgba(148,163,184,0.1); color: var(--text-muted); }
-
-    .btn-sm {
-      padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.78rem;
-      font-weight: 600; cursor: pointer; border: none; transition: var(--transition);
-      text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;
-    }
-    .btn-sm-ghost {
-      background: rgba(56,189,248,0.08); color: var(--neon-cyan);
-      border: 1px solid rgba(56,189,248,0.25);
-    }
-    .btn-sm-ghost:hover { background: rgba(56,189,248,0.18); }
 
     /* Package CTA */
     .packages-section { margin-bottom: 3rem; }
@@ -366,10 +300,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
     @media (max-width: 768px) {
       .analytics-header { flex-direction: column; }
       .kpi-grid { grid-template-columns: 1fr 1fr; }
-      .reports-table th:nth-child(3),
-      .reports-table td:nth-child(3),
-      .reports-table th:nth-child(5),
-      .reports-table td:nth-child(5) { display: none; }
     }
     @media (max-width: 480px) {
       .kpi-grid { grid-template-columns: 1fr; }
@@ -650,93 +580,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
     </div>
 
-    <!-- Reports Table -->
-    <div class="reports-section">
-      <div class="reports-header">
-        <div>
-          <div class="section-label-sm">// Kampaniya Hesabatları</div>
-          <div class="reports-title">Aktiv &amp; Keçmiş Kampaniyalar</div>
-        </div>
-        <div class="search-filter-row">
-          <input type="text" class="search-input" id="reportSearch" placeholder="🔍 Kampaniya axtar..." oninput="filterReports(this.value)">
-          <select class="filter-select" id="statusFilter" onchange="filterReports(document.getElementById('reportSearch').value)">
-            <option value="">Bütün statuslar</option>
-            <option value="Aktiv">Aktiv</option>
-            <option value="Dayandırılıb">Dayandırılıb</option>
-            <option value="Tamamlandı">Tamamlandı</option>
-          </select>
-        </div>
-      </div>
-      <div class="reports-table-wrap">
-        <table class="reports-table" id="reportsTable">
-          <thead>
-            <tr>
-              <th>Kampaniya Adı</th>
-              <th>Platform</th>
-              <th>Baxış</th>
-              <th>Klik</th>
-              <th>Xərc (AZN)</th>
-              <th>ROI</th>
-              <th>Status</th>
-              <th>Əməliyyat</th>
-            </tr>
-          </thead>
-          <tbody id="reportsBody">
-            <tr data-name="Yay Endirimləri Kampaniyası" data-status="Aktiv">
-              <td><span class="report-name">Yay Endirimləri Kampaniyası</span></td>
-              <td>Meta Ads</td>
-              <td>84,200</td>
-              <td>3,840</td>
-              <td>960 ₼</td>
-              <td style="color:var(--neon-green)">+380%</td>
-              <td><span class="status-badge active">Aktiv</span></td>
-              <td><button class="btn-sm btn-sm-ghost">📊 Hesabat</button></td>
-            </tr>
-            <tr data-name="Yeni Məhsul Tanıtımı" data-status="Aktiv">
-              <td><span class="report-name">Yeni Məhsul Tanıtımı</span></td>
-              <td>Google Ads</td>
-              <td>58,100</td>
-              <td>2,640</td>
-              <td>720 ₼</td>
-              <td style="color:var(--neon-green)">+290%</td>
-              <td><span class="status-badge active">Aktiv</span></td>
-              <td><button class="btn-sm btn-sm-ghost">📊 Hesabat</button></td>
-            </tr>
-            <tr data-name="TikTok Gənclik Kampaniyası" data-status="Dayandırılıb">
-              <td><span class="report-name">TikTok Gənclik Kampaniyası</span></td>
-              <td>TikTok Ads</td>
-              <td>43,600</td>
-              <td>1,280</td>
-              <td>480 ₼</td>
-              <td style="color:var(--neon-amber)">+125%</td>
-              <td><span class="status-badge paused">Dayandırılıb</span></td>
-              <td><button class="btn-sm btn-sm-ghost">📊 Hesabat</button></td>
-            </tr>
-            <tr data-name="Bayram Xüsusi Təklif" data-status="Tamamlandı">
-              <td><span class="report-name">Bayram Xüsusi Təklif</span></td>
-              <td>Meta Ads</td>
-              <td>112,400</td>
-              <td>5,840</td>
-              <td>1,440 ₼</td>
-              <td style="color:var(--neon-green)">+442%</td>
-              <td><span class="status-badge ended">Tamamlandı</span></td>
-              <td><button class="btn-sm btn-sm-ghost">📊 Hesabat</button></td>
-            </tr>
-            <tr data-name="Brendinq Kampaniyası" data-status="Aktiv">
-              <td><span class="report-name">Brendinq Kampaniyası</span></td>
-              <td>Google Ads</td>
-              <td>40,500</td>
-              <td>2,080</td>
-              <td>720 ₼</td>
-              <td style="color:var(--neon-green)">+310%</td>
-              <td><span class="status-badge active">Aktiv</span></td>
-              <td><button class="btn-sm btn-sm-ghost">📊 Hesabat</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
     <!-- Packages -->
     <div class="packages-section">
       <div class="section-label-sm">// Xidmət Paketlər</div>
@@ -857,19 +700,6 @@ function setDateFilter(btn, days) {
   btn.classList.add('active');
   // In production, this would fetch new data
   if (typeof skyToast === 'function') skyToast(days + ' günlük məlumatlar yükləndi', '📊', 2500);
-}
-
-// Reports filter
-function filterReports(query) {
-  const statusVal = document.getElementById('statusFilter').value;
-  const rows = document.querySelectorAll('#reportsBody tr');
-  rows.forEach(row => {
-    const name   = (row.dataset.name   || '').toLowerCase();
-    const status = (row.dataset.status || '');
-    const matchQ = !query || name.includes(query.toLowerCase());
-    const matchS = !statusVal || status === statusVal;
-    row.style.display = (matchQ && matchS) ? '' : 'none';
-  });
 }
 
 // Pay modal
