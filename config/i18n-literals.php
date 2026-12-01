@@ -1240,6 +1240,9 @@ $SKY_LITERAL_I18N = [
     'B.' => ['az'=>'B.','en'=>'Sun','ru'=>'Вс','tr'=>'Paz'],
     'Naviqasiya yolu' => ['az'=>'Naviqasiya yolu','en'=>'Breadcrumb','ru'=>'Навигационная цепочка','tr'=>'Gezinme yolu'],
     'Ana Səhifə' => ['az'=>'Ana Səhifə','en'=>'Home','ru'=>'Главная','tr'=>'Ana Sayfa'],
+    'Canlı Önizləmə' => ['az'=>'Canlı Önizləmə','en'=>'Live Preview','ru'=>'Живой предпросмотр','tr'=>'Canlı Önizleme'],
+    'Məlumat yazdıqca CV burada yenilənir' => ['az'=>'Məlumat yazdıqca CV burada yenilənir','en'=>'Your CV updates here as you type','ru'=>'CV обновляется здесь по мере ввода','tr'=>'Bilgileri yazdıkça CV burada güncellenir'],
+    'Böyük baxış' => ['az'=>'Böyük baxış','en'=>'Large view','ru'=>'Большой просмотр','tr'=>'Büyük görünüm'],
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */

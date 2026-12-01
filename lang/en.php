@@ -226,6 +226,7 @@ return array (
   'contact_service_select' => 'Select Service',
   'contact_success' => 'Your inquiry was sent successfully! We will get back to you shortly.',
   'cv_about' => 'About Me (Summary)',
+  'cv_breadcrumb' => 'CV Builder',
   'cv_account_path_title' => 'Account Vault Path (Transparent File Path)',
   'cv_active_photo_ats_notice' => 'ℹ️ ATS Text Format (Photo not recommended)',
   'cv_active_photo_supported' => '📸 3x4 Photo Supported',

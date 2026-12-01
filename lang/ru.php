@@ -190,6 +190,7 @@ return array (
   'contact_service_select' => 'Выберите услугу',
   'contact_success' => 'Ваше обращение успешно отправлено! Мы свяжемся с вами в ближайшее время.',
   'cv_about' => 'О себе (Краткое описание)',
+  'cv_breadcrumb' => 'Создание CV',
   'cv_account_path_title' => 'Путь Хранилища Аккаунта',
   'cv_active_photo_ats_notice' => 'ℹ️ Текстовый Формат ATS (Фото не рекомендуется)',
   'cv_active_photo_supported' => '📸 Поддержка Фото 3x4',

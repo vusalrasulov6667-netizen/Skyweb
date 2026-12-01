@@ -226,6 +226,7 @@ return array (
   'contact_service_select' => 'Hizmet Seçin',
   'contact_success' => 'Mesajınız başarıyla gönderildi! En kısa sürede sizinle iletişime geçeceğiz.',
   'cv_about' => 'Hakkımda (Özet)',
+  'cv_breadcrumb' => 'CV Oluşturma',
   'cv_account_path_title' => 'Kişisel Hesap Klasör Yolu',
   'cv_active_photo_ats_notice' => 'ℹ️ ATS Metin Formatı (Fotoğraf önerilmez)',
   'cv_active_photo_supported' => '📸 3x4 Fotoğraf Desteklenir',

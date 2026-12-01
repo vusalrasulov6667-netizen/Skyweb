@@ -2281,6 +2281,24 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <button class="btn-ghost" style="color:var(--neon-amber);border-color:rgba(245,158,11,0.3);" onclick="saveProgress()" data-i18n="cv_btn_save_progress"><?= __("cv_btn_save_progress") ?></button>
         <button class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);" onclick="submitCVOrder()" data-i18n="cv_btn_download_pdf"><?= __("cv_btn_download_pdf") ?></button>
       </div>
+
+      <!-- Live Preview -->
+      <div class="cv-live-preview-wrap" style="margin-top:1.5rem;border:1px solid rgba(148,163,184,0.14);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(15,23,42,0.18));overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:1rem 1.25rem;border-bottom:1px solid rgba(148,163,184,0.12);">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;">Canlı Önizləmə</div>
+            <div style="font-size:1rem;font-weight:700;color:#f8fafc;">Məlumat yazdıqca CV burada yenilənir</div>
+          </div>
+          <button type="button" class="btn-control-preview" onclick="openActivePreviewModal()">👁️ Böyük baxış</button>
+        </div>
+        <div style="padding:1rem;background:rgba(2,6,23,0.18);max-height:720px;overflow:auto;">
+          <div class="device-frame-desktop" style="max-width:100%;">
+            <div class="sim-cv" id="liveSimulatedCvContent">
+              <!-- Dynamic content will be injected by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Info Banner (pricing placeholder) -->
@@ -2694,18 +2712,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }, false);
   }
 
-  // Live input sync with CV simulation
-  const syncInputs = [
-    'cv-fname', 'cv-lname', 'cv-role', 'cv-phone', 'cv-email', 'cv-city', 'cv-linkedin', 'cv-portfolio', 'cv-summary'
-  ];
-  syncInputs.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', () => {
-        if (currentPreviewTplId) updateSimulatedCv();
-      });
-    }
-  });
+  // Live input sync with CV simulation (all fields, including dynamic items)
+  const builderRoot = document.getElementById('cv-builder') || document;
+  const triggerLivePreview = () => { if (typeof updateSimulatedCv === 'function') updateSimulatedCv(); };
+  builderRoot.addEventListener('input', triggerLivePreview);
+  builderRoot.addEventListener('change', triggerLivePreview);
 
   // Load Saved CVs on startup
   loadSavedCvs();
@@ -3803,10 +3814,11 @@ function updateSimulatedCv() {
   if (!tpl) return;
   
   const d = collectFormData();
-  const contentArea = document.getElementById('simulatedCvContent');
-  if (contentArea) {
-    contentArea.innerHTML = buildDynamicCvHtml(targetTplId, d);
-  }
+  const html = buildDynamicCvHtml(targetTplId, d);
+  ['simulatedCvContent', 'liveSimulatedCvContent'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
 }
 </script>
 </body>

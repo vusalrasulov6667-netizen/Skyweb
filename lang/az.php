@@ -226,6 +226,7 @@ return array (
   'contact_service_select' => 'Seçin',
   'contact_success' => 'Müraciətiniz uğurla göndərildi! Ən qısa zamanda sizinlə əlaqə saxlayacağıq.',
   'cv_about' => 'Haqqımda (Qısa təsvir)',
+  'cv_breadcrumb' => 'CV Hazırlama',
   'cv_account_path_title' => 'Şəxsi Hesab Yaddaş Yolu (Transparent File Path)',
   'cv_active_photo_ats_notice' => 'ℹ️ ATS Mətn Formatı (Şəkil tövsiyə olunmur)',
   'cv_active_photo_supported' => '📸 3x4 Profil Şəkli Dəstəklənir',
