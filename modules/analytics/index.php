@@ -510,8 +510,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <div class="chart-card-header">
           <div>
             <div class="chart-card-title">Günlük Performans Məlumatları</div>
-            <div class="chart-card-meta">Son 30 gün — baxış, klik &amp; dönüşüm</div>
+            <div class="chart-card-meta">Son 30 gündə reklamınızın gündəlik nəticələri</div>
           </div>
+        </div>
+        <div style="margin: 0 0 1rem; padding: 0.85rem 1rem; border-radius: 12px; background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.14); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.65;">
+          <strong style="color:var(--text-primary);">Sadə izah:</strong> <span style="color:#7dd3fc;">Baxış</span> — reklamın neçə dəfə görüldüyü, <span style="color:#a78bfa;">Klik</span> — üzərinə neçə dəfə basıldığı, <span style="color:#4ade80;">Dönüşüm</span> — insanın istədiyiniz addımı atmasıdır (məsələn, zəng, yazı və ya sifariş).
         </div>
         <div class="chart-canvas-wrap">
           <canvas id="lineChart"></canvas>
@@ -521,8 +524,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <div class="chart-card-header">
           <div>
             <div class="chart-card-title">Platform Paylanması</div>
-            <div class="chart-card-meta">Xərclər üzrə</div>
+            <div class="chart-card-meta">Reklam büdcəsi hansı platformaya gedib?</div>
           </div>
+        </div>
+        <div style="margin: 0 0 1rem; padding: 0.85rem 1rem; border-radius: 12px; background: rgba(99,102,241,0.07); border: 1px solid rgba(99,102,241,0.14); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.65;">
+          <strong style="color:var(--text-primary);">Sadə izah:</strong> Bu dairəvi qrafik büdcənin haraya xərcləndiyini göstərir. Hissə nə qədər böyükdürsə, həmin platformaya o qədər çox büdcə ayrılıb.
         </div>
         <div class="chart-canvas-wrap" style="display:flex;align-items:center;justify-content:center;">
           <canvas id="doughnutChart" style="max-height:220px;max-width:220px;"></canvas>
