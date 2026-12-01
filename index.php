@@ -3147,7 +3147,7 @@ $SKY_WEB_DEMOS = [
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <span class="sip-emoji" aria-hidden="true">💡</span>
-        <p class="sip-text" id="sip-title">
+        <p class="sip-text" id="sip-title" data-i18n-html="svc_info_popup_text">
           <?= __('svc_info_popup_text', '<strong>Nümunə Layihələr:</strong> Bu bölmədə nümayiş etdirilən xidmətlər və layihə tipləri yalnız təklif etdiyimiz nümunələrdir. Sizin biznesinizin fərdi ehtiyaclarına və xüsusi tələblərinə uyğun olaraq <strong>istənilən fərdi layihə (custom requests) qəbul edilir və sıfırdan eksklüziv dizayn olunur.</strong>') ?>
         </p>
       </div>
