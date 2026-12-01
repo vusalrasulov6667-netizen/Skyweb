@@ -1257,6 +1257,22 @@ $SKY_LITERAL_I18N = [
     '3x4 Profil şəkli uğurla əlavə edildi!' => ['az'=>'3x4 Profil şəkli uğurla əlavə edildi!','en'=>'3x4 profile photo added successfully!','ru'=>'Фото профиля 3x4 успешно добавлено!','tr'=>'3x4 profil fotoğrafı başarıyla eklendi!'],
     'Profil şəkli silindi.' => ['az'=>'Profil şəkli silindi.','en'=>'Profile photo removed.','ru'=>'Фото профиля удалено.','tr'=>'Profil fotoğrafı silindi.'],
     'CV sənədi hazırlanır və şəxsi qovluğa göndərilir...' => ['az'=>'CV sənədi hazırlanır və şəxsi qovluğa göndərilir...','en'=>'Preparing CV document and sending to your folder...','ru'=>'Документ CV готовится и отправляется в вашу папку...','tr'=>'CV belgesi hazırlanıyor ve klasörünüze gönderiliyor...'],
+    'Seç' => ['az'=>'Seç','en'=>'Select','ru'=>'Выбрать','tr'=>'Seç'],
+    'Seçildi' => ['az'=>'Seçildi','en'=>'Selected','ru'=>'Выбрано','tr'=>'Seçildi'],
+    'Bank & Maliyyə' => ['az'=>'Bank & Maliyyə','en'=>'Banking & Finance','ru'=>'Банк и финансы','tr'=>'Banka ve Finans'],
+    'Hüquq' => ['az'=>'Hüquq','en'=>'Law','ru'=>'Юриспруденция','tr'=>'Hukuk'],
+    'Dövlət Sektoru' => ['az'=>'Dövlət Sektoru','en'=>'Public Sector','ru'=>'Госсектор','tr'=>'Kamu Sektörü'],
+    'Konsaltinq' => ['az'=>'Konsaltinq','en'=>'Consulting','ru'=>'Консалтинг','tr'=>'Danışmanlık'],
+    '100% ATS Uyğun' => ['az'=>'100% ATS Uyğun','en'=>'100% ATS Compatible','ru'=>'100% совместим с ATS','tr'=>'%100 ATS Uyumlu'],
+    'Klassik və Rəsmi Dizayn' => ['az'=>'Klassik və Rəsmi Dizayn','en'=>'Classic and Formal Design','ru'=>'Классический и официальный дизайн','tr'=>'Klasik ve Resmi Tasarım'],
+    '3x4 Standart Portret İnteqrasiyası' => ['az'=>'3x4 Standart Portret İnteqrasiyası','en'=>'3x4 Standard Portrait Integration','ru'=>'Интеграция стандартного фото 3x4','tr'=>'3x4 Standart Portre Entegrasyonu'],
+    'Strukturlaşdırılmış Bölmələr' => ['az'=>'Strukturlaşdırılmış Bölmələr','en'=>'Structured Sections','ru'=>'Структурированные разделы','tr'=>'Yapılandırılmış Bölümler'],
+    'İT & Proqramlaşdırma' => ['az'=>'İT & Proqramlaşdırma','en'=>'IT & Programming','ru'=>'IT и программирование','tr'=>'BT ve Programlama'],
+    'Data Analitika' => ['az'=>'Data Analitika','en'=>'Data Analytics','ru'=>'Аналитика данных','tr'=>'Veri Analitiği'],
+    'Rəqəmsal Marketinq' => ['az'=>'Rəqəmsal Marketinq','en'=>'Digital Marketing','ru'=>'Цифровой маркетинг','tr'=>'Dijital Pazarlama'],
+    'Mühəndislik' => ['az'=>'Mühəndislik','en'=>'Engineering','ru'=>'Инженерия','tr'=>'Mühendislik'],
+    'Ciddi, nizamlı və ənənəvi sahələr üçün mükəmməl seçim. ATS (kadr seçim proqramları) tərəfindən 100% oxunaqlıdır. Rəsmi qurumlar, banklar və hüquq firmaları üçün tövsiyə olunur.' => ['az'=>'Ciddi, nizamlı və ənənəvi sahələr üçün mükəmməl seçim. ATS (kadr seçim proqramları) tərəfindən 100% oxunaqlıdır. Rəsmi qurumlar, banklar və hüquq firmaları üçün tövsiyə olunur.','en'=>'A perfect choice for serious, structured, and traditional fields. 100% readable by ATS systems. Recommended for public institutions, banks, and law firms.','ru'=>'Отличный выбор для серьезных и традиционных сфер. 100% читается ATS-системами. Рекомендуется для госучреждений, банков и юридических фирм.','tr'=>'Ciddi, düzenli ve geleneksel alanlar için mükemmel bir seçim. ATS sistemleri tarafından %100 okunabilir. Kamu kurumları, bankalar ve hukuk firmaları için önerilir.'],
+    'İnnovativ və müasir üslubu sevənlər üçün dizayn edilmişdir. GitHub, LinkedIn və digər linklər üçün xüsusi sahələrə malikdir. Proqram təminatı və analitika sahəsində çalışanlar üçün idealdır.' => ['az'=>'İnnovativ və müasir üslubu sevənlər üçün dizayn edilmişdir. GitHub, LinkedIn və digər linklər üçün xüsusi sahələrə malikdir. Proqram təminatı və analitika sahəsində çalışanlar üçün idealdır.','en'=>'Designed for those who prefer an innovative, modern style. Includes special fields for GitHub, LinkedIn, and other links. Ideal for software and analytics professionals.','ru'=>'Создан для тех, кто предпочитает инновационный и современный стиль. Есть специальные поля для GitHub, LinkedIn и других ссылок. Идеален для специалистов по ПО и аналитике.','tr'=>'Yenilikçi ve modern tarzı sevenler için tasarlandı. GitHub, LinkedIn ve diğer bağlantılar için özel alanlar içerir. Yazılım ve analitik alanında çalışanlar için idealdir.'],
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */

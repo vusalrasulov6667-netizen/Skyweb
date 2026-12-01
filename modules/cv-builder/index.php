@@ -166,10 +166,18 @@ ob_start(static function (string $html): string { return sky_translate_document_
     }
     .cv-builder-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem; }
     .cv-builder-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.75rem; }
+    .cv-builder-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .cv-builder-form-col, .cv-builder-preview-col { min-width: 0; }
     .cv-live-preview-wrap { box-shadow: 0 18px 40px rgba(2,6,23,0.18); }
     .cv-live-preview-wrap .sim-cv { background: #fff; border-radius: 12px; }
     @media (min-width: 1200px) {
-      .cv-live-preview-wrap { max-height: 820px; }
+      .cv-builder-preview-col { position: sticky; top: 92px; }
+      .cv-live-preview-wrap { max-height: calc(100vh - 120px); }
+      .cv-live-preview-wrap > div:last-child { max-height: calc(100vh - 190px); overflow: auto; }
+    }
+    @media (max-width: 1100px) {
+      .cv-builder-layout { grid-template-columns: 1fr; }
+      .cv-builder-preview-col { position: static; }
     }
 
     /* Tabs */
@@ -2065,6 +2073,8 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <div class="cv-builder-title" data-i18n="cv_form_title"><?= __("cv_form_title") ?></div>
       <div class="cv-builder-desc" data-i18n="cv_form_subtitle"><?= __("cv_form_subtitle") ?></div>
 
+      <div class="cv-builder-layout">
+        <div class="cv-builder-form-col">
       <div class="cv-tabs" role="tablist" aria-label="CV bölmələri">
         <button class="cv-tab active" role="tab" id="tab-btn-personal" onclick="showTab(this,'tab-personal')" aria-selected="true" data-i18n="cv_tab_personal"><?= __("cv_tab_personal") ?></button>
         <button class="cv-tab" role="tab" id="tab-btn-exp" onclick="showTab(this,'tab-exp')" aria-selected="false" data-i18n="cv_tab_exp"><?= __("cv_tab_exp") ?></button>
@@ -2286,9 +2296,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <button class="btn-ghost" style="color:var(--neon-amber);border-color:rgba(245,158,11,0.3);" onclick="saveProgress()" data-i18n="cv_btn_save_progress"><?= __("cv_btn_save_progress") ?></button>
         <button class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);" onclick="submitCVOrder()" data-i18n="cv_btn_download_pdf"><?= __("cv_btn_download_pdf") ?></button>
       </div>
+        </div>
 
       <!-- Live Preview -->
-      <div class="cv-live-preview-wrap" style="margin-top:1.5rem;border:1px solid rgba(148,163,184,0.14);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(15,23,42,0.18));overflow:hidden;">
+      <div class="cv-builder-preview-col">
+      <div class="cv-live-preview-wrap" style="border:1px solid rgba(148,163,184,0.14);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(15,23,42,0.18));overflow:hidden;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:1rem 1.25rem;border-bottom:1px solid rgba(148,163,184,0.12);">
           <div>
             <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;">Canlı Önizləmə</div>
@@ -2303,6 +2315,8 @@ ob_start(static function (string $html): string { return sky_translate_document_
             </div>
           </div>
         </div>
+      </div>
+      </div>
       </div>
     </div>
 
@@ -2482,7 +2496,7 @@ function selectTemplate(id, name) {
   if (activeCard) {
     activeCard.classList.add('selected');
     const btn = document.getElementById(id + '-btn');
-    if (btn) { btn.textContent = '✓ Seçildi'; btn.className = 'tpl-select-btn tpl-select-btn-active'; }
+    if (btn) { btn.textContent = '✓ ' + tr('Seçildi'); btn.className = 'tpl-select-btn tpl-select-btn-active'; }
   }
 
   // Activate focused workspace mode
@@ -3632,9 +3646,9 @@ function openPreviewModal(tplId) {
   
   // Fill details
   document.getElementById('modalHeaderEmoji').textContent = tpl.emoji;
-  document.getElementById('modalHeaderTitle').textContent = tpl.name + ' - Şablon Önizləmə';
-  document.getElementById('infoTplName').textContent = tpl.name;
-  document.getElementById('infoTplDesc').textContent = tpl.desc;
+  document.getElementById('modalHeaderTitle').textContent = tr(tpl.name) + ' - ' + tr('Şablon Önizləmə');
+  document.getElementById('infoTplName').textContent = tr(tpl.name);
+  document.getElementById('infoTplDesc').textContent = tr(tpl.desc);
   
   // Sectors
   const sectorsCont = document.getElementById('infoTplSectors');
@@ -3642,7 +3656,7 @@ function openPreviewModal(tplId) {
   tpl.sectors.forEach(s => {
     const span = document.createElement('span');
     span.className = 'preview-info-chip';
-    span.textContent = s;
+    span.textContent = tr(s);
     sectorsCont.appendChild(span);
   });
   
@@ -3652,7 +3666,11 @@ function openPreviewModal(tplId) {
   tpl.features.forEach(f => {
     const div = document.createElement('div');
     div.className = 'preview-feature-item';
-    div.innerHTML = `<span class="preview-feature-icon">✓</span> ${f}`;
+    const icon = document.createElement('span');
+    icon.className = 'preview-feature-icon';
+    icon.textContent = '✓';
+    div.appendChild(icon);
+    div.appendChild(document.createTextNode(' ' + tr(f)));
     featuresCont.appendChild(div);
   });
   
