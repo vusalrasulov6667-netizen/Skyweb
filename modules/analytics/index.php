@@ -57,6 +57,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .date-filter-group {
       display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;
     }
+    @media (max-width: 640px) {
+      .analytics-header { gap: 1rem; margin-bottom: 1.75rem; }
+      .date-filter-group { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+      .date-filter-group::-webkit-scrollbar { display: none; }
+      .date-filter-btn { flex: 0 0 auto; }
+    }
     .date-filter-btn {
       padding: 0.45rem 1rem; border-radius: var(--radius-sm);
       background: rgba(255,255,255,0.04); border: 1px solid var(--sky-border);
@@ -104,17 +110,24 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .kpi-change.down { color: var(--neon-rose); }
     .kpi-icon {
       position: absolute; right: 1rem; top: 1rem;
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; opacity: 0.2;
+      color: currentColor; opacity: 0.18;
     }
+    .kpi-icon svg { width: 24px; height: 24px; display: block; }
+    .kpi-card.kpi-cyan .kpi-icon { color: var(--neon-cyan); opacity: 0.22; }
+    .kpi-card.kpi-purple .kpi-icon { color: #a5b4fc; opacity: 0.22; }
+    .kpi-card.kpi-green .kpi-icon { color: var(--neon-green); opacity: 0.22; }
+    .kpi-card.kpi-amber .kpi-icon { color: var(--neon-amber); opacity: 0.22; }
+    .kpi-card.kpi-rose .kpi-icon { color: var(--neon-rose); opacity: 0.22; }
 
     /* Charts Grid */
     .charts-grid {
       display: grid; grid-template-columns: 2fr 1fr;
       gap: 1.25rem; margin-bottom: 2rem;
     }
-    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .charts-grid.charts-grid-2 { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) { .charts-grid, .charts-grid.charts-grid-2 { grid-template-columns: 1fr; } }
 
     .chart-card {
       background: var(--sky-card); border: 1px solid var(--sky-border);
@@ -177,6 +190,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
       flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;
     }
     .reports-title { font-size: 1.15rem; font-weight: 700; }
+    @media (max-width: 720px) {
+      .reports-header { flex-direction: column; align-items: stretch; }
+      .search-filter-row { width: 100%; }
+      .search-input, .filter-select { width: 100%; min-width: 0; }
+    }
     .search-filter-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
     .search-input {
       padding: 0.5rem 1rem; background: rgba(255,255,255,0.04);
@@ -256,8 +274,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
       padding: 0.25rem 0.7rem; border-radius: 999px;
     }
     .pkg-name { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
-    .pkg-price { font-size: 2.4rem; font-weight: 900; line-height: 1; margin-bottom: 0.25rem; }
-    .pkg-price span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
     .pkg-desc { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 1.5rem; }
     .pkg-features { list-style: none; margin-bottom: 1.75rem; }
     .pkg-features li {
@@ -453,31 +469,31 @@ ob_start(static function (string $html): string { return sky_translate_document_
     <!-- KPI Cards -->
     <div class="kpi-grid" id="kpi-grid">
       <div class="kpi-card kpi-cyan">
-        <div class="kpi-icon">👁️</div>
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div class="kpi-label">Ümumi Baxış</div>
         <div class="kpi-value" data-count="284500" data-suffix="">284,500</div>
         <div class="kpi-change up">↑ +18.4% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-purple">
-        <div class="kpi-icon">🖱️</div>
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-7 1-4 7z"/><path d="M12 13l4 7"/></svg></div>
         <div class="kpi-label">Klik Sayı</div>
         <div class="kpi-value" data-count="12840" data-suffix="">12,840</div>
         <div class="kpi-change up">↑ +9.2% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-green">
-        <div class="kpi-icon">🎯</div>
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></div>
         <div class="kpi-label">Dönüşüm Sayı</div>
         <div class="kpi-value" data-count="1247" data-suffix="">1,247</div>
         <div class="kpi-change up">↑ +23.1% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-amber">
-        <div class="kpi-icon">💰</div>
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16.5" cy="12" r="1.2"/></svg></div>
         <div class="kpi-label">Reklam Xərci (AZN)</div>
         <div class="kpi-value" data-count="3840" data-suffix=" ₼">3,840 ₼</div>
         <div class="kpi-change down">↓ -5.3% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-rose">
-        <div class="kpi-icon">📈</div>
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
         <div class="kpi-label">ROI</div>
         <div class="kpi-value" data-count="340" data-suffix="%">340%</div>
         <div class="kpi-change up">↑ +28.7% keçən aya görə</div>
@@ -511,7 +527,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     </div>
 
     <!-- Second row of charts -->
-    <div class="charts-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="charts-grid charts-grid-2">
       <div class="chart-card">
         <div class="chart-card-header">
           <div class="chart-card-title">Həftəlik Klik Analizi</div>
@@ -689,38 +705,35 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
         <div class="pkg-card">
           <div class="pkg-name">Başlanğıc</div>
-          <div class="pkg-price">149 <span>AZN/ay</span></div>
           <div class="pkg-desc">Kiçik bizneslər &amp; startaplar üçün ideal</div>
           <ul class="pkg-features">
             <li>1 platforma (Meta və ya Google)</li>
-            <li>Aylıq 500 AZN-ə qədər reklam büdcəsi</li>
+            <li>Aylıq reklam büdcəsinin idarə edilməsi</li>
             <li>Hər ay 1 kreativ material</li>
             <li>Aylıq performans hesabatı</li>
             <li>E-poçt dəstəyi</li>
           </ul>
-          <button class="pkg-btn pkg-btn-ghost" onclick="openPayModal('Başlanğıc Paketi', 149)">Sifariş Ver</button>
+          <button class="pkg-btn pkg-btn-ghost" onclick="openPayModal('Başlanğıc Paketi')">Sifariş Ver</button>
         </div>
 
         <div class="pkg-card featured">
           <div class="pkg-popular">Ən Populyar</div>
           <div class="pkg-name">Peşəkar</div>
-          <div class="pkg-price">349 <span>AZN/ay</span></div>
           <div class="pkg-desc">Orta ölçülü bizneslər üçün</div>
           <ul class="pkg-features">
             <li>2 platforma (Meta + Google)</li>
-            <li>Aylıq 2000 AZN-ə qədər büdcə</li>
+            <li>Aylıq reklam büdcəsinin idarə edilməsi</li>
             <li>Həftəlik 2 kreativ material</li>
             <li>Həftəlik analitika hesabatı</li>
             <li>A/B test kampaniyaları</li>
             <li>Şəxsi hesab meneceri</li>
             <li>WhatsApp dəstəyi</li>
           </ul>
-          <button class="pkg-btn pkg-btn-primary" onclick="openPayModal('Peşəkar Paketi', 349)">Sifariş Ver</button>
+          <button class="pkg-btn pkg-btn-primary" onclick="openPayModal('Peşəkar Paketi')">Sifariş Ver</button>
         </div>
 
         <div class="pkg-card">
           <div class="pkg-name">Korporativ</div>
-          <div class="pkg-price">749 <span>AZN/ay</span></div>
           <div class="pkg-desc">Böyük bizneslər &amp; e-ticarət üçün</div>
           <ul class="pkg-features">
             <li>Bütün platformalar (Meta + Google + TikTok)</li>
@@ -732,7 +745,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
             <li>7/24 prioritet dəstək</li>
             <li>Hər ay stratejik görüş</li>
           </ul>
-          <button class="pkg-btn pkg-btn-ghost" onclick="openPayModal('Korporativ Paketi', 749)">Sifariş Ver</button>
+          <button class="pkg-btn pkg-btn-ghost" onclick="openPayModal('Korporativ Paketi')">Sifariş Ver</button>
         </div>
 
       </div>
@@ -749,7 +762,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     <!-- Form -->
     <div id="payFormSection">
       <div class="pay-modal-title" id="payModalTitle">💳 Sifariş &amp; Ödəniş</div>
-      <div class="pay-modal-pkg" id="payModalPkg">Paket: — | Məbləğ: — AZN/ay</div>
+      <div class="pay-modal-pkg" id="payModalPkg">Paket: —</div>
 
       <form id="payForm" onsubmit="submitPayment(event)">
         <div class="pay-form-group">
@@ -778,7 +791,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <div class="pay-summary" id="paySummary">
           <div class="pay-summary-row"><span>Paket:</span><span id="sumPkg">—</span></div>
           <div class="pay-summary-row"><span>Müddət:</span><span>Aylıq</span></div>
-          <div class="pay-summary-row total"><span>Cəmi:</span><span id="sumTotal">— AZN</span></div>
         </div>
 
         <button type="submit" class="pay-submit">🔐 Sifarişi Təsdiqlə</button>
@@ -820,12 +832,11 @@ function filterReports(query) {
 }
 
 // Pay modal
-let currentPkg = '', currentPrice = 0;
-function openPayModal(pkg, price) {
-  currentPkg = pkg; currentPrice = price;
-  document.getElementById('payModalPkg').textContent = 'Paket: ' + pkg + ' | Məbləğ: ' + price + ' AZN/ay';
+let currentPkg = '';
+function openPayModal(pkg) {
+  currentPkg = pkg;
+  document.getElementById('payModalPkg').textContent = 'Paket: ' + pkg;
   document.getElementById('sumPkg').textContent = pkg;
-  document.getElementById('sumTotal').textContent = price + ' AZN';
   document.getElementById('payFormSection').style.display = '';
   document.getElementById('paySuccess').style.display = 'none';
   document.getElementById('payForm').reset();
