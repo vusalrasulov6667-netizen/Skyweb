@@ -391,7 +391,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     <div class="analytics-header">
       <div class="analytics-header-left">
         <div class="analytics-header-badge">SMM &amp; Data Analitika</div>
-        <h1 class="analytics-title">
+        <h1 class="analytics-title" data-i18n-html="analytics_hero_title_html">
           Reklam <span class="gradient-text">Analitika</span> Paneli
         </h1>
         <p class="analytics-subtitle">Kampaniya nəticələrinizi aydın göstəricilərlə izləyin, performansı müqayisə edin və növbəti addımlarınızı daha inamla planlaşdırın.</p>
@@ -780,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
     charts.push(new Chart(document.getElementById('doughnutChart'), {
       type: 'doughnut',
       data: {
-        labels: ['Meta Ads', 'Google Ads', 'TikTok Ads'],
+        labels: [tr('Meta Ads'), tr('Google Ads'), tr('TikTok Ads')],
         datasets: [{
           data: [1920, 1440, 480],
           backgroundColor: ['rgba(66,103,178,0.8)', 'rgba(234,67,53,0.8)', 'rgba(0,0,0,0.6)'],
@@ -796,9 +796,9 @@ document.addEventListener('DOMContentLoaded', () => {
       data: {
         labels: [tr('B.E.'), tr('Ç.A.'), tr('Ç.'), tr('C.A.'), tr('C.'), tr('Ş.'), tr('B.')],
         datasets: [
-          { label: 'Meta', data: data.barMeta, backgroundColor: 'rgba(66,103,178,0.7)', borderRadius: 4 },
-          { label: 'Google', data: data.barGoogle, backgroundColor: 'rgba(234,67,53,0.7)', borderRadius: 4 },
-          { label: 'TikTok', data: data.barTikTok, backgroundColor: 'rgba(105,201,208,0.7)', borderRadius: 4 }
+          { label: tr('Meta'), data: data.barMeta, backgroundColor: 'rgba(66,103,178,0.7)', borderRadius: 4 },
+          { label: tr('Google'), data: data.barGoogle, backgroundColor: 'rgba(234,67,53,0.7)', borderRadius: 4 },
+          { label: tr('TikTok'), data: data.barTikTok, backgroundColor: 'rgba(105,201,208,0.7)', borderRadius: 4 }
         ]
       },
       options: { responsive: true, plugins: { legend: { position: 'top', labels: { boxWidth: 10, padding: 12 } } }, scales: { x: { stacked: false, grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,0.04)' } } } }

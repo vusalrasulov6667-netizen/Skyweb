@@ -7,6 +7,7 @@ return array (
   'analytics_hero_badge' => 'Аналитика Данных и Рекламы',
   'analytics_hero_subtitle' => 'Отслеживайте ROI, конверсии и показы всех ваших рекламных кампаний на одном экране.',
   'analytics_hero_title' => 'Панель Управления SMM и Рекламой',
+  'analytics_hero_title_html' => 'Панель <span class="gradient-text">рекламной аналитики</span>',
   'analytics_panel_desc' => 'Отслеживайте эффективность рекламных кампаний и анализируйте статистику в реальном времени.',
   'analytics_panel_title' => 'Панель Аналитики',
   'analytics_stat_clicks' => 'Кликов в Месяц',

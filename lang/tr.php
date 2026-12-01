@@ -7,6 +7,7 @@ return array (
   'analytics_hero_badge' => 'Veri & Reklam Analitiği',
   'analytics_hero_subtitle' => 'Tüm sosyal medya ve web reklamlarınızın ROI, dönüşüm ve görüntülenme oranlarını tek ekranda izleyin.',
   'analytics_hero_title' => 'SMM ve Reklam Yönetim Paneli',
+  'analytics_hero_title_html' => 'Reklam <span class="gradient-text">Analitik</span> Paneli',
   'analytics_panel_desc' => 'Reklam kampanyalarınızın performansını takip edin ve istatistikleri analiz edin.',
   'analytics_panel_title' => 'Analitik Paneli',
   'analytics_stat_clicks' => 'Aylık Tıklama',

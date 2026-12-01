@@ -7,6 +7,7 @@ return array (
   'analytics_hero_badge' => 'Data & Ad Analytics',
   'analytics_hero_subtitle' => 'Monitor ROI, conversion rates, and views for all your social media and web ads on a single dashboard.',
   'analytics_hero_title' => 'SMM & Ad Management Panel',
+  'analytics_hero_title_html' => 'Ad <span class="gradient-text">Analytics</span> Panel',
   'analytics_panel_desc' => 'Track your campaign performance and analyze real-time marketing statistics.',
   'analytics_panel_title' => 'Analytics Dashboard',
   'analytics_stat_clicks' => 'Monthly Clicks',
