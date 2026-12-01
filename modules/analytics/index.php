@@ -500,7 +500,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
     </div>
 
-    <div class="analytics-note" role="note" style="margin: -0.5rem 0 2rem; padding: 1rem 1.25rem; border-radius: 14px; border: 1px solid rgba(56,189,248,0.22); background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(99,102,241,0.08)); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+    <div class="analytics-note" role="note" style="margin: 0 0 2rem; padding: 1rem 1.25rem; border-radius: 14px; border: 1px solid rgba(56,189,248,0.22); background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(99,102,241,0.08)); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
       <strong style="color: var(--text-primary);">Məlumat qeydi:</strong> Burada təqdim olunan göstəricilər nümunəvi analitika məlumatlarıdır və sizinlə bağlanan müqavilə çərçivəsində seçilən paket xidmətlərinə, kampaniya həcminə və hədəflərə uyğun olaraq dəyişə bilər. Dəqiq paket tərkibi və qiymətləndirmə üçün əməkdaşlarımızla əlaqə saxlayaraq ətraflı məlumat ala bilərsiniz. Bu bölmə sizə imkanları aydın və şəffaf şəkildə tanıtmaq məqsədi daşıyır.
     </div>
 
