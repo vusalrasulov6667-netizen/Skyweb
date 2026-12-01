@@ -15,340 +15,266 @@ $skybot_knowledge = [
         'topic'    => 'about',
         'keywords' => ['skyweb','skyweb.az','haqqında','about','kim','what is','о нас','hakkında','platform','ekosistem','ecosystem','nədir','biz kimik','agentlik','şirkət','agency','компания','ajans','xidmət','xidmətlər','xidmətləri','xidmətlərimizi','xidmətlər haqqında','hansı xidmətlər','service','services','услуга','услуги','hizmet','hizmetler','hizmetleri','hangi hizmetler'],
         'langs'    => [
-            'az' => "🌐 **Skyweb.az** — Müasir bizneslər üçün tam rəqəmsal ekosistem və agentlikdir!\n\nBiznesinizi rəqəmsal zirvəyə daşıyırıq:\n• 💻 Müasir Vebsaytlar və Mobil Tətbiqlər (Web, iOS, Android, WAP, PWA)\n• 📣 SMM, Rəqəmsal Marketinq & Hədəfli Reklam (Google, Meta, TikTok)\n• 📊 Real-vaxt Analitika Paneli və ROI İzləmə\n• 🎮 Müştəri Loyallığı üçün İnteraktiv Mini Oyunlar\n• 📄 HR və ATS Standartlarına Uyğun Ağıllı CV Builder\n• 📝 Rəsmi Dövlət Standartlı Avtobioqrafiya Xidməti\n• ✨ 11 Canlı İnteraktiv Demo Sayt Portfeli\n\nSualınızı verin, sizə uyğun xidməti məmnuniyyətlə təqdim edim! 🤖",
-            'en' => "🌐 **Skyweb.az** is a next-generation digital agency and software ecosystem!\n\nWe elevate your business digitally:\n• 💻 Modern Websites & Mobile Apps (Web, iOS, Android, WAP, PWA)\n• 📣 SMM, Digital Marketing & Targeted Advertising (Google, Meta, TikTok)\n• 📊 Real-Time Analytics Dashboard & ROI Tracking\n• 🎮 Interactive Branded Mini Games for Customer Loyalty\n• 📄 Smart ATS-Ready CV Builder\n• 📝 Official Government Standard Autobiography Service\n• ✨ 11 Live Interactive Demo Portfolios\n\nAsk me anything, I'm here to recommend the best solution for your business! 🤖",
-            'ru' => "🌐 **Skyweb.az** — цифровая экосистема нового поколения и агентство веб-разработки в Азербайджане!\n\nМы развиваем ваш бизнес:\n• 💻 Современные веб-сайты и мобильные приложения (Web, iOS, Android, WAP, PWA)\n• 📣 SMM, цифровой маркетинг и таргетированная реклама (Google, Meta, TikTok)\n• 📊 Панель аналитики в реальном времени и отслеживание ROI\n• 🎮 Интерактивные мини-игры для повышения лояльности клиентов\n• 📄 Умный конструктор резюме по стандартам HR и ATS\n• 📝 Официальная автобиография государственного стандарта\n• ✨ 11 интерактивных живых демо-проектов\n\nЗадайте вопрос, и я помогу подобрать лучшее решение! 🤖",
-            'tr' => "🌐 **Skyweb.az** — İşletmeler için yeni nesil dijital ajans ve yazılım ekosistemi!\n\nİşletmenizi dijitale taşıyoruz:\n• 💻 Modern Web Siteleri ve Mobil Uygulamalar (Web, iOS, Android, WAP, PWA)\n• 📣 SMM, Dijital Pazarlama ve Hedefli Reklam (Google, Meta, TikTok)\n• 📊 Gerçek Zamanlı Analitik Paneli ve ROI Takibi\n• 🎮 Müşteri Sadakati için İnteraktif Mini Oyunlar\n• 📄 ATS Uyumlu Akıllı CV Oluşturucu\n• 📝 Resmi Devlet Standardında Otobiyografi Hizmeti\n• ✨ 11 Canlı İnteraktif Demo Portföyü\n\nSorunuzu iletin, işletmeniz için en uygun çözümü sunayım! 🤖",
+            'az' => "Salam! 😊 Mən SkyBot-am. Qısaca desəm, **SkyWeb.az** bizneslər üçün rəqəmsal həllər hazırlayan komandadır.\n\nBiz sadəcə sayt yığmırıq — biznesin onlayn görünüşünü, satışını və müştəri ilə əlaqəsini daha rahat edirik.\n\nBizim əsas işlərimiz:\n• 💻 Vebsaytlar və mobil tətbiqlər\n• 📣 SMM və hədəfli reklam\n• 📊 Analitika və nəticələrin izlənməsi\n• 🎮 Müştəri marağını artıran mini oyunlar\n• 📄 CV hazırlama və avtobioqrafiya xidməti\n\nİstəsəniz, hansı xidmətin sizə uyğun olduğunu da birlikdə baxa bilərik.",
+            'en' => "Hi! 😊 I'm SkyBot. Simply put, **SkyWeb.az** is a team that builds digital solutions for businesses.\n\nWe don't just build websites — we help businesses look better online, reach customers, and grow more comfortably.\n\nWhat we do:\n• 💻 Websites and mobile apps\n• 📣 Social media and targeted ads\n• 📊 Analytics and performance tracking\n• 🎮 Mini games to engage customers\n• 📄 CV builder and autobiography service\n\nIf you'd like, tell me about your business and I can suggest what fits you best.",
+            'ru' => "Здравствуйте! 😊 Я SkyBot. Если коротко, **SkyWeb.az** — команда, которая создает цифровые решения для бизнеса.\n\nМы не просто делаем сайты — помогаем бизнесу лучше выглядеть онлайн, находить клиентов и удобнее расти.\n\nЧто мы делаем:\n• 💻 Сайты и мобильные приложения\n• 📣 SMM и таргетированная реклама\n• 📊 Аналитика и отслеживание результатов\n• 🎮 Мини-игры для вовлечения клиентов\n• 📄 Конструктор резюме и автобиография\n\nЕсли хотите, расскажите о вашем бизнесе — подскажу подходящее решение.",
+            'tr' => "Merhaba! 😊 Ben SkyBot. Kısaca söylemek gerekirse **SkyWeb.az**, işletmeler için dijital çözümler üreten bir ekiptir.\n\nSadece web sitesi yapmıyoruz — işletmenin online görünümünü, müşteriyle iletişimini ve satış sürecini daha rahat hale getiriyoruz.\n\nNeler yapıyoruz:\n• 💻 Web siteleri ve mobil uygulamalar\n• 📣 Sosyal medya ve hedefli reklam\n• 📊 Analitik ve sonuç takibi\n• 🎮 Müşteri ilgisini artıran mini oyunlar\n• 📄 CV oluşturucu ve otobiyografi hizmeti\n\nİsterseniz işletmenizi anlatın, size en uygun çözümü birlikte bakalım.",
         ],
-        'links' => [
-            ['label' => '✨ 11 Demo Portfel', 'url' => '#services-modal'],
-            ['label' => '📬 Bizimlə Əlaqə', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 2. WEBSITE & MOBILE APP DEVELOPMENT
+    // 2. SKYWEB ADVANTAGES / HOW IT WORKS
+    // ─────────────────────────────────────────────
+    [
+        'id'       => 'advantages',
+        'topic'    => 'advantages',
+        'keywords' => ['üstünlük','üstünlüklər','niyə skyweb','niyə sizi seçim','necə işləyir','necə işləyir','iş prinsipi','proses','advantages','why skyweb','how it works','benefits','преимущества','почему skyweb','как работает','avantaj','neden skyweb','nasıl çalışıyor','fərqiniz','güvən','etibar'],
+        'langs'    => [
+            'az' => "SkyWeb ilə işləmək sadə və rahatdır. 😊\n\n**Üstünlüklərimiz:**\n• **Aydın danışırıq:** Texniki sözləri qarışdırmadan, sizə nə lazım olduğunu sadə dildə izah edirik.\n• **Bir yerdə həll:** Sayt, reklam, analitika, CV və ya mini oyun — ehtiyacınıza görə uyğun həlli birlikdə düşünürük.\n• **Dizayn + funksiya:** Sayt yalnız gözəl görünmür, həm də istifadəçi üçün rahat işləyir.\n• **Dəstək:** İş bitəndən sonra da əlaqədə qalırıq, lazım olanda kömək edirik.\n\n**Necə işləyirik?**\n1. Əvvəl sizi dinləyirik və nə istədiyinizi aydınlaşdırırıq.\n2. Sizə uyğun plan və həll təklif edirik.\n3. Dizayn və funksiyaları hazırlayırıq.\n4. Test edib təhvil veririk.\n5. Lazım olsa sonradan da dəstək oluruq.\n\nYəni məqsədimiz sadəcə iş təhvil vermək deyil, sizin üçün həqiqətən işləyən rəqəmsal həll qurmaqdır.",
+            'en' => "Working with SkyWeb is simple and comfortable. 😊\n\n**Why people choose us:**\n• **Clear communication:** We explain things in plain language, without confusing technical talk.\n• **All-in-one help:** Website, ads, analytics, CV, or mini games — we can shape the right solution for your need.\n• **Design + function:** We care about both how it looks and how easy it is to use.\n• **Support:** We stay in touch after delivery and help when needed.\n\n**How it works:**\n1. We listen and understand what you need.\n2. We suggest the right plan.\n3. We design and build it.\n4. We test and deliver it.\n5. We support you after launch if needed.\n\nOur goal is not just to deliver a project, but to build something that actually works for you.",
+            'ru' => "Работать со SkyWeb просто и удобно. 😊\n\n**Наши сильные стороны:**\n• **Говорим понятно:** объясняем без сложных технических слов.\n• **Решение в одном месте:** сайт, реклама, аналитика, CV или мини-игры — подбираем то, что нужно именно вам.\n• **Дизайн и удобство:** важно не только как выглядит, но и как работает.\n• **Поддержка:** остаемся на связи и после запуска.\n\n**Как мы работаем:**\n1. Слушаем вас и уточняем задачу.\n2. Предлагаем подходящее решение.\n3. Создаем дизайн и функционал.\n4. Тестируем и передаем проект.\n5. При необходимости помогаем после запуска.\n\nНаша цель — не просто сдать проект, а сделать решение, которое реально будет полезным для вас.",
+            'tr' => "SkyWeb ile çalışmak sade ve rahattır. 😊\n\n**Neden bizi tercih ederler:**\n• **Açık iletişim:** Teknik terimlerle kafa karıştırmadan, sade bir dille anlatırız.\n• **Tek noktadan çözüm:** Web sitesi, reklam, analitik, CV veya mini oyun — ihtiyacınıza göre doğru çözümü birlikte belirleriz.\n• **Tasarım + kullanım:** Sadece güzel görünmesi değil, kolay kullanılması da önemlidir.\n• **Destek:** Teslimden sonra da iletişimde kalırız.\n\n**Nasıl çalışıyoruz?**\n1. Sizi dinler, ihtiyacınızı netleştiririz.\n2. Size uygun planı öneririz.\n3. Tasarım ve geliştirmeyi yaparız.\n4. Test edip teslim ederiz.\n5. Gerekirse sonrasında da destek oluruz.\n\nAmacımız sadece iş teslim etmek değil, sizin için gerçekten işe yarayan bir çözüm kurmaktır.",
+        ],
+        'links' => [],
+    ],
+
+    // ─────────────────────────────────────────────
+    // 3. WEBSITE & MOBILE APP DEVELOPMENT
     // ─────────────────────────────────────────────
     [
         'id'       => 'web_development',
         'topic'    => 'web_development',
         'keywords' => ['vebsayt','sayt','sayt sifarişi','sayt hazirlanmasi','website','web development','sayt düzəltmək','app','mobil tətbiq','ios','android','wap','pwa','mobil sayt','responsive','veb dizayn','frontend','backend','web proqramlaşdırma','создание сайтов','разработка сайтов','мобильное приложение','web tasarım','site yaptırmak','uygulama'],
         'langs'    => [
-            'az' => "💻 **Vebsayt və Mobil Tətbiq Hazırlanması**\n\nSkyWeb bütün biznes növləri üçün yüksək performanslı rəqəmsal həllər təqdim edir:\n\n⚡ **Texniki Üstünlüklər:**\n• 100/100 Google PageSpeed sürəti və sıfır donma\n• iOS, Android, Web və WAP tam uyğunluğu\n• Quraşdırıla bilən PWA texnologiyası\n• Bütün ekranlara (mobil 320px-dən 4K-ya qədər) mükəmməl uyğunlaşan dizayn\n• Rahat idarəetmə və admin paneli\n• SSL təhlükəsizlik və 24/7 texniki dəstək\n\n📋 **Hansı saytları hazırlayırıq:**\nKorporativ vebsaytlar, onlayn mağazalar (e-ticarət), restoran/kafe sifariş saytları, daşınmaz əmlak, tibb/aptek, təhsil portalları və fərdi startaplar.\n\nSifariş üçün texniki tələblərinizi bizə göndərin!",
-            'en' => "💻 **Website & Mobile App Development**\n\nSkyWeb builds high-performance digital solutions for modern businesses:\n\n⚡ **Technical Advantages:**\n• 100/100 Google PageSpeed and zero lag\n• Native compatibility across iOS, Android, Web, and WAP\n• Installable PWA (Progressive Web App) technology\n• Flawless responsive layout (from 320px mobile to 4K displays)\n• Intuitive business management & admin panel\n• Included SSL encryption and 24/7 technical support\n\n📋 **What we build:**\nCorporate portals, e-commerce stores, restaurant/cafe online ordering systems, real estate portals, medical/pharmacy platforms, and custom SaaS web applications.\n\nContact us to discuss your project requirements!",
-            'ru' => "💻 **Разработка веб-сайтов и мобильных приложений**\n\nSkyWeb создает высокопроизводительные цифровые решения для бизнеса любого масштаба:\n\n⚡ **Технические преимущества:**\n• Скорость загрузки 100/100 Google PageSpeed без задержек\n• Полная совместимость с iOS, Android, Web и WAP\n• Устанавливаемые PWA технологии\n• Адаптивная верстка под все экраны (от 320px до 4K)\n• Удобная панель управления (Admin Panel)\n• SSL-сертификат безопасности и поддержка 24/7\n\n📋 **Что мы разрабатываем:**\nКорпоративные сайты, интернет-магазины, сервисы доставки для ресторанов, порталы недвижимости, медицинские платформы и индивидуальные веб-сервисы.\n\nСвяжитесь с нами для консультации и расчета проекта!",
-            'tr' => "💻 **Web Sitesi ve Mobil Uygulama Geliştirme**\n\nSkyWeb, işletmeler için yüksek performanslı dijital çözümler üretir:\n\n⚡ **Teknik Avantajlar:**\n• 100/100 Google PageSpeed hızı ve sıfır gecikme\n• iOS, Android, Web ve WAP tam uyumluluğu\n• Yüklenebilir PWA teknolojisi\n• Tüm ekranlara (320px mobilden 4K'ya) kusursuz responsive uyum\n• Kolay kullanımlı yönetim paneli\n• SSL güvenlik sertifikası ve 7/24 teknik destek\n\n📋 **Geliştirdiğimiz çözümler:**\nKurumsal siteler, e-ticaret mağazaları, restoran sipariş sistemleri, emlak portalları, klinik/eczane sistemleri ve özel web projeleri.\n\nProjenizi hayata geçirmek için hemen bizimle iletişime geçin!",
+            'az' => "Əgər sizə sayt və ya mobil tətbiq lazımdırsa, biz bunu sadə və rahat işləyən formada hazırlaya bilərik. 💻\n\n**Nə hazırlaya bilərik:**\n• Korporativ saytlar\n• Onlayn mağazalar\n• Restoran/kafe sifariş saytları\n• Əmlak, aptek, təhsil və xidmət saytları\n• Mobil uyğun web tətbiqlər (PWA)\n\n**Sizin üçün nə yaxşıdır?**\n• Sayt telefonda da, kompüterdə də düzgün görünür\n• Sürətli açılır və istifadəçi üçün qarışıq olmur\n• Lazım olsa sifariş, əlaqə, kataloq və ya admin paneli əlavə edirik\n\nSadə desək, biz saytı “sadəcə olsun” deyə yox, müştəriyə rahat və biznesə faydalı olsun deyə hazırlayırıq.",
+            'en' => "If you need a website or mobile app, we can build it in a simple, smooth, and useful way. 💻\n\n**What we can build:**\n• Business websites\n• Online stores\n• Restaurant/cafe ordering sites\n• Real estate, pharmacy, education, and service platforms\n• Mobile-friendly web apps (PWA)\n\n**What this means for you:**\n• It looks good on both phone and computer\n• It loads fast and is easy to use\n• We can add ordering, contact, catalog, or admin features if needed\n\nIn short, we don’t build websites just to exist — we build them to be easy for customers and useful for your business.",
+            'ru' => "Если вам нужен сайт или мобильное приложение, мы можем сделать это просто, удобно и с пользой для бизнеса. 💻\n\n**Что мы делаем:**\n• Корпоративные сайты\n• Интернет-магазины\n• Сайты для ресторанов и кафе с заказом\n• Платформы для недвижимости, аптек, образования и услуг\n• Мобильные веб-приложения (PWA)\n\n**Что это дает вам:**\n• Сайт хорошо выглядит и на телефоне, и на компьютере\n• Быстро загружается и понятен для пользователя\n• При необходимости добавим заказ, каталог, контакты или админ-панель\n\nПроще говоря, мы делаем сайт не “для галочки”, а чтобы он был удобен клиентам и полезен вашему бизнесу.",
+            'tr' => "Bir web sitesi veya mobil uygulamaya ihtiyacınız varsa, bunu sade, hızlı ve kullanışlı şekilde hazırlayabiliriz. 💻\n\n**Neler yapabiliriz:**\n• Kurumsal web siteleri\n• Online mağazalar\n• Restoran/kafe sipariş siteleri\n• Emlak, eczane, eğitim ve hizmet platformları\n• Mobil uyumlu web uygulamaları (PWA)\n\n**Size ne kazandırır?**\n• Hem telefonda hem bilgisayarda düzgün görünür\n• Hızlı açılır, kullanıcıyı yormaz\n• Gerekirse sipariş, iletişim, katalog veya yönetim paneli ekleriz\n\nKısacası, biz siteyi “olsun” diye değil, müşteriye kolay ve işletmeye faydalı olsun diye yaparız.",
         ],
-        'links' => [
-            ['label' => '✨ 11 Demo Sayta Bax', 'url' => '#services-modal'],
-            ['label' => '📞 Layihə Sifariş Et', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 3. SMM & DIGITAL MARKETING
+    // 4. SMM & DIGITAL MARKETING
     // ─────────────────────────────────────────────
     [
         'id'       => 'smm_marketing',
         'topic'    => 'smm_marketing',
         'keywords' => ['smm','sosial media','social media','marketinq','marketing','rəqəmsal marketinq','digital marketing','kontent','content','post','reels','hekayə','story','brending','branding','smm xidməti','смм','маркетинг','соцсети','dijital pazarlama'],
         'langs'    => [
-            'az' => "📣 **SMM və Rəqəmsal Marketinq Xidməti**\n\nSosial şəbəkələrdə brendinizi tanıdır, izləyiciləri real alıcılara çeviririk:\n\n🎯 **Xidmət Paketinə Daxildir:**\n• Fərdi SMM və kontent strategiyasının hazırlanması\n• Peşəkar qrafik dizayn, fotolar və viral Reels videoları\n• Satış yönümlü kopiraytinq (mətn yazımı)\n• Səhifənin 24/7 aktiv idarə olunması və rəylərə nəzarət\n• İnteraktiv loyallıq yarışmaları və viktorinalar\n• Həftəlik və aylıq şəffaf hesabatlılıq\n• Real-Time Data Analitika Paneli ilə ROI izləmə\n\n📊 Biznesinizi sosial şəbəkələrdə böyütmək üçün əlaqə saxlayın!",
-            'en' => "📣 **SMM & Digital Marketing Services**\n\nWe build powerful social media presence and turn audiences into paying customers:\n\n🎯 **Included Services:**\n• Custom social media and content strategy\n• Professional graphic design, visuals, and viral Reels\n• High-converting copywriting and storytelling\n• Full account management and community moderation\n• Interactive gamified loyalty giveaways\n• Transparent monthly performance reporting\n• Real-time data analytics dashboard with ROI tracking\n\n📊 Get in touch to elevate your brand on social media!",
-            'ru' => "📣 **SMM и Цифровой Маркетинг**\n\nМы продвигаем ваш бренд в социальных сетях и превращаем подписчиков в реальных клиентов:\n\n🎯 **В услуги входит:**\n• Индивидуальная контент-стратегия\n• Профессиональный графический дизайн и трендовые Reels\n• Продающий копирайтинг\n• Комплексное ведение страниц и модерация комментариев\n• Интерактивные конкурсы и геймификация для аудитории\n• Прозрачная отчетность по ключевым метрикам\n• Аналитический дашборд с отслеживанием ROI в реальном времени\n\n📊 Свяжитесь с нами для продвижения вашего бизнеса!",
-            'tr' => "📣 **SMM ve Dijital Pazarlama Hizmetleri**\n\nMarkanızı sosyal medyada güçlendiriyor, takipçilerinizi sadık müşterilere dönüştürüyoruz:\n\n🎯 **Hizmet Kapsamı:**\n• İşletmenize özel SMM ve içerik stratejisi\n• Profesyonel grafik tasarım ve viral Reels videoları\n• Satış odaklı metin yazarlığı (copywriting)\n• Sayfa yönetimi ve müşteri etkileşimi\n• Müşteri bağlılığını artıran interaktif yarışmalar\n• Şeffaf haftalık/aylık performans raporları\n• Gerçek zamanlı analitik paneli ve ROI takibi\n\n📊 Sosyal medyada büyümek için hemen bizimle görüşün!",
+            'az' => "SMM sadəcə post paylaşmaq deyil — doğru insanlara düzgün mesajı çatdırmaqdır. 📣\n\n**SkyWeb bu sahədə nə edir?**\n• Səhifəniz üçün kontent planı hazırlayırıq\n• Post, dizayn və qısa video fikirləri qururuq\n• Brendinizin səsini daha aydın və cəlbedici edirik\n• İzləyicini sadəcə baxan deyil, maraqlanan müştəriyə çevirməyə kömək edirik\n\n**Sizə nə faydası var?**\nSəhifəniz daha canlı görünür, insanlar sizi daha asan tanıyır və güvən artır.",
+            'en' => "SMM is not just posting — it’s getting the right message to the right people. 📣\n\n**What we do:**\n• Plan content for your page\n• Create post ideas, visuals, and short video direction\n• Make your brand voice clearer and more attractive\n• Help turn viewers into interested customers\n\n**Why it matters:**\nYour page looks more active, people understand you better, and trust grows.",
+            'ru' => "SMM — это не просто публиковать посты, а доносить правильное сообщение нужным людям. 📣\n\n**Что мы делаем:**\n• Планируем контент для вашей страницы\n• Готовим идеи постов, визуал и короткие видео\n• Делаем голос бренда понятнее и привлекательнее\n• Помогаем превращать зрителей в заинтересованных клиентов\n\n**Что это дает:**\nСтраница выглядит живее, люди лучше понимают ваш бренд, и доверие растет.",
+            'tr' => "SMM sadece paylaşım yapmak değil, doğru mesajı doğru kişiye ulaştırmaktır. 📣\n\n**Neler yapıyoruz:**\n• Sayfanız için içerik planı hazırlarız\n• Paylaşım, görsel ve kısa video fikirleri üretiriz\n• Markanızın anlatımını daha net ve çekici hale getiririz\n• İzleyenleri ilgilenen müşteriye dönüştürmeye yardımcı oluruz\n\n**Size faydası:**\nSayfanız daha canlı görünür, insanlar sizi daha kolay anlar ve güven artar.",
         ],
-        'links' => [
-            ['label' => '📊 Analitika Paneli', 'url' => '/sky/modules/analytics/'],
-            ['label' => '💬 SMM Sifarişi', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 4. ONLINE ADVERTISING: GOOGLE, INSTAGRAM, TIKTOK
+    // 5. TARGETED ADS
     // ─────────────────────────────────────────────
     [
         'id'       => 'advertising_ads',
         'topic'    => 'advertising_ads',
         'keywords' => ['reklam','reklamlar','ads','advertising','google ads','meta ads','instagram reklam','facebook reklam','tiktok ads','tiktok reklam','hədəfli reklam','targeting','таргетинг','контекстная реклама','гугл реклама','инстаграм реклама','reklam vermek','target','cpc','roi','büdcə','budget'],
         'langs'    => [
-            'az' => "🎯 **Hədəfli Reklam Xidmətləri: Google, Instagram, Meta & TikTok**\n\nReklam büdcənizi ən yüksək gəlirliliklə (ROI) idarə edirik:\n\n🔹 **Google Ads:**\n• Axtarış şəbəkəsi reklamları (müştəri Google-da axtaranda ilk sırada çıxın)\n• Display (banner) və YouTube video reklamları\n• Remarketing (saytınızı tərk edən müştəriləri geri qaytarmaq)\n\n🔹 **Instagram & Meta Ads:**\n• Dəqiq demoqrafik, maraq və davranış hədəfləməsi\n• Satış və lead (müraciət) toplama kampaniyaları\n• WhatsApp və Direct-ə yönələn reklamlar\n\n🔹 **TikTok Ads:**\n• Gənc və dinamik auditoriyaya birbaşa çıxış\n• Trend və viral video formatlı reklam kampaniyaları\n\n📊 Bütün nəticələr SkyWeb Analitika Panelində canlı əks olunur!",
-            'en' => "🎯 **Online Advertising: Google, Instagram, Meta & TikTok Ads**\n\nWe optimize your advertising budget for maximum return on investment (ROI):\n\n🔹 **Google Ads:**\n• Google Search Ads (appear #1 when customers search for your services)\n• Display Banner & YouTube Video campaigns\n• Smart Retargeting to re-engage website visitors\n\n🔹 **Instagram & Meta Ads:**\n• Precision targeting by demographics, interests, and behavior\n• Direct Lead Generation and e-commerce purchase campaigns\n• High-converting Click-to-WhatsApp and Instagram Direct ads\n\n🔹 **TikTok Ads:**\n• Direct access to young, highly engaged audiences\n• Native video creatives aligned with modern viral trends\n\n📊 Monitor live metrics anytime via the SkyWeb Analytics Dashboard!",
-            'ru' => "🎯 **Таргетированная и контекстная реклама: Google, Instagram, Meta, TikTok**\n\nМы настраиваем рекламу с максимальной окупаемостью инвестиций (ROI):\n\n🔹 **Google Ads:**\n• Поисковая реклама (первые строчки в поиске Google по горячим запросам)\n• Баннерная реклама (КМС) и видеореклама на YouTube\n• Ремаркетинг (возврат посетителей на ваш сайт)\n\n🔹 **Instagram & Meta Ads:**\n• Точный таргетинг по возрасту, интересам, геопозиции и поведению\n• Кампании по сбору лидов и прямым онлайн-продажам\n• Перевод трафика прямо в WhatsApp и Instagram Direct\n\n🔹 **TikTok Ads:**\n• Охват молодой и активной аудитории через трендовые видеокреативы\n\n📊 Все клики, конверсии и расходы отображаются в реальном времени в Панели Аналитики!",
-            'tr' => "🎯 **Hedefli Reklam Hizmetleri: Google, Instagram, Meta & TikTok**\n\nReklam bütçenizi en yüksek yatırım getirisiyle (ROI) yönetiyoruz:\n\n🔹 **Google Ads:**\n• Arama ağı reklamları (müşteriler aradığında ilk sırada yer alın)\n• Görüntülü reklam ağı ve YouTube video kampanyaları\n• Ziyaretçileri geri kazandıran Yeniden Pazarlama (Remarketing)\n\n🔹 **Instagram & Meta Ads:**\n• Demografik, ilgi alanı ve davranışa göre nokta atışı hedefleme\n• Satış ve potansiyel müşteri (Lead) toplama kampanyaları\n• Doğrudan WhatsApp ve Instagram DM'ye yönlendiren reklamlar\n\n🔹 **TikTok Ads:**\n• Genç ve dinamik kitleye viral video formatlarıyla ulaşım\n\n📊 Tüm performans verilerini SkyWeb Analitik Panelinde canlı takip edin!",
+            'az' => "Hədəfli reklamın məqsədi sadədir: reklamı hər kəsə yox, doğru insana göstərmək. 🎯\n\n**Biz nə edirik?**\n• Google, Instagram, Facebook və TikTok reklamlarını qururuq\n• Məhsul və ya xidmətinizə uyğun auditoriya seçirik\n• Büdcəni daha ağıllı istifadə etməyə çalışırıq\n• Nəticələri izləyib nə işləyir, nəyi yaxşılaşdırmaq lazımdır görürük\n\n**Sizə nə qazandırır?**\nReklam büdcəsi daha məqsədli xərclənir və real maraqlanan insanlara çatmaq şansı artır.",
+            'en' => "The goal of targeted ads is simple: show your ad to the right people, not everyone. 🎯\n\n**What we do:**\n• Set up ads on Google, Instagram, Facebook, and TikTok\n• Choose the audience that fits your product or service\n• Help use your budget more wisely\n• Track results and improve what works\n\n**What you gain:**\nYour budget is spent more effectively and you reach people who are actually interested.",
+            'ru' => "Цель таргетированной рекламы проста: показывать рекламу нужным людям, а не всем подряд. 🎯\n\n**Что мы делаем:**\n• Настраиваем рекламу в Google, Instagram, Facebook и TikTok\n• Подбираем аудиторию под ваш продукт или услугу\n• Помогаем разумнее использовать бюджет\n• Отслеживаем результаты и улучшаем то, что работает\n\n**Что вы получаете:**\nБюджет расходуется точнее, а реклама доходит до действительно заинтересованных людей.",
+            'tr' => "Hedefli reklamın amacı basittir: reklamı herkese değil, doğru kişiye göstermek. 🎯\n\n**Neler yapıyoruz:**\n• Google, Instagram, Facebook ve TikTok reklamlarını kurarız\n• Ürün veya hizmetinize uygun kitleyi seçeriz\n• Bütçenin daha akıllı kullanılmasına yardımcı oluruz\n• Sonuçları takip edip işe yarayanı güçlendiririz\n\n**Size kazandırdığı:**\nBütçe daha doğru harcanır ve gerçekten ilgilenen kişilere ulaşma şansınız artar.",
         ],
-        'links' => [
-            ['label' => '📈 Analitika Paneli', 'url' => '/sky/modules/analytics/'],
-            ['label' => '🎯 Reklam Kampaniyası Başlat', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 5. SEO, HOSTING & TECHNICAL SERVICES
+    // 6. SEO, HOSTING & TECHNICAL
     // ─────────────────────────────────────────────
     [
         'id'       => 'seo_hosting',
         'topic'    => 'seo_hosting',
         'keywords' => ['seo','axtarış optimizasiyası','google axtarış','hostinq','hosting','server','domen','domain','ssl','təhlükəsizlik','security','sürət','pagespeed','texniki dəstək','support','bakup','yedəkləmə','хостинг','сео','оптимизация','техническая поддержка'],
         'langs'    => [
-            'az' => "⚙️ **SEO, Hostinq və Texniki Xidmətlər**\n\nVebsaytınızın fasiləsiz, təhlükəsiz və axtarış sistemlərində ən öndə işləməsini təmin edirik:\n\n🔍 **SEO (Axtarış Optimizasiyası):**\n• On-page SEO və açar söz optimizasiyası\n• Google Search Console və axtarış sistemlərində tam indekslənmə\n• Schema.org rəqəmsal işarələmə və semantik struktur\n• Core Web Vitals tələblərinə tam uyğunluq\n\n⚡ **Premium Hostinq & Texniki Dəstək:**\n• 99.9% fasiləsiz işləmə (uptime) zəmanəti\n• Pulsuz SSL təhlükəsizlik sertifikatı (HTTPS)\n• Gündəlik avtomatik ehtiyat nüsxələnmə (backup)\n• DDoS və kibertəhlükələrdən qorunma\n• 24/7 texniki monitorinq və profilaktika",
-            'en' => "⚙️ **SEO, Hosting & Technical Support Services**\n\nWe ensure your digital platforms run fast, secure, and top-ranked on search engines:\n\n🔍 **SEO (Search Engine Optimization):**\n• On-page SEO and target keyword optimization\n• Full Google indexing and Search Console configuration\n• Structured Schema markup and semantic HTML architecture\n• Full compliance with Google Core Web Vitals speed benchmarks\n\n⚡ **High-Speed Hosting & Infrastructure:**\n• 99.9% guaranteed server uptime\n• Free SSL security certificate (HTTPS)\n• Automated daily cloud backups\n• Advanced anti-DDoS protection\n• 24/7 technical monitoring and maintenance",
-            'ru' => "⚙️ **SEO, Хостинг и Техническая Поддержка**\n\nОбеспечиваем высокую скорость, безопасность и лидирующие позиции вашего сайта в поисковых системах:\n\n🔍 **SEO-оптимизация:**\n• Внутренняя оптимизация сайта и семантическое ядро\n• Быстрая индексация в Google и настройка Google Search Console\n• Микроразметка Schema.org\n• Соответствие стандартам Google Core Web Vitals\n\n⚡ **Надежный хостинг и безопасность:**\n• 99.9% аптайм серверов\n• Бесплатный SSL-сертификат безопасности (HTTPS)\n• Ежедневное резервное копирование (бэкапы)\n• Защита от DDoS-атак и вредоносного ПО\n• Круглосуточный мониторинг 24/7",
-            'tr' => "⚙️ **SEO, Hosting ve Teknik Destek Hizmetleri**\n\nWeb sitenizin kesintisiz, güvenli ve arama motorlarında üst sıralarda çalışmasını sağlıyoruz:\n\n🔍 **SEO (Arama Motoru Optimizasyonu):**\n• Site içi SEO ve anahtar kelime uyarlaması\n• Google dizinine tam kayıt ve Search Console optimizasyonu\n• Schema.org yapısal veri işaretlemesi\n• Google Core Web Vitals hız kriterlerine tam uyum\n\n⚡ **Hızlı Hosting ve Güvenlik:**\n• %99.9 kesintisiz çalışma (uptime) garantisi\n• Ücretsiz SSL güvenlik sertifikası (HTTPS)\n• Otomatik günlük bulut yedekleme\n• DDoS ve siber tehdit koruması\n• 7/24 teknik izleme ve bakım desteği",
+            'az' => "Saytın gözəl görünməsi kifayət deyil — o həm sürətli, həm təhlükəsiz, həm də Google-da tapıla bilən olmalıdır. ⚙️\n\n**Biz bu hissədə nə edirik?**\n• SEO: saytı Google-da daha yaxşı görünməsi üçün optimallaşdırırıq\n• Texniki təhlükəsizlik: SSL, qorunma və əsas texniki nizamlamalar\n• Sürət: saytın yavaş açılmaması üçün optimizasiya\n• Dəstək: problem olanda yanında oluruq\n\nSadə desək, saytın “arxa tərəfini” də qaydasında saxlayırıq ki, siz rahat olun.",
+            'en' => "A website shouldn’t just look good — it should also be fast, secure, and easy to find on Google. ⚙️\n\n**What we handle:**\n• SEO: helping your site appear better in search\n• Security: SSL and basic technical protection\n• Speed: making sure the site loads smoothly\n• Support: helping when something needs attention\n\nIn simple words, we take care of the technical side so you don’t have to worry.",
+            'ru' => "Сайт должен быть не только красивым, но и быстрым, безопасным и заметным в Google. ⚙️\n\n**Что мы делаем:**\n• SEO: помогаем сайту лучше находиться в поиске\n• Безопасность: SSL и базовая техническая защита\n• Скорость: оптимизация загрузки\n• Поддержка: помогаем, если что-то нужно исправить\n\nПроще говоря, мы следим за технической частью, чтобы вам было спокойно.",
+            'tr' => "Bir web sitesi sadece güzel görünmemeli; hızlı, güvenli ve Google'da bulunabilir olmalıdır. ⚙️\n\n**Bu alanda neler yapıyoruz:**\n• SEO: sitenin aramada daha iyi görünmesine yardımcı oluruz\n• Güvenlik: SSL ve temel teknik koruma\n• Hız: sitenin yavaş açılmaması için optimizasyon\n• Destek: bir sorun olduğunda yanınızda oluruz\n\nKısacası, sitenin arka tarafını da düzenli tutarız ki siz rahat edin.",
         ],
-        'links' => [
-            ['label' => '💬 Texniki Məsləhət', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 6. CV BUILDER SERVICE
+    // 7. CV BUILDER
     // ─────────────────────────────────────────────
     [
         'id'       => 'cv_builder',
         'topic'    => 'cv_builder',
         'keywords' => ['cv','cv builder','rezüme','resume','cv hazirlamaq','cv yaratmaq','cv şablonu','template','ats','ats ready','pdf cv','cv qiyməti','pulsuz cv','резюме','создать резюме','cv oluşturucu','cv hazırla'],
         'langs'    => [
-            'az' => "📄 **Ağıllı CV Builder Xidməti**\n\nBeynəlxalq HR və ATS standartlarına uyğun peşəkar CV-nizi bir neçə dəqiqəyə hazırlayın!\n\n🎨 **Xüsusiyyətlər:**\n• 6+ Müasir Dizayn Şablonu (Sky Modern, Cloud Classic, Cyber ATS, Creative Wave, Executive Pro)\n• ATS-Ready: Şirkətlərin avtomatik filter sistemlərindən 100% keçir\n• Çoxdilli dəstək: Məlumatları istənilən dildə doldurma imkanı\n• Yüksək keyfiyyətli vektor PDF formatında ani yükləmə\n\n💰 **Qiymət:**\n• Əsas şablonlar: **PULSUZ (0 AZN)**\n• Premium şablonlar: **2.99 AZN – 4.99 AZN**\n\n👉 İndi online keçid edərək CV-nizi hazırlaya bilərsiniz!",
-            'en' => "📄 **Smart CV Builder Service**\n\nBuild a professional resume tailored to global HR and ATS recruitment standards in minutes!\n\n🎨 **Key Features:**\n• 6+ Modern templates (Sky Modern, Cloud Classic, Cyber ATS, Creative Wave, Executive Pro)\n• ATS-Ready: Successfully passes corporate applicant tracking screening algorithms\n• Multilingual resume generation\n• Instant download in high-resolution vector PDF\n\n💰 **Pricing:**\n• Basic templates: **FREE (0 AZN)**\n• Premium designer templates: **2.99 AZN – 4.99 AZN**\n\n👉 Start creating your CV online right now!",
-            'ru' => "📄 **Умный Конструктор Резюме (CV Builder)**\n\nСоздайте профессиональное резюме по мировым стандартам HR и ATS всего за несколько минут!\n\n🎨 **Возможности:**\n• 6+ современных шаблонов (Sky Modern, Cloud Classic, Cyber ATS, Creative Wave, Executive Pro)\n• ATS-Ready: проходит автоматический отбор рекрутинговых систем\n• Поддержка нескольких языков\n• Мгновенное скачивание в высоком качестве (векторный PDF)\n\n💰 **Стоимость:**\n• Базовые шаблоны: **БЕСПЛАТНО (0 AZN)**\n• Премиум шаблоны: **от 2.99 до 4.99 AZN**\n\n👉 Создайте резюме прямо сейчас на сайте!",
-            'tr' => "📄 **Akıllı CV Oluşturucu (CV Builder)**\n\nUluslararası İK ve ATS standartlarına uygun profesyonel özgeçmişinizi dakikalar içinde hazırlayın!\n\n🎨 **Özellikler:**\n• 6+ Profesyonel Şablon (Sky Modern, Cloud Classic, Cyber ATS, Creative Wave, Executive Pro)\n• ATS Uyumlu: Kurumsal filtreleme sistemlerinden sorunsuz geçer\n• Çok dilli CV oluşturma desteği\n• Yüksek kaliteli vektörel PDF olarak anında indirme\n\n💰 **Fiyatlandırma:**\n• Temel şablonlar: **ÜCRETSİZ (0 AZN)**\n• Premium şablonlar: **2.99 AZN – 4.99 AZN**\n\n👉 Hemen CV'nizi oluşturmaya başlayın!",
+            'az' => "CV hazırlamaq çətin görünə bilər, amma bizim CV Builder bunu çox sadələşdirir. 📄\n\n**Nə edə bilərsiniz?**\n• Hazır şablon seçirsiniz\n• Məlumatlarınızı doldurursunuz\n• CV-ni səliqəli PDF kimi yükləyirsiniz\n\n**Niyə rahatdır?**\n• Dizaynla çox vaxt itirmirsiniz\n• Şablonlar səliqəli və peşəkar görünür\n• Bəzi şablonlar pulsuzdur, premium olanlar isə əlçatan qiymətdədir\n\nƏgər iş üçün CV lazımdırsa, bu bölmə sizə çox vaxt qazandırar.",
+            'en' => "Making a CV can feel hard, but our CV Builder makes it much easier. 📄\n\n**What you can do:**\n• Pick a ready template\n• Fill in your details\n• Download a clean PDF CV\n\n**Why it’s helpful:**\n• You don’t waste time on design\n• Templates look neat and professional\n• Some are free, and premium ones are affordable\n\nIf you need a CV for a job, this tool can save you a lot of time.",
+            'ru' => "Создать резюме бывает непросто, но наш CV Builder делает это намного легче. 📄\n\n**Что можно сделать:**\n• Выбрать готовый шаблон\n• Заполнить свои данные\n• Скачать аккуратное PDF-резюме\n\n**Почему это удобно:**\n• Не нужно тратить время на дизайн\n• Шаблоны выглядят аккуратно и профессионально\n• Есть бесплатные варианты, а премиум доступен по цене\n\nЕсли вам нужно резюме для работы, этот инструмент сэкономит время.",
+            'tr' => "CV hazırlamak bazen zor görünebilir, ama CV Builder bunu çok kolaylaştırır. 📄\n\n**Neler yapabilirsiniz?**\n• Hazır şablon seçersiniz\n• Bilgilerinizi doldurursunuz\n• Düzenli bir PDF CV indirirsiniz\n\n**Neden pratik?**\n• Tasarımla uğraşmazsınız\n• Şablonlar düzenli ve profesyonel görünür\n• Bazıları ücretsizdir, premium olanlar da uygundur\n\nİş için CV gerekiyorsa, bu araç size zaman kazandırır.",
         ],
-        'links' => [
-            ['label' => '📄 CV Builder-ə Keçid', 'url' => '/sky/modules/cv-builder/'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 7. AUTOBIOGRAPHY SERVICE
+    // 8. AUTOBIOGRAPHY
     // ─────────────────────────────────────────────
     [
         'id'       => 'autobiography',
         'topic'    => 'autobiography',
         'keywords' => ['avtobioqrafiya','tərcümeyi-hal','tercumeyi hal','autobiography','dövlət qulluğu','rəsmi sənəd','imza','rəqəmsal imza','avtobioqrafiya nümunəsi','автобиография','otobiyografi'],
         'langs'    => [
-            'az' => "📝 **Avtobioqrafiya (Tərcümeyi-hal) Xidməti**\n\nDövlət qulluğu, hüquq-mühafizə orqanları və rəsmi müəssisələr üçün standartlaşdırılmış avtobioqrafiya generatoru:\n\n✅ Azərbaycan Respublikasının rəsmi dövlət sənədləşmə standartlarına tam uyğundur\n✅ AI asistent köməyi ilə məlumatların qüsursuz redaktəsi\n✅ Rəqəmsal imza əlavə etmək imkanı\n✅ Yüksək dəqiqlikli çap və PDF ixracı\n\n📋 Dövlət qulluğuna qəbul və rəsmi iş müraciətləri üçün idealdır!",
-            'en' => "📝 **Autobiography Preparation Service**\n\nStandardized official autobiography generator for public service, governmental bodies, and corporate institutions:\n\n✅ Fully compliant with official state documentation standards\n✅ AI-assisted text structuring and error correction\n✅ Digital signature support\n✅ High-resolution print-ready PDF export\n\n📋 Perfect for public sector applications and official submissions!",
-            'ru' => "📝 **Сервис Официальной Автобиографии**\n\nГенератор автобиографий по государственным стандартам для поступления на госслужбу, в органы и официальные учреждения:\n\n✅ Полное соответствие официальным стандартам делопроизводства\n✅ ИИ-помощник для грамотного составления текста\n✅ Поддержка добавления цифровой подписи\n✅ Экспорт в высококачественный PDF для печати\n\n📋 Идеально подходит для официального трудоустройства!",
-            'tr' => "📝 **Resmi Otobiyografi Hizmeti**\n\nKamu personeli alımları, devlet kurumları ve kurumsal şirketler için resmi otobiyografi oluşturucu:\n\n✅ Resmi devlet dokümantasyon standartlarına tam uyumlu\n✅ Yapay zeka asistanı ile hatasız metin düzenleme\n✅ Dijital imza ekleme imkanı\n✅ Baskıya hazır yüksek kaliteli PDF çıktısı\n\n📋 Resmi iş başvuruları ve kamu sınavları için ideal çözüm!",
+            'az' => "Avtobioqrafiya yazmaq çox adam üçün yorucu olur — haradan başlayım, necə yazım deyə düşünürsən. 📝\n\nSkyWeb-də bu işi daha asan etdik:\n• Məlumatları daxil edirsiniz\n• Sistem mətni səliqəli formada düzür\n• Lazım olsa çap və ya PDF üçün hazır çıxır\n\nBu xüsusilə dövlət qulluğu və rəsmi müraciətlər üçün çox rahatdır.",
+            'en' => "Writing an autobiography can be annoying — many people don’t know where to start. 📝\n\nWe made it easier:\n• You enter your information\n• The system formats it neatly\n• You can print it or save it as PDF\n\nIt’s especially useful for official applications and government-related submissions.",
+            'ru' => "Написание автобиографии часто утомляет — многие не знают, с чего начать. 📝\n\nМы упростили это:\n• Вы вводите данные\n• Система аккуратно оформляет текст\n• Можно распечатать или сохранить в PDF\n\nЭто особенно удобно для официальных заявлений и госучреждений.",
+            'tr' => "Otobiyografi yazmak çoğu kişi için zorlayıcı olur — nereden başlayacağını bilemezsin. 📝\n\nBiz bunu kolaylaştırdık:\n• Bilgilerinizi girersiniz\n• Sistem metni düzenli hale getirir\n• Yazdırabilir veya PDF olarak alabilirsiniz\n\nÖzellikle resmi başvurular için çok pratiktir.",
         ],
-        'links' => [
-            ['label' => '📝 Avtobioqrafiya Modalı', 'url' => '#card-autobio-service'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 8. MINI GAMES & GAMIFICATION
+    // 9. MINI GAMES
     // ─────────────────────────────────────────────
     [
         'id'       => 'mini_games',
         'topic'    => 'mini_games',
         'keywords' => ['oyun','mini oyun','games','gamification','çarx','fırlanan çarx','spin wheel','viktorina','quiz','slot','tapmaca','puzzle','loyallıq','loyalty','hədiyyə','kampaniya','игры','мини-игры','oyunlaştırma'],
         'langs'    => [
-            'az' => "🎮 **Biznesə Özəl Mini Oyunlar & Gamification**\n\nMüştəri cəlbini və təkrar satışları artıran brendləşdirilmiş interaktiv oyunlar:\n\n🎡 **Təklif etdiyimiz oyun növləri:**\n• Fırlanan Çarx (Spin the Wheel) — endirim və hədiyyə çarxı\n• İnteraktiv Viktorina (Quiz & Trivia) — brend bilikləri və mükafatlar\n• Mini Slot & Şans Oyunları — promo kod paylama\n• Tapmaca (Puzzle) & Yaddaş Oyunları (Memory Game)\n• Qazı-Qazan (Scratch Card)\n\n⚡ 60 FPS axıcı sürət, sıfır gecikmə, iOS, Android, Web və WAP tam uyğunluğu ilə hazırlanır.\n\nSatışlarınızı oyunlaşdırma ilə artırın!",
-            'en' => "🎮 **Custom Mini Games & Gamification**\n\nEngage customers, increase conversion rates, and build brand loyalty with interactive branded games:\n\n🎡 **Available Game Types:**\n• Spin the Wheel — coupon and prize giveaway wheel\n• Interactive Quiz & Trivia — branded knowledge tests with rewards\n• Mini Slots & Lucky Draw games\n• Branded Puzzles & Memory Match games\n• Scratch & Win digital cards\n\n⚡ Engineered for 60 FPS performance, zero lag, across iOS, Android, Web & WAP.\n\nBoost your sales with modern gamification!",
-            'ru' => "🎮 **Интерактивные Мини-игры и Геймификация для Бизнеса**\n\nПовышайте лояльность клиентов и вовлеченность с помощью брендированных игр:\n\n🎡 **Доступные форматы:**\n• Колесо Фортуны (Spin the Wheel) — розыгрыш скидок и призов\n• Тематические викторины (Quiz) — проверка знаний о бренде с призами\n• Мини-слоты и лотереи — выдача промокодов\n• Головоломки (Puzzle) и игры на память (Memory Game)\n• Цифровые скретч-карты (Сотри и выиграй)\n\n⚡ Скорость 60 FPS без лагов на iOS, Android, Web и WAP.\n\nЗакажите уникальную игру для вашего бренда!",
-            'tr' => "🎮 **İşletmelere Özel Mini Oyunlar ve Oyunlaştırma (Gamification)**\n\nMüşteri bağlılığını ve satışları artıran markalı interaktif oyun çözümleri:\n\n🎡 **Oyun Çeşitlerimiz:**\n• Çarkıfelek (Spin the Wheel) — indirim ve hediye çarkı\n• İnteraktif Bilgi Yarışması (Quiz) — ödüllü testler\n• Mini Slot ve Şans Oyunları — kupon dağıtımı\n• Bulmaca (Puzzle) ve Hafıza Oyunları (Memory Game)\n• Kazı Kazan (Scratch Card) dijital kartlar\n\n⚡ 60 FPS akıcı performans, iOS, Android, Web ve WAP tam uyumu.\n\nOyunlaştırma ile satışlarınızı katlayın!",
+            'az' => "Mini oyunlar biznes üçün sadəcə “əyləncə” deyil — müştərini saytda daha çox saxlayan ağıllı bir üsuldur. 🎮\n\n**Nə hazırlaya bilərik?**\n• Fırlanan çarx (endirim/hədiyyə)\n• Viktorina\n• Tapmaca və yaddaş oyunları\n• Qazı-qazan tipli kampaniyalar\n\n**Niyə işləyir?**\nİnsan oynayanda daha çox maraqlanır, səhifədə qalır və brendi daha yaxşı xatırlayır. Sadə desək, oyun müştəri ilə brend arasında buzları qırır.",
+            'en' => "Mini games aren’t just for fun — they’re a smart way to keep customers engaged. 🎮\n\n**What we can build:**\n• Spin-the-wheel prize games\n• Quizzes\n• Puzzle and memory games\n• Scratch-and-win campaigns\n\n**Why it works:**\nWhen people play, they stay longer, interact more, and remember your brand better.",
+            'ru' => "Мини-игры — это не просто развлечение, а умный способ удержать внимание клиентов. 🎮\n\n**Что мы можем сделать:**\n• Колесо фортуны с призами\n• Викторины\n• Головоломки и игры на память\n• Скретч-карты\n\n**Почему это работает:**\nКогда человек играет, он дольше остается, больше вовлекается и лучше запоминает бренд.",
+            'tr' => "Mini oyunlar sadece eğlence değil, müşteriyi elde tutmanın akıllı bir yoludur. 🎮\n\n**Neler yapabiliriz:**\n• Çark çevirme ödül oyunları\n• Bilgi yarışmaları\n• Bulmaca ve hafıza oyunları\n• Kazı kazan kampanyaları\n\n**Neden işe yarar?**\nİnsan oynadığında daha uzun kalır, daha çok etkileşim kurar ve markayı daha iyi hatırlar.",
         ],
-        'links' => [
-            ['label' => '🎮 Oyun Sifariş Paneli', 'url' => '/sky/modules/games/'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 9. ALL 11 DEMO PROJECTS OVERVIEW
+    // 10. DEMOS / PORTFOLIO
     // ─────────────────────────────────────────────
     [
         'id'       => 'demos_all',
         'topic'    => 'demos_all',
         'keywords' => ['demo','demolar','nümunələr','demo saytlar','hansı demolar','portfel','keyslər','portfolio','canlı demo','nümunə sayt','демо','примеры сайтов','demo siteler','örnek siteler'],
         'langs'    => [
-            'az' => "✨ **SkyWeb 11 Canlı İnteraktiv Demo Portfeli**\n\nFərqli biznes sahələri üçün sıfırdan hazırlanmış, dərhal tətbiq oluna bilən 11 hazır demo saytımız mövcuddur:\n\n1. 👗 **Aura Moda** — Geyim butikləri üçün səbət, ölçü seçimi (S/M/L) və WhatsApp sifarişi\n2. 🍔 **LəzzətExpress** — Restoran menyusu, zonalar üzrə çatdırılma kalkulyatoru\n3. 💬 **ChatSatış Pro** — WhatsApp kataloqu və 1-klik sifariş sistemi\n4. 💊 **Şəfa Aptek** — Onlayn aptek, AI əl xətti resept skaneri (OCR) və anbar yoxlanışı\n5. ✂️ **Élégance Beauty** — Gözəllik salonu, usta növbəsi, Əvvəl/Sonra slayderi\n6. 🏋️ **APEXFIT** — Fitnes klubu, dərs cədvəli və endirimli abunəlik kalkulyatoru\n7. 🎓 **EduVerse** — Təhsil akademiyası, video dərs pleyeri və mentor qeydiyyatı\n8. 🎬 **CineSky Media** — Video prodakşn, şouril pleyeri və çəkiliş büdcəsi kalkulyatoru\n9. ☕ **Velvet Brew** — Kafe, fincan ölçüləri və rəqəmsal ştamp loyallıq kartı\n10. 🏡 **SkyVilla Realty** — Daşınmaz əmlak axtarışı, Bakı xəritəsi və 360° virtual tur\n11. 🍏 **Yaşıl Bazar** — Onlayn supermarket, geri sayım taymeri və GreenClub kartı\n\nSaytın 'Veb Sayt & Xidmətlər' bölməsindən hamısını canlı sınaqdan keçirə bilərsiniz!",
-            'en' => "✨ **SkyWeb Portfolio of 11 Interactive Live Demos**\n\nExplore our 11 turn-key demo platforms built for various business sectors:\n\n1. 👗 **Aura Fashion** — Boutique e-commerce with cart drawer, sizing, and WhatsApp checkout\n2. 🍔 **LezzetExpress** — Restaurant food delivery, digital menu, zone fee calculator\n3. 💬 **ChatSales Pro** — WhatsApp catalog for social media and retail sellers\n4. 💊 **Shefa Pharmacy** — Online pharmacy with AI handwriting OCR prescription scanner\n5. ✂️ **Élégance Beauty** — Salon booking with interactive Before/After photo comparison\n6. 🏋️ **APEXFIT** — Gym & fitness club with timetable and annual discount calculator\n7. 🎓 **EduVerse** — Course academy with built-in video player and syllabus\n8. 🎬 **CineSky Media** — Video production studio with showreel and budget estimator\n9. ☕ **Velvet Brew** — Coffee shop with cup sizing and digital stamp loyalty card\n10. 🏡 **SkyVilla Realty** — Real estate search with interactive map and 360° virtual tours\n11. 🍏 **Green Market** — Grocery supermarket with flash sales timer and loyalty club\n\nClick the demo link to experience them live!",
-            'ru' => "✨ **11 Интерактивных Демо-сайтов SkyWeb**\n\nГотовые к запуску демо-платформы для самых популярных сфер бизнеса:\n\n1. 👗 **Aura Moda** — Бутик одежды с корзиной, выбором размеров и заказом в WhatsApp\n2. 🍔 **LezzetExpress** — Доставка еды из ресторана с калькулятором зон\n3. 💬 **ChatSatış Pro** — Каталог для продаж в Instagram и WhatsApp в 1 клик\n4. 💊 **Şəfa Aptek** — Онлайн-аптека с ИИ-сканером рукописных рецептов (OCR)\n5. ✂️ **Élégance Beauty** — Салон красоты с онлайн-записью и слайдером До/После\n6. 🏋️ **APEXFIT** — Фитнес-клуб с расписанием тренировок и калькулятором абонементов\n7. 🎓 **EduVerse** — Образовательная академия с видеоплеером уроков\n8. 🎬 **CineSky Media** — Видеостудия с шоурилом и расчетом стоимости съемок\n9. ☕ **Velvet Brew** — Кофейня с выбором объема чашек и картой лояльности\n10. 🏡 **SkyVilla Realty** — Агентство недвижимости с картой Баку и 360° туром\n11. 🍏 **Yaşıl Bazar** — Супермаркет с таймером скидок и дисконтной картой\n\nВсе демо доступны для живого тестирования в нашем модальном окне!",
-            'tr' => "✨ **SkyWeb 11 Canlı İnteraktif Demo Portföyü**\n\nFarklı sektörler için sıfırdan geliştirilmiş, hemen kullanıma hazır 11 demo web sitemiz:\n\n1. 👗 **Aura Butik** — Giyim mağazası, beden seçimi ve WhatsApp siparişi\n2. 🍔 **LezzetExpress** — Restoran menüsü ve teslimat bölgesi hesaplayıcı\n3. 💬 **ChatSatış Pro** — WhatsApp üzerinden tek tıkla ürün satış kataloğu\n4. 💊 **Şifa Eczanesi** — Yapay zeka el yazısı reçete tarayıcısı (OCR) ve stok kontrolü\n5. ✂️ **Élégance** — Kuaför/Güzellik salonu randevusu ve Öncesi/Sonrası kaydırıcı\n6. 🏋️ **APEXFIT** — Spor salonu ders takvimi ve indirimli üyelik hesaplayıcı\n7. 🎓 **EduVerse** — Eğitim akademisi, video ders oynatıcı ve kayıt akışı\n8. 🎬 **CineSky Media** — Video prodüksiyon stüdyosu, showreel ve bütçe hesaplayıcı\n9. ☕ **Velvet Brew** — Kafe, fincan boyutları ve dijital sadakat damga kartı\n10. 🏡 **SkyVilla** — Emlak filtreleme, Bakü haritası ve 360° sanal tur\n11. 🍏 **Yeşil Pazar** — Online market, indirim geri sayım sayacı ve sadakat kartı\n\nTüm demoları sitemizdeki vitrinden canlı deneyebilirsiniz!",
+            'az' => "Əgər “görə bilərəm?” deyirsinizsə, əlbəttə. SkyWeb-də fərqli sahələr üçün hazır canlı demolar var. ✨\n\nMəsələn:\n• Geyim mağazası\n• Restoran/kafe\n• Aptek\n• Gözəllik salonu\n• Fitnes\n• Təhsil\n• Daşınmaz əmlak\n• Market və daha çoxu\n\nDemoların faydası budur: fikri sadəcə sözlə deyil, canlı görüb başa düşürsünüz.",
+            'en' => "If you’re thinking “Can I see examples?” — absolutely. We have live demos for different business types. ✨\n\nFor example:\n• Clothing store\n• Restaurant/cafe\n• Pharmacy\n• Beauty salon\n• Fitness\n• Education\n• Real estate\n• Market and more\n\nThe good thing about demos is simple: you can see the idea in action, not just hear about it.",
+            'ru' => "Если вы хотите посмотреть примеры — конечно. У нас есть живые демо для разных сфер бизнеса. ✨\n\nНапример:\n• Магазин одежды\n• Ресторан/кафе\n• Аптека\n• Салон красоты\n• Фитнес\n• Образование\n• Недвижимость\n• Маркет и другие\n\nПлюс демо в том, что идею можно увидеть вживую, а не только услышать.",
+            'tr' => "“Örnek görebilir miyim?” diyorsanız, tabii ki. Farklı sektörler için canlı demolarımız var. ✨\n\nÖrneğin:\n• Giyim mağazası\n• Restoran/kafe\n• Eczane\n• Güzellik salonu\n• Spor salonu\n• Eğitim\n• Emlak\n• Market ve daha fazlası\n\nDemoların en güzel yanı: fikri sadece duymak değil, canlı görmek.",
         ],
-        'links' => [
-            ['label' => '✨ 11 Demo Sayta Bax', 'url' => '#services-modal'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 10. DEMO: RESTAURANT & FOOD (LezzətExpress)
+    // 11. ANALYTICS
     // ─────────────────────────────────────────────
     [
-        'id'       => 'demo_food',
-        'topic'    => 'demo_food',
-        'keywords' => ['restoran','yemek','food','çatdırılma','delivery','restoran saytı','menyu','lezzət','lezzətexpress','gusto','masa rezervi','ресторан','доставка еды','restoran sitesi'],
+        'id'       => 'analytics',
+        'topic'    => 'analytics',
+        'keywords' => ['analitika','analytics','statistika','hesabat','dashboard','panel','roi','performans','nəticə','göstərici','аналитика','статистика','панель','analitik','rapor','performans'],
         'langs'    => [
-            'az' => "🍔 **LəzzətExpress — Restoran & Çatdırılma Vebsaytı**\n\nRestoranlar, qastropablar və çatdırılma xidmətləri üçün canlı demo:\n• Kateqoriyalar üzrə interaktiv yemək menyusu\n• Çatdırılma zonası və məsafə kalkulyatoru\n• Səbət sistemi və avtomatik WhatsApp sifariş mesajı\n• Masa rezervasiyası formu\n• 4 dildə (AZ, EN, TR, RU) tam dəstək\n\nÖz restoranınız üçün belə bir sayt istəyirsinizsə, dərhal əlaqə saxlayın!",
-            'en' => "🍔 **LezzetExpress — Restaurant & Food Delivery Demo**\n\nHigh-converting ordering website designed for restaurants, cafes, and ghost kitchens:\n• Interactive menu categories with chef recommendations\n• Live delivery zone and distance fee calculator\n• Food bag with automatic WhatsApp order generation\n• Online table reservation booking form\n• Full multilingual support in AZ, EN, TR, RU",
-            'ru' => "🍔 **LezzetExpress — Сайт для ресторана и службы доставки**\n\nИдеальное решение для кафе, ресторанов и служб доставки:\n• Интерактивное меню блюд по категориям\n• Калькулятор стоимости доставки по зонам Баку\n• Корзина заказа и отправка заявки шефу в WhatsApp\n• Форма бронирования столика\n• Полная поддержка 4 языков (AZ, EN, TR, RU)",
-            'tr' => "🍔 **LezzetExpress — Restoran ve Paket Servis Demosu**\n\nRestoranlar ve kafeler için online sipariş web sitesi çözümü:\n• Kategorilere ayrılmış interaktif yemek menüsü\n• Canlı teslimat bölgesi ve ücret hesaplayıcısı\n• WhatsApp ile tek tıkla sipariş iletimi\n• Online masa rezervasyon formu\n• AZ, EN, TR, RU 4 dilde tam destek",
+            'az' => "Analitika paneli sadə dillə desək, reklamın necə işlədiyini göstərən göstərici lövhəsidir. 📊\n\n**Burada nə görürsünüz?**\n• Neçə nəfər baxıb\n• Neçə nəfər klik edib\n• Neçə nəfər alış və ya əlaqə edib\n• Büdcə və nəticə necə gedib\n\n**Sizə nə faydası var?**\nHansı reklamın işlədiyini görürsünüz, pulu boş yerə xərcləmirsiniz və daha düzgün qərar verirsiniz. Yəni analitika “təxminən” yox, “aydın görək” deməkdir.",
+            'en' => "An analytics panel is basically a simple dashboard that shows how your ads are doing. 📊\n\n**What you can see:**\n• How many people viewed\n• How many clicked\n• How many took action\n• How budget and results are going\n\n**Why it helps:**\nYou see what works, avoid wasting money, and make better decisions. In short, it replaces guessing with clarity.",
+            'ru' => "Панель аналитики — это простая панель, которая показывает, как работает реклама. 📊\n\n**Что можно увидеть:**\n• Сколько людей посмотрело\n• Сколько нажало\n• Сколько сделало нужное действие\n• Как расходуется бюджет и какой результат\n\n**В чем польза:**\nВы видите, что работает, не тратите деньги впустую и принимаете более точные решения.",
+            'tr' => "Analitik paneli, reklamların nasıl gittiğini gösteren basit bir gösterge panelidir. 📊\n\n**Neleri görürsünüz?**\n• Kaç kişi gördü\n• Kaç kişi tıkladı\n• Kaç kişi işlem yaptı\n• Bütçe ve sonuç nasıl gidiyor\n\n**Ne işe yarar?**\nNeyin işe yaradığını görür, boş harcama yapmaz ve daha doğru karar verirsiniz.",
         ],
-        'links' => [
-            ['label' => '🍔 Canlı Restoran Demosu', 'url' => '/sky/modules/web-demos/demo-food.php'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 11. DEMO: PHARMACY & MEDICAL (Şəfa Aptek)
-    // ─────────────────────────────────────────────
-    [
-        'id'       => 'demo_pharmacy',
-        'topic'    => 'demo_pharmacy',
-        'keywords' => ['aptek','pharmacy','şəfa aptek','dərman','resept','ocr','resept skaneri','tibbi','apteka','həkim','клиника','аптека','eczane','ilaç','reçete'],
-        'langs'    => [
-            'az' => "💊 **Şəfa Aptek — Onlayn Aptek və AI Resept Skaneri**\n\nApteklər və tibb mərkəzləri üçün qabaqcıl rəqəmsal platforma:\n• Süni intellekt əsaslı əl xətti resept tanıyan OCR skaneri\n• Canlı aptek anbarı ilə dərman mövcudluğu yoxlanışı\n• Reseptli və reseptsiz preparatların filtrasiyası\n• Əczaçı ilə onlayn WhatsApp məsləhəti və sifariş təsdiqi\n• Təcili çatdırılma xidməti inteqrasiyası",
-            'en' => "💊 **Shefa Pharmacy — Online Pharmacy & AI OCR Scanner**\n\nAdvanced pharmaceutical e-commerce platform for clinics and pharmacy chains:\n• AI-powered handwriting OCR prescription scanner\n• Real-time pharmacy inventory stock checking\n• Filter OTC vs. prescription-only medications\n• WhatsApp pharmacist consultation and order dispatch\n• 45-minute cold-chain delivery workflow",
-            'ru' => "💊 **Şəfa Aptek — Онлайн-аптека с ИИ-сканером рецептов**\n\nПередовая фармацевтическая платформа для аптек и медицинских центров:\n• ИИ-сканер (OCR) для распознавания рукописных рецептов врачей\n• Проверка наличия лекарств на складе аптеки в реальном времени\n• Разделение на рецептурные и безрецептурные препараты\n• Онлайн-консультация провизора и заказ через WhatsApp",
-            'tr' => "💊 **Şifa Eczanesi — Online Eczane ve Yapay Zeka Reçete Tarayıcısı**\n\nEczaneler ve medikal merkezler için yeni nesil sağlık platformu:\n• Hekimlerin el yazısıyla yazdığı reçeteleri tanıyan AI OCR tarayıcısı\n• Eczane stoğu ile canlı ilaç kontrolü\n• Reçeteli ve reçetesiz ürün ayrımı\n• Eczacı ile doğrudan WhatsApp danışma hattı",
-        ],
-        'links' => [
-            ['label' => '💊 Canlı Aptek Demosu', 'url' => '/sky/modules/web-demos/demo-pharmacy.php'],
-        ],
-    ],
-
-    // ─────────────────────────────────────────────
-    // 12. DEMO: REAL ESTATE (SkyVilla)
-    // ─────────────────────────────────────────────
-    [
-        'id'       => 'demo_realestate',
-        'topic'    => 'demo_realestate',
-        'keywords' => ['əmlak','daşınmaz əmlak','ev','mənzil','villa','realty','real estate','kirayə','alğı-satqı','skyvilla','360 tur','virtual tur','недвижимость','квартира','аренда','emlak','gayrimenkul'],
-        'langs'    => [
-            'az' => "🏡 **SkyVilla Realty — Lüks Daşınmaz Əmlak Agentliyi Demosu**\n\nTikinti şirkətləri, rieltorlar və əmlak agentlikləri üçün platforma:\n• Çoxparametrlik axtarış (otaq sayı, rayon, qiymət, təmir statusu)\n• Bakı və Abşeron üzrə interaktiv xəritə inteqrasiyası\n• 360° dərəcəlik interaktiv virtual tur önbaxışı\n• Əmlak qiymətləndirmə və agentlə görüş təyini sorğusu",
-            'en' => "🏡 **SkyVilla Realty — Luxury Real Estate Agency Demo**\n\nPremier platform for property agencies, developers, and brokers:\n• Multi-criteria search filter (rooms, area, district, price, renovation)\n• Interactive Baku & Absheron location map integration\n• 360° virtual property walk-through tour\n• Property appraisal and agent consultation booking flow",
-            'ru' => "🏡 **SkyVilla Realty — Агентство элитной недвижимости**\n\nСовременная платформа для застройщиков, риелторов и агентств недвижимости:\n• Многопараметрический фильтр жилья (комнаты, цена, район Баку)\n• Интерактивная карта объектов недвижимости\n• Виртуальный 360° тур по квартирам и виллам\n• Форма заявки на оценку недвижимости и просмотр",
-            'tr' => "🏡 **SkyVilla Realty — Lüks Gayrimenkul Acentesi Demosu**\n\nEmlak ofisleri ve inşaat firmaları için özel geliştirilmiş emlak platformu:\n• Kapsamlı arama filtreleri (oda sayısı, fiyat, bölge, tadilat)\n• İnteraktif Bakü ve çevre bölge harita entegrasyonu\n• 360 derece sanal tur önizlemesi\n• Ücretsiz ekspertiz ve danışman randevu formu",
-        ],
-        'links' => [
-            ['label' => '🏡 Canlı Əmlak Demosu', 'url' => '/sky/modules/web-demos/demo-realestate.php'],
-        ],
-    ],
-
-    // ─────────────────────────────────────────────
-    // 13. DEMO: WHATSAPP STORE (ChatSatış Pro)
-    // ─────────────────────────────────────────────
-    [
-        'id'       => 'demo_whatsapp',
-        'topic'    => 'demo_whatsapp',
-        'keywords' => ['whatsapp ticarət','chatsatış','whatsapp satış','instagram mağaza','whatsapp shopping','kataloq','whatsapp store','вотсап магазин','чат продажи','whatsapp sipariş'],
-        'langs'    => [
-            'az' => "💬 **ChatSatış Pro — WhatsApp Biznes Satış Kataloqu**\n\nInstagram, TikTok və pərakəndə satıcılar üçün ən sürətli satış platforması:\n• Müştəri saytda məhsulları seçir və səbətə yığır\n• 'WhatsApp ilə Sifariş Ver' düyməsinə 1 klik edir\n• Sistem seçilən məhsulların adını, qiymətini və cəmini avtomatik mesaj hazırlayıb satıcının WhatsApp nömrəsinə göndərir\n• Heç bir qeydiyyat və ya mürəkkəb ödəniş tələb etmir — 100% konversiya artımı!",
-            'en' => "💬 **ChatSales Pro — WhatsApp E-Commerce Catalog**\n\nThe fastest order-taking platform for Instagram, TikTok, and retail merchants:\n• Shoppers select products and add them to the quick drawer bag\n• Clicking 'Order via WhatsApp' generates a formatted order message\n• Itemized summary with prices is instantly sent to the merchant's WhatsApp\n• Zero complex checkout friction — dramatically boosts mobile sales!",
-            'ru' => "💬 **ChatSatış Pro — Продажи через каталог WhatsApp**\n\nБыстрая торговая витрина для продавцов в Instagram, TikTok и розничных магазинов:\n• Покупатель выбирает товары в удобную корзину\n• В 1 клик нажимает 'Заказать через WhatsApp'\n• Формируется готовое сообщение со списком товаров, ценами и суммой\n• Заказ отправляется напрямую в чат продавца — максимальная конверсия без лишних регистраций!",
-            'tr' => "💬 **ChatSatış Pro — WhatsApp Satış Kataloğu**\n\nInstagram, TikTok ve butik satıcılar için en hızlı sipariş platformu:\n• Müşteri ürünleri seçip sepete ekler\n• 'WhatsApp ile Sipariş Ver' butonuna tıklar\n• Sipariş detayları otomatik mesaj olarak satıcının WhatsApp'ına iletilir\n• Üyelik gerektirmeden en pratik mobil satış yöntemi!",
-        ],
-        'links' => [
-            ['label' => '💬 Canlı WhatsApp Demosu', 'url' => '/sky/modules/web-demos/demo-whatsapp.php'],
-        ],
-    ],
-
-    // ─────────────────────────────────────────────
-    // 14. PRICING & SERVICE RATES
+    // 12. PRICING
     // ─────────────────────────────────────────────
     [
         'id'       => 'pricing',
         'topic'    => 'pricing',
         'keywords' => ['qiymət','qiymətlər','neçəyədir','nə qədərdir','xidmət haqqı','tarif','paketlər','ödəniş','pulsuz','endirim','manat','azn','price','pricing','cost','how much','rates','цена','стоимость','тарифы','сколько стоит','fiyat','ücret'],
         'langs'    => [
-            'az' => "💰 **SkyWeb Qiymət Siyasəti və Xidmət Haqqı**\n\nBiz hər bir layihəyə fərdi və şəffaf qiymətləndirmə ilə yanaşırıq:\n\n🆓 **Pulsuz Xidmətlərimiz:**\n• İlkin texniki məsləhət və layihə auditi\n• 11 canlı interaktiv demo layihəyə baxış\n• CV Builder əsas şablonları (0 AZN)\n\n💎 **Dəqiq Qiyməti Olan Xidmətlər:**\n• **CV Builder Premium Şablonlar:** 2.99 AZN – 4.99 AZN\n\n💼 **Fərdi Qiymətləndirilən Xidmətlər:**\n• **Vebsayt və Tətbiqlər:** Layihənin mürəkkəbliyi, dizayn tələbi və funksionallığa uyğun smeta tərtib edilir\n• **SMM və Reklam Kampaniyaları:** Aylıq idarəetmə paketi və reklam büdcəsinə əsasən müəyyən olunur\n• **Mini Oyunlar:** Seçilən oyun mexanikasına və inteqrasiyaya görə fərdi hesablanır\n\nDəqiq qiymət təklifi almaq üçün bizə müraciət edin!",
-            'en' => "💰 **SkyWeb Pricing & Service Rates**\n\nWe provide transparent, tailored quotes based on exact client requirements:\n\n🆓 **Free Services:**\n• Initial technical consultation & digital audit\n• Unlimited exploration of all 11 live demo platforms\n• CV Builder basic templates (0 AZN)\n\n💎 **Fixed-Price Services:**\n• **CV Builder Premium Templates:** 2.99 AZN – 4.99 AZN\n\n💼 **Custom-Quoted Services:**\n• **Web & Mobile Apps:** Calculated based on scope, feature set, and timeline\n• **SMM & Online Ads:** Tailored monthly retainers based on channels and ad spend\n• **Branded Mini Games:** Estimated by game mechanics and gamification depth\n\nContact us for an instant, customized quote!",
-            'ru' => "💰 **Цены и тарифы SkyWeb**\n\nМы предлагаем прозрачный и честный расчет стоимости под ваши задачи:\n\n🆓 **Бесплатно:**\n• Первичная консультация и технический аудит\n• Доступ ко всем 11 интерактивным демо-сайтам\n• Базовые шаблоны в Конструкторе Резюме (0 AZN)\n\n💎 **Фиксированные тарифы:**\n• **Премиум шаблоны резюме:** от 2.99 до 4.99 AZN\n\n💼 **Индивидуальный расчет:**\n• **Веб-сайты и приложения:** Стоимость формируется исходя из технического задания и функционала\n• **SMM и реклама:** Пакеты рассчитываются на основе задач и рекламного бюджета\n• **Мини-игры:** В зависимости от сложности механики игры\n\nСвяжитесь с нами для получения индивидуального коммерческого предложения!",
-            'tr' => "💰 **SkyWeb Fiyatlandırma Politikası**\n\nTüm projelerimizde şeffaf ve bütçenize uygun teklifler sunuyoruz:\n\n🆓 **Ücretsiz Hizmetlerimiz:**\n• İlk teknik danışmanlık ve proje analizi\n• 11 canlı demo web sitesini inceleme\n• CV Builder temel şablonları (0 AZN)\n\n💎 **Sabit Fiyatlı Hizmetler:**\n• **CV Builder Premium Şablonlar:** 2.99 AZN – 4.99 AZN\n\n💼 **Projeye Özel Fiyatlandırma:**\n• **Web Sitesi & Uygulamalar:** İhtiyaçlarınıza, tasarıma ve özelliklere göre hesaplanır\n• **SMM & Reklam:** Aylık yönetim kapsamına ve reklam bütçesine göre belirlenir\n• **Mini Oyunlar:** Seçilen oyun mekaniğine göre fiyatlandırılır\n\nSize özel teklif almak için hemen bizimle iletişime geçin!",
+            'az' => "Qiymət işi hər zaman layihənin özündən asılıdır — nə qədər funksiya, nə qədər səhifə, nə qədər iş lazımdır, ona görə dəyişir. 💰\n\nAmma sizi qaranlıqda qoymuruq:\n• Bəzi xidmətlərdə sabit qiymətlər var (məsələn, CV Builder premium şablonları)\n• Sayt, SMM, reklam və oyun kimi işlərdə isə ehtiyaca görə dəqiq təklif hazırlayırıq\n\nƏn düzgün yol: nə istədiyinizi qısaca yazın, biz də sizə uyğun real qiymət aralığını deyək.",
+            'en' => "Pricing usually depends on what you need — features, pages, and scope all matter. 💰\n\nBut we keep it clear:\n• Some services have fixed prices (like premium CV templates)\n• For websites, SMM, ads, and games, we prepare a quote based on your needs\n\nBest way: tell us what you need, and we’ll give you a realistic estimate.",
+            'ru' => "Стоимость зависит от задачи — объема, функций и сложности проекта. 💰\n\nНо мы стараемся говорить честно и понятно:\n• На некоторые услуги есть фиксированные цены (например, премиум-шаблоны CV)\n• По сайтам, SMM, рекламе и играм готовим расчет под ваш запрос\n\nЛучше всего: коротко опишите задачу, и мы подскажем реальную стоимость.",
+            'tr' => "Fiyat genelde ihtiyaca göre değişir — özellik, kapsam ve iş miktarı önemlidir. 💰\n\nAma süreci net tutarız:\n• Bazı hizmetlerde sabit fiyat vardır (örneğin premium CV şablonları)\n• Web sitesi, SMM, reklam ve oyun gibi işlerde ihtiyacınıza göre teklif hazırlarız\n\nEn doğrusu: ne istediğinizi kısaca yazın, size uygun gerçekçi fiyatı söyleyelim.",
         ],
-        'links' => [
-            ['label' => '📞 Qiymət Təklifi Al', 'url' => '#contact'],
-            ['label' => '📄 CV Şablonları', 'url' => '/sky/modules/cv-builder/'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 15. HOW TO ORDER / ORDERING PROCEDURE
+    // 12. HOW TO ORDER
     // ─────────────────────────────────────────────
     [
         'id'       => 'how_to_order',
         'topic'    => 'how_to_order',
         'keywords' => ['necə sifariş edim','necə sifariş edilir','sifariş edilir','sifariş qaydası','sifariş etmək','iş prosesi','mərhələlər','how to order','ordering procedure','process','как заказать','порядок заказа','этапы работы','nasıl sipariş verilir','nasıl sipariş edilir','sipariş süreci'],
         'langs'    => [
-            'az' => "🚀 **SkyWeb ilə Sifariş və Əməkdaşlıq Mərhələləri**\n\nLayihənizi sıfırdan uğurla təhvil vermək üçün 5 sadə addım:\n\n1️⃣ **Müraciət & Məsləhət:** Saytdakı əlaqə formu, telefon (+994 55 000 00 00) və ya WhatsApp vasitəsilə bizə yazırsınız.\n2️⃣ **Tələblərin Müəyyənləşdirilməsi:** Biznesinizin ehtiyaclarını dinləyir, optimal texniki həll və smeta hazırlayırıq.\n3️⃣ **Dizayn & Prototip:** Brendinizə uyğun premium UI/UX dizayn hazırlanıb təsdiqinizə verilir.\n4️⃣ **Proqramlaşdırma:** Sürətli, təhlükəsiz və təmiz kodlaşdırma icra edilir.\n5️⃣ **Test & Təhvil:** Sayt test edilir, domen və hostinqə qoşulub tam işlək vəziyyətdə təhvil verilir.\n\nLayihənizi başlamaq üçün bizimlə əlaqə saxlayın!",
-            'en' => "🚀 **How to Order & Project Workflow at SkyWeb**\n\n5 seamless steps from concept to successful launch:\n\n1️⃣ **Inquiry & Consultation:** Reach out via contact form, phone (+994 55 000 00 00), or WhatsApp.\n2️⃣ **Requirements & Scoping:** We analyze your business goals and propose the ideal scope and transparent quote.\n3️⃣ **UI/UX Prototyping:** A custom, high-converting visual design is crafted for your review.\n4️⃣ **Engineering:** Modern, secure, high-performance coding across all target platforms.\n5️⃣ **Testing & Launch:** Quality assurance testing, server deployment, and handoff with 24/7 support.\n\nLet's build your next digital success story together!",
-            'ru' => "🚀 **Порядок оформления заказа и этапы работы в SkyWeb**\n\n5 простых шагов от вашей идеи до готового проекта:\n\n1️⃣ **Заявка и консультация:** Напишите через форму на сайте, позвоните (+994 55 000 00 00) или напишите в WhatsApp.\n2️⃣ **Согласование ТЗ:** Обсуждаем ваши задачи, подбираем стек технологий и составляем смету.\n3️⃣ **Дизайн и прототипирование:** Разрабатываем современный UI/UX дизайн в стиле вашего бренда.\n4️⃣ **Разработка:** Программируем быстрый и безопасный функционал.\n5️⃣ **Тестирование и запуск:** Проверяем сайт, подключаем к домену/хостингу и сдаем проект под ключ.\n\nОставьте заявку сегодня, чтобы начать разработку!",
-            'tr' => "🚀 **Sipariş ve Proje Süreci Nasıl İşler?**\n\nFikrinizden başarıya ulaşan 5 kolay aşama:\n\n1️⃣ **İletişim & Danışmanlık:** Sitedeki form, telefon (+994 55 000 00 00) veya WhatsApp ile bize ulaşın.\n2️⃣ **İhtiyaç Analizi:** Hedeflerinizi dinliyor, en uygun teknik planı ve şeffaf teklifi hazırlıyoruz.\n3️⃣ **UI/UX Tasarım:** Markanıza yakışan modern, kullanıcı dostu arayüz tasarımı yapıyoruz.\n4️⃣ **Kodlama & Geliştirme:** Yüksek hızlı, güvenli yazılım geliştirmesi gerçekleştiriyoruz.\n5️⃣ **Test & Canlıya Alma:** Kapsamlı testlerin ardından sitenizi anahtar teslim yayına alıyoruz.\n\nHemen projenizi başlatmak için bizimle iletişime geçin!",
+            'az' => "Sifariş vermək düşündüyünüz qədər çətin deyil. 😊\n\n**Sadə proses:**\n1. Bizə yazırsınız və nə istədiyinizi deyirsiniz\n2. Biz sizə uyğun variantı və təxmini planı izah edirik\n3. Razılaşandan sonra dizayn/işə başlayırıq\n4. Hazır olanda test edib təhvil veririk\n\nİstəsəniz birbaşa WhatsApp və ya əlaqə forması ilə də başlaya bilərsiniz.",
+            'en' => "Ordering is easier than it sounds. 😊\n\n**Simple process:**\n1. You message us and tell us what you need\n2. We explain the best option and rough plan\n3. Once agreed, we start the work\n4. We test and deliver when ready\n\nYou can start through WhatsApp or the contact form anytime.",
+            'ru' => "Заказать намного проще, чем кажется. 😊\n\n**Простой процесс:**\n1. Вы пишете нам и описываете задачу\n2. Мы предлагаем подходящий вариант и примерный план\n3. После согласования начинаем работу\n4. Тестируем и передаем готовый результат\n\nНачать можно через WhatsApp или форму на сайте.",
+            'tr' => "Sipariş vermek düşündüğünüz kadar zor değil. 😊\n\n**Basit süreç:**\n1. Bize yazıp ne istediğinizi söylersiniz\n2. Size uygun seçeneği ve planı anlatırız\n3. Anlaştıktan sonra işe başlarız\n4. Test edip teslim ederiz\n\nİsterseniz WhatsApp veya iletişim formundan hemen başlayabilirsiniz.",
         ],
-        'links' => [
-            ['label' => '📬 Sifariş Formu', 'url' => '#contact'],
-            ['label' => '💬 WhatsApp ilə Əlaqə', 'url' => 'https://wa.me/994550000000'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 16. CONTACT & LOCATION
+    // 13. CONTACT
     // ─────────────────────────────────────────────
     [
         'id'       => 'contact',
         'topic'    => 'contact',
         'keywords' => ['əlaqə','əlaqə nömrəsi','telefon','nömrə','email','ünvan','haradasınız','ofis','saat','iş saatları','whatsapp','contact','phone','address','location','hours','baku','bakı','контакты','телефон','адрес','офис','часы работы','iletişim','telefon','adres'],
         'langs'    => [
-            'az' => "📬 **SkyWeb Əlaqə Məlumatları**\n\nSualınız və ya layihəniz varsa, bizimlə əlaqə saxlamaqdan məmnun olarıq:\n\n📞 **Telefon:** +994 55 000 00 00\n💬 **WhatsApp:** +994 55 000 00 00\n📧 **E-poçt:** info@skyweb.az\n📍 **Ünvan:** Bakı, Azərbaycan\n🕐 **İş Saatları:** Bazar ertəsi – Şənbə: 09:00 – 20:00 (Bazar: İstirahət günü)\n\nSaytımızdakı əlaqə formasını dolduraraq da birbaşa müraciət edə bilərsiniz!",
-            'en' => "📬 **SkyWeb Contact Details**\n\nWe'd love to hear from you regarding any inquiry or digital project:\n\n📞 **Phone:** +994 55 000 00 00\n💬 **WhatsApp:** +994 55 000 00 00\n📧 **Email:** info@skyweb.az\n📍 **Location:** Baku, Azerbaijan\n🕐 **Working Hours:** Monday – Saturday: 09:00 – 20:00 (Sunday: Closed)\n\nYou can also submit the quick contact form on our website!",
-            'ru' => "📬 **Контакты SkyWeb**\n\nМы всегда рады ответить на любые вопросы и обсудить ваш проект:\n\n📞 **Телефон:** +994 55 000 00 00\n💬 **WhatsApp:** +994 55 000 00 00\n📧 **Email:** info@skyweb.az\n📍 **Адрес:** Баку, Азербайджан\n🕐 **Часы работы:** Понедельник – Суббота: 09:00 – 20:00 (Воскресенье: Выходной)\n\nТакже вы можете отправить заявку через форму связи на главной странице!",
-            'tr' => "📬 **SkyWeb İletişim Bilgileri**\n\nSorularınız ve proje talepleriniz için bize her zaman ulaşabilirsiniz:\n\n📞 **Telefon:** +994 55 000 00 00\n💬 **WhatsApp:** +994 55 000 00 00\n📧 **E-posta:** info@skyweb.az\n📍 **Adres:** Bakü, Azerbaycan\n🕐 **Çalışma Saatleri:** Pazartesi – Cumartesi: 09:00 – 20:00 (Pazar: Kapalı)\n\nSitemizdeki iletişim formunu doldurarak da mesaj gönderebilirsiniz!",
+            'az' => "Bizimlə əlaqə saxlamaq asandır. 😊\n\n📞 Telefon: +994 55 000 00 00\n💬 WhatsApp: +994 55 000 00 00\n📧 E-poçt: info@skyweb.az\n📍 Bakı, Azərbaycan\n🕐 İş saatları: B.e – Şənbə, 09:00 – 20:00\n\nİstəsəniz saytın əlaqə formundan da yazın, komandamız sizə geri dönəcək.",
+            'en' => "Getting in touch is easy. 😊\n\n📞 Phone: +994 55 000 00 00\n💬 WhatsApp: +994 55 000 00 00\n📧 Email: info@skyweb.az\n📍 Baku, Azerbaijan\n🕐 Hours: Mon – Sat, 09:00 – 20:00\n\nYou can also use the contact form on the website and our team will get back to you.",
+            'ru' => "Связаться с нами легко. 😊\n\n📞 Телефон: +994 55 000 00 00\n💬 WhatsApp: +994 55 000 00 00\n📧 Email: info@skyweb.az\n📍 Баку, Азербайджан\n🕐 Время работы: Пн – Сб, 09:00 – 20:00\n\nТакже можете написать через форму на сайте — мы ответим.",
+            'tr' => "Bizimle iletişime geçmek çok kolay. 😊\n\n📞 Telefon: +994 55 000 00 00\n💬 WhatsApp: +994 55 000 00 00\n📧 E-posta: info@skyweb.az\n📍 Bakü, Azerbaycan\n🕐 Çalışma saatleri: Pzt – Cmt, 09:00 – 20:00\n\nDilerseniz web sitesindeki iletişim formundan da yazabilirsiniz.",
         ],
-        'links' => [
-            ['label' => '💬 WhatsApp Çat', 'url' => 'https://wa.me/994550000000'],
-            ['label' => '✉️ Əlaqə Formu', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 17. RECOMMEND SERVICE FOR BUSINESS
+    // 14. RECOMMEND SERVICE
     // ─────────────────────────────────────────────
     [
         'id'       => 'recommend_service',
         'topic'    => 'recommend_service',
         'keywords' => ['məsləhət','nə seçməliyəm','tövsiyə','hansı sayt','biznesim var','mənə nə lazımdır','kafe üçün','restoran üçün','mağaza üçün','recommend','which service','advice','посоветуйте','что выбрать','tavsiye','hangi hizmet'],
         'langs'    => [
-            'az' => "💡 **Biznesiniz üçün SkyWeb Məsləhəti:**\n\nSahənizə uyğun ən optimal həllər:\n\n• **Geyim və Butiklər:** Aura Moda demo e-ticarət + Instagram/TikTok reklamları\n• **Kafe və Restoranlar:** LəzzətExpress və ya Velvet Brew rəqəmsal menyu + WhatsApp sifarişi\n• **Aptek və Klinikalar:** Şəfa Aptek AI OCR resept sistemi + 24/7 axtarış\n• **Fitnes və İdman:** APEXFIT cədvəl və abunəlik sistemi + Meta Ads kampaniyası\n• **Kurs və Təlimlər:** EduVerse video kurs portalı + Google Search Ads\n• **Daşınmaz Əmlak:** SkyVilla interaktiv əmlak kataloqu və 360° virtual tur\n\nBiznes növünüzü mənə bildirin, sizə ən dəqiq planı təklif edim!",
-            'en' => "💡 **SkyWeb Service Recommendations for Your Business:**\n\nTailored solutions based on your industry:\n\n• **Fashion & Boutiques:** Aura Fashion e-commerce + Instagram/TikTok Ads\n• **Cafes & Restaurants:** LezzetExpress / Velvet Brew online menu + WhatsApp order dispatch\n• **Pharmacies & Clinics:** Shefa Pharmacy AI OCR scanner + live stock inventory\n• **Fitness & Gyms:** APEXFIT timetable + automated membership subscription\n• **Academies & Tutors:** EduVerse course portal with video lesson player\n• **Real Estate:** SkyVilla property catalog with 360° virtual tours\n\nTell me your business type, and I'll suggest the best package!",
-            'ru' => "💡 **Рекомендация SkyWeb для вашего бизнеса:**\n\nОптимальные решения под вашу сферу:\n\n• **Бутики и одежда:** Aura Moda e-commerce + реклама в Instagram и TikTok\n• **Кафе и рестораны:** Цифровое меню LezzetExpress / Velvet Brew + заказы в WhatsApp\n• **Аптеки и медицина:** Şəfa Aptek с ИИ-сканером рецептов и проверкой склада\n• **Фитнес-клубы:** APEXFIT расписание занятий + абонементы онлайн\n• **Курсы и обучение:** Платформа EduVerse с видеоуроками и личным кабинетом\n• **Недвижимость:** Каталог SkyVilla с картой и виртуальными турами 360°\n\nНапишите сферу вашего бизнеса, и я подберу готовое решение!",
-            'tr' => "💡 **İşletmeniz için SkyWeb Tavsiyesi:**\n\nSektörünüze özel en doğru dijital çözümler:\n\n• **Giyim ve Butik:** Aura Butik e-ticaret + Instagram/TikTok reklamları\n• **Kafe ve Restoran:** LezzetExpress / Velvet Brew dijital menü + WhatsApp sipariş\n• **Eczane ve Sağlık:** Şifa Eczanesi yapay zeka reçete tarayıcısı + stok sistemi\n• **Fitness ve Spor:** APEXFIT ders takvimi ve online üyelik satış sistemi\n• **Eğitim ve Kurslar:** EduVerse video ders oynatıcılı akademi platformu\n• **Gayrimenkul:** SkyVilla 360° sanal turlu interaktif emlak kataloğu\n\nİşletmenizin türünü yazın, en uygun çözümü hemen önereyim!",
+            'az' => "Əlbəttə, kömək edim. 😊 Biznesinizin növünü yazsanız, daha dəqiq deyərəm.\n\nÜmumilikdə belə düşünə bilərsiniz:\n• **Restoran/kafe:** menyu, sifariş, WhatsApp əlaqəsi\n• **Mağaza/butik:** məhsul kataloqu, səbət, sifariş\n• **Xidmət biznesi:** etibar yaradan tanıtım saytı + əlaqə forması\n• **Təlim/kurs:** kurslar, qeydiyyat, video/material bölməsi\n• **Əmlak:** elanlar, filtr, xəritə, əlaqə\n\nSiz sadəcə “mənim ... biznesim var” yazın, qalanını birlikdə aydınlaşdıraq.",
+            'en' => "Of course, I can help. 😊 Tell me what kind of business you have, and I’ll suggest a good fit.\n\nIn general:\n• **Restaurant/cafe:** menu, orders, WhatsApp contact\n• **Shop/boutique:** product catalog, cart, orders\n• **Service business:** a trust-building website + contact form\n• **Courses/training:** course list, registration, video/content area\n• **Real estate:** listings, filters, map, contact\n\nJust tell me your business type and we’ll figure it out together.",
+            'ru' => "Конечно, помогу. 😊 Напишите, какой у вас бизнес, и я подскажу подходящий вариант.\n\nОбычно так:\n• **Ресторан/кафе:** меню, заказ, WhatsApp\n• **Магазин/бутик:** каталог, корзина, заказ\n• **Услуги:** сайт доверия + форма связи\n• **Курсы/обучение:** программы, регистрация, видео/материалы\n• **Недвижимость:** объявления, фильтры, карта, контакт\n\nПросто напишите, чем вы занимаетесь — подберем решение.",
+            'tr' => "Tabii, yardımcı olayım. 😊 İşletmenizin türünü yazarsanız daha net öneririm.\n\nGenelde şöyle düşünebilirsiniz:\n• **Restoran/kafe:** menü, sipariş, WhatsApp iletişim\n• **Mağaza/butik:** ürün kataloğu, sepet, sipariş\n• **Hizmet işletmesi:** güven veren tanıtım sitesi + iletişim formu\n• **Kurs/eğitim:** kurslar, kayıt, video/içerik alanı\n• **Emlak:** ilanlar, filtre, harita, iletişim\n\nSiz sadece işletme türünüzü yazın, birlikte netleştirelim.",
         ],
-        'links' => [
-            ['label' => '✨ 11 Demo Sayt', 'url' => '#services-modal'],
-            ['label' => '💬 Fərdi Məsləhət', 'url' => '#contact'],
-        ],
+        'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 18. GREETING
+    // 15. GREETING
     // ─────────────────────────────────────────────
     [
         'id'       => 'greeting',
         'topic'    => 'greeting',
         'keywords' => ['salam','hər vaxtınız xeyir','sabahınız xeyir','axşamınız xeyir','hello','hi','hey','good day','привет','здравствуйте','добрый день','добрый вечер','merhaba','selam','günaydın','iyi günler'],
         'langs'    => [
-            'az' => 'Salam, mən Sky botam. Sizə necə kömək edə bilərəm? Kömək edə bilməyim üçün fikrinizi sual şəklində ifadə edin.',
-            'en' => "Hello, I'm Sky bot. How can I help you? Write your question so I can help you.",
-            'ru' => 'Здравствуйте, я Sky bot. Чем могу помочь? Напишите ваш вопрос, чтобы я мог помочь.',
-            'tr' => 'Merhaba, ben Sky bot. Size nasıl yardımcı olabilirim? Yardımcı olabilmem için sorunuzu yazın.',
+            'az' => "Salam! 😊 Mən SkyBot-am. SkyWeb xidmətləri haqqında sadə dillə kömək edə bilərəm. Məsələn sayt, reklam, SMM, CV və ya analitika haqqında soruşa bilərsiniz.",
+            'en' => "Hi! 😊 I'm SkyBot. I can help you understand SkyWeb services in simple language. You can ask about websites, ads, SMM, CV, or analytics.",
+            'ru' => "Здравствуйте! 😊 Я SkyBot. Могу просто и понятно рассказать об услугах SkyWeb. Спросите, например, о сайте, рекламе, SMM, CV или аналитике.",
+            'tr' => "Merhaba! 😊 Ben SkyBot. SkyWeb hizmetlerini sade bir dille anlatabilirim. Web sitesi, reklam, SMM, CV veya analitik hakkında sorabilirsiniz.",
         ],
         'links' => [],
     ],
 
     // ─────────────────────────────────────────────
-    // 19. THANKS & COURTESY
+    // 16. THANKS
     // ─────────────────────────────────────────────
     [
         'id'       => 'thanks',
         'topic'    => 'thanks',
         'keywords' => ['təşəkkür','çox sağ ol','minnətdaram','sağ olun','thank you','thanks','thx','спасибо','благодарю','teşekkür','teşekkürler','sağol'],
         'langs'    => [
-            'az' => "Xoşdur! Məmnuniyyətlə kömək etdim. 😊\n\nƏlavə sualınız olarsa və ya layihənizə başlamaq istəsəniz, hər zaman buradayam. Uğurlar! 🚀",
-            'en' => "You're very welcome! Glad I could help. 😊\n\nIf you have more questions or want to launch your project, I'm always here. Best of luck! 🚀",
-            'ru' => "Всегда пожалуйста! Был рад помочь. 😊\n\nЕсли у вас появятся новые вопросы или вы захотите запустить проект — я всегда на связи. Успехов! 🚀",
-            'tr' => "Rica ederim, yardımcı olmaktan mutluluk duydum! 😊\n\nBaşka bir sorunuz olursa veya projenizi başlatmak isterseniz her zaman buradayım. Başarılar! 🚀",
+            'az' => "Rica edirəm! 😊 Başqa sualın olsa, yaz — kömək edim.",
+            'en' => "You're welcome! 😊 If you have another question, just ask — I’m here to help.",
+            'ru' => "Пожалуйста! 😊 Если будет еще вопрос — пишите, помогу.",
+            'tr' => "Rica ederim! 😊 Başka sorun olursa yaz, yardımcı olurum.",
         ],
         'links' => [],
     ],

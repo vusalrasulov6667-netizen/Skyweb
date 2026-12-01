@@ -3,7 +3,15 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-11-30 (Bütün sayt audit təmizliyi — compact + təhlükəsizlik ✅)**
+> Son yenilənmə: **2026-12-02 (Analitika paneli i18n + SkyBot yenilənməsi)**
+>
+> ### 2026-12-02 — AKTİV VƏZİYYƏT
+>
+> - **Analitika paneli (`modules/analytics/index.php`):** dizayn/UX modernləşdirildi, KPI-lər daha real edildi, paket qiymətləri gizlədildi, “Kampaniya Hesabatları” bölməsi silindi, sadə izah qeydləri əlavə edildi. Panel 4 dil üçün literal/i18n uyğunlaşdırıldı (`data-i18n-html`, `tr()`, `sky-lang-changed`).
+> - **i18n:** `config/i18n-literals.php` və `lang/az|en|ru|tr.php` yeniləndi; `svc_info_popup_text` üçün `index.php`-də `data-i18n-html` əlavə edildi.
+> - **SkyBot:** `skybot/knowledge.php` 4 dildə daha insanı, sadə və danışıq tonda yenidən yazıldı; xidmət bölmələri, üstünlüklər/necə işləyir və analitika əhatə olundu. `skybot/chat.php` fallback cavabı yumşaldıldı.
+> - **Yoxlama:** `php -l` OK — `modules/analytics/index.php`, `config/i18n-literals.php`, `lang/*.php`, `skybot/knowledge.php`, `skybot/chat.php`.
+> - **Son commitlər:** `0522db3` (popup data-i18n-html), `c5f85f8` (analytics i18n), `e8157a1` (compact/style), `d5447dd` (reports removed).
 >
 > Aşağıdakı studiya və təqdimat bölmələri **tarixi qeyd** olaraq qalır; aktual vəziyyət bu bölmədədir.
 

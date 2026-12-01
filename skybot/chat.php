@@ -193,10 +193,10 @@ if ($bestEntry && $bestScore >= 2) {
     $phone       = SITE_PHONE;
     $phoneDigits = skybot_phone_digits();
     $noInfo = [
-        'az' => "Bu sual saytımızın xidmətlərinə aid deyil. Biznes və iş məsələləriniz üçün sizinlə əlaqə saxlanılacaq. Daxili nömrəmiz: {$phone} — bu nömrə ilə də əlaqə saxlaya bilərsiniz.",
-        'en' => "This question is outside our website services. For business or work matters, you will be contacted by our team. Internal number: {$phone} — you can also reach us on this number.",
-        'ru' => "Этот вопрос не относится к услугам нашего сайта. По бизнес- и рабочим вопросам с вами свяжутся. Наш внутренний номер: {$phone} — также можете позвонить по этому номеру.",
-        'tr' => "Bu soru sitemizin hizmetleri dışında. İş veya ticari konular için sizinle iletişime geçilecek. Dahili numaramız: {$phone} — bu numaradan da ulaşabilirsiniz.",
+        'az' => "Bu mövzuda dəqiq məlumatım yoxdur, amma istəyirsinizsə SkyWeb xidmətləri haqqında sadə dillə danışa bilərəm — məsələn sayt hazırlamaq, SMM, reklam, analitika, CV və ya mini oyunlar. İş və biznes mövzuları üçün isə birbaşa {$phone} nömrəsinə yaza və ya zəng edə bilərsiniz.",
+        'en' => "I don’t have exact info on that, but I can help explain SkyWeb services in simple terms — like websites, SMM, ads, analytics, CV, or mini games. For business or work matters, you can also reach us directly at {$phone}.",
+        'ru' => "У меня нет точной информации по этому вопросу, но я могу просто рассказать об услугах SkyWeb — например, о сайтах, SMM, рекламе, аналитике, CV или мини-играх. По рабочим и бизнес-вопросам можно связаться с нами по номеру {$phone}.",
+        'tr' => "Bu konuda net bilgim yok, ama isterseniz SkyWeb hizmetlerini sade bir dille anlatabilirim — web sitesi, SMM, reklam, analitik, CV veya mini oyunlar gibi. İş ve ticari konular için doğrudan {$phone} numarasından bize ulaşabilirsiniz.",
     ];
 
     echo json_encode([
