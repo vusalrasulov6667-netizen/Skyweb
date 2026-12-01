@@ -549,8 +549,13 @@ ob_start(static function (string $html): string { return sky_translate_document_
     <div class="charts-grid charts-grid-2">
       <div class="chart-card">
         <div class="chart-card-header">
-          <div class="chart-card-title">Həftəlik Klik Analizi</div>
-          <div class="chart-card-meta">Platform müqayisəsi</div>
+          <div>
+            <div class="chart-card-title">Həftəlik Klik Analizi</div>
+            <div class="chart-card-meta">Hansı platformada insanlar reklama daha çox klikləyib?</div>
+          </div>
+        </div>
+        <div style="margin: 0 0 1rem; padding: 0.95rem 1rem; border-radius: 14px; background: linear-gradient(135deg, rgba(167,139,250,0.10), rgba(56,189,248,0.06)); border: 1px solid rgba(167,139,250,0.16); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.7;">
+          <strong style="color:var(--text-primary);">Sadə izah:</strong> Bu qrafik həftənin günləri üzrə <strong style="color:#c4b5fd;">Meta</strong>, <strong style="color:#fca5a5;">Google</strong> və <strong style="color:#67e8f9;">TikTok</strong> reklamlarına edilən klikləri göstərir. Sütun nə qədər hündürdürsə, həmin gün həmin platformada o qədər çox insan reklama basıb.
         </div>
         <div class="chart-canvas-wrap">
           <canvas id="barChart"></canvas>
