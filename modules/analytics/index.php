@@ -563,8 +563,13 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
       <div class="chart-card">
         <div class="chart-card-header">
-          <div class="chart-card-title">Dönüşüm Funnel</div>
-          <div class="chart-card-meta">Addım-addım analiz</div>
+          <div>
+            <div class="chart-card-title">Dönüşüm Funnel</div>
+            <div class="chart-card-meta">Müştərinin ilk baxışdan alışa qədər keçdiyi yol</div>
+          </div>
+        </div>
+        <div style="margin: 0 0 1rem; padding: 0.95rem 1rem; border-radius: 14px; background: linear-gradient(135deg, rgba(245,158,11,0.10), rgba(16,185,129,0.06)); border: 1px solid rgba(245,158,11,0.16); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.7;">
+          <strong style="color:var(--text-primary);">Sadə qeyd:</strong> Bu bölmə insanın reklamı görməsindən alış etməsinə qədər keçdiyi addımları göstərir: <strong style="color:#7dd3fc;">Baxış</strong> → <strong style="color:#a5b4fc;">Klik</strong> → <strong style="color:#c4b5fd;">Maraq</strong> → <strong style="color:#fbbf24;">Əlaqə</strong> → <strong style="color:#4ade80;">Alış</strong>. Bunun sayəsində insanların hansı mərhələdə azaldığını görür, zəif nöqtəni təkmilləşdirir və daha çox müştəri qazandırırsınız.
         </div>
         <div class="chart-canvas-wrap">
           <canvas id="funnelBar"></canvas>
