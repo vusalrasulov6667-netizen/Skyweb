@@ -471,31 +471,31 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <div class="kpi-card kpi-cyan">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div class="kpi-label">Ümumi Baxış</div>
-        <div class="kpi-value" data-count="18638" data-suffix="">18,638</div>
+        <div class="kpi-value" data-count="21123" data-suffix="">21,123</div>
         <div class="kpi-change up">↑ +12.4% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-purple">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-7 1-4 7z"/><path d="M12 13l4 7"/></svg></div>
         <div class="kpi-label">Klik Sayı</div>
-        <div class="kpi-value" data-count="1380" data-suffix="">1,380</div>
+        <div class="kpi-value" data-count="1564" data-suffix="">1,564</div>
         <div class="kpi-change up">↑ +7.8% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-green">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></div>
         <div class="kpi-label">Dönüşüm Sayı</div>
-        <div class="kpi-value" data-count="140" data-suffix="">140</div>
+        <div class="kpi-value" data-count="158" data-suffix="">158</div>
         <div class="kpi-change up">↑ +15.2% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-amber">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16.5" cy="12" r="1.2"/></svg></div>
         <div class="kpi-label">Reklam Xərci (AZN)</div>
-        <div class="kpi-value" data-count="1838" data-suffix=" ₼">1,838 ₼</div>
+        <div class="kpi-value" data-count="2083" data-suffix=" ₼">2,083 ₼</div>
         <div class="kpi-change down">↓ -3.1% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-rose">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
         <div class="kpi-label">ROI</div>
-        <div class="kpi-value" data-count="214" data-suffix="%">214%</div>
+        <div class="kpi-value" data-count="242" data-suffix="%">242%</div>
         <div class="kpi-change up">↑ +18.6% keçən aya görə</div>
       </div>
     </div>
@@ -889,7 +889,7 @@ document.addEventListener('DOMContentLoaded', () => {
     barMeta: [820, 940, 780, 1100, 960, 1240, 1080],
     barGoogle: [640, 720, 680, 840, 760, 920, 800],
     barTikTok: [220, 180, 260, 200, 240, 180, 160],
-    funnel: [18638, 1380, 690, 308, 140]
+    funnel: [21123, 1564, 782, 349, 158]
   };
 
   let charts = [];
