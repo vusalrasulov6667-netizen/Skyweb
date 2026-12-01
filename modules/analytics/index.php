@@ -456,7 +456,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <h1 class="analytics-title">
           Reklam <span class="gradient-text">Analitika</span> Paneli
         </h1>
-        <p class="analytics-subtitle">Bütün kampaniyalarınızın performansını real vaxtda izləyin və optimallaşdırın.</p>
+        <p class="analytics-subtitle">Kampaniya nəticələrinizi aydın göstəricilərlə izləyin, performansı müqayisə edin və növbəti addımlarınızı daha inamla planlaşdırın.</p>
       </div>
       <div class="date-filter-group">
         <button class="date-filter-btn" onclick="setDateFilter(this, 7)">7 gün</button>
@@ -471,33 +471,37 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <div class="kpi-card kpi-cyan">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div class="kpi-label">Ümumi Baxış</div>
-        <div class="kpi-value" data-count="284500" data-suffix="">284,500</div>
-        <div class="kpi-change up">↑ +18.4% keçən aya görə</div>
+        <div class="kpi-value" data-count="24850" data-suffix="">24,850</div>
+        <div class="kpi-change up">↑ +12.4% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-purple">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-7 1-4 7z"/><path d="M12 13l4 7"/></svg></div>
         <div class="kpi-label">Klik Sayı</div>
-        <div class="kpi-value" data-count="12840" data-suffix="">12,840</div>
-        <div class="kpi-change up">↑ +9.2% keçən aya görə</div>
+        <div class="kpi-value" data-count="1840" data-suffix="">1,840</div>
+        <div class="kpi-change up">↑ +7.8% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-green">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></div>
         <div class="kpi-label">Dönüşüm Sayı</div>
-        <div class="kpi-value" data-count="1247" data-suffix="">1,247</div>
-        <div class="kpi-change up">↑ +23.1% keçən aya görə</div>
+        <div class="kpi-value" data-count="186" data-suffix="">186</div>
+        <div class="kpi-change up">↑ +15.2% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-amber">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16.5" cy="12" r="1.2"/></svg></div>
         <div class="kpi-label">Reklam Xərci (AZN)</div>
-        <div class="kpi-value" data-count="3840" data-suffix=" ₼">3,840 ₼</div>
-        <div class="kpi-change down">↓ -5.3% keçən aya görə</div>
+        <div class="kpi-value" data-count="2450" data-suffix=" ₼">2,450 ₼</div>
+        <div class="kpi-change down">↓ -3.1% keçən aya görə</div>
       </div>
       <div class="kpi-card kpi-rose">
         <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
         <div class="kpi-label">ROI</div>
-        <div class="kpi-value" data-count="340" data-suffix="%">340%</div>
-        <div class="kpi-change up">↑ +28.7% keçən aya görə</div>
+        <div class="kpi-value" data-count="285" data-suffix="%">285%</div>
+        <div class="kpi-change up">↑ +18.6% keçən aya görə</div>
       </div>
+    </div>
+
+    <div class="analytics-note" role="note" style="margin: -0.5rem 0 2rem; padding: 1rem 1.25rem; border-radius: 14px; border: 1px solid rgba(56,189,248,0.22); background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(99,102,241,0.08)); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+      <strong style="color: var(--text-primary);">Məlumat qeydi:</strong> Burada təqdim olunan göstəricilər nümunəvi analitika məlumatlarıdır və sizinlə bağlanan müqavilə çərçivəsində seçilən paket xidmətlərinə, kampaniya həcminə və hədəflərə uyğun olaraq dəyişə bilər. Dəqiq paket tərkibi və qiymətləndirmə üçün əməkdaşlarımızla əlaqə saxlayaraq ətraflı məlumat ala bilərsiniz. Bu bölmə sizə imkanları aydın və şəffaf şəkildə tanıtmaq məqsədi daşıyır.
     </div>
 
     <!-- Charts -->
@@ -885,7 +889,7 @@ document.addEventListener('DOMContentLoaded', () => {
     barMeta: [820, 940, 780, 1100, 960, 1240, 1080],
     barGoogle: [640, 720, 680, 840, 760, 920, 800],
     barTikTok: [220, 180, 260, 200, 240, 180, 160],
-    funnel: [284500, 12840, 4820, 2140, 1247]
+    funnel: [24850, 1840, 920, 410, 186]
   };
 
   let charts = [];
