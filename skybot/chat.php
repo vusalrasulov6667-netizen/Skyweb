@@ -79,9 +79,10 @@ function detectCustomerLanguage(string $text, string $fallbackLang = 'az'): stri
     // 3. Azerbaijani distinctive keywords
     $azKeywords = [
         'haqqında', 'qiymət', 'qiyməti', 'qiymətlər', 'xidmət', 'xidmətlər', 'nədir',
-        'harada', 'tətbiq', 'çatdırılma', 'sifariş', 'hazırlamaq', 'istəyirəm', 'əlaqə',
-        'sayt', 'saytlar', 'restoran', 'butik', 'təhsil', 'tərcümeyi-hal', 'təşəkkür',
-        'necə', 'hansı', 'vəzifə', 'iş', 'aptek', 'növbə', 'əczaçı', 'reklam', 'salam'
+        'harada', 'tətbiq', 'çatdırılma', 'sifariş', 'hazırlamaq', 'istəyirəm', 'isteyirem',
+        'əlaqə', 'sayt', 'saytlar', 'restoran', 'butik', 'təhsil', 'tərcümeyi-hal', 'təşəkkür',
+        'necə', 'nece', 'hansı', 'vəzifə', 'iş', 'aptek', 'növbə', 'əczaçı', 'reklam', 'salam',
+        'vermek', 'yaziram', 'yazıram', 'hazirla', 'lazimdir', 'məlumat', 'melumat', 'haqqinda'
     ];
     foreach ($azKeywords as $kw) {
         if (preg_match('/\b' . preg_quote($kw, '/') . '\b/u', $textLower)) {
@@ -108,7 +109,7 @@ function detectCustomerLanguage(string $text, string $fallbackLang = 'az'): stri
         'services', 'website', 'app', 'mobile', 'development', 'order', 'build',
         'contact', 'phone', 'support', 'pharmacy', 'restaurant', 'store', 'ecommerce',
         'portfolio', 'demo', 'demos', 'thank', 'thanks', 'hosting', 'marketing',
-        'advertising', 'google', 'instagram', 'tiktok', 'resume', 'cv'
+        'advertising'
     ];
     foreach ($enKeywords as $kw) {
         if (preg_match('/\b' . preg_quote($kw, '/') . '\b/u', $textLower)) {
