@@ -130,19 +130,24 @@ ob_start(static function (string $html): string { return sky_translate_document_
     @media (max-width: 900px) { .charts-grid, .charts-grid.charts-grid-2 { grid-template-columns: 1fr; } }
 
     .chart-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
-      border: 1px solid rgba(148,163,184,0.14);
-      border-radius: 20px; padding: 1.5rem;
-      box-shadow: 0 12px 30px rgba(2,6,23,0.18);
-      backdrop-filter: blur(10px);
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, rgba(30,41,59,0.72), rgba(15,23,42,0.88));
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 24px; padding: 1.6rem;
+      box-shadow: 0 18px 45px rgba(2,6,23,0.28), inset 0 1px 0 rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+    }
+    .chart-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56,189,248,0.45), rgba(167,139,250,0.35), transparent);
     }
     .chart-card-header {
       display: flex; align-items: flex-start; justify-content: space-between;
       margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;
     }
-    .chart-card-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--text-primary); }
-    .chart-card-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.5; }
-    .chart-canvas-wrap { position: relative; background: rgba(15,23,42,0.18); border: 1px solid rgba(148,163,184,0.08); border-radius: 14px; padding: 0.75rem; }
+    .chart-card-title { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
+    .chart-card-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 0.25rem; line-height: 1.5; }
+    .chart-canvas-wrap { position: relative; background: radial-gradient(circle at top, rgba(56,189,248,0.08), rgba(15,23,42,0.22) 55%), rgba(2,6,23,0.18); border: 1px solid rgba(148,163,184,0.10); border-radius: 16px; padding: 1rem; }
     .chart-canvas-wrap canvas { max-height: 240px; }
 
     /* Platform Cards Grid */
