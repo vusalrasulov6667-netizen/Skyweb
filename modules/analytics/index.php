@@ -130,16 +130,19 @@ ob_start(static function (string $html): string { return sky_translate_document_
     @media (max-width: 900px) { .charts-grid, .charts-grid.charts-grid-2 { grid-template-columns: 1fr; } }
 
     .chart-card {
-      background: var(--sky-card); border: 1px solid var(--sky-border);
-      border-radius: var(--radius-md); padding: 1.5rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 20px; padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(2,6,23,0.18);
+      backdrop-filter: blur(10px);
     }
     .chart-card-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;
     }
-    .chart-card-title { font-size: 1rem; font-weight: 700; }
-    .chart-card-meta { font-size: 0.78rem; color: var(--text-muted); }
-    .chart-canvas-wrap { position: relative; }
+    .chart-card-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--text-primary); }
+    .chart-card-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.5; }
+    .chart-canvas-wrap { position: relative; background: rgba(15,23,42,0.18); border: 1px solid rgba(148,163,184,0.08); border-radius: 14px; padding: 0.75rem; }
     .chart-canvas-wrap canvas { max-height: 240px; }
 
     /* Platform Cards Grid */
@@ -513,8 +516,9 @@ ob_start(static function (string $html): string { return sky_translate_document_
             <div class="chart-card-meta">Son 30 gündə reklamınızın gündəlik nəticələri</div>
           </div>
         </div>
-        <div style="margin: 0 0 1rem; padding: 0.85rem 1rem; border-radius: 12px; background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.14); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.65;">
-          <strong style="color:var(--text-primary);">Sadə izah:</strong> <span style="color:#7dd3fc;">Baxış</span> — reklamın neçə dəfə görüldüyü, <span style="color:#a78bfa;">Klik</span> — üzərinə neçə dəfə basıldığı, <span style="color:#4ade80;">Dönüşüm</span> — insanın istədiyiniz addımı atmasıdır (məsələn, zəng, yazı və ya sifariş).
+        <div style="margin: 0 0 1rem; padding: 0.95rem 1rem; border-radius: 14px; background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(16,185,129,0.06)); border: 1px solid rgba(56,189,248,0.16); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.7;">
+          <strong style="color:var(--text-primary);">Sadə izah:</strong> <span style="color:#7dd3fc;">Baxış</span> — reklamın neçə dəfə görüldüyü, <span style="color:#a78bfa;">Klik</span> — üzərinə neçə dəfə basıldığı, <span style="color:#4ade80;">Dönüşüm</span> — insanın istədiyiniz addımı atmasıdır (məsələn, zəng, yazı və ya sifariş).<br>
+          <span style="display:inline-block;margin-top:0.45rem;color:#bae6fd;"><strong style="color:#e0f2fe;">“100 bölmə/miqyas” nədir?</strong> Baxış sayı böyük olduğu üçün qrafikdə “hər 1 vahid = 100 baxış” kimi göstərilir. Məsələn, qrafikdə 150 görürsünüzsə, bu təxminən 15,000 baxış deməkdir. Bu, üç göstəricini eyni qrafikdə rahat müqayisə etmək üçündür.</span>
         </div>
         <div class="chart-canvas-wrap">
           <canvas id="lineChart"></canvas>
@@ -908,7 +912,7 @@ document.addEventListener('DOMContentLoaded', () => {
       data: {
         labels: labels30,
         datasets: [
-          { label: tr('Baxış (÷100)'), data: data.lineViews, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.4, fill: true, pointRadius: 0 },
+          { label: tr('Baxış (hər 1 vahid = 100 baxış)'), data: data.lineViews, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.4, fill: true, pointRadius: 0, borderWidth: 2.5 },
           { label: tr('Klik'), data: data.lineClicks, borderColor: '#a5b4fc', backgroundColor: 'rgba(165,180,252,0.05)', tension: 0.4, fill: false, pointRadius: 0 },
           { label: tr('Dönüşüm'), data: data.lineConversions, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.05)', tension: 0.4, fill: false, pointRadius: 0 }
         ]
