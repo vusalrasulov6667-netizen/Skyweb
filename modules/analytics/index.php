@@ -579,8 +579,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
     <!-- Platform Breakdown -->
     <div class="section-label-sm">// Platform Statistikaları</div>
+    <div style="margin: 0 0 1.25rem; max-width: 760px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+      Aşağıdakı kartlar hər platformanın nəticəsini sadə şəkildə göstərir: reklam nə qədər görünüb, neçə klik alıb və büdcə necə istifadə olunub.
+    </div>
     <div class="platforms-grid">
-      <div class="platform-card">
+      <div class="platform-card" style="background: linear-gradient(160deg, rgba(66,103,178,0.16), rgba(15,23,42,0.88)); border:1px solid rgba(99,102,241,0.22); border-radius:20px; box-shadow: 0 14px 35px rgba(2,6,23,0.22);">
         <div class="platform-header">
           <div class="platform-icon meta">📘</div>
           <div>
@@ -597,9 +600,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="progress-label"><span>Büdcə istifadəsi</span><span>75%</span></div>
           <div class="progress-bar"><div class="progress-fill" style="width:75%;background:linear-gradient(90deg,#4267B2,#6366f1);"></div></div>
         </div>
+        <div style="margin-top:1rem; padding:0.85rem 1rem; border-radius:12px; background:rgba(99,102,241,0.10); border:1px solid rgba(99,102,241,0.18); color:var(--text-secondary); font-size:0.83rem; line-height:1.65;">
+          <strong style="color:var(--text-primary);">Sadə qeyd:</strong> Meta (Facebook və Instagram) reklamları sizi gündəlik sosial şəbəkə istifadə edən insanlara göstərir. Brendinizi tanıtmaq və maraqlanan müştərilər tapmaq üçün uyğundur.
+        </div>
       </div>
 
-      <div class="platform-card">
+      <div class="platform-card" style="background: linear-gradient(160deg, rgba(234,67,53,0.12), rgba(15,23,42,0.88)); border:1px solid rgba(251,146,60,0.20); border-radius:20px; box-shadow: 0 14px 35px rgba(2,6,23,0.22);">
         <div class="platform-header">
           <div class="platform-icon google">🔴</div>
           <div>
@@ -616,9 +622,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="progress-label"><span>Büdcə istifadəsi</span><span>60%</span></div>
           <div class="progress-bar"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,#EA4335,#FBBC05);"></div></div>
         </div>
+        <div style="margin-top:1rem; padding:0.85rem 1rem; border-radius:12px; background:rgba(251,146,60,0.10); border:1px solid rgba(251,146,60,0.18); color:var(--text-secondary); font-size:0.83rem; line-height:1.65;">
+          <strong style="color:var(--text-primary);">Sadə qeyd:</strong> Google reklamları məhsul və ya xidmət axtaran insanlara sizi göstərir. Yəni artıq ehtiyacı olan, hazır müştərilərə çatmaq üçün çox faydalıdır.
+        </div>
       </div>
 
-      <div class="platform-card">
+      <div class="platform-card" style="background: linear-gradient(160deg, rgba(105,201,208,0.12), rgba(15,23,42,0.88)); border:1px solid rgba(103,232,249,0.20); border-radius:20px; box-shadow: 0 14px 35px rgba(2,6,23,0.22);">
         <div class="platform-header">
           <div class="platform-icon tiktok">🎵</div>
           <div>
@@ -634,6 +643,9 @@ ob_start(static function (string $html): string { return sky_translate_document_
         <div class="progress-bar-wrap">
           <div class="progress-label"><span>Büdcə istifadəsi</span><span>40%</span></div>
           <div class="progress-bar"><div class="progress-fill" style="width:40%;background:linear-gradient(90deg,#010101,#69C9D0);"></div></div>
+        </div>
+        <div style="margin-top:1rem; padding:0.85rem 1rem; border-radius:12px; background:rgba(103,232,249,0.08); border:1px solid rgba(103,232,249,0.16); color:var(--text-secondary); font-size:0.83rem; line-height:1.65;">
+          <strong style="color:var(--text-primary);">Sadə qeyd:</strong> TikTok reklamları qısa videolarla daha aktiv və gənc auditoriyaya çatmağa kömək edir. Hazırda bu kampaniya dayandırılıb, amma ehtiyac olduqda yenidən aktivləşdirilə bilər.
         </div>
       </div>
     </div>
