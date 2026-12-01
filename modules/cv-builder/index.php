@@ -166,6 +166,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
     }
     .cv-builder-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem; }
     .cv-builder-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.75rem; }
+    .cv-live-preview-wrap { box-shadow: 0 18px 40px rgba(2,6,23,0.18); }
+    .cv-live-preview-wrap .sim-cv { background: #fff; border-radius: 12px; }
+    @media (min-width: 1200px) {
+      .cv-live-preview-wrap { max-height: 820px; }
+    }
 
     /* Tabs */
     .cv-tabs {
@@ -2459,6 +2464,7 @@ let currentPreviewTplId = null;
 let savedCvsList = [];
 let currentShareCv = null;
 let userFolderPath = '/uploads/cvs/guest_vault/';
+const tr = (s) => (window.SkyI18n && window.SkyI18n.tr) ? window.SkyI18n.tr(s) : s;
 
 // ── Template Selection & Focused Workspace ──
 function selectTemplate(id, name) {
@@ -2483,7 +2489,7 @@ function selectTemplate(id, name) {
   enterFocusedWorkspace(id, name, tpl);
 
   if (typeof skyToast === 'function') {
-    skyToast('"' + name + '" seçildi! Yalnız bu şablon aktivdir.', '✅', 2500);
+    skyToast('"' + tr(name) + '" ' + tr('seçildi! Yalnız bu şablon aktivdir.'), '✅', 2500);
   }
 }
 

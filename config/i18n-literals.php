@@ -1243,6 +1243,20 @@ $SKY_LITERAL_I18N = [
     'Canlı Önizləmə' => ['az'=>'Canlı Önizləmə','en'=>'Live Preview','ru'=>'Живой предпросмотр','tr'=>'Canlı Önizleme'],
     'Məlumat yazdıqca CV burada yenilənir' => ['az'=>'Məlumat yazdıqca CV burada yenilənir','en'=>'Your CV updates here as you type','ru'=>'CV обновляется здесь по мере ввода','tr'=>'Bilgileri yazdıkça CV burada güncellenir'],
     'Böyük baxış' => ['az'=>'Böyük baxış','en'=>'Large view','ru'=>'Большой просмотр','tr'=>'Büyük görünüm'],
+    'Müasir Texnoloji' => ['az'=>'Müasir Texnoloji','en'=>'Modern Tech','ru'=>'Современный технологичный','tr'=>'Modern Teknoloji'],
+    'Professional Elite' => ['az'=>'Professional Elite','en'=>'Professional Elite','ru'=>'Professional Elite','tr'=>'Professional Elite'],
+    'Kreativ Premium' => ['az'=>'Kreativ Premium','en'=>'Creative Premium','ru'=>'Креативный Премиум','tr'=>'Kreatif Premium'],
+    'Modern Minimalist' => ['az'=>'Modern Minimalist','en'=>'Modern Minimalist','ru'=>'Современный минимализм','tr'=>'Modern Minimalist'],
+    'Gənc Start' => ['az'=>'Gənc Start','en'=>'Young Start','ru'=>'Молодой старт','tr'=>'Genç Başlangıç'],
+    'ATS-Friendly Pro' => ['az'=>'ATS-Friendly Pro','en'=>'ATS-Friendly Pro','ru'=>'ATS-Friendly Pro','tr'=>'ATS Uyumlu Pro'],
+    'Peşəkar Xülasə' => ['az'=>'Peşəkar Xülasə','en'=>'Professional Summary','ru'=>'Профессиональное резюме','tr'=>'Profesyonel Özet'],
+    'İş Təcrübəsi' => ['az'=>'İş Təcrübəsi','en'=>'Work Experience','ru'=>'Опыт работы','tr'=>'İş Deneyimi'],
+    'Təhsil' => ['az'=>'Təhsil','en'=>'Education','ru'=>'Образование','tr'=>'Eğitim'],
+    'Şablon Önizləmə' => ['az'=>'Şablon Önizləmə','en'=>'Template Preview','ru'=>'Предпросмотр шаблона','tr'=>'Şablon Önizleme'],
+    'seçildi! Yalnız bu şablon aktivdir.' => ['az'=>'seçildi! Yalnız bu şablon aktivdir.','en'=>'selected! Only this template is active.','ru'=>'выбран! Активен только этот шаблон.','tr'=>'seçildi! Yalnızca bu şablon aktif.'],
+    '3x4 Profil şəkli uğurla əlavə edildi!' => ['az'=>'3x4 Profil şəkli uğurla əlavə edildi!','en'=>'3x4 profile photo added successfully!','ru'=>'Фото профиля 3x4 успешно добавлено!','tr'=>'3x4 profil fotoğrafı başarıyla eklendi!'],
+    'Profil şəkli silindi.' => ['az'=>'Profil şəkli silindi.','en'=>'Profile photo removed.','ru'=>'Фото профиля удалено.','tr'=>'Profil fotoğrafı silindi.'],
+    'CV sənədi hazırlanır və şəxsi qovluğa göndərilir...' => ['az'=>'CV sənədi hazırlanır və şəxsi qovluğa göndərilir...','en'=>'Preparing CV document and sending to your folder...','ru'=>'Документ CV готовится и отправляется в вашу папку...','tr'=>'CV belgesi hazırlanıyor ve klasörünüze gönderiliyor...'],
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */
