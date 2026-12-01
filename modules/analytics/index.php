@@ -21,7 +21,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     /* ── Analitika Paneli Styles ── */
-    .analytics-page { padding-top: 90px; min-height: 100vh; }
+    .analytics-page { padding-top: 72px; min-height: 100vh; padding-bottom: 2rem; }
 
     /* Breadcrumb */
     .breadcrumb {
@@ -78,11 +78,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
     /* KPI Cards */
     .kpi-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.25rem; margin-bottom: 2rem;
+      gap: 1rem; margin-bottom: 1.5rem;
     }
     .kpi-card {
       background: var(--sky-card); border: 1px solid var(--sky-border);
-      border-radius: var(--radius-md); padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md); padding: 1rem 1.25rem;
       position: relative; overflow: hidden; transition: var(--transition);
     }
     .kpi-card:hover { border-color: var(--sky-border-glow); transform: translateY(-3px); }
@@ -124,7 +124,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     /* Charts Grid */
     .charts-grid {
       display: grid; grid-template-columns: 2fr 1fr;
-      gap: 1.25rem; margin-bottom: 2rem;
+      gap: 1rem; margin-bottom: 1.5rem;
     }
     .charts-grid.charts-grid-2 { grid-template-columns: 1fr 1fr; }
     @media (max-width: 900px) { .charts-grid, .charts-grid.charts-grid-2 { grid-template-columns: 1fr; } }
@@ -133,7 +133,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
       position: relative; overflow: hidden;
       background: linear-gradient(160deg, rgba(30,41,59,0.72), rgba(15,23,42,0.88));
       border: 1px solid rgba(148,163,184,0.16);
-      border-radius: 24px; padding: 1.6rem;
+      border-radius: 20px; padding: 1.25rem;
       box-shadow: 0 18px 45px rgba(2,6,23,0.28), inset 0 1px 0 rgba(255,255,255,0.05);
       backdrop-filter: blur(12px);
     }
@@ -148,12 +148,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .chart-card-title { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
     .chart-card-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 0.25rem; line-height: 1.5; }
     .chart-canvas-wrap { position: relative; background: radial-gradient(circle at top, rgba(56,189,248,0.08), rgba(15,23,42,0.22) 55%), rgba(2,6,23,0.18); border: 1px solid rgba(148,163,184,0.10); border-radius: 16px; padding: 1rem; }
-    .chart-canvas-wrap canvas { max-height: 240px; }
+    .chart-canvas-wrap canvas { max-height: 210px; }
 
     /* Platform Cards Grid */
     .platforms-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem; margin-bottom: 2rem;
+      gap: 1rem; margin-bottom: 1.5rem;
     }
     .platform-card {
       background: var(--sky-card); border: 1px solid var(--sky-border);
@@ -197,11 +197,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .packages-section { margin-bottom: 3rem; }
     .packages-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      gap: 1rem;
     }
     .pkg-card {
       background: var(--sky-card); border: 1px solid var(--sky-border);
-      border-radius: var(--radius-lg); padding: 2rem; position: relative;
+      border-radius: var(--radius-lg); padding: 1.5rem; position: relative;
       transition: var(--transition); overflow: hidden;
     }
     .pkg-card:hover { border-color: var(--sky-border-glow); transform: translateY(-4px); box-shadow: 0 20px 50px -15px rgba(96,200,245,0.15); }
@@ -438,7 +438,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
     </div>
 
-    <div class="analytics-note" role="note" style="margin: 0 0 2rem; padding: 1rem 1.25rem; border-radius: 14px; border: 1px solid rgba(56,189,248,0.22); background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(99,102,241,0.08)); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+    <div class="analytics-note" role="note" style="margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 14px; border: 1px solid rgba(56,189,248,0.22); background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(99,102,241,0.08)); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
       <strong style="color: var(--text-primary);">Məlumat qeydi:</strong> Burada təqdim olunan göstəricilər nümunəvi analitika məlumatlarıdır və sizinlə bağlanan müqavilə çərçivəsində seçilən paket xidmətlərinə, kampaniya həcminə və hədəflərə uyğun olaraq dəyişə bilər. Dəqiq paket tərkibi və qiymətləndirmə üçün əməkdaşlarımızla əlaqə saxlayaraq ətraflı məlumat ala bilərsiniz. Bu bölmə sizə imkanları aydın və şəffaf şəkildə tanıtmaq məqsədi daşıyır.
     </div>
 
@@ -508,7 +508,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     </div>
 
     <!-- Platform Breakdown -->
-    <div class="section-label-sm">// Platform Statistikaları</div>
+    <div class="section-label-sm">Platformalar necə nəticə verir?</div>
     <div style="margin: 0 0 1.25rem; max-width: 760px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
       Aşağıdakı kartlar hər platformanın nəticəsini sadə şəkildə göstərir: reklam nə qədər görünüb, neçə klik alıb və büdcə necə istifadə olunub.
     </div>
@@ -582,7 +582,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
     <!-- Packages -->
     <div class="packages-section">
-      <div class="section-label-sm">// Xidmət Paketlər</div>
+      <div class="section-label-sm">Sizə uyğun xidmət planları</div>
       <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:0.5rem;">SMM &amp; Analitika Paketləri</h2>
       <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Biznesinizin ölçüsünə uyğun paket seçin. Bütün paketlər aylıq hesabat daxildir.</p>
       <div class="packages-grid">
