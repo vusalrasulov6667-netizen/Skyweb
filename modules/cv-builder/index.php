@@ -2524,16 +2524,16 @@ function enterFocusedWorkspace(id, name, tpl) {
     const photoStatusEl = document.getElementById('activeTplPhotoStatus');
 
     if (emojiEl) emojiEl.textContent = tpl.emoji || '📄';
-    if (nameEl) nameEl.textContent = name;
-    if (descEl) descEl.textContent = tpl.desc || '';
-    if (badgeEl) badgeEl.textContent = tpl.sectors ? '🟢 ' + tpl.sectors[0] : '🟢 Aktiv Şablon';
+    if (nameEl) nameEl.textContent = tr(name);
+    if (descEl) descEl.textContent = tr(tpl.desc || '');
+    if (badgeEl) badgeEl.textContent = tpl.sectors ? '🟢 ' + tr(tpl.sectors[0]) : '🟢 ' + tr('Aktiv Şablon');
 
     if (photoStatusEl) {
       if (id === 'tpl-6') {
-        photoStatusEl.innerHTML = 'ℹ️ ATS Mətn Formatı (Şəkil tövsiyə olunmur)';
+        photoStatusEl.innerHTML = 'ℹ️ ' + tr('ATS Mətn Formatı (Şəkil tövsiyə olunmur)');
         photoStatusEl.style.color = '#94a3b8';
       } else {
-        photoStatusEl.innerHTML = '📸 3x4 Profil Şəkli Dəstəklənir';
+        photoStatusEl.innerHTML = '📸 ' + tr('3x4 Profil Şəkli Dəstəklənir');
         photoStatusEl.style.color = '#38bdf8';
       }
     }
@@ -3718,8 +3718,8 @@ function changeDevice(device) {
 }
 
 function buildDynamicCvHtml(tplId, d) {
-  const name = ((d.fname || '') + ' ' + (d.lname || '')).trim() || 'Namizəd';
-  const role = d.role || 'Mütəxəssis';
+  const name = ((d.fname || '') + ' ' + (d.lname || '')).trim() || tr('Namizəd');
+  const role = d.role || tr('Mütəxəssis');
   const email = d.email || '';
   const phone = d.phone || '';
   const city = d.city || '';
@@ -3738,7 +3738,7 @@ function buildDynamicCvHtml(tplId, d) {
 
   let expHtml = '';
   if (Array.isArray(d.experience) && d.experience.length > 0) {
-    expHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">İş Təcrübəsi</div>`;
+    expHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('İş Təcrübəsi')}</div>`;
     d.experience.forEach(exp => {
       const dates = (exp.date_start || '') + (exp.date_start && exp.date_end ? ' - ' : '') + (exp.date_end || '');
       expHtml += `
@@ -3755,7 +3755,7 @@ function buildDynamicCvHtml(tplId, d) {
 
   let eduHtml = '';
   if (Array.isArray(d.education) && d.education.length > 0) {
-    eduHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Təhsil</div>`;
+    eduHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Təhsil')}</div>`;
     d.education.forEach(edu => {
       eduHtml += `
         <div class="cv-item" style="margin-bottom:6px;">
@@ -3772,7 +3772,7 @@ function buildDynamicCvHtml(tplId, d) {
 
   let skillsHtml = '';
   if (Array.isArray(d.skills) && d.skills.length > 0) {
-    skillsHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Texniki Bacarıqlar</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">`;
+    skillsHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Texniki Bacarıqlar')}</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">`;
     d.skills.forEach(s => {
       skillsHtml += `<span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 8px;border-radius:12px;font-size:0.65rem;font-weight:600;">${s}</span>`;
     });
@@ -3781,7 +3781,7 @@ function buildDynamicCvHtml(tplId, d) {
 
   let langHtml = '';
   if (Array.isArray(d.languages) && d.languages.length > 0) {
-    langHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Dil Bilikləri</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">`;
+    langHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Dil Bilikləri')}</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">`;
     d.languages.forEach(l => {
       if (l.lang) {
         langHtml += `<span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 8px;border-radius:12px;font-size:0.65rem;font-weight:600;">${l.lang}${l.level ? ' (' + l.level + ')' : ''}</span>`;
@@ -3797,17 +3797,17 @@ function buildDynamicCvHtml(tplId, d) {
   const cvLang = d.cv_language || d['cv-lang-pref'] || '';
 
   if (certs) {
-    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Sertifikatlar</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;white-space:pre-line;">${certs}</p>`;
+    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Sertifikatlar')}</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;white-space:pre-line;">${certs}</p>`;
   }
   if (awards) {
-    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Mükafatlar & Nailiyyətlər</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;white-space:pre-line;">${awards}</p>`;
+    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Mükafatlar & Nailiyyətlər')}</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;white-space:pre-line;">${awards}</p>`;
   }
   if (vol) {
-    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Könüllü Fəaliyyət</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;white-space:pre-line;">${vol}</p>`;
+    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Könüllü Fəaliyyət')}</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;white-space:pre-line;">${vol}</p>`;
   }
   if (cvLang && cvLang !== 'az') {
-    const lMap = { 'en': 'İngiliscə', 'az-en': 'İkidilli (AZ + EN)', 'ru': 'Rusca' };
-    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">CV Dili</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;">${lMap[cvLang] || cvLang}</p>`;
+    const lMap = { 'en': tr('İngiliscə'), 'az-en': tr('İkidilli (AZ + EN)'), 'ru': tr('Rusca') };
+    extraHtml += `<div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('CV Dili')}</div><p style="font-size:0.7rem;color:#475569;margin-bottom:6px;">${lMap[cvLang] || cvLang}</p>`;
   }
 
   return `
@@ -3822,7 +3822,7 @@ function buildDynamicCvHtml(tplId, d) {
           <div class="cv-contact" style="font-size:0.68rem;color:#64748b;margin-top:3px;">${contactStr}</div>
         </div>
       </div>
-      ${summary ? `<div><div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">Peşəkar Xülasə</div><p style="font-size:0.72rem;color:#475569;margin:0.2rem 0 0.6rem 0;line-height:1.5;">${summary}</p></div>` : ''}
+      ${summary ? `<div><div class="cv-section-title" style="font-weight:700;font-size:0.75rem;border-bottom:1px solid #e2e8f0;margin-top:10px;margin-bottom:4px;text-transform:uppercase;">${tr('Peşəkar Xülasə')}</div><p style="font-size:0.72rem;color:#475569;margin:0.2rem 0 0.6rem 0;line-height:1.5;">${summary}</p></div>` : ''}
       ${expHtml}
       ${eduHtml}
       ${skillsHtml}
@@ -3844,6 +3844,40 @@ function updateSimulatedCv() {
     if (el) el.innerHTML = html;
   });
 }
+
+document.addEventListener('sky-lang-changed', function() {
+  if (selectedTemplateId) {
+    const btn = document.getElementById(selectedTemplateId + '-btn');
+    if (btn) btn.textContent = '✓ ' + tr('Seçildi');
+    const tpl = templatesData[selectedTemplateId];
+    if (tpl) {
+      const nameEl = document.getElementById('activeBarName');
+      const descEl = document.getElementById('activeBarDesc');
+      const badgeEl = document.getElementById('activeBarBadge');
+      const photoStatusEl = document.getElementById('activeTplPhotoStatus');
+      if (nameEl) nameEl.textContent = tr(tpl.name);
+      if (descEl) descEl.textContent = tr(tpl.desc || '');
+      if (badgeEl) badgeEl.textContent = tpl.sectors ? '🟢 ' + tr(tpl.sectors[0]) : '🟢 ' + tr('Aktiv Şablon');
+      if (photoStatusEl) {
+        if (selectedTemplateId === 'tpl-6') { photoStatusEl.innerHTML = 'ℹ️ ' + tr('ATS Mətn Formatı (Şəkil tövsiyə olunmur)'); photoStatusEl.style.color='#94a3b8'; }
+        else { photoStatusEl.innerHTML = '📸 ' + tr('3x4 Profil Şəkli Dəstəklənir'); photoStatusEl.style.color='#38bdf8'; }
+      }
+    }
+  }
+  if (typeof updateSimulatedCv === 'function') updateSimulatedCv();
+  if (currentPreviewTplId && templatesData[currentPreviewTplId]) {
+    const tpl = templatesData[currentPreviewTplId];
+    document.getElementById('modalHeaderTitle').textContent = tr(tpl.name) + ' - ' + tr('Şablon Önizləmə');
+    document.getElementById('infoTplName').textContent = tr(tpl.name);
+    document.getElementById('infoTplDesc').textContent = tr(tpl.desc);
+    const sectorsCont = document.getElementById('infoTplSectors');
+    sectorsCont.innerHTML = '';
+    tpl.sectors.forEach(s => { const span = document.createElement('span'); span.className='preview-info-chip'; span.textContent=tr(s); sectorsCont.appendChild(span); });
+    const featuresCont = document.getElementById('infoTplFeatures');
+    featuresCont.innerHTML = '';
+    tpl.features.forEach(f => { const div=document.createElement('div'); div.className='preview-feature-item'; const icon=document.createElement('span'); icon.className='preview-feature-icon'; icon.textContent='✓'; div.appendChild(icon); div.appendChild(document.createTextNode(' '+tr(f))); featuresCont.appendChild(div); });
+  }
+});
 </script>
 </body>
 </html>
