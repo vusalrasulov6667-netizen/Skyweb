@@ -417,12 +417,23 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .hunt-crosshair::after { top:16px;left:2px;height:2px;width:30px; }
     .hunt-crosshair i { position:absolute;inset:5px;border:2px solid rgba(251,191,36,.9);border-radius:50%;box-shadow:0 0 8px rgba(251,191,36,.35), inset 0 0 8px rgba(251,191,36,.08); }
     .hunt-crosshair i::after { content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#fbbf24;border-radius:50%;box-shadow:0 0 6px #fbbf24; }
-    .hunt-target { position:absolute;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);z-index:3;cursor:none;transition:transform .08s; }
+    .hunt-target { position:absolute;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);z-index:3;cursor:none;transition:transform .08s;background:none;border:none;padding:0;-webkit-appearance:none;appearance:none; }
     .hunt-target .hunt-target-body { width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center; }
-    .hunt-target svg { width:58%;height:58%;display:block; }
+    .hunt-target .bird-body { border-radius:0;background:none;border:none;box-shadow:none; }
+    .hunt-target svg { width:100%;height:100%;display:block; }
     .hunt-target.bonus .hunt-target-body { background:radial-gradient(circle at 35% 30%,rgba(248,113,113,.35),rgba(239,68,68,.14) 60%,rgba(239,68,68,.05));border:1px solid rgba(248,113,113,.6);box-shadow:0 0 20px rgba(239,68,68,.35), inset 0 0 10px rgba(248,113,113,.14); }
-    .hunt-target.bonus svg { filter:drop-shadow(0 0 8px rgba(239,68,68,.75)); }
+    .hunt-target.bonus svg { width:58%;height:58%;filter:drop-shadow(0 0 8px rgba(239,68,68,.75)); }
+    /* Quş hədəfləri: sola uçan quş çevrilir, qanad çırpınır. */
+    .hunt-target.flip .hunt-target-body { transform:scaleX(-1); }
+    .hunt-target .hunt-wing { transform-box:fill-box; transform-origin:72% 24%; animation:huntFlap .3s ease-in-out infinite alternate; }
+    @keyframes huntFlap { from{transform:rotate(0deg) scaleY(1)} to{transform:rotate(-30deg) scaleY(.65)} }
     .hunt-target.hit { pointer-events:none;animation:huntPop .28s ease forwards; }
+    /* Duck Hunt tərzi ovçu: oyun bitdikdə sağdan-aşağıdan çıxıb güler. */
+    .hunt-hunter { position:absolute;right:2%;bottom:0;width:min(32%,150px);z-index:8;pointer-events:none;opacity:0;transform:translate(130%,70%);transition:transform .5s cubic-bezier(.2,.9,.3,1.25),opacity .25s; }
+    .hunt-hunter.on { opacity:1;transform:translate(0,0);animation:huntHunterBob .45s .55s ease-in-out infinite alternate; }
+    @keyframes huntHunterBob { from{transform:translateY(0) rotate(-2deg)} to{transform:translateY(-7px) rotate(2deg)} }
+    .hunt-hunter svg { width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+    .hunt-hunter .hunt-hunter-bubble { position:absolute;right:0;bottom:104%;max-width:190px;background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.4);color:#fde68a;font-size:.72rem;font-weight:700;line-height:1.4;padding:.4rem .6rem;border-radius:10px 10px 2px 10px;text-align:right;box-shadow:0 0 16px rgba(251,191,36,.18); }
     @keyframes huntPop { 0%{transform:translate(-50%,-50%) scale(1);opacity:1} 60%{transform:translate(-50%,-50%) scale(1.35);opacity:.9} 100%{transform:translate(-50%,-50%) scale(.2);opacity:0} }
     .hunt-float { position:absolute;z-index:5;font-weight:800;font-size:.82rem;color:#f87171;text-shadow:0 0 10px rgba(239,68,68,.65);pointer-events:none;animation:huntFloat .9s ease forwards;transform:translate(-50%,-50%); }
     @keyframes huntFloat { from{opacity:1;transform:translate(-50%,-50%) translateY(0)} to{opacity:0;transform:translate(-50%,-50%) translateY(-28px)} }
@@ -448,7 +459,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .adv-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem;padding-right:2.2rem;flex-wrap:wrap}
     .adv-title{font-weight:800;font-size:1rem;color:#e0e7ff}.adv-title span{color:#818cf8}
     .adv-sub{font-size:.72rem;color:#a5b4fc;font-weight:600;margin-top:.1rem}
-    .adv-hud{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-bottom:.5rem}
+    .adv-hud{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin-bottom:.5rem}
     .adv-stat{background:rgba(255,255,255,.03);border:1px solid rgba(99,102,241,.14);border-radius:10px;padding:.3rem .2rem;text-align:center}
     .adv-stat span{display:block;font-size:.58rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;line-height:1}
     .adv-stat strong{display:block;font-size:.82rem;color:#c7d2fe;margin-top:.18rem;font-variant-numeric:tabular-nums}
@@ -478,7 +489,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .adv-board li{display:flex;justify-content:space-between;font-size:.74rem;color:#cbd5e1;padding:.2rem .35rem;border-radius:6px}
     .adv-board li.me{background:rgba(99,102,241,.14);color:#c7d2fe}
     .adv-board-note{font-size:.68rem;color:var(--text-muted);margin-top:.3rem}
-    @media(max-width:700px){.adv-hud{grid-template-columns:repeat(5,1fr)}}
+    @media(max-width:700px){.adv-hud{grid-template-columns:repeat(6,1fr)}}
     @media(max-width:700px),(hover:none) and (pointer:coarse){.adv-controls{display:flex}}
     @media(max-width:480px){.adv-box{padding:.55rem}.adv-stat span{font-size:.52rem}.adv-stat strong{font-size:.74rem}.adv-joystick{width:100px;height:100px;flex-basis:100px}.adv-jump{width:84px;height:84px;flex-basis:84px}}
     @media(max-height:520px){.hunt-overlay{align-items:flex-start;overflow-y:auto}.adv-joystick{width:88px;height:88px;flex-basis:88px}.adv-jump{width:76px;height:76px;flex-basis:76px}}
@@ -696,6 +707,29 @@ ob_start(static function (string $html): string { return sky_translate_document_
     </div>
     <div class="hunt-arena" id="huntArena" aria-label="Oyun sahəsi">
       <div class="hunt-crosshair" id="huntCrosshair"><i></i></div>
+      <div class="hunt-hunter" id="huntHunter" aria-hidden="true">
+        <div class="hunt-hunter-bubble" id="huntHunterBubble">Hahaha!</div>
+        <svg viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Duck Hunt tərzi it: başını geriyə atıb açıq qızıl xahişlə gülür -->
+          <path d="M30 104c-12 0-20-8-19-19" stroke="#b45309" stroke-width="9" stroke-linecap="round"/>
+          <path d="M26 128c0-22 13-37 36-39 23-2 41 13 43 39H26z" fill="#f3ede0"/>
+          <path d="M36 128c0-15 8-26 21-31-9 7-15 18-15 31H36z" fill="#b45309"/>
+          <path d="M84 128c1-11 7-20 17-23-6 7-10 14-12 23H84z" fill="#b45309"/>
+          <path d="M64 128c0-13 6-22 15-24 7-2 13 3 15 10l2 14H64z" fill="#fffdf7"/>
+          <g transform="rotate(-20 72 52)">
+            <circle cx="72" cy="52" r="24" fill="#f3ede0"/>
+            <path d="M50 46c3-13 13-21 25-21 9 0 17 5 21 14-15-6-32-4-46 7z" fill="#b45309"/>
+            <path d="M88 40c9-5 18-3 22 4-7 6-16 8-25 4z" fill="#fffdf7"/>
+            <path d="M89 51c7 2 13-1 17-8-1 12-10 17-19 15z" fill="#7f1d1d"/>
+            <path d="M93 56c4 0 8-2 10-6-4-1-9 0-12 2z" fill="#f87171"/>
+            <ellipse cx="108" cy="41" rx="5" ry="4" fill="#1f2937" transform="rotate(-35 108 41)"/>
+            <path d="M67 47c4-4 10-4 14 0" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M66 39c4-3 10-3 14 0" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M51 41c-9 4-14 17-10 28 3 8 10 13 17 10-8-9-10-23-7-38z" fill="#92400e"/>
+          </g>
+          <path d="M92 102c7-5 16-5 21 2-6 5-14 6-21 3z" fill="#f3ede0"/>
+        </svg>
+      </div>
       <div class="hunt-msg" id="huntMsg">
         <h3 id="huntMsgTitle">Brend Ovçusu</h3>
         <p id="huntMsgText">Uçan nişanlara vur, canını qoru.</p>
@@ -735,10 +769,11 @@ ob_start(static function (string $html): string { return sky_translate_document_
     <div class="adv-head">
       <div>
         <div class="adv-title">SkyWeb <span>Macərası</span></div>
-        <div class="adv-sub" id="advSub">Ulduz topla, şahzadəni xilas et</div>
+        <div class="adv-sub" id="advSub">15 qala · rəqibləri öt, şahzadəni xilas et</div>
       </div>
     </div>
     <div class="adv-hud">
+      <div class="adv-stat"><span>Səviyyə</span><strong id="advLevel">1/15</strong></div>
       <div class="adv-stat"><span>Xal</span><strong id="advScore">0</strong></div>
       <div class="adv-stat"><span>Ulduz</span><strong id="advCoins">0</strong></div>
       <div class="adv-stat"><span>Həyat</span><strong id="advLives">3</strong></div>
@@ -749,7 +784,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <canvas class="adv-canvas" id="advCanvas" width="960" height="540"></canvas>
       <div class="adv-msg" id="advMsg">
         <h3 id="advMsgTitle">SkyWeb Macərası</h3>
-        <p id="advMsgText">Telefonda jostiklə hərəkət et, sarı düymə ilə tullan. Kompyuterdə ox düymələri və boşluq/↑ istifadə et. Ulduzları topla, maneələrdən qaç, şahzadəni xilas et!</p>
+        <p id="advMsgText">15 qala, 15 rəqib! Hər səviyyədə maneələr artır. Telefonda jostiklə hərəkət et, sarı düymə ilə tullan; kompyuterdə ox düymələri və boşluq/↑ istifadə et. Ulduzları topla, son qalada şahzadəni rəqibin əlindən xilas et!</p>
         <button class="adv-btn primary" id="advStart" type="button">Başla</button>
       </div>
     </div>
@@ -2253,11 +2288,20 @@ var riddleAuth = <?= json_encode([
   var huntBox = overlay ? overlay.querySelector('.hunt-box') : null;
   var STORE = 'skyweb_hunt_v1';
   function qt(t){ if(window.SkyI18n&&typeof window.SkyI18n.tr==='function') return window.SkyI18n.tr(t,undefined,'az'); return t; }
+  /* Hədəflər quşlardır — hər rəngli quş qanadını çırpır, ucar yönündə üz tutur. */
+  function birdSvg(body, wing, beak){
+    return '<svg viewBox="0 0 32 32" fill="none">'
+      + '<path d="M4 18C5 12 11 9 17 9c4 0 7 1.5 9 3.5L31 10l-2.5 4.5C29 19 25.5 22 20.5 22 13 22 6.5 21 4 18z" fill="'+body+'"/>'
+      + '<path class="hunt-wing" d="M13 16c2-4.5 6-6.5 10-5.5-2.5 2.5-4.5 5.5-5.5 9-2-.5-3.5-1.7-4.5-3.5z" fill="'+wing+'"/>'
+      + '<circle cx="24" cy="13.5" r="1.3" fill="#0f172a"/>'
+      + '<path d="M28 14.2l4 .8-3.8 1.8z" fill="'+beak+'"/>'
+      + '</svg>';
+  }
   var SHAPES = [
-    { svg:'<svg viewBox="0 0 24 24" fill="rgba(251,191,36,.18)" stroke="#fbbf24" stroke-width="1.8"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/></svg>', bg:'radial-gradient(circle at 35% 30%,rgba(251,191,36,.28),rgba(245,158,11,.08) 65%)', bd:'rgba(251,191,36,.45)', gl:'0 0 14px rgba(251,191,36,.3)' },
-    { svg:'<svg viewBox="0 0 24 24" fill="rgba(56,189,248,.16)" stroke="#67e8f9" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>', bg:'radial-gradient(circle at 35% 30%,rgba(56,189,248,.28),rgba(14,165,233,.08) 65%)', bd:'rgba(56,189,248,.45)', gl:'0 0 14px rgba(56,189,248,.3)' },
-    { svg:'<svg viewBox="0 0 24 24" fill="rgba(244,114,182,.16)" stroke="#f9a8d4" stroke-width="1.8"><path d="M13 2L4.5 13H11l-1 9 9.5-11H13z"/></svg>', bg:'radial-gradient(circle at 35% 30%,rgba(244,114,182,.28),rgba(236,72,153,.08) 65%)', bd:'rgba(244,114,182,.45)', gl:'0 0 14px rgba(244,114,182,.3)' },
-    { svg:'<svg viewBox="0 0 24 24" fill="rgba(167,139,250,.16)" stroke="#c4b5fd" stroke-width="1.8"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.4l6-.9z"/></svg>', bg:'radial-gradient(circle at 35% 30%,rgba(167,139,250,.28),rgba(139,92,246,.08) 65%)', bd:'rgba(167,139,250,.45)', gl:'0 0 14px rgba(167,139,250,.3)' }
+    { svg:birdSvg('#fbbf24','#d97706','#f97316'), bg:'radial-gradient(circle at 35% 30%,rgba(251,191,36,.28),rgba(245,158,11,.08) 65%)', bd:'rgba(251,191,36,.45)', gl:'0 0 14px rgba(251,191,36,.3)' },
+    { svg:birdSvg('#38bdf8','#0284c7','#f97316'), bg:'radial-gradient(circle at 35% 30%,rgba(56,189,248,.28),rgba(14,165,233,.08) 65%)', bd:'rgba(56,189,248,.45)', gl:'0 0 14px rgba(56,189,248,.3)' },
+    { svg:birdSvg('#f472b6','#be185d','#f97316'), bg:'radial-gradient(circle at 35% 30%,rgba(244,114,182,.28),rgba(236,72,153,.08) 65%)', bd:'rgba(244,114,182,.45)', gl:'0 0 14px rgba(244,114,182,.3)' },
+    { svg:birdSvg('#a78bfa','#7c3aed','#f97316'), bg:'radial-gradient(circle at 35% 30%,rgba(167,139,250,.28),rgba(139,92,246,.08) 65%)', bd:'rgba(167,139,250,.45)', gl:'0 0 14px rgba(167,139,250,.3)' }
   ];
   var BONUS_SVG = '<svg viewBox="0 0 24 24" fill="rgba(239,68,68,.28)" stroke="#f87171" stroke-width="1.8"><path d="M20.8 8.6c0 1.5-.6 2.9-1.6 3.9L12 19.7l-7.2-7.2a5.5 5.5 0 117.8-7.8l.4.4.4-.4a5.5 5.5 0 017.4 3.9z"/></svg>';
   var audioCtx = null, raf = null, spawnTimer = null, targets = [], score = 0, lives = 3, wave = 1, hits = 0, running = false;
@@ -2275,6 +2319,17 @@ var riddleAuth = <?= json_encode([
       else if(kind==='hit'){ tone(660,0,0.08,'sine',0.12,880); tone(990,0.05,0.12,'sine',0.08,1320); }
       else if(kind==='miss'){ tone(180,0,0.18,'sawtooth',0.05,120); }
       else if(kind==='over'){ tone(330,0,0.18,'triangle',0.08,220); tone(220,0.12,0.28,'triangle',0.07,165); }
+      else if(kind==='laugh'){
+        /* Duck Hunt iti gülüşü: "heh-heh-heh-heh" — qısa, uca, aydın eşidilir.
+           'over' səsindən 0.25s sonra başlayır ki, üst-üstə düşməsin. */
+        var L=0.25;
+        tone(660,L,0.09,'square',0.13,590);
+        tone(590,L+0.13,0.09,'square',0.13,520);
+        tone(660,L+0.26,0.09,'square',0.13,590);
+        tone(520,L+0.39,0.1,'square',0.12,440);
+        tone(590,L+0.53,0.09,'square',0.12,520);
+        tone(440,L+0.66,0.22,'triangle',0.11,300);
+      }
       else if(kind==='level'){ tone(523,0,0.1,'sine',0.1,523); tone(659,0.07,0.12,'sine',0.1,659); tone(784,0.14,0.16,'sine',0.09,784); }
     } catch(e){}
   }
@@ -2284,11 +2339,13 @@ var riddleAuth = <?= json_encode([
     if(!running) return;
     var r = arena.getBoundingClientRect();
     var bonus = !!forceBonus || (Math.random() < 0.12 && wave > 0);
-    var size = r.width < 400 ? (bonus ? 36 : 38) : (bonus ? 42 : 44);
+    /* Dalğa artdıqca hədəflər kiçilir və sürətlənir — oyun tədricən çətinləşir. */
+    var baseSize = r.width < 400 ? 38 : 44;
+    var size = Math.max(28, baseSize - Math.round((wave - 1) * 1.3)) + (bonus ? -2 : 0);
     var y = 18 + Math.random() * (r.height * 0.52);
     var fromLeft = Math.random() > 0.5;
     var scoreBoost = 1 + Math.min(score / 500, 1.4);
-    var baseSpeed = (bonus ? (95 + wave * 14 + Math.random() * 45) : (55 + wave * 12 + Math.random() * 35)) * scoreBoost;
+    var baseSpeed = (bonus ? (95 + wave * 16 + Math.random() * 45) : (55 + wave * 14 + Math.random() * 35)) * scoreBoost;
     var speed = baseSpeed * (fromLeft ? 1 : -1);
     var el = document.createElement('button');
     el.type = 'button'; el.className = 'hunt-target' + (bonus ? ' bonus' : '');
@@ -2300,8 +2357,11 @@ var riddleAuth = <?= json_encode([
       el.setAttribute('aria-label', qt('Bonus can'));
     } else {
       var shape = SHAPES[Math.floor(Math.random()*SHAPES.length)];
-      el.innerHTML = '<span class="hunt-target-body" style="background:' + shape.bg + ';border:1px solid ' + shape.bd + ';box-shadow:' + shape.gl + '">' + shape.svg + '</span>';
-      el.setAttribute('aria-label', qt('Hədəf'));
+      /* Quş dairə içində deyil — sərbəst uçan quşdur, yalnız kölgəsi qalır. */
+      el.innerHTML = '<span class="hunt-target-body bird-body" style="filter:drop-shadow(0 0 7px ' + shape.bd + ')">' + shape.svg + '</span>';
+      el.setAttribute('aria-label', qt('Quş hədəfi'));
+      /* Quş ucar yönünə üz tutur: mənfi sürət → sola çevril. */
+      if (speed < 0) el.classList.add('flip');
     }
     var t = {el:el, x: fromLeft ? -30 : r.width + 30, y:y, speed:speed, size:size, dead:false, bonus:bonus};
     el.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); hit(t); });
@@ -2312,7 +2372,8 @@ var riddleAuth = <?= json_encode([
     if(!running || t.dead) return;
     t.dead = true;
     if (t.bonus) {
-      lives = Math.min(lives + 1, 5);
+      /* Hər bonus hədəf həyatı +1 artırır — limit yoxdur. */
+      lives += 1;
       score += 5 * wave;
       var fx = document.createElement('div'); fx.className='hunt-float'; fx.textContent='+1 ' + qt('Həyat');
       fx.style.left=t.x+'px'; fx.style.top=t.y+'px'; arena.appendChild(fx);
@@ -2354,10 +2415,7 @@ var riddleAuth = <?= json_encode([
       if((t.speed > 0 && t.x > r.width + 40) || (t.speed < 0 && t.x < -40)){
         if(t.el.parentNode) t.el.parentNode.removeChild(t.el);
         targets.splice(i,1);
-        if (!t.bonus) {
-          lives -= 1; if(lives < 0) lives = 0; updateHud();
-          if(lives <= 0){ gameOver(); return; }
-        }
+        /* Quş qaçsa həyat azalmır — həyat yalnız nişanı vurmadıqda (boşa klikdə) azalır. */
       }
     }
     raf = requestAnimationFrame(loop);
@@ -2366,12 +2424,29 @@ var riddleAuth = <?= json_encode([
   function restartSpawn(){ if(spawnTimer) clearInterval(spawnTimer); var ms = Math.max(320, 1100 - wave * 80 - Math.min(score, 500) * 0.7); spawnTimer = setInterval(function(){ spawn(false); }, ms); if(bonusTimer) clearInterval(bonusTimer); bonusTimer = setInterval(function(){ if(running && Math.random()<0.55) spawn(true); }, 6500); }
   function startGame(){
     running = true; score = 0; lives = 3; wave = 1; hits = 0; clearTargets(); updateHud(); msg.hidden = true;
+    var hunter = document.getElementById('huntHunter'); if (hunter) hunter.classList.remove('on');
+    if (window.__huntHunterTimer) { clearTimeout(window.__huntHunterTimer); window.__huntHunterTimer = null; }
     restartSpawn(); spawn(); if(raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
   function gameOver(){
     running = false; if(raf) cancelAnimationFrame(raf); raf=null; if(spawnTimer) clearInterval(spawnTimer); spawnTimer=null; if(bonusTimer) clearInterval(bonusTimer); bonusTimer=null;
-    clearTargets(); sound('over');
+    clearTargets(); sound('over'); sound('laugh');
     if(score > best){ best = score; bestSet(best); updateHud(); }
+    /* Duck Hunt tərzi it: sağdan-aşağıdan çıxır, gülür, məsxərə edir və yoxa çıxır. */
+    var hunter = document.getElementById('huntHunter');
+    var bubble = document.getElementById('huntHunterBubble');
+    if (hunter && bubble) {
+      /* Həm gülüş sözü ("Hahaha!"), həm "belə asan idimi" — iki sətir məsxərə. */
+      bubble.innerHTML = 'Hahaha! ' + qt('Gülür') + '<br>' + qt('Belə asan idimi?!');
+      hunter.classList.remove('on');
+      void hunter.offsetWidth; /* animasiyanı yenidən başlat */
+      hunter.classList.add('on');
+      if (window.__huntHunterTimer) clearTimeout(window.__huntHunterTimer);
+      /* 3.5 saniyədən sonra it yoxa çıxır — oyunda qalmır. */
+      window.__huntHunterTimer = setTimeout(function(){
+        hunter.classList.remove('on');
+      }, 3500);
+    }
     msgTitle.textContent = qt('Oyun bitdi');
     msgText.innerHTML = '<div>' + qt('Xal')+': '+score+' · '+qt('Dalğa')+': '+wave+' · '+qt('Rekord')+': '+best + '</div>'
       + '<div class="hunt-motto">🎯 ' + qt('SkyWeb salamlayır: bu sadəcə oyundur! Real həyatda da hədəfini tut, geri çəkilmə!') + '</div>';
@@ -2379,7 +2454,7 @@ var riddleAuth = <?= json_encode([
     msg.hidden = false;
   }
     var mode = 'target';
-  function stopHunt(){ running = false; if(raf) cancelAnimationFrame(raf); raf=null; if(spawnTimer) clearInterval(spawnTimer); spawnTimer=null; if(bonusTimer) clearInterval(bonusTimer); bonusTimer=null; clearTargets(); crosshair.classList.remove('on'); }
+  function stopHunt(){ running = false; if(raf) cancelAnimationFrame(raf); raf=null; if(spawnTimer) clearInterval(spawnTimer); spawnTimer=null; if(bonusTimer) clearInterval(bonusTimer); bonusTimer=null; clearTargets(); crosshair.classList.remove('on'); var hunter = document.getElementById('huntHunter'); if (hunter) hunter.classList.remove('on'); if (window.__huntHunterTimer) { clearTimeout(window.__huntHunterTimer); window.__huntHunterTimer = null; } }
   function setMode(next){
     mode = next;
     var isTarget = next === 'target', isMemory = next === 'memory', isAdv = next === 'adv';
@@ -2443,7 +2518,7 @@ var advAuth = <?= json_encode([
   var overlay=huntOverlay; // compat for existing refs
   var canvas=document.getElementById('advCanvas'), ctx=canvas.getContext('2d');
   var W=960,H=540;
-  var scoreEl=document.getElementById('advScore'), coinsEl=document.getElementById('advCoins'), livesEl=document.getElementById('advLives'), timeEl=document.getElementById('advTime'), bestEl=document.getElementById('advBest');
+  var scoreEl=document.getElementById('advScore'), coinsEl=document.getElementById('advCoins'), livesEl=document.getElementById('advLives'), timeEl=document.getElementById('advTime'), bestEl=document.getElementById('advBest'), levelEl=document.getElementById('advLevel');
   var msg=document.getElementById('advMsg'), msgTitle=document.getElementById('advMsgTitle'), msgText=document.getElementById('advMsgText'), startBtn=document.getElementById('advStart');
   var closeBtn=document.getElementById('advClose'), subEl=document.getElementById('advSub');
   var boardListEl=document.getElementById('advBoardList'), myRankEl=document.getElementById('advMyRank'), boardNoteEl=document.getElementById('advBoardNote');
@@ -2451,6 +2526,33 @@ var advAuth = <?= json_encode([
   var stick=document.getElementById('advJoystick'), knob=document.getElementById('advJoystickKnob');
   var touchState={x:0,y:0,jump:false}, stickPointer=null;
   var STORE='skyweb_adventure_v1';
+  var MAX_LEVEL=15;
+  /* Hər səviyyənin öz rəqibi var — rəngi düşmənlərə də tətbiq olunur. */
+  var RIVALS=[
+    {az:'Qara Quldur',c:'#ef4444'},
+    {az:'Buz Qartalı',c:'#38bdf8'},
+    {az:'Od Baroni',c:'#f97316'},
+    {az:'Göl Kobra',c:'#22c55e'},
+    {az:'Külək Şeytani',c:'#a78bfa'},
+    {az:'Daş Golem',c:'#94a3b8'},
+    {az:'Zülmət Zabit',c:'#6366f1'},
+    {az:'Zəhərli İlan',c:'#84cc16'},
+    {az:'Kiber Haker',c:'#06b6d4'},
+    {az:'Lava Kralı',c:'#f43f5e'},
+    {az:'Kosmos Qulduru',c:'#e879f9'},
+    {az:'Buz Titan',c:'#7dd3fc'},
+    {az:'Kölgə Kralı',c:'#64748b'},
+    {az:'Xain Vizir',c:'#d946ef'},
+    {az:'Zülmət Lordu',c:'#7c3aed'}
+  ];
+  var SKY_PALETTES=[
+    ['#1e1b4b','#312e81','#4f46e5','#7c3aed','#2e1065','#4c1d95'],
+    ['#0c1f3a','#123a5f','#1d5a8f','#2f7fbf','#0a2540','#13406b'],
+    ['#3b0764','#5b21b6','#7c3aed','#a855f7','#2e1065','#5b21b6'],
+    ['#450a0a','#7f1d1d','#b91c1c','#ef4444','#450a0a','#7f1d1d'],
+    ['#052e16','#14532d','#15803d','#22c55e','#052e16','#166534']
+  ];
+  function rivalOf(lvl){ return RIVALS[Math.min(RIVALS.length,Math.max(1,lvl))-1]; }
   function qt(t){ if(window.SkyI18n&&typeof window.SkyI18n.tr==='function') return window.SkyI18n.tr(t,undefined,'az'); return t; }
   var audioCtx=null;
   function snd(k){
@@ -2470,46 +2572,87 @@ var advAuth = <?= json_encode([
   bestEl.textContent=String(best);
 
   var state=null, raf=null, lastTs=0, boardTimer=null;
-  function makeLevel(){
-    var plats=[
-      {x:0,y:470,w:420,h:70},{x:520,y:470,w:260,h:70},{x:860,y:470,w:240,h:70},{x:1180,y:470,w:260,h:70},
-      {x:1520,y:470,w:220,h:70},{x:1820,y:470,w:260,h:70},{x:2160,y:470,w:300,h:70},{x:2540,y:470,w:260,h:70},
-      {x:2880,y:470,w:420,h:70},
-      {x:300,y:360,w:120,h:20},{x:560,y:320,w:120,h:20},{x:760,y:260,w:110,h:20},
-      {x:980,y:350,w:120,h:20},{x:1260,y:300,w:120,h:20},{x:1480,y:240,w:110,h:20},
-      {x:1700,y:330,w:130,h:20},{x:1960,y:280,w:120,h:20},{x:2240,y:340,w:120,h:20},
-      {x:2440,y:260,w:120,h:20},{x:2680,y:330,w:120,h:20}
-    ];
-    var coins=[
-      {x:340,y:320},{x:600,y:280},{x:790,y:220},{x:1020,y:310},{x:1300,y:260},{x:1510,y:200},
-      {x:1740,y:290},{x:2000,y:240},{x:2280,y:300},{x:2480,y:220},{x:2720,y:290},{x:620,y:430},
-      {x:940,y:430},{x:1280,y:430},{x:1900,y:430},{x:2320,y:430},{x:2620,y:430},{x:2980,y:430},
-      {x:360,y:320},{x:820,y:220},{x:1530,y:200},{x:2460,y:220}
-    ].map(function(c){return {x:c.x,y:c.y,r:12,got:false};});
-    var enemies=[
-      {x:560,y:430,w:36,h:36,vx:60,minX:520,maxX:720,dead:false},
-      {x:900,y:430,w:36,h:36,vx:-70,minX:860,maxX:1060,dead:false},
-      {x:1240,y:430,w:36,h:36,vx:80,minX:1180,maxX:1390,dead:false},
-      {x:1880,y:430,w:36,h:36,vx:-75,minX:1820,maxX:2030,dead:false},
-      {x:2220,y:430,w:36,h:36,vx:85,minX:2160,maxX:2410,dead:false},
-      {x:2600,y:430,w:36,h:36,vx:-90,minX:2540,maxX:2750,dead:false},
-      {x:1560,y:430,w:36,h:36,vx:65,minX:1520,maxX:1700,dead:false}
-    ];
-    var boxes=[
-      {x:450,y:330,w:34,h:34,hit:false,type:'coin'},
-      {x:1100,y:310,w:34,h:34,hit:false,type:'star'},
-      {x:1640,y:290,w:34,h:34,hit:false,type:'coin'},
-      {x:2100,y:240,w:34,h:34,hit:false,type:'life'},
-      {x:2820,y:290,w:34,h:34,hit:false,type:'coin'}
-    ];
-    return {plats:plats,coins:coins,enemies:enemies,boxes:boxes,goal:{x:3120,y:390,w:48,h:80},len:3300};
+  /* Səviyyə generatoru: level 1..15. Hər səviyyədə maneə, rəqib sürəti və
+     boşluq sayı artır — amma hər zaman keçilə bilən qalır (qısa tullanma
+     məsafəsi + geniş platforma). Uzunluq da artır: erkən səviyyələr qısa. */
+  function makeLevel(level){
+    level=Math.max(1,Math.min(MAX_LEVEL,level||1));
+    var t=(level-1)/(MAX_LEVEL-1); // 0..1
+    var seed=level*7919+13;
+    function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
+    var segCount=6+Math.round(t*6);            // 6..12 yer hissəsi
+    var gapBase=70+Math.round(t*40);           // 70..110 px boşluq
+    var plats=[], coins=[], enemies=[], boxes=[], spikes=[];
+    var x=0, groundY=470;
+    for(var s=0;s<segCount;s++){
+      var w=300+Math.round(rnd()*180)-Math.round(t*60);
+      if(w<180) w=180;
+      plats.push({x:x,y:groundY,w:w,h:70});
+      // yerüstü platformalar (boşluq üzərindən keçid)
+      if(s>0){
+        var pw=110+Math.round(rnd()*40);
+        plats.push({x:x-gapBase/2-pw/2+20,y:330-Math.round(rnd()*70),w:pw,h:20});
+      }
+      // uçan rəqiblər (səviyyə 4-dən)
+      if(level>=4 && s>0 && rnd()<0.35+0.3*t){
+        var fx=x-gapBase/2;
+        enemies.push({x:fx,y:300-Math.round(rnd()*90),w:34,h:34,vx:(rnd()<0.5?1:-1)*(70+Math.round(t*70)),vy:40+Math.round(rnd()*50),baseY:300-Math.round(rnd()*90),fly:true,minX:x-gapBase-40,maxX:x+40,dead:false});
+      }
+      // yerüstü rəqib: sayı və sürəti səviyyə ilə artır
+      if(s>0){
+        var eCount=1+(level>=3&&rnd()<0.5?1:0)+(level>=8&&rnd()<0.4?1:0);
+        for(var e=0;e<eCount;e++){
+          var spd=60+Math.round(t*90)+Math.round(rnd()*30);
+          enemies.push({x:x+30+Math.round(rnd()*(w-90)),y:groundY-36,w:36,h:36,vx:(rnd()<0.5?1:-1)*spd,minX:x+6,maxX:x+w-42,dead:false});
+        }
+      }
+      // tikanlar (səviyyə 5-dən, yalnız geniş yer hissələrində)
+      if(level>=5 && s>1 && w>240 && rnd()<0.3+0.35*t){
+        spikes.push({x:x+70+Math.round(rnd()*(w-160)),y:groundY-16,w:44,h:16});
+      }
+      // ulduzlar
+      var cCount=2+Math.round(rnd()*2);
+      for(var c=0;c<cCount;c++){
+        coins.push({x:x+40+Math.round(rnd()*(w-80)),y:groundY-60-Math.round(rnd()*180),r:12,got:false});
+      }
+      // sürpriz qutular
+      if(rnd()<0.55){
+        boxes.push({x:x+50+Math.round(rnd()*(w-120)),y:groundY-140-Math.round(rnd()*60),w:34,h:34,hit:false,type:(level>=6&&rnd()<0.25)?'life':(rnd()<0.3?'star':'coin')});
+      }
+      if(s<segCount-1){
+        x+=w+gapBase;
+      } else {
+        x+=w;
+      }
+    }
+    // son qala
+    var goal={x:x+90,y:groundY-110,w:70,h:110};
+    var len=x+260;
+    return {plats:plats,coins:coins,enemies:enemies,boxes:boxes,spikes:spikes,goal:goal,len:len};
   }
 
-  function reset(){
-    var L=makeLevel();
-    state={p:{x:60,y:380,w:34,h:34,vx:0,vy:0,on:false,face:1,inv:0,power:0},cam:0,score:0,coinCount:0,lives:3,time:90,win:false,dead:false,over:false,plats:L.plats,coins:L.coins,enemies:L.enemies,boxes:L.boxes,particles:[],goal:L.goal,len:L.len,t:0};
+  /* Yeni səviyyəyə keç: xal və həyat qorunur, can bir bərpa olur. */
+  function loadLevel(level, keep){
+    var L=makeLevel(level);
+    state={
+      p:{x:60,y:380,w:34,h:34,vx:0,vy:0,on:false,face:1,inv:0,power:0},
+      cam:0,
+      score:keep?keep.score:0,
+      coinCount:keep?keep.coinCount:0,
+      lives:keep?Math.min(5,keep.lives+1):3,
+      time:Math.max(55,90-Math.round((level-1)*2.2)),
+      level:level,
+      rival:rivalOf(level),
+      phase:'play', // play | levelend | over
+      win:false,dead:false,over:false,
+      plats:L.plats,coins:L.coins,enemies:L.enemies,boxes:L.boxes,spikes:L.spikes,
+      particles:[],goal:L.goal,len:L.len,t:0
+    };
     updateHud(); msg.hidden=true;
+    if(subEl) subEl.textContent=qt('Səviyyə')+' '+level+'/'+MAX_LEVEL+' · '+qt('Rəqib')+': '+qt(state.rival.az);
   }
+
+  function reset(){ loadLevel(1,null); }
 
   function updateHud(){
     if(!state) return;
@@ -2518,6 +2661,7 @@ var advAuth = <?= json_encode([
     livesEl.textContent=String(state.lives);
     timeEl.textContent=String(Math.max(0,Math.ceil(state.time)));
     bestEl.textContent=String(best);
+    if(levelEl) levelEl.textContent=state.level+'/'+MAX_LEVEL;
   }
 
   function rectHit(a,b){ return a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y; }
@@ -2532,17 +2676,49 @@ var advAuth = <?= json_encode([
   }
 
   function gameOver(won){
-    state.over=true; state.win=!!won; state.dead=!won;
+    state.over=true; state.win=!!won; state.dead=!won; state.phase='over';
     snd(won?'win':'lose');
-    var finalScore = state.score + (won? Math.ceil(state.time)*5 + 200 : 0);
+    var finalScore = state.score + (won? Math.ceil(state.time)*5 + 500 + state.level*100 : 0);
     if(won) state.score = finalScore;
     if(state.score>best){ best=state.score; try{localStorage.setItem(STORE,String(best));}catch(e){} }
     updateHud(); saveBoardScore();
-    msgTitle.textContent = won ? qt('Şahzadə xilas oldu!') : qt('Oyun bitdi');
-    var base = qt('Xal')+': '+state.score+' · '+qt('Ulduz')+': '+state.coinCount+' · '+qt('Rekord')+': '+best;
-    msgText.innerHTML = '<div>'+base+'</div><div class="adv-motto">'+(won? '🏆 '+qt('SkyWeb Macərası: Şahzadəni xilas etdin! Sən əsl qəhrəmansan!') : '🎮 '+qt('SkyWeb salamlayır: məğlubiyyət son deyil, yenidən başla və zirvəyə qalx!'))+'</div>';
-    startBtn.textContent = qt('Yenidən başla');
+    if(won){
+      msgTitle.textContent = qt('Şahzadə xilas oldu!');
+      var base = qt('Xal')+': '+state.score+' · '+qt('Ulduz')+': '+state.coinCount+' · '+qt('Rekord')+': '+best;
+      msgText.innerHTML = '<div>'+base+'</div><div class="adv-motto">🏆 '+qt('SkyWeb Macərası: Şahzadəni xilas etdin! Sən əsl qəhrəmansan!')+'</div>';
+      startBtn.textContent = qt('Yenidən başla');
+    } else {
+      msgTitle.textContent = qt('Oyun bitdi');
+      var base2 = qt('Səviyyə')+': '+state.level+'/'+MAX_LEVEL+' · '+qt('Xal')+': '+state.score+' · '+qt('Ulduz')+': '+state.coinCount+' · '+qt('Rekord')+': '+best;
+      msgText.innerHTML = '<div>'+base2+'</div><div class="adv-motto">🎮 '+qt('SkyWeb salamlayır: məğlubiyyət son deyil, yenidən başla və zirvəyə qalx!')+'</div>';
+      startBtn.textContent = qt('Yenidən başla');
+    }
     msg.hidden=false;
+  }
+
+  /* Səviyyə sonu: qalaya çatdın — rəqib şahzadəni aparır və növbəti
+     səviyyəyə keçirik. 15-ci səviyyədə isə şahzadə azad olur. */
+  function completeLevel(){
+    var lvl=state.level;
+    state.over=true; state.phase='levelend';
+    var bonus=Math.ceil(state.time)*4 + 150 + lvl*50;
+    state.score+=bonus;
+    if(state.score>best){ best=state.score; try{localStorage.setItem(STORE,String(best));}catch(e){} }
+    updateHud(); saveBoardScore();
+    if(lvl>=MAX_LEVEL){ gameOver(true); return; }
+    snd('win');
+    msgTitle.textContent = qt('Səviyyə')+' '+lvl+'/'+MAX_LEVEL+' — '+qt('Qala fəth olundu!');
+    var base = qt('Xal')+': '+state.score+' · '+qt('Ulduz')+': '+state.coinCount+' · +'+bonus+' '+qt('xal bonusu');
+    msgText.innerHTML = '<div>'+base+'</div><div class="adv-motto">🏰 '+qt('Rəqib şahzadəni apardı! Növbəti qalaya çat və onu izlə.')+'</div><div class="adv-rival">⚔ '+qt('Rəqib')+': '+qt(state.rival.az)+'</div>';
+    startBtn.textContent = qt('Növbəti səviyyə')+' ('+(lvl+1)+'/'+MAX_LEVEL+')';
+    msg.hidden=false;
+  }
+
+  function nextLevel(){
+    if(!state) return;
+    var keep={score:state.score,coinCount:state.coinCount,lives:state.lives};
+    loadLevel(state.level+1, keep);
+    lastTs=0; if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
   }
 
   function update(dt){
@@ -2609,15 +2785,27 @@ var advAuth = <?= json_encode([
     }
     for(var e=0;e<state.enemies.length;e++){
       var en=state.enemies[e]; if(en.dead) continue;
-      en.x+=en.vx*dt; if(en.x<en.minX){en.x=en.minX;en.vx=Math.abs(en.vx);} if(en.x+en.w>en.maxX){en.x=en.maxX-en.w;en.vx=-Math.abs(en.vx);}
+      if(en.fly){
+        en.x+=en.vx*dt;
+        if(en.x<en.minX){en.x=en.minX;en.vx=Math.abs(en.vx);} if(en.x+en.w>en.maxX){en.x=en.maxX-en.w;en.vx=-Math.abs(en.vx);}
+        en.y+=(en.baseY-en.y)*Math.min(1,dt*2)+Math.sin(state.t*2.2)*18*dt;
+        if(en.y<180) en.y=180; if(en.y>420) en.y=420;
+      } else {
+        en.x+=en.vx*dt; if(en.x<en.minX){en.x=en.minX;en.vx=Math.abs(en.vx);} if(en.x+en.w>en.maxX){en.x=en.maxX-en.w;en.vx=-Math.abs(en.vx);}
+      }
       if(rectHit(p,en)){
         var prevBottom = p.y+p.h - p.vy*dt;
-        if(p.vy>0 && prevBottom <= en.y+8){ en.dead=true; p.vy=-360; state.score+=30; snd('stomp'); updateHud(); }
+        if(!en.fly && p.vy>0 && prevBottom <= en.y+8){ en.dead=true; p.vy=-360; state.score+=30; snd('stomp'); updateHud(); }
         else if(p.power>0){ en.dead=true; state.score+=40; snd('stomp'); addParticles(en.x+en.w/2,en.y+en.h/2,'#f87171',10); updateHud(); }
         else { loseLife(); if(state.over) return; }
       }
     }
-    if(rectHit(p,state.goal)){ gameOver(true); return; }
+    /* Tikanlar */
+    for(var si=0;si<state.spikes.length;si++){
+      var sp=state.spikes[si];
+      if(rectHit(p,sp)){ loseLife(); if(state.over) return; }
+    }
+    if(rectHit(p,state.goal)){ completeLevel(); return; }
     for(var k=state.particles.length-1;k>=0;k--){ var pt=state.particles[k]; pt.life-=dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.vy+=420*dt; if(pt.life<=0) state.particles.splice(k,1); }
 
     var targetCam = p.x - W*0.35;
@@ -2630,18 +2818,19 @@ var advAuth = <?= json_encode([
   function draw(){
     if(!state) return;
     var cam=state.cam;
-    // sky
-    var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1e1b4b'); g.addColorStop(.45,'#312e81'); g.addColorStop(.7,'#4f46e5'); g.addColorStop(1,'#7c3aed');
+    // sky (səviyyəyə görə palitra)
+    var pal=SKY_PALETTES[(state.level-1)%SKY_PALETTES.length];
+    var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,pal[0]); g.addColorStop(.45,pal[1]); g.addColorStop(.7,pal[2]); g.addColorStop(1,pal[3]);
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
     // stars
     ctx.fillStyle='rgba(255,255,255,.8)';
     for(var i=0;i<60;i++){ var sx=(i*97 % W + (W-cam*0.1%W))%W; var sy=(i*53 % 220); ctx.fillRect(sx,sy,(i%3)+1,(i%3)+1); }
     // far hills
-    ctx.fillStyle='#2e1065'; ctx.beginPath(); ctx.moveTo(0,H);
+    ctx.fillStyle=pal[4]; ctx.beginPath(); ctx.moveTo(0,H);
     for(var x=0;x<=W;x+=40){ var wx=x+cam*0.2; var hy=340 - Math.sin(wx*0.004)*40 - Math.cos(wx*0.009)*25; ctx.lineTo(x,hy); }
     ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
     // near hills
-    ctx.fillStyle='#4c1d95'; ctx.beginPath(); ctx.moveTo(0,H);
+    ctx.fillStyle=pal[5]; ctx.beginPath(); ctx.moveTo(0,H);
     for(var x2=0;x2<=W;x2+=30){ var wx2=x2+cam*0.35; var hy2=390 - Math.sin(wx2*0.006+1)*30 - Math.cos(wx2*0.012)*18; ctx.lineTo(x2,hy2); }
     ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
 
@@ -2674,30 +2863,62 @@ var advAuth = <?= json_encode([
       ctx.fillStyle='#78350f'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('★',0,1);
       ctx.restore();
     }
-    // enemies
+    // enemies (rəqib rəngi ilə)
+    var enCol=state.rival?state.rival.c:'#ef4444';
     for(var ei=0;ei<state.enemies.length;ei++){
       var en=state.enemies[ei]; if(en.dead) continue;
       if(en.x-cam>W+60||en.x+en.w<cam-60) continue;
-      ctx.fillStyle='#ef4444'; roundRect(ctx,en.x,en.y,en.w,en.h,8); ctx.fill();
+      if(en.fly){
+        ctx.fillStyle=enCol; roundRect(ctx,en.x,en.y,en.w,en.h,10); ctx.fill();
+        // qanadlar
+        ctx.fillStyle='rgba(255,255,255,.75)';
+        var flap=Math.sin(state.t*14)*6;
+        ctx.beginPath(); ctx.moveTo(en.x+4,en.y+12); ctx.lineTo(en.x-12,en.y+6+flap); ctx.lineTo(en.x+2,en.y+20); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(en.x+en.w-4,en.y+12); ctx.lineTo(en.x+en.w+12,en.y+6+flap); ctx.lineTo(en.x+en.w-2,en.y+20); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.fillStyle=enCol; roundRect(ctx,en.x,en.y,en.w,en.h,8); ctx.fill();
+      }
       ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(en.x+11,en.y+13,4,0,Math.PI*2); ctx.arc(en.x+25,en.y+13,4,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#1f2937'; ctx.beginPath(); ctx.arc(en.x+12,en.y+13,2,0,Math.PI*2); ctx.arc(en.x+26,en.y+13,2,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle='#7f1d1d'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(en.x+8,en.y+24); ctx.lineTo(en.x+28,en.y+24); ctx.stroke();
+      ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(en.x+12,en.y+13,2,0,Math.PI*2); ctx.arc(en.x+26,en.y+13,2,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='rgba(15,23,42,.65)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(en.x+8,en.y+24); ctx.lineTo(en.x+28,en.y+24); ctx.stroke();
     }
-    // goal/princess
+    // tikanlar
+    for(var sp2=0;sp2<state.spikes.length;sp2++){
+      var spi=state.spikes[sp2]; if(spi.x-cam>W+60||spi.x+spi.w<cam-60) continue;
+      ctx.fillStyle='#94a3b8';
+      for(var ti=0;ti<Math.ceil(spi.w/12);ti++){
+        ctx.beginPath();
+        ctx.moveTo(spi.x+ti*12, spi.y+spi.h);
+        ctx.lineTo(spi.x+ti*12+6, spi.y);
+        ctx.lineTo(spi.x+ti*12+12, spi.y+spi.h);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle='#64748b'; ctx.fillRect(spi.x, spi.y+spi.h-3, spi.w, 3);
+    }
+    // qala + rəqib + şahzadə
     var gl=state.goal;
-    if(gl.x-cam<W+100 && gl.x+gl.w>cam-100){
-      // tower
-      ctx.fillStyle='#c4b5fd'; ctx.fillRect(gl.x+8,gl.y+20,32,60);
-      ctx.fillStyle='#8b5cf6'; ctx.fillRect(gl.x+4,gl.y+10,40,14);
-      ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.moveTo(gl.x+24,gl.y-10); ctx.lineTo(gl.x+34,gl.y+10); ctx.lineTo(gl.x+14,gl.y+10); ctx.closePath(); ctx.fill();
-      // princess
-      ctx.fillStyle='#f9a8d4'; ctx.beginPath(); ctx.arc(gl.x+24,gl.y+34,10,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(gl.x+24,gl.y+30,10,Math.PI,true); ctx.fill();
-      ctx.fillStyle='#f472b6'; ctx.fillRect(gl.x+16,gl.y+44,16,18);
-      ctx.fillStyle='#fbbf24'; ctx.fillRect(gl.x+20,gl.y+24,8,3);
-      // flag
-      ctx.strokeStyle='#fde68a'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(gl.x+44,gl.y+80); ctx.lineTo(gl.x+44,gl.y+5); ctx.stroke();
-      ctx.fillStyle='#22d3ee'; ctx.beginPath(); ctx.moveTo(gl.x+44,gl.y+8); ctx.lineTo(gl.x+68,gl.y+16); ctx.lineTo(gl.x+44,gl.y+24); ctx.closePath(); ctx.fill();
+    if(gl.x-cam<W+160 && gl.x+gl.w>cam-160){
+      var cx=gl.x+gl.w/2;
+      ctx.fillStyle='#64748b'; ctx.fillRect(gl.x-6, gl.y+40, gl.w+12, gl.h-40);
+      ctx.fillStyle='#475569'; ctx.fillRect(gl.x-6, gl.y+40, gl.w+12, 8);
+      ctx.fillStyle='#94a3b8';
+      ctx.fillRect(gl.x-14, gl.y-6, 26, gl.h+6);
+      ctx.fillRect(gl.x+gl.w-12, gl.y-6, 26, gl.h+6);
+      ctx.fillRect(cx-15, gl.y-30, 30, gl.h+30);
+      ctx.fillStyle='#cbd5e1';
+      for(var bt=0;bt<3;bt++){ ctx.fillRect(gl.x-14+bt*8, gl.y-14, 6, 10); ctx.fillRect(gl.x+gl.w-14+bt*8, gl.y-14, 6, 10); ctx.fillRect(cx-15+bt*10, gl.y-40, 7, 12); }
+      ctx.fillStyle='#1f2937'; ctx.beginPath(); ctx.moveTo(cx-13, gl.y+gl.h); ctx.lineTo(cx-13, gl.y+66); ctx.arc(cx, gl.y+66, 13, Math.PI, 0); ctx.lineTo(cx+13, gl.y+gl.h); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx, gl.y-40); ctx.lineTo(cx, gl.y-74); ctx.stroke();
+      ctx.fillStyle=state.rival?state.rival.c:'#ef4444'; ctx.beginPath(); ctx.moveTo(cx, gl.y-74); ctx.lineTo(cx+30, gl.y-65); ctx.lineTo(cx, gl.y-56); ctx.closePath(); ctx.fill();
+      var rx=cx-4, ry=gl.y+gl.h-42, rbob=Math.sin(state.t*3)*2;
+      ctx.fillStyle=state.rival?state.rival.c:'#ef4444'; roundRect(ctx, rx-9, ry+rbob, 24, 30, 7); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(rx+3, ry+9+rbob, 3.4, 0, Math.PI*2); ctx.arc(rx+12, ry+9+rbob, 3.4, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(rx+4, ry+9+rbob, 1.6, 0, Math.PI*2); ctx.arc(rx+13, ry+9+rbob, 1.6, 0, Math.PI*2); ctx.fill();
+      var px=cx, py=gl.y+16;
+      ctx.fillStyle='#f9a8d4'; ctx.beginPath(); ctx.arc(px, py+6, 8, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(px, py+2, 8, Math.PI, true); ctx.fill();
+      ctx.fillStyle='#fbbf24'; ctx.fillRect(px-5, py-4, 10, 3);
+      ctx.fillStyle='#f472b6'; ctx.fillRect(px-6, py+14, 12, 12);
     }
 
     // particles
@@ -2719,7 +2940,8 @@ var advAuth = <?= json_encode([
     ctx.restore();
 
     // HUD hint
-    ctx.fillStyle='rgba(255,255,255,.5)'; ctx.font='12px sans-serif'; ctx.textAlign='left'; ctx.fillText(qt('Hədəf: şahzadəni xilas et'), 14, H-14);
+    ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font='bold 13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText(qt('Səviyyə')+' '+state.level+'/'+MAX_LEVEL+' · '+qt('Rəqib')+': '+qt(state.rival.az)+' · '+qt('Hədəf: qalaya çat'), 14, H-14);
   }
 
   function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
@@ -2767,7 +2989,7 @@ var advAuth = <?= json_encode([
     bestEl.textContent=String(best);
     state=null; reset(); draw();
     msgTitle.textContent=qt('SkyWeb Macərası');
-    msgText.innerHTML=qt('Telefonda jostiklə hərəkət et, sarı düymə ilə tullan. Kompyuterdə ox düymələri və boşluq/↑ istifadə et. Ulduzları topla, maneələrdən qaç, şahzadəni xilas et!');
+    msgText.innerHTML=qt('15 qala, 15 rəqib! Hər səviyyədə maneələr artır. Telefonda jostiklə hərəkət et, sarı düymə ilə tullan; kompyuterdə ox düymələri və boşluq/↑ istifadə et. Ulduzları topla, son qalada şahzadəni rəqibin əlindən xilas et!');
     startBtn.textContent=qt('Başla'); msg.hidden=false;
     fetchBoard();
     lastTs=0; if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
@@ -2788,8 +3010,22 @@ var advAuth = <?= json_encode([
   }
   window.skyAdvPanel={activate:activate,deactivate:deactivate};
 
+  /* Yalnız test rejimi (?debug=1): səviyyə keçidlərini avtomatik yoxlamaq üçün. */
+  if(/[?&]debug=1\b/.test(location.search)){
+    window.__advDebug={
+      state:function(){return state;},
+      completeLevel:function(){ if(state&&state.phase==='play') completeLevel(); },
+      nextLevel:nextLevel,
+      loadLevel:loadLevel
+    };
+  }
+
   if(closeBtn) closeBtn.addEventListener('click', function(){ /* hunt handles close */ });
-  startBtn.addEventListener('click', function(e){ e.stopPropagation(); startGame(); });
+  startBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(state && state.phase==='levelend'){ nextLevel(); return; }
+    startGame();
+  });
   document.addEventListener('keydown', function(e){
     if(overlay.classList.contains('open') && panel.classList.contains('active')){
       if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(e.code)>-1) e.preventDefault();

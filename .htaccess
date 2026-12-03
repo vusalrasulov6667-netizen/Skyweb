@@ -1,0 +1,34 @@
+# SkyWeb — sürət optimizasiyası (gzip + statik cache)
+# Bütün direktivlər IfModule ilə qorunur: modul yüklənməyibsə səhifə 500 vermir.
+
+# 1) PHP çıxışını sıxışdır (mod_php) — HTML səhifələr 3-8x kiçilir.
+#    IfModule: PHP-fpm/başqa serverdə bu sətir 500 xətası verməsin.
+<IfModule php_module>
+  php_flag zlib.output_compression on
+</IfModule>
+
+# 2) Apache mod_deflate — statik fayllar üçün.
+#    Qeyd: AddOutputFilterByType mod_filter tələb edir; bu serverdə mod_filter
+#    söndürülüb, ona görə SetOutputFilter (core) + FilesMatch istifadə olunur.
+#    PHP/HTML sıxışdırması yuxarıdaki zlib.output_compression ilə edilir.
+<IfModule mod_deflate.c>
+  <FilesMatch "\.(?:css|js|mjs|json|xml|svg)$">
+    SetOutputFilter DEFLATE
+  </FilesMatch>
+</IfModule>
+
+# 3) Statik resurslar uzun müddət cache-lənsin (versiyalı URL-lər sayəsində təhlükəsiz).
+<FilesMatch "\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$">
+  Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>

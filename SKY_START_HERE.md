@@ -3,7 +3,51 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-02 (Analitika paneli i18n + SkyBot yenilənməsi)**
+> Son yenilənmə: **2026-12-03 (Sürət artırılması + 500/500 sual bankı — YARIM!)**
+>
+> ### 2026-12-03 — AKTİV VƏZİYYƏT («sky» yazanda buradan davam et)
+>
+> **İstifadəçi tapşırığı:** (1) saytın sürətini artır (`suret artir`), (2) Brend
+> Viktorinasında **500 sual**, Brend Tapmacalarında **500 tapmaca** olsun.
+> Hər ikisi **bitməyib** — sırasıyla davam et.
+>
+> **Tamamlanmış (sürət):**
+> - `.htaccess` (kökdə): `php_flag zlib.output_compression on` → **HTML artıq gzip**
+>   (324KB → ~45KB), statik `Cache-Control: public, max-age=604800` (7 gün) işləyir.
+> - `C:\xamp\apache\conf\httpd.conf`: `mod_deflate` + `mod_expires` açıldı (backup
+>   `.bak-sky-speed`, `httpd -t` OK) — **amma Apache restart olunmayıb** (shell Medium
+>   integrity, admin yoxdur) → statik JS/CSS hələ sıxılmır. Restart lazımdır:
+>   XAMPP panelindən (admin) `Apache2.4` restart → tam gzip aktiv olacaq.
+>   `.htaccess`-dəki `X-Probe-Deflate: missing` hələ qalır — restartdan sonra sil.
+> - Şəkillər optimize olundu (`scratch/optimize_images.php`):
+>   `assets/images/*_demo_thumb.png` → **`.jpg`** 960w q72 (70–86KB, köhnə .png
+>   silindi), `assets/img/gerb.png` 480KB → **32KB**, apple-touch ikon
+>   `assets/uploads/1b7acda823126b63d3350ccc5fe1bfe3.png` 1947KB → **33KB**.
+>
+> **NÖVBƏTİ ADDIMLAR (prioritet sırası):**
+> 1. `index.php` ~3731–3749: 4 `posterUrl` `.png` → `.jpg` et (`mobile_/web_/smm_/game_demo_thumb`).
+>    Sonra `grep _demo_thumb\.png` → 0 nəticə olmalıdır.
+> 2. `scratch/imginfo.php`, `scratch/optimize_images.php`, `scratch/_t.php` sil;
+>    yenidən ölç (curl gzip) + `scratch/pages_smoke.php` → regressiya olmamalıdır.
+> 3. **500/500 bankı (arxitektura qərar olunub, fayl yazılmayıb):**
+>    - `assets/data/quiz-bank.json` (500 sual) və `assets/data/riddle-bank.json`
+>      (500 tapmaca, indeks 0–14 = mövcud 15 riddle — testlər ona bağlıdır!) —
+>      brauzer modal açılında `fetch` ilə lazy yüklənir, embedded 25/15 fallback qalır.
+>    - Quiz sessiyası = 500-dən təsadüfi 25; `answer:0` + `optionShift()` qorunur.
+>    - Riddle cavabları ümumi lüğət (id → [az,en,ru,tr]) + `L(v)` helper
+>      (`SkyI18n.currentLang()`); yalnız riddle mətnləri əl ilə yazılır.
+>    - İçlik: paralel background subagent-lər `scratch/bank/`-a JSON fraqmentlər
+>      yazır, merge/validate skripti schema/sayı/4 dil/dublikat yoxlayır.
+>    - İnteqrasiya: `modules/games/index.php` (quiz `questions` ~1090, riddle
+>      `riddles` ~1484); `sw.js` bank URL-lərinə network-first versiya parametri
+>      nəzərdən keçir; testlər `cdp_games_quiz_check.js` (hard-code '25 total')
+>      və `cdp_games_riddles_check.js` (riddle 0 mətni) yenilənməlidir.
+> 4. Tam sayt auditi: `scratch/cdp_errors.js`, `scratch/cdp_measure.js` (320–1920),
+>    `modules/games/live.php` → 21 açar `i18n_audit.php`-də yoxdur (4 dildə əlavə et),
+>    dublikatlar/donma, yekun sürət yoxlaması.
+> 5. hər dəyişiklikdən sonra: `config/i18n-literals.php` dəyişibsə
+>    `sky-i18n-data.js` yenilə (http://127.0.0.1/sky/index.php) və istifadəçiyə
+>    **Ctrl+F5 / inkognito** deməyi unutma.
 >
 > ### 2026-12-02 — AKTİV VƏZİYYƏT
 >

@@ -1018,12 +1018,17 @@ $SKY_WEB_DEMOS = [
         flex-shrink: 0;
       }
       .sky-cv-icon-wrap {
-        background: rgba(0, 229, 255, 0.08);
-        border-color: rgba(0, 229, 255, 0.32);
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(0,229,255,0.16), rgba(0,229,255,0.06));
+        border-color: rgba(0, 229, 255, 0.28);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(0,229,255,0.08);
       }
       .sky-cv-icon-wrap svg {
-        stroke: #00e5ff;
-        width: 20px; height: 20px;
+        stroke: #22d3ee;
+        width: 22px; height: 22px;
+        filter: drop-shadow(0 0 8px rgba(0,229,255,0.18));
       }
       .sky-autobio-icon-wrap {
         background: rgba(168, 85, 247, 0.08);
@@ -1074,21 +1079,93 @@ $SKY_WEB_DEMOS = [
       .cv-hero-chips {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.35rem;
+        gap: 0.45rem;
       }
       .cv-hero-chip {
-        font-size: 0.73rem;
-        font-weight: 500;
-        padding: 0.25rem 0.65rem;
-        border-radius: 14px;
-        background: rgba(8, 38, 48, 0.75);
-        border: 1px solid rgba(0, 229, 255, 0.2);
-        color: #d8f4fa;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.32rem 0.7rem 0.32rem 0.38rem;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(10, 44, 56, 0.72), rgba(7, 28, 40, 0.72));
+        border: 1px solid rgba(0, 229, 255, 0.18);
+        color: #e6fbff;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+        transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      }
+      .cv-hero-chip:hover {
+        transform: translateY(-1px);
+        border-color: rgba(0, 229, 255, 0.34);
+        background: linear-gradient(180deg, rgba(12, 56, 70, 0.82), rgba(8, 34, 48, 0.82));
+      }
+      .cv-hero-chip .chip-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        flex-shrink: 0;
+        color: var(--neon-cyan, #00e5ff);
+        background: rgba(0, 229, 255, 0.1);
+        border: 1px solid rgba(0, 229, 255, 0.14);
+        box-shadow: 0 0 0 1px rgba(0,229,255,0.02);
+      }
+      .cv-hero-chip .chip-icon svg {
+        width: 13px;
+        height: 13px;
+        display: block;
       }
       .cv-hero-chip.purple-chip {
-        background: rgba(28, 12, 48, 0.75);
-        border: 1px solid rgba(168, 85, 247, 0.25);
-        color: #e9d5ff;
+        background: linear-gradient(180deg, rgba(34, 16, 56, 0.72), rgba(24, 12, 42, 0.72));
+        border: 1px solid rgba(168, 85, 247, 0.22);
+        color: #f3e8ff;
+      }
+      .cv-hero-chip.purple-chip .chip-icon {
+        color: #c084fc;
+        background: rgba(168, 85, 247, 0.12);
+        border-color: rgba(168, 85, 247, 0.18);
+      }
+      .cv-hero-how {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin-top: 0.2rem;
+        padding: 0.75rem 0.85rem;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(0, 229, 255, 0.07), rgba(0, 229, 255, 0.02));
+        border: 1px solid rgba(0, 229, 255, 0.14);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+      }
+      .cv-hero-how-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, rgba(0,229,255,0.18), rgba(0,229,255,0.08));
+        border: 1px solid rgba(0,229,255,0.18);
+        color: var(--neon-cyan, #00e5ff);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .cv-hero-how-icon svg { width: 16px; height: 16px; display: block; }
+      .cv-hero-how-title {
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: #f0fdff;
+        margin-bottom: 3px;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+      }
+      .cv-hero-how-text {
+        font-size: 0.73rem;
+        color: rgba(196, 224, 238, 0.9);
+        line-height: 1.55;
+        margin: 0;
       }
 
       /* Card Buttons */
@@ -2684,17 +2761,36 @@ $SKY_WEB_DEMOS = [
             </div>
             <div>
               <div class="cv-hero-title"><?= e(__('hero_tab_cv_title', 'CV Hazırlama')) ?></div>
-              <div class="cv-hero-sub" style="color:var(--neon-cyan);" data-i18n="cv_hero_sub"><?= e(__('cv_hero_sub', '✨ Peşəkar HR Şablonları · Generator')) ?></div>
+              <div class="cv-hero-sub" style="color:var(--neon-cyan);" data-i18n="cv_hero_sub"><?= e(__('cv_hero_sub', 'Peşəkar HR Şablonları · Generator')) ?></div>
             </div>
           </div>
           <p class="cv-hero-desc">
             <?= e(__('hero_tab_cv_desc', 'Peşəkar şablonlarla HR standartlarına uyğun CV-lər hazırlayın.')) ?> <span data-i18n="cv_hero_desc2"><?= e(__('cv_hero_desc2', 'Vakansiyalara tam uyğunlaşdırılmış müasir formatlar və ani PDF yükləmə.')) ?></span>
           </p>
           <div class="cv-hero-chips">
-            <span class="cv-hero-chip" data-i18n="cv_chip_ats"><?= e(__('cv_chip_ats', '📄 ATS Standartı')) ?></span>
-            <span class="cv-hero-chip" data-i18n="cv_chip_templates"><?= e(__('cv_chip_templates', '🎨 6+ Peşəkar Şablon')) ?></span>
-            <span class="cv-hero-chip" data-i18n="cv_chip_pdf"><?= e(__('cv_chip_pdf', '💾 PDF Yükləmə')) ?></span>
-            <span class="cv-hero-chip" data-i18n="cv_chip_fast"><?= e(__('cv_chip_fast', '⚡ Sürətli Yaratma')) ?></span>
+            <span class="cv-hero-chip">
+              <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v4h10V4"/></svg></span>
+              <span data-i18n="cv_chip_ats"><?= e(__('cv_chip_ats', 'ATS Standartı')) ?></span>
+            </span>
+            <span class="cv-hero-chip">
+              <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17 14v7m-3.5-3.5h7"/></svg></span>
+              <span data-i18n="cv_chip_templates"><?= e(__('cv_chip_templates', '6+ Peşəkar Şablon')) ?></span>
+            </span>
+            <span class="cv-hero-chip">
+              <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+              <span data-i18n="cv_chip_pdf"><?= e(__('cv_chip_pdf', 'PDF Yükləmə')) ?></span>
+            </span>
+            <span class="cv-hero-chip">
+              <span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 9.5-11H13z"/></svg></span>
+              <span data-i18n="cv_chip_fast"><?= e(__('cv_chip_fast', 'Sürətli Yaratma')) ?></span>
+            </span>
+          </div>
+          <div class="cv-hero-how" role="note">
+            <span class="cv-hero-how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+            <div>
+              <div class="cv-hero-how-title" data-i18n="cv_how_title"><?= e(__('cv_how_title', 'Necə istifadə olunur?')) ?></div>
+              <p class="cv-hero-how-text" data-i18n="cv_how_text"><?= e(__('cv_how_text', 'Düyməyə bas, məlumatlarını yaz və hazır CV-ni PDF kimi yüklə.')) ?></p>
+            </div>
           </div>
         </div>
         <div class="cv-card-bottom">
@@ -3632,25 +3728,25 @@ const videoConfig = {
       title: '<?= e(__('video_demo_mobile_title', '"Dönərçi" Cafe & Restoran')) ?>',
       subtitle: '<?= e(__('video_demo_mobile_sub', 'Müştəri Sifariş Təcrübəsi')) ?>',
       videoUrl: 'assets/videos/demo1.mp4',
-      posterUrl: 'assets/images/mobile_demo_thumb.png'
+      posterUrl: 'assets/images/mobile_demo_thumb.jpg'
     },
     web: {
       title: '<?= e(__('video_demo_web_title', '"EcoMart" E-Ticarət Modulu')) ?>',
       subtitle: '<?= e(__('video_demo_web_sub', 'Alış-Veriş və Yüksək Sürət Təcrübəsi')) ?>',
       videoUrl: 'assets/videos/demo2.mp4',
-      posterUrl: 'assets/images/web_demo_thumb.png'
+      posterUrl: 'assets/images/web_demo_thumb.jpg'
     },
     smm: {
       title: '<?= e(__('video_demo_smm_title', 'SMM & Analitika Paneli')) ?>',
       subtitle: '<?= e(__('video_demo_smm_sub', 'Real-Time Data İzləmə')) ?>',
       videoUrl: 'assets/videos/demo3.mp4',
-      posterUrl: 'assets/images/smm_demo_thumb.png'
+      posterUrl: 'assets/images/smm_demo_thumb.jpg'
     },
     game: {
       title: '<?= e(__('video_demo_game_title', 'Gamification (Fırlanan Çarx)')) ?>',
       subtitle: '<?= e(__('video_demo_game_sub', 'İnteraktiv Loyallıq Kampaniyası')) ?>',
       videoUrl: 'assets/videos/demo4.mp4',
-      posterUrl: 'assets/images/game_demo_thumb.png'
+      posterUrl: 'assets/images/game_demo_thumb.jpg'
     }
   };
 

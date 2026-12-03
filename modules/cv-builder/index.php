@@ -4,6 +4,8 @@
  * Ağıllı CV Builder, Şablonlar, PDF Export
  */
 require_once __DIR__ . '/../../config/config.php';
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
 ?>
 <!DOCTYPE html>
@@ -159,13 +161,14 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
     /* ── CV Builder Form ── */
     .cv-builder-section {
-      background: var(--sky-card); border: 1px solid var(--sky-border);
-      border-radius: var(--radius-xl);
-      padding: clamp(1.25rem, 4vw, 2.5rem);
-      margin-bottom: 2.5rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 20px;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      margin-bottom: 2rem;
     }
-    .cv-builder-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem; }
-    .cv-builder-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.75rem; }
+    .cv-builder-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+    .cv-builder-desc { color: var(--text-muted); font-size: 0.84rem; margin-bottom: 1.1rem; }
     .cv-builder-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
     .cv-builder-form-col, .cv-builder-preview-col { min-width: 0; }
     .cv-live-preview-wrap { box-shadow: 0 18px 40px rgba(2,6,23,0.18); }
@@ -182,27 +185,34 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
     /* Tabs */
     .cv-tabs {
-      display: flex; gap: 0; flex-wrap: nowrap; overflow-x: auto;
-      margin-bottom: 1.75rem; border-bottom: 1px solid var(--sky-border);
+      display: flex; gap: 0.35rem; flex-wrap: nowrap; overflow-x: auto;
+      margin-bottom: 1.1rem; padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(148,163,184,0.12);
       -webkit-overflow-scrolling: touch; scrollbar-width: none;
     }
     .cv-tabs::-webkit-scrollbar { display: none; }
     .cv-tab {
-      padding: 0.6rem 1rem; border-radius: 8px 8px 0 0;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-      background: transparent; border: none; color: var(--text-muted);
-      transition: var(--transition); border-bottom: 2px solid transparent;
-      margin-bottom: -1px; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.55rem 0.8rem; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      transition: all .2s ease; margin-bottom: 0; flex-shrink: 0;
     }
-    .cv-tab:hover { color: var(--text-secondary); }
-    .cv-tab.active { color: var(--neon-amber); border-bottom-color: var(--neon-amber); }
+    .cv-tab .tab-icon {
+      width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.1); color: #94a3b8; flex-shrink: 0;
+    }
+    .cv-tab .tab-icon svg { width: 14px; height: 14px; display: block; }
+    .cv-tab:hover { color: var(--text-secondary); background: rgba(255,255,255,0.03); }
+    .cv-tab.active { color: #fde68a; background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.18); }
+    .cv-tab.active .tab-icon { color: #fbbf24; background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.2); }
     .cv-tab-panel { display: none; }
     .cv-tab-panel.active { display: block; }
 
     /* Form Grid */
-    .cv-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
-    .form-group { margin-bottom: 1.1rem; }
-    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+    .cv-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
+    .form-group { margin-bottom: 0.75rem; }
+    .form-label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.3rem; }
     .form-input, .form-select, .form-textarea {
       width: 100%; padding: 0.75rem 1rem;
       background: rgba(255,255,255,0.04); border: 1px solid var(--sky-border);
@@ -467,22 +477,22 @@ ob_start(static function (string $html): string { return sky_translate_document_
     /* ── Standard 3x4 Profile Picture Upload Box ── */
     .cv-photo-section {
       display: flex;
-      gap: 1.5rem;
+      gap: 1rem;
       align-items: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(245, 158, 11, 0.03) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(245,158,11,0.03));
+      border: 1px solid rgba(148,163,184,0.12);
+      border-radius: 14px;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
       transition: var(--transition);
     }
     .cv-photo-uploader-box {
-      width: 135px;
-      height: 180px; /* Exact Standard 3:4 aspect ratio */
+      width: 112px;
+      height: 150px;
       aspect-ratio: 3 / 4;
       border-radius: 12px;
-      border: 2px dashed rgba(245, 158, 11, 0.4);
-      background: rgba(15, 23, 42, 0.7);
+      border: 1px dashed rgba(245,158,11,0.35);
+      background: rgba(15,23,42,0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -491,9 +501,9 @@ ob_start(static function (string $html): string { return sky_translate_document_
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
     }
     .cv-photo-uploader-box:hover, .cv-photo-uploader-box.dragover {
       border-color: var(--neon-amber);
@@ -512,22 +522,22 @@ ob_start(static function (string $html): string { return sky_translate_document_
       height: 100%;
     }
     .cv-photo-icon-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 0.5rem;
+      color: #fbbf24;
+      margin-bottom: 0.4rem;
     }
     .cv-photo-upload-text {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--neon-amber);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.15rem;
       line-height: 1.2;
     }
     .cv-photo-subtext {
@@ -594,38 +604,37 @@ ob_start(static function (string $html): string { return sky_translate_document_
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.2rem 0.65rem;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 0.18rem 0.55rem;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
       color: var(--neon-amber);
       border-radius: 6px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.35rem;
     }
     .cv-photo-title {
-      font-size: 0.98rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
     }
     .cv-photo-desc {
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 0.6rem;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
     }
     .cv-photo-template-status {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--neon-cyan);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(56, 189, 248, 0.06);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      padding: 0.35rem 0.75rem;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      padding: 0.3rem 0.6rem;
       border-radius: 8px;
-      width: fit-content;
     }
 
     /* ── My Saved CVs Dashboard & Folder Workflow ── */
@@ -1655,86 +1664,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <span data-i18n="cv_breadcrumb"><?= __("cv_breadcrumb") ?></span>
     </nav>
 
-    <!-- Hero -->
-    <div class="cv-hero">
-      <div style="flex:1;min-width:220px;position:relative;z-index:1;">
-        <div class="cv-hero-badge" data-i18n="cv_hero_badge"><?= __("cv_hero_badge") ?></div>
-        <h1 class="cv-hero-title"><span data-i18n="cv_hero_title1"><?= __("cv_hero_title1") ?></span> <span class="gradient-text-gold" data-i18n="cv_hero_title2"><?= __("cv_hero_title2") ?></span> <span data-i18n="cv_hero_title3"><?= __("cv_hero_title3") ?></span></h1>
-        <p class="cv-hero-desc" data-i18n="cv_hero_desc"><?= __("cv_hero_desc") ?></p>
-        <div class="cv-hero-actions">
-          <a href="#cv-builder" class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);">
-            <span data-i18n="cv_btn_create"><?= __("cv_btn_create") ?></span>
-          </a>
-          <a href="#templates" class="btn-ghost" style="color:var(--neon-amber);border-color:rgba(245,158,11,0.3);">
-            <span data-i18n="cv_btn_templates"><?= __("cv_btn_templates") ?></span>
-          </a>
-          <a href="#saved-cvs-dashboard" class="btn-ghost" style="color:var(--neon-cyan);border-color:rgba(56,189,248,0.35);display:inline-flex;align-items:center;gap:0.45rem;">
-            <span data-i18n="cv_my_saved"><?= __("cv_my_saved") ?></span>
-            <span class="saved-count-badge" id="heroSavedCountBadge">0</span>
-          </a>
-        </div>
-      </div>
-      <div class="cv-hero-emoji">📋</div>
-    </div>
-
-    <!-- ── My Saved CVs Dashboard Section ── -->
-    <section class="saved-cvs-section" id="saved-cvs-dashboard">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.8rem;">
-        <div>
-          <div class="section-label-sm" style="color:var(--neon-cyan);margin-bottom:0.25rem;" data-i18n="cv_folder_archive"><?= __("cv_folder_archive") ?></div>
-          <h2 style="font-size:1.35rem;font-weight:800;color:#fff;margin:0;display:flex;align-items:center;gap:0.5rem;">
-            <span data-i18n="cv_saved_title"><?= __("cv_saved_title") ?></span>
-            <span class="saved-count-badge" id="sectionSavedCountBadge">0</span>
-          </h2>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-          <button type="button" onclick="refreshSavedCvs()" class="btn-ghost" style="font-size:0.78rem;padding:0.45rem 0.85rem;color:#94a3b8;border-color:rgba(255,255,255,0.1);border-radius:var(--radius-sm);cursor:pointer;">
-            <span data-i18n="cv_btn_refresh"><?= __("cv_btn_refresh") ?></span>
-          </button>
-          <a href="#cv-builder" class="btn-primary" style="font-size:0.78rem;padding:0.45rem 0.95rem;background:linear-gradient(135deg,var(--neon-amber),#f97316);border:none;border-radius:var(--radius-sm);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;font-weight:700;">
-            <span data-i18n="cv_btn_new"><?= __("cv_btn_new") ?></span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Transparent Account Folder Workflow Banner -->
-      <div class="cv-vault-banner">
-        <div class="cv-vault-left">
-          <div class="cv-vault-icon-wrap">🗂️</div>
-          <div>
-            <div class="cv-vault-label">
-              <span data-i18n="cv_account_path_title"><?= __("cv_account_path_title") ?></span>
-              <span style="color:#34d399;font-size:0.68rem;" data-i18n="cv_auto_sync"><?= __("cv_auto_sync") ?></span>
-            </div>
-            <div class="cv-vault-path-box" id="vaultPathBox" onclick="copyVaultPath()" title="Qovluq yolunu kopyala">
-              <span>📁</span>
-              <span id="vaultPathText">/uploads/cvs/user_vault/</span>
-              <span style="font-size:0.65rem;color:var(--text-muted);margin-left:4px;" data-i18n="cv_click_copy"><?= __("cv_click_copy") ?></span>
-            </div>
-          </div>
-        </div>
-        <div class="cv-vault-stats">
-          <div class="cv-vault-stat-item">
-            <span data-i18n="cv_files_label"><?= __("cv_files_label") ?></span>
-            <strong id="vaultFilesCount">0 ədəd</strong>
-          </div>
-          <div class="cv-vault-stat-item">
-            <span data-i18n="cv_storage_label"><?= __("cv_storage_label") ?></span>
-            <strong id="vaultStorageUsed">0.0 KB</strong>
-          </div>
-          <div class="cv-vault-stat-item">
-            <span data-i18n="cv_format_label"><?= __("cv_format_label") ?></span>
-            <strong style="color:var(--neon-cyan);" data-i18n="cv_format_val"><?= __("cv_format_val") ?></strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- Saved CVs Cards Grid -->
-      <div class="saved-cvs-grid" id="savedCvsGrid">
-        <!-- Injected dynamically by JavaScript -->
-      </div>
-    </section>
-
     <!-- Templates -->
     <div id="templates" style="margin-bottom:1.25rem;">
       <div class="section-label-sm" data-i18n="cv_templates_title"><?= __("cv_templates_title") ?></div>
@@ -1791,7 +1720,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl1_tag1"><?= __("cv_tpl1_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl1_tag2"><?= __("cv_tpl1_tag2") ?></span>
           </div>
-          <div class="template-card-actions">
+          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
+              
+            </div>
+            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+            <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-1-btn" onclick="selectTemplate('tpl-1','Professional Elite')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-1')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -1839,7 +1773,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl2_tag1"><?= __("cv_tpl2_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl2_tag2"><?= __("cv_tpl2_tag2") ?></span>
           </div>
-          <div class="template-card-actions">
+          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
+              
+            </div>
+            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+            <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-2-btn" onclick="selectTemplate('tpl-2','Müasir Texnoloji')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-2')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -1880,7 +1819,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl3_tag1"><?= __("cv_tpl3_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl3_tag2"><?= __("cv_tpl3_tag2") ?></span>
           </div>
-          <div class="template-card-actions">
+          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
+              
+            </div>
+            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+            <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-3-btn" onclick="selectTemplate('tpl-3','Kreativ Premium')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-3')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -1923,7 +1867,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl4_tag1"><?= __("cv_tpl4_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl4_tag2"><?= __("cv_tpl4_tag2") ?></span>
           </div>
-          <div class="template-card-actions">
+          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
+              
+            </div>
+            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+            <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-4-btn" onclick="selectTemplate('tpl-4','Modern Minimalist')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-4')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -1977,7 +1926,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl5_tag1"><?= __("cv_tpl5_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl5_tag2"><?= __("cv_tpl5_tag2") ?></span>
           </div>
-          <div class="template-card-actions">
+          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
+              
+            </div>
+            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+            <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-5-btn" onclick="selectTemplate('tpl-5','Gənc Start')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-5')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -2029,7 +1983,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl6_tag1"><?= __("cv_tpl6_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl6_tag2"><?= __("cv_tpl6_tag2") ?></span>
           </div>
-          <div class="template-card-actions">
+          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">2 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
+              <span data-i18n="cv_price_popular" style="display:inline-flex;align-items:center;padding:.18rem .5rem;border-radius:999px;background:rgba(245,158,11,.16);color:#fbbf24;font-size:.68rem;font-weight:700;border:1px solid rgba(245,158,11,.28);"><?= __("cv_price_popular") ?></span>
+            </div>
+            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+            <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-6-btn" onclick="selectTemplate('tpl-6','ATS-Friendly Pro')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-6')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -2076,11 +2035,26 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <div class="cv-builder-layout">
         <div class="cv-builder-form-col">
       <div class="cv-tabs" role="tablist" aria-label="CV bölmələri">
-        <button class="cv-tab active" role="tab" id="tab-btn-personal" onclick="showTab(this,'tab-personal')" aria-selected="true" data-i18n="cv_tab_personal"><?= __("cv_tab_personal") ?></button>
-        <button class="cv-tab" role="tab" id="tab-btn-exp" onclick="showTab(this,'tab-exp')" aria-selected="false" data-i18n="cv_tab_exp"><?= __("cv_tab_exp") ?></button>
-        <button class="cv-tab" role="tab" id="tab-btn-edu" onclick="showTab(this,'tab-edu')" aria-selected="false" data-i18n="cv_tab_edu"><?= __("cv_tab_edu") ?></button>
-        <button class="cv-tab" role="tab" id="tab-btn-skills" onclick="showTab(this,'tab-skills')" aria-selected="false" data-i18n="cv_tab_skills"><?= __("cv_tab_skills") ?></button>
-        <button class="cv-tab" role="tab" id="tab-btn-extra" onclick="showTab(this,'tab-extra')" aria-selected="false" data-i18n="cv_tab_extra"><?= __("cv_tab_extra") ?></button>
+        <button class="cv-tab active" role="tab" id="tab-btn-personal" onclick="showTab(this,'tab-personal')" aria-selected="true">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span data-i18n="cv_tab_personal"><?= __("cv_tab_personal") ?></span>
+        </button>
+        <button class="cv-tab" role="tab" id="tab-btn-exp" onclick="showTab(this,'tab-exp')" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+          <span data-i18n="cv_tab_exp"><?= __("cv_tab_exp") ?></span>
+        </button>
+        <button class="cv-tab" role="tab" id="tab-btn-edu" onclick="showTab(this,'tab-edu')" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg></span>
+          <span data-i18n="cv_tab_edu"><?= __("cv_tab_edu") ?></span>
+        </button>
+        <button class="cv-tab" role="tab" id="tab-btn-skills" onclick="showTab(this,'tab-skills')" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 9.5-11H13z"/></svg></span>
+          <span data-i18n="cv_tab_skills"><?= __("cv_tab_skills") ?></span>
+        </button>
+        <button class="cv-tab" role="tab" id="tab-btn-extra" onclick="showTab(this,'tab-extra')" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8m-4-4h8"/></svg></span>
+          <span data-i18n="cv_tab_extra"><?= __("cv_tab_extra") ?></span>
+        </button>
       </div>
 
       <!-- Personal -->
@@ -2093,7 +2067,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
           
           <div class="cv-photo-uploader-box" id="cvPhotoBox" onclick="triggerPhotoPicker()" title="3x4 Standart Profil Şəkli Yüklə">
             <div class="cv-photo-placeholder" id="cv-photo-placeholder">
-              <div class="cv-photo-icon-wrap">📸</div>
+              <div class="cv-photo-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
               <div class="cv-photo-upload-text" data-i18n="cv_photo_upload"><?= __("cv_photo_upload") ?></div>
               <div class="cv-photo-subtext" data-i18n="cv_photo_aspect_subtext"><?= __("cv_photo_aspect_subtext") ?></div>
             </div>
@@ -2109,7 +2083,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
             <div class="cv-photo-title" data-i18n="cv_photo_main_title"><?= __("cv_photo_main_title") ?></div>
             <p class="cv-photo-desc" data-i18n="cv_photo_desc_text"><?= __("cv_photo_desc_text") ?></p>
             <div class="cv-photo-template-status" id="cvPhotoTemplateNotice">
-              <span>✨</span>
+              <span aria-hidden="true" style="display:inline-flex;color:#fbbf24;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/></svg></span>
               <span id="photoNoticeText" data-i18n="cv_photo_notice_text"><?= __("cv_photo_notice_text") ?></span>
             </div>
           </div>
@@ -2292,8 +2266,8 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
 
       <!-- Actions -->
-      <div class="cv-actions">
-        <button class="btn-ghost" style="color:var(--neon-amber);border-color:rgba(245,158,11,0.3);" onclick="saveProgress()" data-i18n="cv_btn_save_progress"><?= __("cv_btn_save_progress") ?></button>
+      <div class="cv-actions" style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        <button class="btn-ghost" style="color:var(--neon-cyan);border-color:rgba(56,189,248,.35);" onclick="saveCvWithPayment()" data-i18n="cv_btn_save_private"><?= __("cv_btn_save_private") ?></button>
         <button class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);" onclick="submitCVOrder()" data-i18n="cv_btn_download_pdf"><?= __("cv_btn_download_pdf") ?></button>
       </div>
         </div>
@@ -2301,12 +2275,12 @@ ob_start(static function (string $html): string { return sky_translate_document_
       <!-- Live Preview -->
       <div class="cv-builder-preview-col">
       <div class="cv-live-preview-wrap" style="border:1px solid rgba(148,163,184,0.14);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(15,23,42,0.18));overflow:hidden;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:1rem 1.25rem;border-bottom:1px solid rgba(148,163,184,0.12);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.75rem 1rem;border-bottom:1px solid rgba(148,163,184,0.12);">
           <div>
-            <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;">Canlı Önizləmə</div>
-            <div style="font-size:1rem;font-weight:700;color:#f8fafc;">Məlumat yazdıqca CV burada yenilənir</div>
+            <div style="font-size:0.72rem;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.15rem;" data-i18n="cv_live_preview"><?= e(__('cv_live_preview', 'Canlı Önizləmə')) ?></div>
+            <div style="font-size:0.92rem;font-weight:700;color:#f8fafc;" data-i18n="cv_live_preview_desc"><?= e(__('cv_live_preview_desc', 'Məlumat yazdıqca CV burada yenilənir')) ?></div>
           </div>
-          <button type="button" class="btn-control-preview" onclick="openActivePreviewModal()">👁️ Böyük baxış</button>
+          <button type="button" class="btn-control-preview" onclick="openActivePreviewModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="cv_btn_preview_large"><?= e(__('cv_btn_preview_large', 'Böyük baxış')) ?></span></button>
         </div>
         <div style="padding:1rem;background:rgba(2,6,23,0.18);max-height:720px;overflow:auto;">
           <div class="device-frame-desktop" style="max-width:100%;">
@@ -2320,14 +2294,83 @@ ob_start(static function (string $html): string { return sky_translate_document_
       </div>
     </div>
 
-    <!-- Info Banner (pricing placeholder) -->
-    <div class="cv-info-banner">
-      <div class="cv-info-icon">💡</div>
-      <div>
-        <div class="cv-info-title" data-i18n="cv_info_banner_title"><?= __("cv_info_banner_title") ?></div>
-        <p class="cv-info-text" data-i18n="cv_info_banner_text"><?= __("cv_info_banner_text") ?></p>
+    <!-- Payment Modal -->
+    <div class="preview-modal" id="cvPaymentModal" onclick="if(event.target===this) closeCvPaymentModal()" style="display:none;z-index:10050;">
+      <div class="preview-modal-content" style="max-width:560px;width:calc(100% - 2rem);border-radius:18px;overflow:hidden;">
+        <div class="preview-modal-header" style="padding:1rem 1.2rem;">
+          <div class="preview-modal-title" style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:.5rem;">
+            <span>💳</span><span data-i18n="cv_pay_title"><?= __("cv_pay_title") ?></span>
+          </div>
+          <button class="preview-modal-close" onclick="closeCvPaymentModal()">&times;</button>
+        </div>
+        <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;">
+          <div style="padding:.85rem 1rem;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);">
+            <div style="font-size:.74rem;color:rgba(185,215,235,.8);margin-bottom:.2rem;" data-i18n="cv_pay_selected"><?= __("cv_pay_selected") ?></div>
+            <div style="display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap;">
+              <div style="font-weight:700;color:#fff;" id="cvPayTplName">—</div>
+              <div style="font-weight:800;color:#fbbf24;font-size:1.1rem;" id="cvPayAmount">1 AZN</div>
+            </div>
+            <div style="font-size:.72rem;color:rgba(185,215,235,.75);margin-top:.3rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
+          </div>
+          <div style="padding:.9rem 1rem;border-radius:12px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.18);">
+            <div style="font-size:.74rem;color:#7dd3fc;font-weight:700;margin-bottom:.45rem;" data-i18n="cv_pay_card_title"><?= __("cv_pay_card_title") ?></div>
+            <div style="display:grid;gap:.35rem;font-size:.86rem;color:#e2e8f0;">
+              <div><span style="color:rgba(185,215,235,.72);" data-i18n="cv_pay_card_number"><?= __("cv_pay_card_number") ?></span>: <strong id="cvPayCardNumber" style="letter-spacing:.04em;">4169 7388 0000 0000</strong></div>
+              <div><span style="color:rgba(185,215,235,.72);" data-i18n="cv_pay_card_holder"><?= __("cv_pay_card_holder") ?></span>: <strong id="cvPayCardHolder">SkyWeb Services</strong></div>
+              <div><span style="color:rgba(185,215,235,.72);" data-i18n="cv_pay_amount_label"><?= __("cv_pay_amount_label") ?></span>: <strong id="cvPayAmount2">1 AZN</strong></div>
+            </div>
+            <div style="margin-top:.55rem;font-size:.72rem;color:rgba(185,215,235,.72);line-height:1.5;" data-i18n="cv_pay_manual_note"><?= __("cv_pay_manual_note") ?></div>
+          </div>
+          <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.8rem;color:#dbeafe;cursor:pointer;">
+            <input type="checkbox" id="cvPayConfirmCheck" style="margin-top:.2rem;accent-color:#f59e0b;">
+            <span data-i18n="cv_pay_confirm_check"><?= __("cv_pay_confirm_check") ?></span>
+          </label>
+          <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" onclick="closeCvPaymentModal()" data-i18n="cv_pay_cancel"><?= __("cv_pay_cancel") ?></button>
+            <button type="button" class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);border:none;" onclick="confirmCvPayment()" data-i18n="cv_pay_confirm_btn"><?= __("cv_pay_confirm_btn") ?></button>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- CV Share Modal -->
+    <div class="preview-modal" id="cvShareModal" onclick="if(event.target===this) closeCvShare()" style="display:none;z-index:10050;">
+      <div class="preview-modal-content" style="max-width:560px;width:calc(100% - 2rem);border-radius:18px;overflow:hidden;">
+        <div class="preview-modal-header" style="padding:1rem 1.2rem;">
+          <div class="preview-modal-title" style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:.5rem;">
+            <span>🔗</span><span>CV Paylaş</span>
+          </div>
+          <button class="preview-modal-close" onclick="closeCvShare()">&times;</button>
+        </div>
+        <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.85rem;">
+          <div style="font-size:.8rem;color:rgba(185,215,235,.8);">Seçilmiş CV: <strong id="cvShareTitle" style="color:#fff;"></strong></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;">
+            <a id="cvShareWhatsapp" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem;border-radius:10px;text-decoration:none;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.28);color:#86efac;font-weight:700;font-size:.82rem;">WhatsApp</a>
+            <a id="cvShareFacebook" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem;border-radius:10px;text-decoration:none;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.28);color:#93c5fd;font-weight:700;font-size:.82rem;">Facebook</a>
+            <button type="button" id="cvShareInstagram" style="display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem;border-radius:10px;background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.28);color:#f9a8d4;font-weight:700;font-size:.82rem;cursor:pointer;">Instagram (link kopyala)</button>
+            <a id="cvShareEmail" href="#" style="display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem;border-radius:10px;text-decoration:none;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);color:#fcd34d;font-weight:700;font-size:.82rem;">Email</a>
+          </div>
+          <div style="display:flex;gap:.5rem;">
+            <input id="cvShareUrl" type="text" readonly style="flex:1;min-width:0;padding:.65rem .75rem;border-radius:10px;border:1px solid rgba(148,163,184,.22);background:rgba(15,23,42,.45);color:#e2e8f0;font-size:.78rem;">
+            <button type="button" onclick="copyCvShareLink()" style="padding:.65rem .85rem;border-radius:10px;border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.1);color:#7dd3fc;font-weight:700;cursor:pointer;">Kopyala</button>
+          </div>
+          <div style="font-size:.72rem;color:rgba(185,215,235,.68);line-height:1.5;">Instagram birbaşa link paylaşımını dəstəkləmir; linki kopyalayıb bio/mesajda yapışdıra bilərsiniz. Email düyməsi istənilən mail ünvanına göndərmək üçün mail tətbiqini açır.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Private Saved CVs (per-user only) -->
+    <section id="saved-cvs-dashboard" style="margin:1.25rem 0 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem;">
+        <div>
+          <div class="section-label-sm" style="color:var(--neon-cyan);margin-bottom:.2rem;" data-i18n="cv_my_private_archive"><?= __("cv_my_private_archive") ?></div>
+          <h2 style="font-size:1.15rem;font-weight:800;color:#fff;margin:0;" data-i18n="cv_my_private_archive_title"><?= __("cv_my_private_archive_title") ?></h2>
+          <p style="font-size:.78rem;color:rgba(185,215,235,.75);margin:.2rem 0 0;" data-i18n="cv_my_private_archive_desc"><?= __("cv_my_private_archive_desc") ?></p>
+        </div>
+        <button type="button" class="btn-ghost" onclick="loadSavedCvs()" style="font-size:.78rem;padding:.45rem .85rem;" data-i18n="cv_btn_refresh"><?= __("cv_btn_refresh") ?></button>
+      </div>
+      <div id="savedCvsGrid" class="saved-cvs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.85rem;"></div>
+    </section>
 
     <!-- Preview Modal -->
     <div class="preview-modal" id="tplPreviewModal" onclick="if(event.target===this) closePreviewModal()">
@@ -2883,506 +2926,239 @@ function collectFormData(status = 'draft') {
   };
 }
 
-// ── Save Progress (Draft) ──
+// ── Privacy: no CV data is stored in browser/server archive ──
 async function saveProgress() {
-  const data = collectFormData('draft');
-  await persistCvRecord(data, 'draft');
+  if (typeof skyToast === 'function') skyToast('Məxfilik üçün CV yadda saxlanılmır. PDF yükləmək üçün "PDF Yüklə" düyməsindən istifadə edin.', '🔒', 3200);
 }
 
-// ── Submit & Generate CV (Exported PDF) ──
-async function submitCVOrder() {
+function openCvPrintWindow(html, title) {
+  const win = window.open('', '_blank');
+  if (!win) {
+    if (typeof skyToast === 'function') skyToast('Pop-up bloklandı. Zəhmət olmasa icazə verin.', '⚠️', 3000);
+    return;
+  }
+  const safeTitle = String(title || 'CV').replace(/[<>&"]/g, '');
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${safeTitle}</title>
+  <style>
+    body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#0f172a;}
+    .page{max-width:800px;margin:24px auto;background:#fff;padding:32px 36px;box-shadow:0 10px 30px rgba(15,23,42,.12);}
+    @media print{body{background:#fff}.page{margin:0;max-width:none;box-shadow:none;padding:24px;}}
+  </style></head><body><div class="page">${html}</div></body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => { try { win.print(); } catch (_) {} }, 350);
+}
+
+// ── Payment gate (manual confirmation) ──
+const CV_PAY_CARD_NUMBER = '4169 7388 0000 0000';
+const CV_PAY_CARD_HOLDER = 'SkyWeb Services';
+let pendingCvExport = null;
+
+function getSelectedCvPrice() {
+  const tplId = selectedTemplateId || 'tpl-1';
+  const tpl = (typeof templatesData !== 'undefined' && templatesData[tplId]) ? templatesData[tplId] : null;
+  return { tplId, name: (tpl && tpl.name) ? tpl.name : tplId, price: (tpl && tpl.price) ? tpl.price : 1 };
+}
+
+function openCvPaymentModal(payload) {
+  pendingCvExport = payload;
+  const info = getSelectedCvPrice();
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('cvPayTplName', tr(info.name));
+  set('cvPayAmount', info.price + ' AZN');
+  set('cvPayAmount2', info.price + ' AZN');
+  set('cvPayCardNumber', CV_PAY_CARD_NUMBER);
+  set('cvPayCardHolder', CV_PAY_CARD_HOLDER);
+  const chk = document.getElementById('cvPayConfirmCheck');
+  if (chk) chk.checked = false;
+  const modal = document.getElementById('cvPaymentModal');
+  if (modal) { modal.style.display = 'flex'; setTimeout(() => modal.classList.add('active'), 10); }
+}
+
+function closeCvPaymentModal() {
+  const modal = document.getElementById('cvPaymentModal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  setTimeout(() => { modal.style.display = 'none'; }, 250);
+}
+
+async function saveCvToPrivateArchive(payload) {
+  try {
+    const res = await fetch('<?= SITE_URL ?>/api/cv-service.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'save', csrf: (typeof SKY_CSRF !== 'undefined' ? SKY_CSRF : ''), cv: payload.data })
+    });
+    const result = await res.json();
+    return result && result.success ? result.cv : null;
+  } catch (e) {
+    console.warn('CV save failed', e);
+    return null;
+  }
+}
+
+async function confirmCvPayment() {
+  const chk = document.getElementById('cvPayConfirmCheck');
+  if (!chk || !chk.checked) {
+    if (typeof skyToast === 'function') skyToast(tr('Ödənişi təsdiqləmək üçün qutunu işarələyin.'), '⚠️', 2800);
+    return;
+  }
+  if (!pendingCvExport) return;
+  const payload = pendingCvExport;
+  pendingCvExport = null;
+  closeCvPaymentModal();
+
+  if (payload.action === 'save') {
+    const saved = await saveCvToPrivateArchive(payload);
+    if (saved) {
+      if (typeof skyToast === 'function') skyToast(tr('Ödəniş təsdiqləndi. CV şəxsi arxivinizdə yadda saxlanıldı.'), '✅', 3200);
+      loadSavedCvs();
+    } else {
+      if (typeof skyToast === 'function') skyToast(tr('Ödəniş təsdiqləndi, amma CV yadda saxlanmadı. Zəhmət olmasa yenidən cəhd edin.'), '⚠️', 3500);
+    }
+    return;
+  }
+
+  openCvPrintWindow(payload.html, payload.title);
+  if (typeof skyToast === 'function') skyToast(tr('Ödəniş təsdiqləndi. CV hazırdır — Çap/PDF pəncərəsi açıldı.'), '✅', 3200);
+}
+
+function buildCvExportPayload(action) {
   const fname = (document.getElementById('cv-fname') && document.getElementById('cv-fname').value.trim());
   if (!fname) {
     if (typeof skyToast === 'function') skyToast('Zəhmət olmasa ən azı adınızı daxil edin.', '❌', 3000);
-    return;
+    return null;
   }
-
-  if (typeof skyToast === 'function') skyToast('CV sənədi hazırlanır və şəxsi qovluğa göndərilir...', '⏳', 1500);
-
-  const data = collectFormData('exported');
-  const record = await persistCvRecord(data, 'exported');
-
-  if (record) {
-    setTimeout(() => {
-      if (typeof skyToast === 'function') {
-        skyToast(`"${record.template_name}" formatında CV hazırlandı və qovluğunuza saxlanıldı!`, '✅', 3500);
-      }
-      // Open standalone printable document
-      if (record.view_url) {
-        window.open(record.view_url, '_blank');
-      }
-    }, 800);
+  const data = collectFormData(action === 'save' ? 'draft' : 'exported');
+  const targetTplId = currentPreviewTplId || selectedTemplateId || 'tpl-1';
+  const html = (typeof buildDynamicCvHtml === 'function') ? buildDynamicCvHtml(targetTplId, data) : '';
+  if (!html) {
+    if (typeof skyToast === 'function') skyToast('CV hazır olmadı. Zəhmət olmasa yenidən cəhd edin.', '❌', 3000);
+    return null;
   }
+  const title = ((data.fname || '') + ' ' + (data.lname || '')).trim() + (data.role ? ' — ' + data.role : '') || 'CV';
+  return { action, html, title, data, templateId: targetTplId };
 }
 
-// ── Persist CV Record to Server & LocalStorage ──
-async function persistCvRecord(payload, status) {
-  try {
-    const res = await fetch('<?= SITE_URL ?>/api/cv-service.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'save', csrf: SKY_CSRF, cv: payload })
-    });
-    const result = await res.json();
-
-    if (result.success && result.cv) {
-      if (typeof skyToast === 'function' && status === 'draft') {
-        skyToast('📁 CV şəxsi qovluğunuza yadda saxlanıldı!', '💾', 2500);
-      }
-      // Reload saved CVs from server
-      await loadSavedCvs();
-      return result.cv;
-    }
-  } catch (err) {
-    console.warn('API error, falling back to LocalStorage:', err);
-  }
-
-  // Local fallback
-  const id = 'cv_local_' + Date.now();
-  const cvRecord = {
-    id: id,
-    title: (payload.fname + ' ' + payload.lname).trim() + ' — ' + payload.role,
-    fullname: (payload.fname + ' ' + payload.lname).trim(),
-    role: payload.role,
-    template_id: payload.template_id,
-    template_name: payload.template_name,
-    status: status,
-    status_text: (status === 'exported') ? 'Tamamlandı (PDF Export)' : 'Qaralama (Yadda Saxlanılıb)',
-    created_at: payload.created_at,
-    file_path: '/uploads/cvs/local/' + id + '.pdf',
-    size_kb: 14.8,
-    data: payload
-  };
-
-  const localSaved = JSON.parse(localStorage.getItem('skyweb_saved_cvs') || '[]');
-  localSaved.unshift(cvRecord);
-  localStorage.setItem('skyweb_saved_cvs', JSON.stringify(localSaved));
-
-  if (typeof skyToast === 'function') {
-    skyToast('📁 CV yerli qovluğunuzda saxlanıldı!', '💾', 2000);
-  }
-  renderSavedCvsLocal();
-  return cvRecord;
+async function saveCvWithPayment() {
+  const payload = buildCvExportPayload('save');
+  if (payload) openCvPaymentModal(payload);
 }
 
-// ── Load Saved CVs ──
+async function submitCVOrder() {
+  const payload = buildCvExportPayload('download');
+  if (payload) openCvPaymentModal(payload);
+}
+
+async function persistCvRecord() {
+  // Privacy: storage disabled intentionally.
+  return null;
+}
+
 async function loadSavedCvs() {
+  const grid = document.getElementById('savedCvsGrid');
+  if (!grid) return;
+  grid.innerHTML = '<div style="color:rgba(185,215,235,.75);font-size:.82rem;">Yüklənir...</div>';
   try {
     const res = await fetch('<?= SITE_URL ?>/api/cv-service.php?action=list');
     const result = await res.json();
-
-    if (result.success) {
-      savedCvsList = result.cvs || [];
-      userFolderPath = result.folder_path || '/uploads/cvs/user_vault/';
-      
-      // Update UI Vault Header
-      const pathEl = document.getElementById('vaultPathText');
-      const filesCountEl = document.getElementById('vaultFilesCount');
-      const storageUsedEl = document.getElementById('vaultStorageUsed');
-      const heroBadge = document.getElementById('heroSavedCountBadge');
-      const sectionBadge = document.getElementById('sectionSavedCountBadge');
-
-      if (pathEl) pathEl.textContent = userFolderPath;
-      if (filesCountEl) filesCountEl.textContent = savedCvsList.length + ' ' + cvT('cv_count_unit');
-      if (storageUsedEl) storageUsedEl.textContent = (result.storage_used_kb || '0') + ' KB';
-      if (heroBadge) heroBadge.textContent = savedCvsList.length;
-      if (sectionBadge) sectionBadge.textContent = savedCvsList.length;
-
+    if (result && result.success) {
+      savedCvsList = Array.isArray(result.cvs) ? result.cvs : [];
       renderSavedCvsGrid(savedCvsList);
       return;
     }
-  } catch (err) {
-    console.warn('Cannot fetch from cv-service:', err);
-  }
-
-  renderSavedCvsLocal();
-}
-
-function renderSavedCvsLocal() {
-  const localSaved = JSON.parse(localStorage.getItem('skyweb_saved_cvs') || '[]');
-  savedCvsList = localSaved;
-
-  const heroBadge = document.getElementById('heroSavedCountBadge');
-  const sectionBadge = document.getElementById('sectionSavedCountBadge');
-  const filesCountEl = document.getElementById('vaultFilesCount');
-  if (heroBadge) heroBadge.textContent = savedCvsList.length;
-  if (sectionBadge) sectionBadge.textContent = savedCvsList.length;
-  if (filesCountEl) filesCountEl.textContent = savedCvsList.length + ' ' + cvT('cv_count_unit');
-
+  } catch (e) { console.warn('loadSavedCvs failed', e); }
+  savedCvsList = [];
   renderSavedCvsGrid(savedCvsList);
 }
+function renderSavedCvsLocal() { renderSavedCvsGrid(savedCvsList || []); }
+function refreshSavedCvs() { loadSavedCvs(); }
 
-function refreshSavedCvs() {
-  loadSavedCvs();
-  if (typeof skyToast === 'function') skyToast('Qovluq yeniləndi ✓', '🔄', 1500);
-}
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-// ── Render Saved CVs Grid Cards ──
 function renderSavedCvsGrid(list) {
   const grid = document.getElementById('savedCvsGrid');
   if (!grid) return;
-
-  if (!list || list.length === 0) {
-    grid.innerHTML = `
-      <div class="saved-cvs-empty" style="grid-column: 1 / -1;">
-        <div class="saved-cvs-empty-icon">📂</div>
-        <div class="saved-cvs-empty-title">${cvT('cv_folder_empty_title')}</div>
-        <div class="saved-cvs-empty-desc">${cvT('cv_folder_empty_desc')}</div>
-        <a href="#templates" class="btn-primary" style="display:inline-flex;padding:0.65rem 1.4rem;background:linear-gradient(135deg,var(--neon-amber),#f97316);text-decoration:none;border-radius:var(--radius-sm);font-weight:700;">
-          ${cvT('cv_folder_empty_cta')}
-        </a>
-      </div>
-    `;
+  if (!list || !list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:1rem;border:1px dashed rgba(148,163,184,.22);border-radius:12px;color:rgba(185,215,235,.78);font-size:.82rem;" data-i18n="cv_private_empty">' + escapeHtml(tr('Hələ şəxsi CV yoxdur. Ödənişdən sonra "Yadda Saxla" ilə CV yalnız sizin hesabınızda saxlanır.')) + '</div>';
     return;
   }
-
-  let html = '';
-  list.forEach(cv => {
-    const isExported = cv.status === 'exported';
-    const statusPill = isExported 
-      ? `<span class="saved-cv-status-pill status-exported">${cvT('cv_folder_card_completed')}</span>` 
-      : `<span class="saved-cv-status-pill status-draft">${cvT('cv_folder_card_draft')}</span>`;
-    
-    const photoSrc = (cv.data && cv.data.photo_url) || '';
-    const avatarHtml = photoSrc 
-      ? `<img src="${photoSrc}" alt="${cv.fullname || 'CV'}">` 
-      : `<div style="width:100%;height:100%;background:linear-gradient(135deg,#38bdf8,#0284c7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:7px;">👤</div>`;
-
-    const dateFormatted = cv.created_at || cvT('cv_folder_card_new');
-    const viewUrl = cv.view_url || '<?= SITE_URL ?>/modules/cv-builder/view.php?id=' + cv.id;
-    const filePathDisplay = cv.file_path || (userFolderPath + (cv.file_name || 'cv_document.pdf'));
-
-    html += `
-      <div class="saved-cv-card" id="card-${cv.id}">
-        <div>
-          <!-- Card Top with Visual Document Mini Preview -->
-          <div class="saved-cv-card-top">
-            <div class="saved-cv-mini-doc">
-              <div class="saved-cv-doc-inner">
-                <div class="saved-cv-doc-head">
-                  <div class="saved-cv-doc-avatar">${avatarHtml}</div>
-                  <div class="saved-cv-doc-lines">
-                    <div class="saved-cv-doc-bar"></div>
-                    <div class="saved-cv-doc-bar-sub"></div>
-                  </div>
-                </div>
-                <div class="saved-cv-doc-body-line" style="width:90%;"></div>
-                <div class="saved-cv-doc-body-line"></div>
-                <div class="saved-cv-doc-body-line" style="width:75%;"></div>
-                <div class="saved-cv-doc-body-line" style="width:85%;margin-top:3px;"></div>
-                <div class="saved-cv-doc-body-line"></div>
-              </div>
-            </div>
-
-            <div class="saved-cv-card-info">
-              <div class="saved-cv-badge-row">
-                <span class="saved-cv-tpl-pill">${cv.template_name || 'Professional Elite'}</span>
-                ${statusPill}
-              </div>
-              <div class="saved-cv-title" title="${cv.fullname || cvT('cv_folder_card_no_doc')}">${cv.fullname || cvT('cv_folder_card_no_doc')}</div>
-              <div class="saved-cv-role">${cv.role || cvT('cv_folder_card_role')}</div>
-              <div class="saved-cv-meta">
-                <span>🕒 ${dateFormatted}</span>
-                <span>•</span>
-                <span>${cv.size_kb || 14.5} KB</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Transparent Folder File Path Badge -->
-          <div class="saved-cv-path-pill" title="${cvT('cv_folder_card_path_title')}: ${filePathDisplay}">
-            <span>📁 ${filePathDisplay}</span>
-            <span style="cursor:pointer;color:#38bdf8;" onclick="copySpecificPath('${filePathDisplay}')" title="${cvT('btn_copy')}">📋</span>
-          </div>
-        </div>
-
-        <div>
-          <!-- One-Click Action Menu -->
-          <div class="saved-cv-actions">
-            <button class="btn-card-action btn-action-download" onclick="downloadSavedCv('${cv.id}')" title="${cvT('cv_folder_card_download_title')}">
-              <span>${cvT('cv_folder_card_download')}</span>
-            </button>
-            <button class="btn-card-action btn-action-print" onclick="printSavedCv('${cv.id}')" title="${cvT('cv_folder_card_print_title')}">
-              <span>${cvT('cv_folder_card_print')}</span>
-            </button>
-            <button class="btn-card-action btn-action-share" onclick="openShareSuite('${cv.id}')" title="${cvT('cv_folder_card_share_title')}">
-              <span>${cvT('cv_folder_card_share')}</span>
-            </button>
-          </div>
-
-          <!-- Secondary Actions (Load into builder / Delete) -->
-          <div class="saved-cv-secondary-actions">
-            <button class="btn-action-load" onclick="loadCvIntoBuilder('${cv.id}')" title="${cvT('cv_folder_card_edit_title')}">
-              <span>${cvT('cv_folder_card_edit')}</span>
-            </button>
-            <button class="btn-action-delete" onclick="deleteSavedCv('${cv.id}')" title="${cvT('cv_folder_card_delete_title')}">
-              <span>${cvT('cv_btn_delete_item')}</span>
-            </button>
-          </div>
-        </div>
+  grid.innerHTML = list.map(cv => {
+    const title = escapeHtml(cv.fullname || cv.title || 'CV');
+    const role = escapeHtml(cv.role || 'CV');
+    const date = escapeHtml(cv.created_at || '');
+    const url = cv.view_url ? String(cv.view_url) : '';
+    const safeUrl = escapeHtml(url);
+    const id = escapeHtml(cv.id || '');
+    return `<div style="padding:.9rem;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.14);display:flex;flex-direction:column;gap:.45rem;">
+      <div style="font-weight:700;color:#fff;font-size:.9rem;">${title}</div>
+      <div style="font-size:.76rem;color:rgba(185,215,235,.75);">${role}</div>
+      <div style="font-size:.72rem;color:rgba(185,215,235,.62);">${date}</div>
+      <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.25rem;">
+        ${url ? `<a href="${safeUrl}" target="_blank" rel="noopener" style="font-size:.74rem;padding:.32rem .62rem;border-radius:8px;border:1px solid rgba(56,189,248,.28);color:#7dd3fc;text-decoration:none;">${escapeHtml(tr('Bax / PDF'))}</a>` : ''}
+        <button type="button" onclick="openCvShare('${id}')" style="font-size:.74rem;padding:.32rem .62rem;border-radius:8px;border:1px solid rgba(245,158,11,.28);background:rgba(245,158,11,.08);color:#fbbf24;cursor:pointer;">${escapeHtml(tr('Paylaş'))}</button>
+        <button type="button" onclick="deleteSavedCv('${id}')" style="font-size:.74rem;padding:.32rem .62rem;border-radius:8px;border:1px solid rgba(239,68,68,.28);background:rgba(239,68,68,.08);color:#fca5a5;cursor:pointer;">${escapeHtml(tr('Sil'))}</button>
       </div>
-    `;
-  });
-
-  grid.innerHTML = html;
+    </div>`;
+  }).join('');
 }
 
-// ── One-Click Action: Download PDF ──
-function downloadSavedCv(id) {
-  const cv = savedCvsList.find(c => c.id === id);
-  if (!cv) return;
-
-  if (typeof skyToast === 'function') skyToast('📥 "' + cv.title + '" PDF sənədi yüklənir...', '📄', 2500);
-
-  if (cv.view_url) {
-    const win = window.open(cv.view_url, '_blank');
-    if (win) {
-      setTimeout(() => { win.focus(); }, 500);
-    }
-  } else {
-    // Generate standalone printable view
-    const win = window.open('<?= SITE_URL ?>/modules/cv-builder/view.php?id=' + id, '_blank');
-  }
-}
-
-// ── One-Click Action: Print ──
-function printSavedCv(id) {
-  const cv = savedCvsList.find(c => c.id === id);
-  if (!cv) return;
-
-  if (typeof skyToast === 'function') skyToast('🖨️ Çap pəncərəsi açılır...', '📄', 2000);
-
-  const url = cv.view_url || ('<?= SITE_URL ?>/modules/cv-builder/view.php?id=' + id);
-  const printWindow = window.open(url, '_blank');
-  if (printWindow) {
-    printWindow.onload = function() {
-      setTimeout(() => { printWindow.print(); }, 400);
-    };
-  }
-}
-
-// ── One-Click Action: Direct Share Suite ──
-function openShareSuite(id) {
-  const cv = savedCvsList.find(c => c.id === id);
-  if (!cv) return;
-
-  currentShareCv = cv;
-  const shareUrl = cv.view_url || (window.location.origin + '<?= SITE_URL ?>/modules/cv-builder/view.php?id=' + cv.id);
-  const title = cv.fullname + ' — ' + cv.role;
-  const tplName = cv.template_name || 'Professional Elite';
-
-  document.getElementById('shareTargetEmoji').textContent = templatesData[cv.template_id]?.emoji || '📄';
-  document.getElementById('shareTargetTitle').textContent = title;
-  document.getElementById('shareTargetMeta').textContent = `${tplName} • Standart A4 • Qovluq: ${cv.file_path || 'uploads/cvs/'}`;
-
-  // WhatsApp
-  const waText = encodeURIComponent(`Salam! Mənim peşəkar CV sənədim:\n📌 ${title}\n🎨 Şablon: ${tplName}\n📄 CV-ni buradan onlayn oxuya və yükləyə bilərsiniz:\n${shareUrl}`);
-  document.getElementById('shareBtnWhatsapp').href = `https://api.whatsapp.com/send?text=${waText}`;
-
-  // Email
-  const mailSubject = encodeURIComponent(`CV — ${title}`);
-  const mailBody = encodeURIComponent(`Hörmətli İnsan Resursları / İşəgötürən,\n\nMənim peşəkar CV sənədim aşağıdakı linkdə təqdim edilmişdir:\n\nNamizəd: ${cv.fullname}\nVəzifə: ${cv.role}\nƏlaqə: ${(cv.data && cv.data.phone) || ''} | ${(cv.data && cv.data.email) || ''}\n\n📄 Onlayn CV Sənədi və PDF yükləmə:\n${shareUrl}\n\nDiqqətiniz üçün təşəkkür edirəm!`);
-  document.getElementById('shareBtnEmail').href = `mailto:?subject=${mailSubject}&body=${mailBody}`;
-
-  // Facebook
-  const fbUrl = encodeURIComponent(shareUrl);
-  document.getElementById('shareBtnFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${fbUrl}`;
-
-  // Direct Link Input
-  document.getElementById('shareDirectLinkInput').value = shareUrl;
-
-  // Open modal
-  const modal = document.getElementById('shareSuiteModal');
-  modal.style.display = 'flex';
-  setTimeout(() => modal.classList.add('active'), 10);
-}
-
-function closeShareSuite() {
-  const modal = document.getElementById('shareSuiteModal');
-  modal.classList.remove('active');
-  setTimeout(() => modal.style.display = 'none', 250);
-}
-
-function copyInstagramShareText() {
-  if (!currentShareCv) return;
-  const shareUrl = currentShareCv.view_url || (window.location.origin + '<?= SITE_URL ?>/modules/cv-builder/view.php?id=' + currentShareCv.id);
-  const text = `💼 ${currentShareCv.fullname} | ${currentShareCv.role}\n📄 CV Link: ${shareUrl}`;
-  navigator.clipboard.writeText(text).then(() => {
-    if (typeof skyToast === 'function') skyToast('📸 Instagram üçün bio/mesaj mətni kopyalandı!', '✅', 2500);
-  });
-}
-
-function copyShareDirectLink() {
-  const inp = document.getElementById('shareDirectLinkInput');
-  if (!inp) return;
-  navigator.clipboard.writeText(inp.value).then(() => {
-    if (typeof skyToast === 'function') skyToast('📋 Birbaşa CV linki kopyalandı!', '🔗', 2000);
-  });
-}
-
-function copyVaultPath() {
-  const path = document.getElementById('vaultPathText').textContent;
-  navigator.clipboard.writeText(path).then(() => {
-    if (typeof skyToast === 'function') skyToast('📁 Hesab qovluq yolu kopyalandı: ' + path, '📋', 2200);
-  });
-}
-
-function copySpecificPath(path) {
-  navigator.clipboard.writeText(path).then(() => {
-    if (typeof skyToast === 'function') skyToast('📁 Fayl yolu kopyalandı: ' + path, '📋', 2000);
-  });
-}
-
-// ── Load CV Data back into Builder ──
-function loadCvIntoBuilder(id) {
-  const cv = savedCvsList.find(c => c.id === id);
-  if (!cv || !cv.data) return;
-
-  const d = cv.data;
-  if (document.getElementById('cv-fname')) document.getElementById('cv-fname').value = d.fname || '';
-  if (document.getElementById('cv-lname')) document.getElementById('cv-lname').value = d.lname || '';
-  if (document.getElementById('cv-role')) document.getElementById('cv-role').value = d.role || '';
-  if (document.getElementById('cv-phone')) document.getElementById('cv-phone').value = d.phone || '';
-  if (document.getElementById('cv-email')) document.getElementById('cv-email').value = d.email || '';
-  if (document.getElementById('cv-city')) document.getElementById('cv-city').value = d.city || '';
-  if (document.getElementById('cv-linkedin')) document.getElementById('cv-linkedin').value = d.linkedin || '';
-  if (document.getElementById('cv-portfolio')) document.getElementById('cv-portfolio').value = d.portfolio || '';
-  if (document.getElementById('cv-summary')) document.getElementById('cv-summary').value = d.summary || '';
-
-  // ── Restore Section 2 / Əlavə fields ──
-  if (document.getElementById('cv-cert')) document.getElementById('cv-cert').value = d.certifications || d['cv-cert'] || '';
-  if (document.getElementById('cv-awards')) document.getElementById('cv-awards').value = d.awards || d['cv-awards'] || '';
-  if (document.getElementById('cv-volunteer')) document.getElementById('cv-volunteer').value = d.volunteer || d['cv-volunteer'] || '';
-  if (document.getElementById('cv-lang-pref')) document.getElementById('cv-lang-pref').value = d.cv_language || d['cv-lang-pref'] || 'az';
-
-  // ── Restore Experience ──
-  const expList = document.getElementById('exp-list');
-  if (expList && Array.isArray(d.experience) && d.experience.length > 0) {
-    expList.innerHTML = '';
-    expCount = 0;
-    d.experience.forEach(exp => {
-      expCount++;
-      const div = document.createElement('div'); div.className = 'exp-item';
-      div.innerHTML = `<div class="exp-item-header"><span class="exp-item-title">💼 İş Təcrübəsi #${expCount}</span><button class="exp-remove-btn" onclick="removeItem(this)" data-i18n="cv_btn_delete_item"><?= __("cv_btn_delete_item") ?></button></div>
-      <div class="cv-form-grid">
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_company"><?= __("cv_label_company") ?></label><input class="form-input" type="text" value="${exp.company || ''}" placeholder="<?= __("cv_ph_company") ?>" data-i18n-placeholder="cv_ph_company"></div>
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_position"><?= __("cv_label_position") ?></label><input class="form-input" type="text" value="${exp.position || ''}" placeholder="Mütəxəssis"></div>
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_start_date"><?= __("cv_label_start_date") ?></label><input class="form-input" type="month" value="${exp.date_start || ''}"></div>
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_end_date"><?= __("cv_label_end_date") ?></label><input class="form-input" type="month" value="${exp.date_end || ''}"></div>
-        <div class="form-group form-full"><label class="form-label" data-i18n="cv_label_duties"><?= __("cv_label_duties") ?></label><textarea class="form-textarea" style="min-height:80px;">${exp.duties || ''}</textarea></div>
-      </div>`;
-      expList.appendChild(div);
-    });
-  }
-
-  // ── Restore Education ──
-  const eduList = document.getElementById('edu-list');
-  if (eduList && Array.isArray(d.education) && d.education.length > 0) {
-    eduList.innerHTML = '';
-    eduCount = 0;
-    d.education.forEach(edu => {
-      eduCount++;
-      const div = document.createElement('div'); div.className = 'exp-item';
-      div.innerHTML = `<div class="exp-item-header"><span class="exp-item-title">🎓 Təhsil #${eduCount}</span><button class="exp-remove-btn" onclick="removeItem(this)" data-i18n="cv_btn_delete_item"><?= __("cv_btn_delete_item") ?></button></div>
-      <div class="cv-form-grid">
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_school"><?= __("cv_label_school") ?></label><input class="form-input" type="text" value="${edu.school || ''}" placeholder="Universitetiniz"></div>
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_major"><?= __("cv_label_major") ?></label><input class="form-input" type="text" value="${edu.field || ''}" placeholder="İxtisasınız"></div>
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_degree"><?= __("cv_label_degree") ?></label><select class="form-select">
-          <option value="" data-i18n="select_choose"><?= __("select_choose") ?></option>
-          <option ${edu.degree === 'Bakalavr' ? 'selected' : ''}>Bakalavr</option>
-          <option ${edu.degree === 'Magistr' ? 'selected' : ''}>Magistr</option>
-          <option ${edu.degree === 'Doktor (PhD)' || edu.degree === 'Doktor' ? 'selected' : ''}>Doktor (PhD)</option>
-          <option ${edu.degree === 'Orta' ? 'selected' : ''}>Orta</option>
-          <option ${edu.degree === 'Sertifikat' ? 'selected' : ''}>Sertifikat</option>
-        </select></div>
-        <div class="form-group"><label class="form-label" data-i18n="cv_label_grad_year"><?= __("cv_label_grad_year") ?></label><input class="form-input" type="number" min="1990" max="2030" value="${edu.year || ''}" placeholder="2024"></div>
-        <div class="form-group form-full"><label class="form-label">Qeyd</label><input class="form-input" type="text" value="${edu.note || ''}" placeholder="Fərqlənmə, GPA..."></div>
-      </div>`;
-      eduList.appendChild(div);
-    });
-  }
-
-  // ── Restore Skills ──
-  const skillsChips = document.getElementById('skills-chips');
-  if (skillsChips && Array.isArray(d.skills) && d.skills.length > 0) {
-    skillsChips.innerHTML = '';
-    d.skills.forEach(s => {
-      const span = document.createElement('span'); span.className = 'skill-chip';
-      span.innerHTML = s + ' <button onclick="this.closest(\'.skill-chip\').remove()">×</button>';
-      skillsChips.appendChild(span);
-    });
-  }
-
-  // ── Restore Languages ──
-  const langList = document.getElementById('lang-list');
-  if (langList && Array.isArray(d.languages) && d.languages.length > 0) {
-    langList.innerHTML = '';
-    d.languages.forEach(l => {
-      const div = document.createElement('div');
-      div.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:0.65rem;align-items:end;';
-      div.innerHTML = `<div><label class="form-label" style="font-size:0.73rem;" data-i18n="cv_sublabel_lang"><?= __("cv_sublabel_lang") ?></label><input class="form-input" type="text" value="${l.lang || ''}" placeholder="Dil"></div>
-      <div><label class="form-label" style="font-size:0.73rem;" data-i18n="cv_sublabel_level"><?= __("cv_sublabel_level") ?></label><select class="form-select">
-        <option ${l.level === 'Ana dili' ? 'selected' : ''}>Ana dili</option>
-        <option ${(l.level || '').includes('C2') ? 'selected' : ''}>C2 — Mükəmməl</option>
-        <option ${(l.level || '').includes('C1') ? 'selected' : ''}>C1 — İləri</option>
-        <option ${(l.level || '').includes('B2') ? 'selected' : ''}>B2 — Yüksək orta</option>
-        <option ${(l.level || '').includes('B1') ? 'selected' : ''}>B1 — Orta</option>
-        <option ${(l.level || '').includes('A2') ? 'selected' : ''}>A2 — Başlanğıc</option>
-      </select></div>
-      <div><button class="exp-remove-btn" onclick="this.closest('div').parentElement.remove()">✕</button></div>`;
-      langList.appendChild(div);
-    });
-  }
-
-  if (d.photo_url) {
-    currentPhotoDataUrl = d.photo_url;
-    const previewImg = document.getElementById('cv-photo-preview-img');
-    const placeholder = document.getElementById('cv-photo-placeholder');
-    const overlay = document.getElementById('cv-photo-overlay');
-    if (previewImg) { previewImg.src = currentPhotoDataUrl; previewImg.style.display = 'block'; }
-    if (placeholder) placeholder.style.display = 'none';
-    if (overlay) overlay.classList.add('has-image');
-  }
-
-  // Set template
-  selectTemplate(cv.template_id || 'tpl-1', cv.template_name || 'Professional Elite');
-
-  if (typeof skyToast === 'function') {
-    skyToast('✏️ "' + cv.title + '" iş sahəsinə yükləndi!', '✅', 2500);
-  }
-}
-
-// ── Delete Saved CV ──
 async function deleteSavedCv(id) {
-  if (!confirm('Bu CV sənədini şəxsi qovluğunuzdan silmək istədiyinizə əminsiniz?')) return;
-
+  const cv = (savedCvsList || []).find(c => String(c.id) === String(id));
+  const name = cv ? (cv.fullname || cv.title || 'CV') : 'CV';
+  if (!confirm(tr('Bu CV silinsin?') + '\n' + name)) return;
   try {
     const res = await fetch('<?= SITE_URL ?>/api/cv-service.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete', csrf: SKY_CSRF, id: id })
+      body: JSON.stringify({ action: 'delete', id, csrf: (typeof SKY_CSRF !== 'undefined' ? SKY_CSRF : '') })
     });
     const result = await res.json();
-    if (result.success) {
-      if (typeof skyToast === 'function') skyToast('🗑️ CV sənədi qovluqdan silindi.', '✅', 2000);
+    if (result && result.success) {
+      if (typeof skyToast === 'function') skyToast(tr('CV silindi.'), '🗑️', 2200);
       loadSavedCvs();
-      return;
+    } else {
+      if (typeof skyToast === 'function') skyToast(tr('CV silinmədi.'), '❌', 2600);
     }
-  } catch (err) {
-    console.warn('API delete error, deleting from LocalStorage:', err);
+  } catch (e) {
+    console.warn('deleteSavedCv failed', e);
+    if (typeof skyToast === 'function') skyToast(tr('CV silinmədi.'), '❌', 2600);
   }
-
-  // Local fallback
-  const localSaved = JSON.parse(localStorage.getItem('skyweb_saved_cvs') || '[]');
-  const filtered = localSaved.filter(c => c.id !== id);
-  localStorage.setItem('skyweb_saved_cvs', JSON.stringify(filtered));
-  if (typeof skyToast === 'function') skyToast('🗑️ CV silindi.', '✅', 2000);
-  renderSavedCvsLocal();
 }
 
-// ── Templates Data & 3x4 Image-Integrated Simulation Renderers ──
+let currentShareCvId = null;
+function openCvShare(id) {
+  const cv = (savedCvsList || []).find(c => String(c.id) === String(id));
+  if (!cv) return;
+  currentShareCvId = id;
+  const url = cv.view_url || ('<?= SITE_URL ?>/modules/cv-builder/view.php?id=' + encodeURIComponent(cv.id));
+  const title = (cv.fullname || 'CV') + (cv.role ? ' — ' + cv.role : '');
+  const text = `${title}\n${url}`;
+  const set = (eid, val) => { const el = document.getElementById(eid); if (el) el.value = val; };
+  set('cvShareUrl', url);
+  const t = document.getElementById('cvShareTitle'); if (t) t.textContent = title;
+  const wa = document.getElementById('cvShareWhatsapp'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  const fb = document.getElementById('cvShareFacebook'); if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+  const mail = document.getElementById('cvShareEmail'); if (mail) mail.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
+  const ig = document.getElementById('cvShareInstagram'); if (ig) ig.onclick = async () => { try { await navigator.clipboard.writeText(text); if (typeof skyToast==='function') skyToast(tr('Link kopyalandı. Instagram-da paylaşmaq üçün yapışdırın.'),'📋',2600); } catch(_){} };
+  const modal = document.getElementById('cvShareModal');
+  if (modal) { modal.style.display = 'flex'; setTimeout(() => modal.classList.add('active'), 10); }
+}
+function closeCvShare() {
+  const modal = document.getElementById('cvShareModal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  setTimeout(() => { modal.style.display = 'none'; }, 200);
+}
+async function copyCvShareLink() {
+  const inp = document.getElementById('cvShareUrl');
+  if (!inp) return;
+  try { await navigator.clipboard.writeText(inp.value); if (typeof skyToast==='function') skyToast(tr('CV linki kopyalandı.'),'📋',2000); } catch(_){}
+}
+
 const templatesData = {
   'tpl-1': {
+    price: 1,
     name: 'Professional Elite',
     desc: 'Ciddi, nizamlı və ənənəvi sahələr üçün mükəmməl seçim. ATS (kadr seçim proqramları) tərəfindən 100% oxunaqlıdır. Rəsmi qurumlar, banklar və hüquq firmaları üçün tövsiyə olunur.',
     sectors: ['Bank & Maliyyə', 'Hüquq', 'Dövlət Sektoru', 'Konsaltinq'],
@@ -3423,6 +3199,7 @@ const templatesData = {
     `
   },
   'tpl-2': {
+    price: 1,
     name: 'Müasir Texnoloji',
     desc: 'İnnovativ və müasir üslubu sevənlər üçün dizayn edilmişdir. GitHub, LinkedIn və digər linklər üçün xüsusi sahələrə malikdir. Proqram təminatı və analitika sahəsində çalışanlar üçün idealdır.',
     sectors: ['İT & Proqramlaşdırma', 'Data Analitika', 'Rəqəmsal Marketinq', 'Mühəndislik'],
@@ -3466,6 +3243,7 @@ const templatesData = {
     `
   },
   'tpl-3': {
+    price: 1,
     name: 'Kreativ Premium',
     desc: 'Yaradıcı şəxslər üçün parlaq və yaddaqalan gradient dizayn. Portfolio vurğusu və dinamik rəng çalarları ilə digər CV-lərdən dərhal fərqlənir.',
     sectors: ['UX/UI Dizayn', 'Qrafik Dizayn', 'Media & PR', 'Kopiraytinq'],
@@ -3504,6 +3282,7 @@ const templatesData = {
     `
   },
   'tpl-4': {
+    price: 1,
     name: 'Modern Minimalist',
     desc: 'Liderlər və yüksək dərəcəli menecerlər üçün prestijli, minimalist dizayn. Təmiz, sadə, lakin son dərəcə peşəkar görünüş ilə nəticələrə və KPI göstəricilərinə fokuslanır.',
     sectors: ['İcraçı Direktor (CEO)', 'Məhsul Meneceri', 'Layihə Rəhbəri', 'HR Menecer'],
@@ -3542,6 +3321,7 @@ const templatesData = {
     `
   },
   'tpl-5': {
+    price: 1,
     name: 'Gənc Start',
     desc: 'Tələbələr, məzunlar və könüllülər üçün xüsusi dizayn edilmiş şablon. Təcrübə azlığı olan hallarda təhsil, könüllü fəaliyyət və fərdi keyfiyyətləri ön plana çıxarır.',
     sectors: ['Tələbələr', 'Könüllülər', 'Məzunlar', 'Junior Vəzifələr'],
@@ -3589,6 +3369,8 @@ const templatesData = {
     `
   },
   'tpl-6': {
+    price: 2,
+    popular: true,
     name: 'ATS-Friendly Pro',
     desc: 'HR sistemləri (Applicant Tracking Systems) tərəfindən 100% oxunaqlıdır. Sadə, təmiz və açıq format. Bütün sektorlar üçün uyğundur, xüsusilə böyük şirkətlərə müraciət zamanı ideal seçimdir.',
     sectors: ['Bütün Sektorlar', 'Böyük Korporasiyalar', 'HR Sistemləri', 'Beynəlxalq Müraciətlər'],
