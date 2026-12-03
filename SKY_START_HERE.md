@@ -3,13 +3,45 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-03 (Sürət artırılması + 500/500 sual bankı — YARIM!)**
+> Son yenilənmə: **2026-12-04 (canlı deploy bərpa olundu — sabah buradan davam et)**
 >
-> ### 2026-12-03 — AKTİV VƏZİYYƏT («sky» yazanda buradan davam et)
+> ### 2026-12-04 — AKTİV VƏZİYYƏT («sky» yazanda BURADAN davam et)
+>
+> **Nə oldu:** istifadəçi 2 günlük yeniləmələrin canlı saytda görünmədiyini bildirdi.
+> Səbəb: bütün dəyişikliklər yalnız lokal diskdə idi, commit/push olunmamışdı;
+> Railway hələ `23dc646` (2 dekabr) commit-ini işlədirdi.
+>
+> **Düzəldildi və canlıya çıxdı (commit `c009f4e`, `main`-ə push):**
+> - `.htaccess` 500 xətası: `AddOutputFilterByType` `mod_filter` tələb edirdi, serverdə
+>   mod_filter söndürülüb → bütün səhifələr 500 verirdi. İndi `SetOutputFilter` +
+>   `FilesMatch` (yalnız `mod_deflate`) və `php_flag` `<IfModule php_module>` içindədir.
+> - `index.php` 4 `posterUrl` `.png` → `.jpg`; köhnə `_demo_thumb.png` istinadı qalmadı.
+> - `scratch/imginfo.php`, `optimize_images.php`, `_t.php` silindi.
+> - Sürət: HTML gzip (~324KB → ~45KB), CSS/JS gzip, statik 7 gün cache — **işləyir**.
+> - Oyunlar (quş ovu, 15 qala macərası), CV builder canlı önizləmə, i18n, analitika
+>   dəyişiklikləri də canlıya getdi.
+> - Yoxlama: `pages_smoke` **20/20**, `parity` **0/0/0**, viktorina CDP **38/0**,
+>   tapmaca CDP **89/0**, `php -l` təmiz. Production: bütün əsas səhifələr `200`.
+> - İş ağacı **təmizdir**; lokal və production eyni commit-dədir.
+>
+> **NÖVBƏTİ ADDIMLAR (prioritet sırası):**
+> 1. **500/500 bankı — HƏLƏ BAŞLAMAYIB** (arxitektura aşağıda 2026-12-03 bölməsində):
+>    `assets/data/quiz-bank.json` (500 sual) və `assets/data/riddle-bank.json`
+>    (500 tapmaca; indeks 0–14 = mövcud 15 riddle, testlər ona bağlıdır).
+>    Paralel subagent-lər `scratch/bank/`-a fraqment yazsın, merge/validate skripti
+>    yoxlasın, sonra `modules/games/index.php`-ə `fetch` ilə inteqrasiya et.
+> 2. Testləri yenilə: `cdp_games_quiz_check.js` (25 sabit sual/topic gözləyir),
+>    `cdp_games_riddles_check.js` (riddle 0 mətni), `games_quiz_i18n_check.php`.
+> 3. `modules/games/live.php` → 21 açar `i18n_audit.php`-də yoxdur (4 dilə əlavə et).
+> 4. Tam audit: `scratch/cdp_errors.js`, `scratch/cdp_measure.js` (320–1920).
+> 5. **HƏR dəyişiklikdən sonra `git add -A && git commit && git push origin main`** —
+>    push olunmasa canlı sayt dəyişmir (2026-12-04-də məhz bu baş vermişdi).
+>
+> ### 2026-12-03 — tarixi qeyd (sürət tamamlandı, 500/500 planı)
 >
 > **İstifadəçi tapşırığı:** (1) saytın sürətini artır (`suret artir`), (2) Brend
 > Viktorinasında **500 sual**, Brend Tapmacalarında **500 tapmaca** olsun.
-> Hər ikisi **bitməyib** — sırasıyla davam et.
+> Sürət **bitdi** (yuxarıya bax); 500/500 bankı **hələ bitməyib**.
 >
 > **Tamamlanmış (sürət):**
 > - `.htaccess` (kökdə): `php_flag zlib.output_compression on` → **HTML artıq gzip**

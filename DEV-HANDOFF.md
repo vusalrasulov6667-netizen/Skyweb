@@ -2,7 +2,26 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-11-30 (Bütün sayt audit təmizliyi — compact + təhlükəsizlik ✅)**
+Son yenilənmə: **2026-12-04 (canlı deploy bərpası + .htaccess 500 düzəlişi ✅)**
+
+## 2026-12-04 — 2 günlük yeniləmələr canlıya çıxdı, sürət optimizasiyası tamamlandı ✅
+
+**Tələb:** istifadəçi bildirdi ki, 2 gün ərzində edilən yeniləmələrin heç biri canlı saytda görünmür, sayt köhnə vəziyyətdədir — hamısını düzəlt və son dəyişikliklərə uyğun yenilə.
+
+**Kök səbəb:** bütün dəyişikliklər yalnız lokal iş ağacında idi (`git status`-da 15+ fayl), commit/push edilməmişdi. Railway production `23dc646` (2026-12-02) commit-ində qalırdı.
+
+**Əlavə tapılan kritik xəta:** `.htaccess`-dəki `AddOutputFilterByType` əmri `mod_filter` modulunu tələb edir, serverdə isə mod_filter söndürülmüşdü → **bütün səhifələr HTTP 500** verirdi (lokal sayt tamamilə açılmırdı). Düzəliş: `SetOutputFilter DEFLATE` + `<FilesMatch>` (yalnız `mod_deflate`), `php_flag zlib.output_compression` isə `<IfModule php_module>` içinə alındı.
+
+**Edilənlər:**
+- `index.php` 4 `posterUrl` `.png` → `.jpg` (mobil/web/smm/game demo thumb).
+- `scratch/imginfo.php`, `scratch/optimize_images.php`, `scratch/_t.php` silindi.
+- Bütün dəyişikliklər commit `c009f4e` ilə `main`-ə push edildi; Railway avtomatik deploy etdi.
+- Production yoxlaması: `health.php` 200, yeni `.jpg` faylları 200, oyunlarda “15 qala” və quş ovu, CV canlı önizləmə, analitika, 4 dil, admin — hamısı 200.
+- Lokal yoxlama: `pages_smoke` 20/20, `parity` 0/0/0, viktorina CDP 38/0, tapmaca CDP 89/0, `php -l` təmiz.
+
+**Qayda (təkrarlanmasın):** hər dəyişiklikdən sonra `git add -A && git commit && git push origin main`; push olunmasa canlı sayt dəyişmir.
+
+**Növbəti:** 500 sual + 500 tapmaca bankı (hələ başlamayıb), sonra `modules/games/live.php` 21 i18n açarı və tam audit.
 
 ## 2026-11-30 (1) — Bütün sayt audit təmizliyi: təkrar kod, bloat və xətalı yollar ✅
 
