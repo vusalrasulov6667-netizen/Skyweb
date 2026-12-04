@@ -1340,6 +1340,29 @@ $SKY_LITERAL_I18N = [
 
     'Gülür' => ['az'=>'Gülür', 'en'=>'Laughs', 'ru'=>'Смеётся', 'tr'=>'Gülüyor'],
     'Belə asan idimi?!' => ['az'=>'Belə asan idimi?!', 'en'=>'Was it that easy?!', 'ru'=>'Так легко?!', 'tr'=>'Bu kadar mı kolaydı?!'],
+
+    /* ── Canlı Viktorina (modules/games/live.php) ── */
+    'Ana səhifəyə qayıt' => ['az'=>'Ana səhifəyə qayıt', 'en'=>'Back to home page', 'ru'=>'Вернуться на главную', 'tr'=>'Ana sayfaya dön'],
+    'Aparıcı paneli' => ['az'=>'Aparıcı paneli', 'en'=>'Host panel', 'ru'=>'Панель ведущего', 'tr'=>'Sunucu paneli'],
+    'Bal' => ['az'=>'Bal', 'en'=>'Score', 'ru'=>'Баллы', 'tr'=>'Puan'],
+    'Canlı Viktorina Müsabiqəsi' => ['az'=>'Canlı Viktorina Müsabiqəsi', 'en'=>'Live Quiz Competition', 'ru'=>'Живой квиз-конкурс', 'tr'=>'Canlı Quiz Yarışması'],
+    'Cavablar' => ['az'=>'Cavablar', 'en'=>'Answers', 'ru'=>'Ответы', 'tr'=>'Cevaplar'],
+    'Daxil ol' => ['az'=>'Daxil ol', 'en'=>'Sign in', 'ru'=>'Войти', 'tr'=>'Giriş yap'],
+    'Doğru cavab:' => ['az'=>'Doğru cavab:', 'en'=>'Correct answer:', 'ru'=>'Правильный ответ:', 'tr'=>'Doğru cevap:'],
+    'Hədiyyə üçün məlumatlarımın saxlanmasına razıyam' => ['az'=>'Hədiyyə üçün məlumatlarımın saxlanmasına razıyam', 'en'=>'I agree to my data being stored to receive the gift', 'ru'=>'Я согласен на хранение моих данных для получения подарка', 'tr'=>'Hediyeyi almak için bilgilerimin saklanmasını kabul ediyorum'],
+    'Hədiyyəni almaq üçün əlaqə' => ['az'=>'Hədiyyəni almaq üçün əlaqə', 'en'=>'Contact to claim the gift', 'ru'=>'Связаться для получения подарка', 'tr'=>'Hediyeyi almak için iletişim'],
+    'Kodu yaz → adını qoy → «Otağa qoşul». Oyun başlayanda sual ekranda görünür.' => ['az'=>'Kodu yaz → adını qoy → «Otağa qoşul». Oyun başlayanda sual ekranda görünür.', 'en'=>'Enter the code → enter your name → "Join room". When the game starts, the question appears on screen.', 'ru'=>'Введи код → укажи имя → «Войти в комнату». Когда игра начнётся, вопрос появится на экране.', 'tr'=>'Kodu gir → adını yaz → «Odaya katıl». Oyun başlayınca soru ekranda görünür.'],
+    'Link kopyalandı' => ['az'=>'Link kopyalandı', 'en'=>'Link copied', 'ru'=>'Ссылка скопирована', 'tr'=>'Bağlantı kopyalandı'],
+    'Müştərinin öz sualını əlavə etməsi üçün' => ['az'=>'Müştərinin öz sualını əlavə etməsi üçün', 'en'=>'For adding a custom question', 'ru'=>'Чтобы добавить свой вопрос', 'tr'=>'Müşterinin kendi sorusunu eklemesi için'],
+    'Növbəti sualı gözlə' => ['az'=>'Növbəti sualı gözlə', 'en'=>'Wait for the next question', 'ru'=>'Ждите следующий вопрос', 'tr'=>'Sonraki soru bekleniyor'],
+    'Nümunə suallar' => ['az'=>'Nümunə suallar', 'en'=>'Sample questions', 'ru'=>'Примеры вопросов', 'tr'=>'Örnek sorular'],
+    'Otaq tapılmadı' => ['az'=>'Otaq tapılmadı', 'en'=>'Room not found', 'ru'=>'Комната не найдена', 'tr'=>'Oda bulunamadı'],
+    'Oyun necə işləyir? Addım-addım təlimat' => ['az'=>'Oyun necə işləyir? Addım-addım təlimat', 'en'=>'How does the game work? Step-by-step guide', 'ru'=>'Как работает игра? Пошаговая инструкция', 'tr'=>'Oyun nasıl işliyor? Adım adım kılavuz'],
+    'Sual əlavə edildi' => ['az'=>'Sual əlavə edildi', 'en'=>'Question added', 'ru'=>'Вопрос добавлен', 'tr'=>'Soru eklendi'],
+    'Suallar' => ['az'=>'Suallar', 'en'=>'Questions', 'ru'=>'Вопросы', 'tr'=>'Sorular'],
+    'Yayına get' => ['az'=>'Yayına get', 'en'=>'Go live', 'ru'=>'Выйти в эфир', 'tr'=>'Yayına git'],
+    'İzləyicilər real vaxtda iştirak edir' => ['az'=>'İzləyicilər real vaxtda iştirak edir', 'en'=>'Viewers participate in real time', 'ru'=>'Зрители участвуют в реальном времени', 'tr'=>'İzleyiciler gerçek zamanlı katılır'],
+    'Əlaqə göndərildi' => ['az'=>'Əlaqə göndərildi', 'en'=>'Contact sent', 'ru'=>'Контакт отправлен', 'tr'=>'İletişim gönderildi'],
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */
