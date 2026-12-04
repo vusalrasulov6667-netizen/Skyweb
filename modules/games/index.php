@@ -946,6 +946,7 @@ var quizAuth = <?= json_encode([
   'name' => (string) ($quizUser['fullname'] ?? ''),
   'registerUrl' => SITE_URL . '/auth/register.php',
   'loginUrl' => SITE_URL . '/auth/login.php',
+  'bankUrl' => SITE_URL . '/assets/data/quiz-bank.json?v=' . (int) @filemtime(__DIR__ . '/../../assets/data/quiz-bank.json'),
   'csrf' => csrf_token()
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 
@@ -1087,7 +1088,7 @@ var quizAuth = <?= json_encode([
   // 25 Azerbaijan questions — 5 topics x 5 questions. AZ source strings are
   // translated through the shared SkyI18n literal map, so every option follows
   // the active language exactly like the rest of the site.
-  var questions = [
+  var fallbackQuestions = [
     /* Coğrafiya */
     {
       topic: 'Azərbaycan coğrafiyası',
@@ -1229,6 +1230,31 @@ var quizAuth = <?= json_encode([
     }
   ];
 
+  // Full 500-question bank is lazy-loaded once; the embedded 25 above stay as
+  // an offline fallback. A session always plays QUIZ_SESSION random questions.
+  var QUIZ_SESSION = 25;
+  var quizBank = fallbackQuestions.slice();
+  var questions = fallbackQuestions.slice();
+
+  function pickSession(list, size) {
+    var copy = list.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+    }
+    return copy.slice(0, Math.min(size, copy.length));
+  }
+
+  (function loadQuizBank() {
+    if (!quizAuth.bankUrl || typeof fetch !== 'function') return;
+    fetch(quizAuth.bankUrl, { cache: 'no-cache', credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (Array.isArray(data) && data.length >= QUIZ_SESSION) quizBank = data;
+      })
+      .catch(function () { /* embedded fallback stays */ });
+  })();
+
   var index = 0;
   var score = 0;
   var sessionCorrect = 0;
@@ -1237,6 +1263,17 @@ var quizAuth = <?= json_encode([
   // Use the site i18n engine so every dynamically generated string follows
   // the active language just like the SSR-translated markup above.
   function qt(text) {
+    // Bank entries carry all four languages inline; embedded fallback strings
+    // still go through the shared AZ -> active-language literal map.
+    if (text && typeof text === 'object') {
+      var lang = 'az';
+      try {
+        if (window.SkyI18n && typeof window.SkyI18n.currentLang === 'function') {
+          lang = window.SkyI18n.currentLang() || 'az';
+        }
+      } catch (e) { /* keep az */ }
+      return text[lang] || text.az || '';
+    }
     if (window.SkyI18n && typeof window.SkyI18n.tr === 'function') {
       return window.SkyI18n.tr(text, undefined, 'az');
     }
@@ -1250,8 +1287,21 @@ var quizAuth = <?= json_encode([
     return index % 4;
   }
 
+  // Bank questions store options per language; embedded ones keep a flat array.
+  function quizOptions(item) {
+    if (Array.isArray(item.options)) return item.options;
+    var lang = 'az';
+    try {
+      if (window.SkyI18n && typeof window.SkyI18n.currentLang === 'function') {
+        lang = window.SkyI18n.currentLang() || 'az';
+      }
+    } catch (e) { /* keep az */ }
+    return item.options[lang] || item.options.az || [];
+  }
+
   function renderQuestion() {
     var item = questions[index];
+    var opts = quizOptions(item);
     var shift = optionShift();
     qNum.textContent = String(index + 1);
     qTotal.textContent = String(questions.length);
@@ -1259,13 +1309,13 @@ var quizAuth = <?= json_encode([
     topicEl.textContent = qt(item.topic);
     questionEl.textContent = qt(item.q);
     optionsEl.innerHTML = '';
-    for (var j = 0; j < item.options.length; j++) {
-      var sourceIndex = (j + shift) % item.options.length;
+    for (var j = 0; j < opts.length; j++) {
+      var sourceIndex = (j + shift) % opts.length;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-option';
       btn.dataset.optionIndex = String(sourceIndex);
-      btn.textContent = qt(item.options[sourceIndex]);
+      btn.textContent = qt(opts[sourceIndex]);
       btn.addEventListener('click', (function (displayIndex) {
         return function () { choose(displayIndex); };
       })(j));
@@ -1281,7 +1331,8 @@ var quizAuth = <?= json_encode([
     if (locked) return;
     locked = true;
     var item = questions[index];
-    var correctDisplay = (item.answer - optionShift() + item.options.length) % item.options.length;
+    var opts = quizOptions(item);
+    var correctDisplay = (item.answer - optionShift() + opts.length) % opts.length;
     var correct = i === correctDisplay;
     if (correct) {
       score += 4;
@@ -1295,7 +1346,7 @@ var quizAuth = <?= json_encode([
     } else {
       playSound(false);
       feedbackTxt.textContent = qt('Yanlış cavab.');
-      answerEl.textContent = qt(item.options[item.answer]);
+      answerEl.textContent = qt(opts[item.answer]);
       answerWrap.hidden = false;
     }
     feedback.hidden = false;
@@ -1333,6 +1384,7 @@ var quizAuth = <?= json_encode([
   }
 
   function reset() {
+    questions = pickSession(quizBank, QUIZ_SESSION);
     index = 0;
     score = 0;
     sessionCorrect = 0;
@@ -1386,6 +1438,7 @@ var riddleAuth = <?= json_encode([
   'registerUrl' => SITE_URL . '/auth/register.php',
   'loginUrl' => SITE_URL . '/auth/login.php',
   'boardUrl' => SITE_URL . '/api/riddles-scores.php',
+  'bankUrl' => SITE_URL . '/assets/data/riddle-bank.json?v=' . (int) @filemtime(__DIR__ . '/../../assets/data/riddle-bank.json'),
   'csrf' => csrf_token()
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 
@@ -1481,7 +1534,8 @@ var riddleAuth = <?= json_encode([
 
   // Well-known Azerbaijani folk riddles, checked against folklore collections
   // (Baku "Tapmacalar", azerbaijans.com and the Novruz riddle list).
-  var riddles = [
+  // These 15 keep indices 0-14; 485 more are lazy-loaded below (500 total).
+  var baseRiddles = [
     {
       r: 'Bir sinidə iki toyuq, biri isti, biri soyuq.',
       o: ['Gün və ulduz', 'Ay və Gün', 'Qaranquş və sərçə', 'Şam və tonqal'], a: 1,
@@ -1559,12 +1613,44 @@ var riddleAuth = <?= json_encode([
     }
   ];
 
+  var riddles = baseRiddles.slice();
+
+  (function loadRiddleBank() {
+    if (!riddleAuth.bankUrl || typeof fetch !== 'function') return;
+    fetch(riddleAuth.bankUrl, { cache: 'no-cache', credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!Array.isArray(data) || !data.length) return;
+        riddles = baseRiddles.concat(data);
+        // Fresh profiles get the full shuffled bank; a profile in the middle of
+        // a round keeps its saved order so the cursor never jumps.
+        var plainDefaultOrder = state && state.order.length === baseRiddles.length
+          && state.order.join(',') !== '0,1,2,3,4,5,6,7,8,9,10,11,12,13,14';
+        if (plainDefaultOrder && state.cursor === 0 && state.total === 0 && state.round === 1) {
+          state.order = freshOrder();
+          saveState();
+        }
+      })
+      .catch(function () { /* embedded fallback stays */ });
+  })();
+
   var index = 0;
   var score = 0;
   var locked = false;
   var toastTimer = null;
 
   function qt(text) {
+    // Bank entries carry all four languages inline; embedded fallback strings
+    // still go through the shared AZ -> active-language literal map.
+    if (text && typeof text === 'object') {
+      var lang = 'az';
+      try {
+        if (window.SkyI18n && typeof window.SkyI18n.currentLang === 'function') {
+          lang = window.SkyI18n.currentLang() || 'az';
+        }
+      } catch (e) { /* keep az */ }
+      return text[lang] || text.az || '';
+    }
     if (window.SkyI18n && typeof window.SkyI18n.tr === 'function') {
       return window.SkyI18n.tr(text, undefined, 'az');
     }
@@ -1845,6 +1931,18 @@ var riddleAuth = <?= json_encode([
     recordsListEl.textContent = state.records.slice(0, 3).map(function (row) { return row.score; }).join(' · ');
   }
 
+  // Bank riddles store options per language; embedded ones keep a flat array.
+  function riddleOptions(item) {
+    if (Array.isArray(item.o)) return item.o;
+    var lang = 'az';
+    try {
+      if (window.SkyI18n && typeof window.SkyI18n.currentLang === 'function') {
+        lang = window.SkyI18n.currentLang() || 'az';
+      }
+    } catch (e) { /* keep az */ }
+    return item.o[lang] || item.o.az || [];
+  }
+
   function renderRiddle() {
     if (isBlocked()) { renderBlocked(); return; }
     if (!riddleAuth.loggedIn && guestPlayed() && !guestSessionActive) { renderGate(); return; }
@@ -1855,7 +1953,7 @@ var riddleAuth = <?= json_encode([
     roundEl.textContent = String(state.round);
     textEl.textContent = qt(item.r);
     optionsEl.innerHTML = '';
-    item.o.forEach(function (option, i) {
+    riddleOptions(item).forEach(function (option, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'riddle-option';
@@ -1906,7 +2004,7 @@ var riddleAuth = <?= json_encode([
       }
     } else {
       playSound(false);
-      var answerText = qt(item.o[item.a]);
+      var answerText = qt(riddleOptions(item)[item.a]);
       feedbackTxt.textContent = qt('Yanlış! Doğru cavab:');
       feedbackAnswer.textContent = answerText;
       feedbackAnswer.hidden = false;
@@ -2084,6 +2182,17 @@ var riddleAuth = <?= json_encode([
   var started = false;
 
   function qt(text) {
+    // Bank entries carry all four languages inline; embedded fallback strings
+    // still go through the shared AZ -> active-language literal map.
+    if (text && typeof text === 'object') {
+      var lang = 'az';
+      try {
+        if (window.SkyI18n && typeof window.SkyI18n.currentLang === 'function') {
+          lang = window.SkyI18n.currentLang() || 'az';
+        }
+      } catch (e) { /* keep az */ }
+      return text[lang] || text.az || '';
+    }
     if (window.SkyI18n && typeof window.SkyI18n.tr === 'function') {
       return window.SkyI18n.tr(text, undefined, 'az');
     }
