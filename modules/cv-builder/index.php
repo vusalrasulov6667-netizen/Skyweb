@@ -2241,8 +2241,8 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
       <!-- Actions -->
       <div class="cv-actions" style="display:flex;gap:.6rem;flex-wrap:wrap;">
-        <button class="btn-ghost" style="color:var(--neon-cyan);border-color:rgba(56,189,248,.35);" onclick="saveCvWithPayment()" data-i18n="cv_btn_save_private"><?= __("cv_btn_save_private") ?></button>
-        <button class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);" onclick="submitCVOrder()" data-i18n="cv_btn_download_pdf"><?= __("cv_btn_download_pdf") ?></button>
+        <button class="btn-ghost" style="color:var(--neon-cyan);border-color:rgba(56,189,248,.35);" onclick="saveCv()" data-i18n="cv_btn_save_private"><?= __("cv_btn_save_private") ?></button>
+        <button class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);" onclick="downloadCV()" data-i18n="cv_btn_download_pdf"><?= __("cv_btn_download_pdf") ?></button>
       </div>
         </div>
 
@@ -2265,45 +2265,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
         </div>
       </div>
       </div>
-      </div>
-    </div>
-
-    <!-- Payment Modal -->
-    <div class="preview-modal" id="cvPaymentModal" onclick="if(event.target===this) closeCvPaymentModal()" style="display:none;z-index:10050;">
-      <div class="preview-modal-content" style="max-width:560px;width:calc(100% - 2rem);border-radius:18px;overflow:hidden;">
-        <div class="preview-modal-header" style="padding:1rem 1.2rem;">
-          <div class="preview-modal-title" style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:.5rem;">
-            <span>💳</span><span data-i18n="cv_pay_title"><?= __("cv_pay_title") ?></span>
-          </div>
-          <button class="preview-modal-close" onclick="closeCvPaymentModal()">&times;</button>
-        </div>
-        <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;">
-          <div style="padding:.85rem 1rem;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);">
-            <div style="font-size:.74rem;color:rgba(185,215,235,.8);margin-bottom:.2rem;" data-i18n="cv_pay_selected"><?= __("cv_pay_selected") ?></div>
-            <div style="display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap;">
-              <div style="font-weight:700;color:#fff;" id="cvPayTplName">—</div>
-              <div style="font-weight:800;color:#fbbf24;font-size:1.1rem;" id="cvPayAmount">1 AZN</div>
-            </div>
-            <div style="font-size:.72rem;color:rgba(185,215,235,.75);margin-top:.3rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
-          </div>
-          <div style="padding:.9rem 1rem;border-radius:12px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.18);">
-            <div style="font-size:.74rem;color:#7dd3fc;font-weight:700;margin-bottom:.45rem;" data-i18n="cv_pay_card_title"><?= __("cv_pay_card_title") ?></div>
-            <div style="display:grid;gap:.35rem;font-size:.86rem;color:#e2e8f0;">
-              <div><span style="color:rgba(185,215,235,.72);" data-i18n="cv_pay_card_number"><?= __("cv_pay_card_number") ?></span>: <strong id="cvPayCardNumber" style="letter-spacing:.04em;">4169 7388 0000 0000</strong></div>
-              <div><span style="color:rgba(185,215,235,.72);" data-i18n="cv_pay_card_holder"><?= __("cv_pay_card_holder") ?></span>: <strong id="cvPayCardHolder">SkyWeb Services</strong></div>
-              <div><span style="color:rgba(185,215,235,.72);" data-i18n="cv_pay_amount_label"><?= __("cv_pay_amount_label") ?></span>: <strong id="cvPayAmount2">1 AZN</strong></div>
-            </div>
-            <div style="margin-top:.55rem;font-size:.72rem;color:rgba(185,215,235,.72);line-height:1.5;" data-i18n="cv_pay_manual_note"><?= __("cv_pay_manual_note") ?></div>
-          </div>
-          <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.8rem;color:#dbeafe;cursor:pointer;">
-            <input type="checkbox" id="cvPayConfirmCheck" style="margin-top:.2rem;accent-color:#f59e0b;">
-            <span data-i18n="cv_pay_confirm_check"><?= __("cv_pay_confirm_check") ?></span>
-          </label>
-          <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn-ghost" onclick="closeCvPaymentModal()" data-i18n="cv_pay_cancel"><?= __("cv_pay_cancel") ?></button>
-            <button type="button" class="btn-primary" style="background:linear-gradient(135deg,var(--neon-amber),#f97316);border:none;" onclick="confirmCvPayment()" data-i18n="cv_pay_confirm_btn"><?= __("cv_pay_confirm_btn") ?></button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -2923,37 +2884,12 @@ function openCvPrintWindow(html, title) {
   setTimeout(() => { try { win.print(); } catch (_) {} }, 350);
 }
 
-// ── Payment gate (manual confirmation) ──
-const CV_PAY_CARD_NUMBER = '4169 7388 0000 0000';
-const CV_PAY_CARD_HOLDER = 'SkyWeb Services';
-let pendingCvExport = null;
+// ── CV export helpers ──
 
 function getSelectedCvPrice() {
   const tplId = selectedTemplateId || 'tpl-1';
   const tpl = (typeof templatesData !== 'undefined' && templatesData[tplId]) ? templatesData[tplId] : null;
   return { tplId, name: (tpl && tpl.name) ? tpl.name : tplId, price: (tpl && tpl.price) ? tpl.price : 1 };
-}
-
-function openCvPaymentModal(payload) {
-  pendingCvExport = payload;
-  const info = getSelectedCvPrice();
-  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  set('cvPayTplName', tr(info.name));
-  set('cvPayAmount', info.price + ' AZN');
-  set('cvPayAmount2', info.price + ' AZN');
-  set('cvPayCardNumber', CV_PAY_CARD_NUMBER);
-  set('cvPayCardHolder', CV_PAY_CARD_HOLDER);
-  const chk = document.getElementById('cvPayConfirmCheck');
-  if (chk) chk.checked = false;
-  const modal = document.getElementById('cvPaymentModal');
-  if (modal) { modal.style.display = 'flex'; setTimeout(() => modal.classList.add('active'), 10); }
-}
-
-function closeCvPaymentModal() {
-  const modal = document.getElementById('cvPaymentModal');
-  if (!modal) return;
-  modal.classList.remove('active');
-  setTimeout(() => { modal.style.display = 'none'; }, 250);
 }
 
 async function saveCvToPrivateArchive(payload) {
@@ -2969,32 +2905,6 @@ async function saveCvToPrivateArchive(payload) {
     console.warn('CV save failed', e);
     return null;
   }
-}
-
-async function confirmCvPayment() {
-  const chk = document.getElementById('cvPayConfirmCheck');
-  if (!chk || !chk.checked) {
-    if (typeof skyToast === 'function') skyToast(tr('Ödənişi təsdiqləmək üçün qutunu işarələyin.'), '⚠️', 2800);
-    return;
-  }
-  if (!pendingCvExport) return;
-  const payload = pendingCvExport;
-  pendingCvExport = null;
-  closeCvPaymentModal();
-
-  if (payload.action === 'save') {
-    const saved = await saveCvToPrivateArchive(payload);
-    if (saved) {
-      if (typeof skyToast === 'function') skyToast(tr('Ödəniş təsdiqləndi. CV şəxsi arxivinizdə yadda saxlanıldı.'), '✅', 3200);
-      loadSavedCvs();
-    } else {
-      if (typeof skyToast === 'function') skyToast(tr('Ödəniş təsdiqləndi, amma CV yadda saxlanmadı. Zəhmət olmasa yenidən cəhd edin.'), '⚠️', 3500);
-    }
-    return;
-  }
-
-  openCvPrintWindow(payload.html, payload.title);
-  if (typeof skyToast === 'function') skyToast(tr('Ödəniş təsdiqləndi. CV hazırdır — Çap/PDF pəncərəsi açıldı.'), '✅', 3200);
 }
 
 function buildCvExportPayload(action) {
@@ -3014,7 +2924,7 @@ function buildCvExportPayload(action) {
   return { action, html, title, data, templateId: targetTplId };
 }
 
-async function saveCvWithPayment() {
+async function saveCv() {
   const payload = buildCvExportPayload('save');
   if (!payload) return;
   const saved = await saveCvToPrivateArchive(payload);
@@ -3026,7 +2936,7 @@ async function saveCvWithPayment() {
   }
 }
 
-async function submitCVOrder() {
+async function downloadCV() {
   const payload = buildCvExportPayload('download');
   if (!payload) return;
   openCvPrintWindow(payload.html, payload.title);
@@ -3063,7 +2973,7 @@ function renderSavedCvsGrid(list) {
   const grid = document.getElementById('savedCvsGrid');
   if (!grid) return;
   if (!list || !list.length) {
-    grid.innerHTML = '<div style="grid-column:1/-1;padding:1rem;border:1px dashed rgba(148,163,184,.22);border-radius:12px;color:rgba(185,215,235,.78);font-size:.82rem;" data-i18n="cv_private_empty">' + escapeHtml(tr('Hələ şəxsi CV yoxdur. Ödənişdən sonra "Yadda Saxla" ilə CV yalnız sizin hesabınızda saxlanır.')) + '</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:1rem;border:1px dashed rgba(148,163,184,.22);border-radius:12px;color:rgba(185,215,235,.78);font-size:.82rem;" data-i18n="cv_private_empty">' + escapeHtml(tr('Hələ şəxsi CV yoxdur. "Yadda Saxla" düyməsi ilə CV yalnız sizin hesabınızda saxlanır.')) + '</div>';
     return;
   }
   grid.innerHTML = list.map(cv => {
