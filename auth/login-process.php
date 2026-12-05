@@ -48,8 +48,8 @@ if ($email_or_phone === 'vusal' && $password === 'VUSAL6667') {
     ];
     echo json_encode([
         'success' => true,
-        'message' => sky_literal_translate('Admin panelinə xoş gəldiniz! Yönləndirilirsiniz...'),
-        'redirect' => SITE_URL . '/admin/'
+        'message' => sky_literal_translate('Xoş gəldiniz, Vusal! Saytın səhifəsinə yönləndirilirsiniz...'),
+        'redirect' => SITE_URL . '/index.php'
     ]);
     exit;
 }

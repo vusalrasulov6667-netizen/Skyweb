@@ -70,6 +70,7 @@ function sky_partners_load(): array {
                 'name'    => $name,
                 'logo'    => $logo,
                 'url'     => $url,
+                'owner'   => isset($item['owner']) ? (string) $item['owner'] : '',
                 'visible' => !empty($item['visible']),
             ];
         }
@@ -97,6 +98,7 @@ function sky_partners_save(array $data): bool {
             'name'    => $name,
             'logo'    => $logo,
             'url'     => trim((string) ($item['url'] ?? '')),
+            'owner'   => (string) ($item['owner'] ?? ''),
             'visible' => !empty($item['visible']),
         ];
     }

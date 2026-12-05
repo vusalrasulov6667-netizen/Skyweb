@@ -47,6 +47,7 @@ function sky_admin_is_post(): bool {
 /* ───────────────────────── POST əməliyyatları ───────────────────────── */
 
 $editId = trim((string) ($_GET['edit'] ?? ''));
+$currentAdmin = $_SESSION['user']['fullname'] ?? 'vusal';
 
 if (sky_admin_is_post()) {
     if (!csrf_verify((string) ($_POST['csrf'] ?? ''))) {
@@ -170,9 +171,15 @@ if (sky_admin_is_post()) {
             }
 
             if ($index !== null) {
+                // Ownership yoxlaması: yalnız sahibi redaktə edə bilər
+                if (!empty($data['items'][$index]['owner']) && $data['items'][$index]['owner'] !== $currentAdmin) {
+                    sky_admin_flash('error', 'Bu brendni redaktə etmək hüququnuz yoxdur.');
+                    sky_admin_redirect();
+                }
                 $data['items'][$index]['name']    = $name;
                 $data['items'][$index]['logo']    = $logo;
                 $data['items'][$index]['url']     = $url;
+                $data['items'][$index]['owner']   = $_SESSION['user']['fullname'] ?? 'vusal';
                 $data['items'][$index]['visible'] = $itemVisible;
                 $message = 'Brend yeniləndi.';
             } else {
@@ -181,6 +188,7 @@ if (sky_admin_is_post()) {
                     'name'    => $name,
                     'logo'    => $logo,
                     'url'     => $url,
+                    'owner'   => $_SESSION['user']['fullname'] ?? 'vusal',
                     'visible' => $itemVisible,
                 ];
                 $message = 'Yeni brend əlavə olundu.';
@@ -203,6 +211,18 @@ if (sky_admin_is_post()) {
         case 'delete_partner':
             $id   = trim((string) ($_POST['id'] ?? ''));
             $data = sky_partners_load();
+            // Ownership yoxlaması
+            $itemToDelete = null;
+            foreach ($data['items'] as $item) {
+                if ($item['id'] === $id && $id !== '') {
+                    $itemToDelete = $item;
+                    break;
+                }
+            }
+            if ($itemToDelete && !empty($itemToDelete['owner']) && $itemToDelete['owner'] !== $currentAdmin) {
+                sky_admin_flash('error', 'Bu brendni silmək hüququnuz yoxdur.');
+                sky_admin_redirect();
+            }
             $kept = [];
             $removed = false;
 
@@ -226,18 +246,25 @@ if (sky_admin_is_post()) {
             $id   = trim((string) ($_POST['id'] ?? ''));
             $data = sky_partners_load();
             $state = null;
+            $itemIndex = null;
 
             foreach ($data['items'] as $i => $item) {
                 if ($item['id'] === $id && $id !== '') {
-                    $data['items'][$i]['visible'] = empty($item['visible']);
-                    $state = $data['items'][$i]['visible'];
+                    // Ownership yoxlaması
+                    if (!empty($item['owner']) && $item['owner'] !== $currentAdmin) {
+                        sky_admin_flash('error', 'Bu brendin görünürlüyünü dəyişmək hüququnuz yoxdur.');
+                        sky_admin_redirect();
+                    }
+                    $itemIndex = $i;
                     break;
                 }
             }
 
-            if ($state === null) {
+            if ($itemIndex === null) {
                 sky_admin_flash('warning', 'Brend tapılmadı.');
             } else {
+                $state = !empty($data['items'][$itemIndex]['visible']) ? false : true;
+                $data['items'][$itemIndex]['visible'] = $state;
                 $autoOpened = $state ? sky_partners_auto_publish($data) : false;
                 sky_partners_save($data);
                 sky_admin_flash('success', $state ? 'Brend saytda göstərilir.' : 'Brend gizlədildi.');
@@ -254,12 +281,20 @@ if (sky_admin_is_post()) {
             $dir = ((string) ($_POST['dir'] ?? 'up')) === 'down' ? 1 : -1;
             $data = sky_partners_load();
             $pos = null;
+            $itemOwner = '';
 
             foreach ($data['items'] as $i => $item) {
                 if ($item['id'] === $id && $id !== '') {
                     $pos = $i;
+                    $itemOwner = $item['owner'] ?? '';
                     break;
                 }
+            }
+
+            // Ownership yoxlaması
+            if (!empty($itemOwner) && $itemOwner !== $currentAdmin) {
+                sky_admin_flash('error', 'Bu brendin sırasını dəyişmək hüququnuz yoxdur.');
+                sky_admin_redirect();
             }
 
             $target = $pos === null ? null : $pos + $dir;
@@ -312,7 +347,12 @@ if ($loggedIn) {
 }
 
 $store        = $loggedIn ? sky_partners_load() : sky_partners_defaults();
-$items        = $store['items'];
+$currentAdmin = $_SESSION['user']['fullname'] ?? 'vusal';
+$allItems     = $store['items'];
+// Admin yalnız özünə aid brendləri görə / idarə edə bilər (owner filtresi)
+$items = array_values(array_filter($allItems, function ($item) use ($currentAdmin) {
+    return empty($item['owner']) || $item['owner'] === $currentAdmin;
+}));
 $sectionOn    = !empty($store['visible']);
 $activeCount  = 0;
 foreach ($items as $item) {
@@ -768,6 +808,11 @@ $updatedAt = $store['updated_at'];
                 <span class="admin-badge <?= !empty($item['visible']) ? 'on' : 'off' ?>">
                   <?= !empty($item['visible']) ? 'aktiv' : 'gizli' ?>
                 </span>
+                <?php if (!empty($item['owner'])): ?>
+                  <span class="admin-badge" style="font-size:.62rem;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);color:#c084fc;">
+                    <?= e('Sahib: ' . $item['owner']) ?>
+                  </span>
+                <?php endif; ?>
               </div>
             </div>
 
