@@ -251,7 +251,7 @@ return array (
   'cv_my_private_archive_desc' => 'Bu bölüm yalnızca sizin hesabınıza aittir. Diğer kullanıcıların CV’leri burada görünmez.',
   'cv_my_private_archive_title' => 'Kişisel CV’lerim',
   'cv_my_private_archive' => 'Özel arşiv',
-  'cv_btn_save_private' => 'Kaydet (ödemeden sonra)',
+  'cv_btn_save_private' => 'Kaydet',
   'cv_pay_confirm_btn' => 'Ödedim, devam et',
   'cv_pay_cancel' => 'İptal',
   'cv_pay_confirm_check' => 'Ödemeyi yaptım ve CV oluşturmaya devam etmek istiyorum.',

@@ -251,7 +251,7 @@ return array (
   'cv_my_private_archive_desc' => 'This section belongs only to your account. Other users’ CVs are not shown here.',
   'cv_my_private_archive_title' => 'My private CVs',
   'cv_my_private_archive' => 'Private archive',
-  'cv_btn_save_private' => 'Save (after payment)',
+  'cv_btn_save_private' => 'Save',
   'cv_pay_confirm_btn' => 'I paid, continue',
   'cv_pay_cancel' => 'Cancel',
   'cv_pay_confirm_check' => 'I have made the payment and want to continue creating the CV.',

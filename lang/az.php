@@ -251,7 +251,7 @@ return array (
   'cv_my_private_archive_desc' => 'Bu bölmə yalnız sizin hesabınıza aiddir. Başqalarının CV-ləri burada görünmür.',
   'cv_my_private_archive_title' => 'Mənim şəxsi CV-lərim',
   'cv_my_private_archive' => 'Şəxsi arxiv',
-  'cv_btn_save_private' => 'Yadda Saxla (Ödənişdən sonra)',
+  'cv_btn_save_private' => 'Yadda Saxla',
   'cv_pay_confirm_btn' => 'Ödənişi etdim, davam et',
   'cv_pay_cancel' => 'Ləğv et',
   'cv_pay_confirm_check' => 'Ödənişi etdim və CV-ni yaratmağa davam etmək istəyirəm.',

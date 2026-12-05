@@ -215,7 +215,7 @@ return array (
   'cv_my_private_archive_desc' => 'Этот раздел принадлежит только вашему аккаунту. Резюме других пользователей здесь не отображаются.',
   'cv_my_private_archive_title' => 'Мои личные резюме',
   'cv_my_private_archive' => 'Личный архив',
-  'cv_btn_save_private' => 'Сохранить (после оплаты)',
+  'cv_btn_save_private' => 'Сохранить',
   'cv_pay_confirm_btn' => 'Я оплатил(а), продолжить',
   'cv_pay_cancel' => 'Отмена',
   'cv_pay_confirm_check' => 'Я оплатил(а) и хочу продолжить создание резюме.',
