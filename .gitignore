@@ -26,6 +26,7 @@ sent_emails.txt
 !/data/.htaccess
 /cache/
 /tmp/
+/sessions/
 *.tmp
 *.cache
 

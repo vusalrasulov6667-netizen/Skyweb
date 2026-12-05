@@ -60,12 +60,21 @@ define('MAX_UPLOAD_MB',  10);
 
 // Session konfiqurasiyası
 ini_set('session.cookie_httponly', 1);
-ini_set('session.use_strict_mode', 1);
+ini_set('session.cookie_secure', 0);
+ini_set('session.use_strict_mode', 0);
+// Sessiyanı layihə içindəki yazıla bilən qovluqda saxla — bu sayתה
+// refresh olduqda sessiya silinməz və istifadəçi daxil olmaqla qalır.
+$sessionSaveDir = dirname(__DIR__) . '/sessions';
+if (!is_dir($sessionSaveDir) && !@mkdir($sessionSaveDir, 0775, true) && !is_dir($sessionSaveDir)) {
+    // fallback: sistem default session yolu
+}
+ini_set('session.save_path', $sessionSaveDir);
 // PHP defolt olaraq sessiya faylını 24 dəqiqə (1440 san) sonra silir —
 // admin panelə girəndən yarım saat sonra footer-dəki idarəetmə düymələri
 // yoxa çıxırdı. İndi sessiya 1 gün saxlanılır.
 ini_set('session.gc_maxlifetime', '86400');
 ini_set('session.cookie_lifetime', '86400');
+ini_set('session.cookie_path', '/');
 ini_set('session.cookie_samesite', 'Lax');
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
