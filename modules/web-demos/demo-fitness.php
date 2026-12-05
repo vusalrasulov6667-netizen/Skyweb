@@ -1,142 +1,146 @@
 <?php
 require_once __DIR__ . '/../../config/lang.php';
+require_once __DIR__ . '/../../config/fitness-manager.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
+
+$is_admin = isLoggedIn();
+
+// Form post handling
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+    if ($action === 'add_member') {
+        fit_add_member([
+            'name' => trim($_POST['member_name'] ?? ''),
+            'start_date' => $_POST['start_date'] ?? date('Y-m-d'),
+            'duration_months' => (int)($_POST['duration_months'] ?? 1),
+            'package_type' => $_POST['package_type'] ?? 'Aylıq',
+            'days' => $_POST['days'] ?? 'Həftədə 3 dəfə'
+        ]);
+        header('Location: demo-fitness.php?saved=1');
+        exit;
+    } elseif ($action === 'save_product') {
+        fit_save_product([
+            'id' => $_POST['product_id'] ?? '',
+            'title' => trim($_POST['product_title'] ?? ''),
+            'desc' => trim($_POST['product_desc'] ?? ''),
+            'price' => (float)($_POST['product_price'] ?? 0),
+            'portion' => trim($_POST['product_portion'] ?? '1 porsiya')
+        ]);
+        header('Location: demo-fitness.php?product_saved=1');
+        exit;
+    }
+}
+
+$members = fit_get_members();
+$catalog = fit_get_catalog();
 
 $demo_texts = [
     'az' => [
         'banner_text' => 'Bu nümunə saytdır — Skyweb tərəfindən hazırlanmışdır',
         'back_to_sky' => 'Skyweb-ə Qayıt',
         'brand_name' => 'APEXFIT',
-        'brand_sub' => 'Peşəkar Fitness & Sağlamlıq Studiyası',
-        'nav_schedule' => 'Məşq Cədvəli',
-        'nav_programs' => 'Fitness Proqramı',
-        'nav_nutrition' => 'Qida Resepti',
-        'nav_trainers' => 'Məşqçi',
-        'nav_gallery' => 'Zal',
-        'nav_join' => 'Rezerv Et',
-        'hero_badge' => 'BAKININ MÜASİR FİTNESS MƏRKƏZİ',
-        'hero_title_1' => 'Formada Qal.',
-        'hero_title_2' => 'Sağlam Yaşa.',
-        'hero_desc' => 'Peşəkar trenajorlar, fərdi yanaşma və sağlam qidalanma dəstəyi ilə istədiyiniz bədən quruluşuna nail olun.',
-        'hero_cta' => 'Məşqə Yazıl',
-        'hero_watch' => 'Zalı Kəşf Et',
-        'schedule_title' => 'Fitness & Kardio Cədvəli',
-        'schedule_sub' => 'Həftə içi və həftə sonu qrup məşqləri.',
-        'book_class' => 'Yer Bron Et',
-        'nutrition_title' => 'Məşqçinin Qida Resepti',
-        'nutrition_sub' => 'Əzələ kütləsini qorumaq və təmiz enerji toplamaq üçün xüsusi peşəkar menyu.',
-        'recipe_name' => 'Yüksək Proteinli Fit Kasa',
-        'recipe_desc' => 'Təmiz toyuq sinəsi, avokado, kinóa və təzə göyərtilərdən ibarət bərpaedici məşq sonu yeməyi.',
-        'recipe_calories' => '480 Kcal • 42g Protein • 12g Yağ',
-        'trainers_title' => 'Baş Məşqçi',
-        'form_title' => 'Məşqə Onlayn Yazıl',
-        'form_sub' => 'Məlumatlarınızı qeyd edin, menecerimiz tezliklə əlaqə saxlasın.',
-        'form_name' => 'Adınız və Soyadınız',
-        'form_phone' => 'Əlaqə Nömrəsi',
-        'form_submit' => 'Müraciəti Göndər',
-        'footer_desc' => 'Bu demo fitness klubları üçün Skyweb tərəfindən hazırlanmışdır.',
+        'brand_sub' => 'Peşəkar Fitness & İdarəetmə Paneli',
+        'nav_schedule' => 'Cədvəl',
+        'nav_nutrition' => 'Qida Reseptləri',
+        'nav_store' => 'İdman Qidaları',
+        'nav_members' => 'Üzv Qeydiyyatı',
+        'hero_badge' => 'ANTRENÖR İDARƏETMƏ SİSTEMİ',
+        'hero_title_1' => 'Məşqçi və Zal',
+        'hero_title_2' => 'İdarəetmə Mərkəzi.',
+        'hero_desc' => 'Məşqçinin qida reseptləri, əlavələr satış barı, üzvlük müddətləri və gündəlik cədvəl — hamısı tək paneldə.',
+        'store_title' => 'Virtual İdman Qidaları Barı',
+        'store_sub' => 'Məşqçinin təyin etdiyi xüsusi əlavələr və porsiya qiymətləri.',
+        'members_title' => 'Zal Üzvlərinin İzlənməsi',
+        'members_sub' => 'Qeydiyyatda olanların başlanğıc tarixi və ödəniş bitmə müddəti.',
+        'th_name' => 'Ad Soyad',
+        'th_start' => 'Başlanğıc',
+        'th_end' => 'Bitmə Tarixi',
+        'th_package' => 'Paket',
+        'th_days' => 'Məşq Günləri',
+        'add_member_btn' => 'Yeni Üzv Əlavə Et',
+        'save_product_btn' => 'Məhsul/Əlavə Əlavə Et',
+        'footer_desc' => 'Bu fitness demo sistemi Skyweb tərəfindən peşəkar məşqçilər üçün hazırlanmışdır.',
         'all_rights' => 'Bütün hüquqlar qorunur.',
     ],
     'en' => [
         'banner_text' => 'This is a demo website — Created by Skyweb',
         'back_to_sky' => 'Back to Skyweb',
         'brand_name' => 'APEXFIT',
-        'brand_sub' => 'Professional Fitness & Wellness Studio',
+        'brand_sub' => 'Professional Fitness & Management Panel',
         'nav_schedule' => 'Schedule',
-        'nav_programs' => 'Fitness Program',
-        'nav_nutrition' => 'Nutrition Recipe',
-        'nav_trainers' => 'Coach',
-        'nav_gallery' => 'Facility',
-        'nav_join' => 'Book Now',
-        'hero_badge' => 'MODERN FITNESS CENTER',
-        'hero_title_1' => 'Stay Fit.',
-        'hero_title_2' => 'Live Healthy.',
-        'hero_desc' => 'Achieve your dream physique with professional equipment, personal guidance, and proper nutrition support.',
-        'hero_cta' => 'Book Workout',
-        'hero_watch' => 'Take Tour',
-        'schedule_title' => 'Fitness & Cardio Schedule',
-        'schedule_sub' => 'Daily group training and cardio sessions.',
-        'book_class' => 'Book Spot',
-        'nutrition_title' => 'Coach’s Nutrition Recipe',
-        'nutrition_sub' => 'Special professional meal plan for clean energy and muscle maintenance.',
-        'recipe_name' => 'High Protein Fit Bowl',
-        'recipe_desc' => 'Clean chicken breast, avocado, quinoa, and fresh greens for optimal post-workout recovery.',
-        'recipe_calories' => '480 Kcal • 42g Protein • 12g Fat',
-        'trainers_title' => 'Head Coach',
-        'form_title' => 'Online Booking',
-        'form_sub' => 'Fill in your details and our manager will reach out shortly.',
-        'form_name' => 'Full Name',
-        'form_phone' => 'Phone Number',
-        'form_submit' => 'Submit Request',
-        'footer_desc' => 'This demo was created by Skyweb for fitness clubs.',
+        'nav_nutrition' => 'Nutrition Recipes',
+        'nav_store' => 'Supplements Bar',
+        'nav_members' => 'Members Registry',
+        'hero_badge' => 'COACH MANAGEMENT SYSTEM',
+        'hero_title_1' => 'Coach & Gym',
+        'hero_title_2' => 'Management Center.',
+        'hero_desc' => 'Coach nutrition recipes, supplement bar, member subscriptions, and schedule all in one place.',
+        'store_title' => 'Virtual Supplements Bar',
+        'store_sub' => 'Special supplements curated by the coach with per-portion pricing.',
+        'members_title' => 'Gym Members Tracking',
+        'members_sub' => 'Start date and subscription expiry tracking for registered athletes.',
+        'th_name' => 'Full Name',
+        'th_start' => 'Start Date',
+        'th_end' => 'Expiry Date',
+        'th_package' => 'Package',
+        'th_days' => 'Workout Days',
+        'add_member_btn' => 'Add New Member',
+        'save_product_btn' => 'Save Product / Supplement',
+        'footer_desc' => 'This fitness demo system was created by Skyweb for professional coaches.',
         'all_rights' => 'All rights reserved.',
     ],
     'tr' => [
         'banner_text' => 'Bu bir örnek sitedir — Skyweb tarafından hazırlanmıştır',
         'back_to_sky' => 'Skyweb\'e Dön',
         'brand_name' => 'APEXFIT',
-        'brand_sub' => 'Profesyonel Fitness & Sağlık Stüdyosu',
-        'nav_schedule' => 'Ders Programı',
-        'nav_programs' => 'Fitness Programı',
-        'nav_nutrition' => 'Beslenme Tarifi',
-        'nav_trainers' => 'Eğitmen',
-        'nav_gallery' => 'Salon',
-        'nav_join' => 'Rezervasyon',
-        'hero_badge' => 'MODERN FİTNESS MERKEZİ',
-        'hero_title_1' => 'Formda Kal.',
-        'hero_title_2' => 'Sağlıklı Yaşa.',
-        'hero_desc' => 'Profesyonel ekipmanlar, kişisel rehberlik ve sağlıklı beslenme desteği ile hayalinizdeki fiziksel forma ulaşın.',
-        'hero_cta' => 'Antrenman Al',
-        'hero_watch' => 'Salonu İncele',
-        'schedule_title' => 'Fitness & Kardiyo Programı',
-        'schedule_sub' => 'Haftalık grup ve bireysel antrenman saatleri.',
-        'book_class' => 'Yer Ayırt',
-        'nutrition_title' => 'Antrenörün Beslenme Tarifi',
-        'nutrition_sub' => 'Kas kütlesini korumak ve temiz enerji toplamak için özel profesyonel menü.',
-        'recipe_name' => 'Yüksek Proteinli Fit Kase',
-        'recipe_desc' => 'Temiz tavuk göğsü, avokado, kinoa ve taze yeşilliklerden oluşan antrenman sonrası öğünü.',
-        'recipe_calories' => '480 Kcal • 42g Protein • 12g Yağ',
-        'trainers_title' => 'Baş Antrenör',
-        'form_title' => 'Online Randevu',
-        'form_sub' => 'Bilgilerinizi bırakın, yöneticimiz sizinle iletişime geçsin.',
-        'form_name' => 'Adınız Soyadınız',
-        'form_phone' => 'Telefon Numaranız',
-        'form_submit' => 'Talep Gönder',
-        'footer_desc' => 'Bu demo spor salonları için Skyweb tarafından geliştirilmiştir.',
+        'brand_sub' => 'Profesyonel Fitness & Yönetim Paneli',
+        'nav_schedule' => 'Program',
+        'nav_nutrition' => 'Beslenme Tarifleri',
+        'nav_store' => 'Spor Gıdaları Barı',
+        'nav_members' => 'Üye Kayıtları',
+        'hero_badge' => 'ANTRENÖR YÖNETİM SİSTEMİ',
+        'hero_title_1' => 'Antrenör ve Salon',
+        'hero_title_2' => 'Yönetim Merkezi.',
+        'hero_desc' => 'Antrenör beslenme tarifleri, takviye barı, üyelik süreleri ve günlük program tek panelde.',
+        'store_title' => 'Sanal Spor Gıdaları Barı',
+        'store_sub' => 'Antrenörün önerdiği özel takviyeler ve porsiyon fiyatları.',
+        'members_title' => 'Salon Üyeleri Takibi',
+        'members_sub' => 'Kayıtlı üyelerin başlangıç tarihi ve üyelik bitiş süreleri.',
+        'th_name' => 'Ad Soyad',
+        'th_start' => 'Başlangıç',
+        'th_end' => 'Bitiş Tarihi',
+        'th_package' => 'Paket',
+        'th_days' => 'Antrenman Günleri',
+        'add_member_btn' => 'Yeni Üye Ekle',
+        'save_product_btn' => 'Ürün / Takviye Kaydet',
+        'footer_desc' => 'Bu fitness demo sistemi Skyweb tarafından profesyonel antrenörler için geliştirilmiştir.',
         'all_rights' => 'Tüm hakları saklıdır.',
     ],
     'ru' => [
         'banner_text' => 'Это демонстрационный сайт — Создан в Skyweb',
         'back_to_sky' => 'Назад в Skyweb',
         'brand_name' => 'APEXFIT',
-        'brand_sub' => 'Профессиональный фитнес и веллнесс',
+        'brand_sub' => 'Профессиональный фитнес и панель управления',
         'nav_schedule' => 'Расписание',
-        'nav_programs' => 'Фитнес-программа',
-        'nav_nutrition' => 'Рецепт питания',
-        'nav_trainers' => 'Тренер',
-        'nav_gallery' => 'Клуб',
-        'nav_join' => 'Запись',
-        'hero_badge' => 'СОВРЕМЕННЫЙ ФИТНЕС-ЦЕНТР',
-        'hero_title_1' => 'Будь в форме.',
-        'hero_title_2' => 'Живи здорово.',
-        'hero_desc' => 'Достигайте целей с передовыми тренажерами, индивидуальным подходом и поддержкой питания.',
-        'hero_cta' => 'Записаться',
-        'hero_watch' => 'Обзор',
-        'schedule_title' => 'Расписание фитнеса',
-        'schedule_sub' => 'Групповые и персональные тренировки.',
-        'book_class' => 'Забронировать',
-        'nutrition_title' => 'Рецепт питания от тренера',
-        'nutrition_sub' => 'Специальное профессиональное меню для восстановления сил.',
-        'recipe_name' => 'Протеиновая Фит-Чаша',
-        'recipe_desc' => 'Куриная грудка, авокадо, киноа и свежая зелень для идеального восстановления после нагрузок.',
-        'recipe_calories' => '480 ккал • 42г белка • 12г жиров',
-        'trainers_title' => 'Главный тренер',
-        'form_title' => 'Онлайн запись',
-        'form_sub' => 'Оставьте заявку, и мы свяжемся с вами.',
-        'form_name' => 'Ваше имя',
-        'form_phone' => 'Номер телефона',
-        'form_submit' => 'Отправить',
-        'footer_desc' => 'Демонстрационный сайт разработан Skyweb.',
+        'nav_nutrition' => 'Рецепты питания',
+        'nav_store' => 'Бар добавок',
+        'nav_members' => 'Участники клуба',
+        'hero_badge' => 'СИСТЕМА УПРАВЛЕНИЯ ТРЕНЕРА',
+        'hero_title_1' => 'Тренер и Зал',
+        'hero_title_2' => 'Центр Управления.',
+        'hero_desc' => 'Рецепты питания тренера, бар добавок, абонементы и расписание в единой панели.',
+        'store_title' => 'Виртуальный бар спортивного питания',
+        'store_sub' => 'Специальные добавки от тренера с ценами за порцию.',
+        'members_title' => 'Отслеживание членов клуба',
+        'members_sub' => 'Даты начала и окончания абонементов зарегистрированных атлетов.',
+        'th_name' => 'Имя Фамилия',
+        'th_start' => 'Начало',
+        'th_end' => 'Окончание',
+        'th_package' => 'Пакет',
+        'th_days' => 'Дни тренировок',
+        'add_member_btn' => 'Добавить участника',
+        'save_product_btn' => 'Сохранить продукт',
+        'footer_desc' => 'Данная фитнес-система разработана Skyweb.',
         'all_rights' => 'Все права защищены.',
     ],
 ];
@@ -161,6 +165,7 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       --neon-cyan: #00FFFF;
       --neon-glow: rgba(0, 255, 255, 0.3);
       --electric-lime: #10b981;
+      --amber: #f59e0b;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --border-glass: rgba(0, 255, 255, 0.16);
@@ -277,118 +282,57 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       text-transform: uppercase;
       margin-bottom: 14px;
     }
-    .hero h1 .highlight {
-      color: var(--neon-cyan);
-      text-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
-    }
+    .hero h1 .highlight { color: var(--neon-cyan); text-shadow: 0 0 25px rgba(0, 255, 255, 0.3); }
     .hero p { font-size: 15px; color: #cbd5e1; max-width: 540px; margin-bottom: 24px; }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--neon-cyan);
-      color: #000;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 12px 28px;
-      border-radius: 999px;
-      box-shadow: 0 0 20px var(--neon-glow);
-    }
-    .btn-outline {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border-glass);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 24px;
-      border-radius: 999px;
-    }
 
     .section-head { text-align: center; margin-bottom: 32px; }
-    .section-head h2 { font-family: var(--font-heading); font-size: 28px; font-weight: 800; color: #fff; }
+    .section-head h2 { font-family: var(--font-heading); font-size: 26px; font-weight: 800; color: #fff; }
     .section-head p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
 
-    /* Compact Schedule Grid */
-    .schedule-grid {
+    /* Compact Cards & Grids */
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
       margin-bottom: 50px;
     }
-    .class-card {
+    .card-box {
       background: var(--sky-card);
       border: 1px solid var(--border-glass);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .class-time {
-      color: var(--neon-cyan);
-      font-weight: 800;
-      font-size: 13px;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .class-card h3 { font-family: var(--font-heading); font-size: 16px; color: #fff; margin-bottom: 8px; }
-    .class-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
-    .btn-book {
-      background: rgba(0, 255, 255, 0.1);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      font-weight: 700;
-      padding: 8px;
-      border-radius: 8px;
-      text-align: center;
-      font-size: 13px;
-    }
-    .btn-book:hover { background: var(--neon-cyan); color: #000; }
+    .card-box h3 { font-family: var(--font-heading); font-size: 18px; color: #fff; margin-bottom: 10px; }
+    .card-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
 
-    /* Nutrition Recipe Section */
-    .nutrition-card {
-      background: linear-gradient(135deg, rgba(0,40,40,0.85) 0%, rgba(0,20,20,0.95) 100%);
+    /* Tables */
+    .table-wrap {
+      background: var(--sky-card);
       border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
-      align-items: center;
+      border-radius: 16px;
+      overflow-x: auto;
       margin-bottom: 50px;
     }
-    .nutrition-img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
-    }
-    .nutrition-info h3 { font-family: var(--font-heading); font-size: 20px; color: #fff; margin-bottom: 6px; }
-    .nutrition-info p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
-    .nutrition-badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--electric-lime);
-      color: var(--electric-lime);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { background: rgba(0,0,0,0.2); color: var(--neon-cyan); font-weight: 700; }
+    td { color: #cbd5e1; }
 
-    /* Booking Form Section */
-    .join-section {
-      background: linear-gradient(135deg, #002b2b 0%, #001919 100%);
+    /* Forms */
+    .admin-form {
+      background: rgba(0, 30, 40, 0.9);
       border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 36px;
-      max-width: 600px;
-      margin: 0 auto 60px;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 50px;
     }
-    .join-form { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
-    .form-group input {
+    .form-group input, .form-group select {
       background: rgba(0, 18, 18, 0.8);
       border: 1px solid var(--border-glass);
       padding: 10px 14px;
@@ -396,17 +340,16 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       color: #fff;
       font-family: inherit;
       outline: none;
-      font-size: 14px;
+      font-size: 13px;
     }
     .form-group input:focus { border-color: var(--neon-cyan); }
     .btn-submit {
       background: var(--neon-cyan);
       color: #000;
       font-weight: 900;
-      padding: 12px;
+      padding: 10px 20px;
       border-radius: 8px;
-      font-size: 14px;
-      margin-top: 6px;
+      font-size: 13px;
       box-shadow: 0 0 15px var(--neon-glow);
     }
 
@@ -420,8 +363,6 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
 
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .nutrition-card { grid-template-columns: 1fr; }
-      .nutrition-img { height: 180px; }
       .hero { padding: 36px 20px; }
     }
   </style>
@@ -453,11 +394,11 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       <?= e($t['brand_name']) ?>
     </a>
     <ul class="nav-links">
-      <li><a href="#schedule"><?= e($t['nav_schedule']) ?></a></li>
       <li><a href="#nutrition"><?= e($t['nav_nutrition']) ?></a></li>
-      <li><a href="#join"><?= e($t['nav_join']) ?></a></li>
+      <li><a href="#store"><?= e($t['nav_store']) ?></a></li>
+      <li><a href="#members"><?= e($t['nav_members']) ?></a></li>
     </ul>
-    <a href="#join" class="btn-nav"><?= e($t['nav_join']) ?></a>
+    <a href="#members" class="btn-nav"><?= e($t['nav_join']) ?></a>
   </header>
 
   <main class="container">
@@ -466,81 +407,173 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       <span class="hero-badge"><?= e($t['hero_badge']) ?></span>
       <h1><?= e($t['hero_title_1']) ?><br><span class="highlight"><?= e($t['hero_title_2']) ?></span></h1>
       <p><?= e($t['hero_desc']) ?></p>
-      <div class="hero-btns">
-        <a href="#join" class="btn-primary"><?= e($t['hero_cta']) ?></a>
-        <a href="#schedule" class="btn-outline"><?= e($t['hero_watch']) ?></a>
-      </div>
     </section>
 
-    <!-- Schedule Section -->
-    <section id="schedule" style="margin-bottom: 50px;">
-      <div class="section-head">
-        <h2><?= e($t['schedule_title']) ?></h2>
-        <p><?= e($t['schedule_sub']) ?></p>
-      </div>
-
-      <div class="schedule-grid">
-        <div class="class-card">
-          <div>
-            <div class="class-time"><span>08:00 - 09:30</span><span>Fitness</span></div>
-            <h3>Səhər Kardio & Tonus</h3>
-            <div class="class-meta">🥋 Kamran M. • 📍 Zal 1</div>
-          </div>
-          <button class="btn-book" onclick="bookClass('Səhər Kardio & Tonus')"><?= e($t['book_class']) ?></button>
-        </div>
-        <div class="class-card">
-          <div>
-            <div class="class-time"><span>18:30 - 20:00</span><span>Full Body</span></div>
-            <h3>Əzələ İnkişafı & Güc</h3>
-            <div class="class-meta">🥋 Kamran M. • 📍 Əsas Trenajor</div>
-          </div>
-          <button class="btn-book" onclick="bookClass('Əzələ İnkişafı & Güc')"><?= e($t['book_class']) ?></button>
-        </div>
-        <div class="class-card">
-          <div>
-            <div class="class-time"><span>19:30 - 21:00</span><span>Stretching</span></div>
-            <h3>Bədən Çevikliyi & Bərpa</h3>
-            <div class="class-meta">🥋 Aysel Ə. • 📍 Studio 2</div>
-          </div>
-          <button class="btn-book" onclick="bookClass('Bədən Çevikliyi & Bərpa')"><?= e($t['book_class']) ?></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Nutrition Recipe Section -->
+    <!-- Nutrition Recipes (Coach created) -->
     <section id="nutrition">
       <div class="section-head">
-        <h2><?= e($t['nutrition_title']) ?></h2>
-        <p><?= e($t['nutrition_sub']) ?></p>
+        <h2><?= e($t['nav_nutrition']) ?></h2>
+        <p>Məşqçi tərəfindən xüsusi hazırlanan təmiz qida menyuları</p>
       </div>
 
-      <div class="nutrition-card">
-        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Nutrition" class="nutrition-img">
-        <div class="nutrition-info">
-          <h3><?= e($t['recipe_name']) ?></h3>
-          <p><?= e($t['recipe_desc']) ?></p>
-          <span class="nutrition-badge"><?= e($t['recipe_calories']) ?></span>
+      <div class="grid-2">
+        <div class="card-box">
+          <div>
+            <h3>🥗 Məşq Sonu Bərpa Kasesi</h3>
+            <p>Toyuq sinəsi, avokado, kinóa və zeytun yağı. Təmiz zülal və sağlam yağ balansı.</p>
+          </div>
+          <span style="color:var(--electric-lime); font-size:12px; font-weight:700;">480 Kcal • 42g Protein</span>
+        </div>
+        <div class="card-box">
+          <div>
+            <h3>🥤 Enerji & Protein Kokteyli</h3>
+            <p>Whey proteini, banan, fıstıq ezmesi və badam südü. Məşqdən 45 dəqiqə əvvəl.</p>
+          </div>
+          <span style="color:var(--electric-lime); font-size:12px; font-weight:700;">320 Kcal • 30g Protein</span>
         </div>
       </div>
     </section>
 
-    <!-- Booking Form Section -->
-    <section id="join" class="join-section">
-      <div class="section-head" style="margin-bottom: 20px;">
-        <h2><?= e($t['form_title']) ?></h2>
-        <p><?= e($t['form_sub']) ?></p>
+    <!-- Virtual Supplement Bar (Satış Barı) -->
+    <section id="store">
+      <div class="section-head">
+        <h2><?= e($t['store_title']) ?></h2>
+        <p><?= e($t['store_sub']) ?></p>
       </div>
-      <form class="join-form" onsubmit="event.preventDefault(); alert('<?= e($t['form_submit']) ?> — OK!');">
-        <div class="form-group">
-          <label><?= e($t['form_name']) ?></label>
-          <input type="text" required placeholder="Ad Soyad">
-        </div>
-        <div class="form-group">
-          <label><?= e($t['form_phone']) ?></label>
-          <input type="tel" required placeholder="+994 (50) 000-00-00">
-        </div>
-        <button type="submit" class="btn-submit"><?= e($t['form_submit']) ?></button>
-      </form>
+
+      <div class="grid-2">
+        <?php if (empty($catalog)): ?>
+          <div class="card-box">
+            <h3>Whey Protein Isolate</h3>
+            <p>100% təmiz zülal izolyatı. Əzələ bərpası üçün.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+              <strong style="color:var(--neon-cyan); font-size:18px;">4.50 AZN</strong>
+              <span style="font-size:12px; background:rgba(0,255,255,0.1); padding:4px 8px; border-radius:6px;">1 porsiya</span>
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>Pre-Workout Energy</h3>
+            <p>Məşq öncəsi enerji və fokus artırıcı formula.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+              <strong style="color:var(--neon-cyan); font-size:18px;">3.00 AZN</strong>
+              <span style="font-size:12px; background:rgba(0,255,255,0.1); padding:4px 8px; border-radius:6px;">1 porsiya</span>
+            </div>
+          </div>
+        <?php else: ?>
+          <?php foreach ($catalog as $prod): ?>
+            <div class="card-box">
+              <div>
+                <h3><?= e($prod['title']) ?></h3>
+                <p><?= e($prod['desc']) ?></p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                <strong style="color:var(--neon-cyan); font-size:18px;"><?= number_format($prod['price'], 2) ?> AZN</strong>
+                <span style="font-size:12px; background:rgba(0,255,255,0.1); padding:4px 8px; border-radius:6px;"><?= e($prod['portion']) ?></span>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </div>
+
+      <?php if ($is_admin): ?>
+        <form method="POST" class="admin-form">
+          <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);">Məhsul / Əlavə Əlavə Et (Admin)</h3>
+          <input type="hidden" name="action" value="save_product">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Məhsul Adı</label>
+              <input type="text" name="product_title" required placeholder="Məs: BCAA Powder">
+            </div>
+            <div class="form-group">
+              <label>Qiymət (AZN)</label>
+              <input type="number" step="0.1" name="product_price" required placeholder="3.50">
+            </div>
+            <div class="form-group">
+              <label>Porsiya Ölçüsü</label>
+              <input type="text" name="product_portion" required placeholder="1 porsiya / 30g">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label>Açıqlama</label>
+            <input type="text" name="product_desc" placeholder="Məhsul haqqında qısa məlumat">
+          </div>
+          <button type="submit" class="btn-submit"><?= e($t['save_product_btn']) ?></button>
+        </form>
+      <?php endif; ?>
+    </section>
+
+    <!-- Members Registry Section -->
+    <section id="members">
+      <div class="section-head">
+        <h2><?= e($t['members_title']) ?></h2>
+        <p><?= e($t['members_sub']) ?></p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><?= e($t['th_name']) ?></th>
+              <th><?= e($t['th_start']) ?></th>
+              <th><?= e($t['th_end']) ?></th>
+              <th><?= e($t['th_package']) ?></th>
+              <th><?= e($t['th_days']) ?></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($members)): ?>
+              <tr>
+                <td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">Hələ qeydiyyatda üzv yoxdur.</td>
+              </tr>
+            <?php else: ?>
+              <?php foreach ($members as $m): 
+                $start = $m['start_date'] ?? date('Y-m-d');
+                $months = (int)($m['duration_months'] ?? 1);
+                $end = date('Y-m-d', strtotime($start . " + {$months} month"));
+              ?>
+                <tr>
+                  <td><strong><?= e($m['name']) ?></strong></td>
+                  <td><?= e($start) ?></td>
+                  <td style="color:var(--electric-lime); font-weight:600;"><?= e($end) ?></td>
+                  <td><?= e($m['package_type']) ?></td>
+                  <td><?= e($m['days']) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+
+      <?php if ($is_admin): ?>
+        <form method="POST" class="admin-form">
+          <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);"><?= e($t['add_member_btn']) ?> (Admin)</h3>
+          <input type="hidden" name="action" value="add_member">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ad və Soyad</label>
+              <input type="text" name="member_name" required placeholder="Elmir Qasımov">
+            </div>
+            <div class="form-group">
+              <label>Başlanğıc Tarixi</label>
+              <input type="date" name="start_date" value="<?= date('Y-m-d') ?>" required>
+            </div>
+            <div class="form-group">
+              <label>Müddət (Ay)</label>
+              <select name="duration_months">
+                <option value="1">1 Ay (Aylıq)</option>
+                <option value="3">3 Ay</option>
+                <option value="6">6 Ay</option>
+                <option value="12">12 Ay (İllik)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Məşq Rejimi / Günlər</label>
+              <input type="text" name="days" placeholder="Həftədə 3 dəfə (1, 3, 5)" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit"><?= e($t['add_member_btn']) ?></button>
+        </form>
+      <?php endif; ?>
     </section>
   </main>
 
