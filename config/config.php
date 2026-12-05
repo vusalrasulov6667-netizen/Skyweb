@@ -76,6 +76,7 @@ ini_set('session.gc_maxlifetime', '86400');
 ini_set('session.cookie_lifetime', '86400');
 ini_set('session.cookie_path', '/');
 ini_set('session.cookie_samesite', 'Lax');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -121,4 +122,7 @@ function csrf_verify(string $token): bool {
 
 // Multi-Language (i18n) Engine
 require_once __DIR__ . '/lang.php';
+
+// Profanity & offensive content filter (lang yükləndikten sonra şəkildə)
+require_once __DIR__ . '/profanity.php';
 

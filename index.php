@@ -4145,7 +4145,6 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
             </svg>
           </span>
           <span class="footer-platform-label"><?= e(__('footer_platform_android', 'Google Play')) ?></span>
-          <span class="coming-soon-badge">Çox sensor</span>
         </button>
 
         <!-- App Store Platform (yaxın zamanda) -->
@@ -4156,7 +4155,6 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
             </svg>
           </span>
           <span class="footer-platform-label"><?= e(__('footer_platform_ios', 'App Store')) ?></span>
-          <span class="coming-soon-badge">Çox sensor</span>
         </button>
       </div>
     </div>
@@ -5130,7 +5128,28 @@ function detectGender(firstName) {
   }
 })();
 
-function generateAutobio() {
+// Profanity check helper for Autobioqrafiya (CV Builder/Avtobioqrafiya
+// məzmunlarının təvhirli söz tapsılması və IP bloklanması yoxlanır).
+async function skyAutobioProfanityCheck(text) {
+  try {
+    var checkResp = await fetch('<?= SITE_URL ?>/api/autobio-check.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text })
+    });
+    var checkData = await checkResp.json();
+    if (!checkData.success) {
+      if (typeof skyToast === 'function') skyToast(checkData.message || 'Məzmun təsdiqlənmədi.', '❌');
+      return false;
+    }
+  } catch (e) {
+    if (typeof skyToast === 'function') skyToast('Məzmun yoxlanışında xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.', '❌');
+    return false;
+  }
+  return true;
+}
+
+async function generateAutobio() {
   var firstname = document.getElementById('autobio-firstname').value.trim();
   var lastname = document.getElementById('autobio-lastname').value.trim();
   var patronymic = document.getElementById('autobio-patronymic').value.trim();
@@ -5141,6 +5160,21 @@ function generateAutobio() {
     el.focus();
     el.style.borderColor = 'rgba(239,68,68,0.6)';
     setTimeout(function(){ el.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  // Collect full form text for profanity check
+  var checkText = [];
+  var allFields = document.querySelectorAll('#autobio-modal input, #autobio-modal textarea, #autobio-modal select');
+  allFields.forEach(function(field) {
+    if (field.value && field.value.trim()) {
+      checkText.push(field.value.trim());
+    }
+  });
+  var fullText = checkText.join(' ');
+
+  // Profanity check via API
+  if (!(await skyAutobioProfanityCheck(fullText))) {
     return;
   }
 
@@ -5595,8 +5629,16 @@ function copyAutobio() {
   }
 }
 
-function downloadAutobio() {
+async function downloadAutobio() {
   var text = document.getElementById('autobio-result-text').textContent;
+  if (!text || text.trim() === '') {
+    if (typeof skyToast === 'function') skyToast('Hazırlanmış avtobioqrafiya yoxdur.', '❌');
+    return;
+  }
+  // Profanity check before TXT download
+  if (!(await skyAutobioProfanityCheck(text))) {
+    return;
+  }
   var firstname = (document.getElementById('autobio-firstname') ? document.getElementById('autobio-firstname').value.trim() : '');
   var lastname = (document.getElementById('autobio-lastname') ? document.getElementById('autobio-lastname').value.trim() : '');
   var patronymic = (document.getElementById('autobio-patronymic') ? document.getElementById('autobio-patronymic').value.trim() : '');
@@ -5613,11 +5655,21 @@ function downloadAutobio() {
   URL.revokeObjectURL(url);
 }
 
-function downloadAutobioPDF() {
+async function downloadAutobioPDF() {
+  var text = document.getElementById('autobio-result-text').textContent;
+  if (!text || text.trim() === '') {
+    if (typeof skyToast === 'function') skyToast('Hazırlanmış avtobioqrafiya yoxdur.', '❌');
+    return;
+  }
+
+  // Profanity check before PDF download
+  if (!(await skyAutobioProfanityCheck(text))) {
+    return;
+  }
+
   var docTitle = abT('doc_title');
   var dateLabel = abT('date_label');
   var signLabel = abT('signature_label');
-  var text = document.getElementById('autobio-result-text').textContent;
   var firstname = (document.getElementById('autobio-firstname') ? document.getElementById('autobio-firstname').value.trim() : '');
   var lastname = (document.getElementById('autobio-lastname') ? document.getElementById('autobio-lastname').value.trim() : '');
   var patronymic = (document.getElementById('autobio-patronymic') ? document.getElementById('autobio-patronymic').value.trim() : '');

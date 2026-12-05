@@ -84,12 +84,18 @@ if ($action === 'save') {
         echo json_encode(['success' => false, 'message' => sky_literal_translate('Təhlükəsizlik xətası')]);
         exit;
     }
+
     $payload = $input['cv'] ?? $_POST['cv'] ?? null;
     if (!$payload) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => sky_literal_translate('CV məlumatları tapılmadı.')]);
         exit;
     }
+
+    // Profanity check on CV data
+    require_once __DIR__ . '/../config/profanity.php';
+    $cvText = json_encode($payload, JSON_UNESCAPED_UNICODE);
+    sky_enforce_profanity($cvText, 'cv_save');
 
     $id = !empty($payload['id']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $payload['id']) : 'cv_' . time() . '_' . substr(md5(uniqid()), 0, 6);
     $fname = trim($payload['fname'] ?? sky_literal_translate('İsimsiz'));

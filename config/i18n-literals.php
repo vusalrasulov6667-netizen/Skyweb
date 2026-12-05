@@ -1363,6 +1363,15 @@ $SKY_LITERAL_I18N = [
     'Yayına get' => ['az'=>'Yayına get', 'en'=>'Go live', 'ru'=>'Выйти в эфир', 'tr'=>'Yayına git'],
     'İzləyicilər real vaxtda iştirak edir' => ['az'=>'İzləyicilər real vaxtda iştirak edir', 'en'=>'Viewers participate in real time', 'ru'=>'Зрители участвуют в реальном времени', 'tr'=>'İzleyiciler gerçek zamanlı katılır'],
     'Əlaqə göndərildi' => ['az'=>'Əlaqə göndərildi', 'en'=>'Contact sent', 'ru'=>'Контакт отправлен', 'tr'=>'İletişim gönderildi'],
+
+    /* ── Profanity / offensive content filter messages ────────────── */
+    'Məzmun təsdiqlənmədi.' => ['az'=>'Məzmun təsdiqlənmədi.', 'en'=>'Submission rejected.', 'ru'=>'Отправка отклонена.', 'tr'=>'Gönderim reddedildi.'],
+    'Məzmun yoxlanışında xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.' => ['az'=>'Məzmun yoxlanışında xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.', 'en'=>'An error occurred while submitting. Please try again.', 'ru'=>'Произошла ошибка при отправке. Попробуйте ещё раз.', 'tr'=>'Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.'],
+    'Hazırlanmış avtobioqrafiya yoxdur.' => ['az'=>'Hazırlanmış avtobioqrafiya yoxdur.', 'en'=>'No autobiography is ready.', 'ru'=>'Автобиография ещё не готова.', 'tr'=>'Henüz bir özgeçmiş yok.'],
+    'Göndərdiyiniz avtobioqrafiya məzmunu təhlükəsizlik qaydalarına ziddir. IP ünvanınız bloklanmışdır: %s' => ['az'=>'Göndərdiyiniz avtobioqrafiya məzmunu təhlükəsizlik qaydalarına ziddir. IP ünvanınız bloklanmışdır: %s', 'en'=>'Your autobiography submission violates content rules. Your IP address has been blocked: %s', 'ru'=>'Ваша отправка автобиографии нарушает правила контента. Ваш IP-адрес заблокирован: %s', 'tr'=>'Özgeçmiş gönderimin içeriği kuralları ihlal ediyor. IP adresiniz engellendi: %s'],
+    'Təvhirli söz tapsıldı: %s' => ['az'=>'Təvhirli söz tapsıldı: %s', 'en'=>'Offensive word detected: %s', 'ru'=>'Обнаружено оскорбительное слово: %s', 'tr'=>'Kaba sözcük tespit edildi: %s'],
+    'Sizin IP ünvanınız təhlükəsilik səbəbləri ilə bloklanmışdır. %s' => ['az'=>'Sizin IP ünvanınız təhlükəsilik səbəbləri ilə bloklanmışdır. %s', 'en'=>'Your IP address has been blocked due to policy violations. %s', 'ru'=>'Ваш IP-адрес заблокирован из-за нарушений правил. %s', 'tr'=>'IP adresiniz politika ihlalleri nedeniyle engellendi. %s'],
+    'Göndərdiyiniz məzmun təhlükəsizlik qaydalarına ziddir. IP ünvanınız bloklanmışdır: %s' => ['az'=>'Göndərdiyiniz məzmun təhlükəsizlik qaydalarına ziddir. IP ünvanınız bloklanmışdır: %s', 'en'=>'Your submission violates content rules. Your IP address has been blocked: %s', 'ru'=>'Ваша отправка нарушает правила контента. Ваш IP-адрес заблокирован: %s', 'tr'=>'Gönderiminiz içeriği kuralları ihlal ediyor. IP adresiniz engellendi: %s'],
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */
