@@ -4,6 +4,10 @@
  * Ağıllı CV Builder, Şablonlar, PDF Export
  */
 require_once __DIR__ . '/../../config/config.php';
+if (!isLoggedIn()) {
+    header('Location: ' . SITE_URL . '/auth/login.php?return=' . urlencode(SITE_URL . '/modules/cv-builder/index.php'));
+    exit;
+}
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
@@ -1720,11 +1724,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl1_tag1"><?= __("cv_tpl1_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl1_tag2"><?= __("cv_tpl1_tag2") ?></span>
           </div>
-          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
-              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
-              
-            </div>
-            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
             <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-1-btn" onclick="selectTemplate('tpl-1','Professional Elite')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-1')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
@@ -1773,12 +1772,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl2_tag1"><?= __("cv_tpl2_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl2_tag2"><?= __("cv_tpl2_tag2") ?></span>
           </div>
-          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
-              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
-              
-            </div>
-            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
-            <div class="template-card-actions">
+          <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-2-btn" onclick="selectTemplate('tpl-2','Müasir Texnoloji')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-2')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
           </div>
@@ -1819,11 +1813,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl3_tag1"><?= __("cv_tpl3_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl3_tag2"><?= __("cv_tpl3_tag2") ?></span>
           </div>
-          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
-              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
-              
-            </div>
-            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
             <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-3-btn" onclick="selectTemplate('tpl-3','Kreativ Premium')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-3')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
@@ -1867,11 +1856,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl4_tag1"><?= __("cv_tpl4_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl4_tag2"><?= __("cv_tpl4_tag2") ?></span>
           </div>
-          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
-              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
-              
-            </div>
-            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
             <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-4-btn" onclick="selectTemplate('tpl-4','Modern Minimalist')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-4')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
@@ -1926,11 +1910,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl5_tag1"><?= __("cv_tpl5_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl5_tag2"><?= __("cv_tpl5_tag2") ?></span>
           </div>
-          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
-              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">1 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
-              
-            </div>
-            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
             <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-5-btn" onclick="selectTemplate('tpl-5','Gənc Start')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-5')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
@@ -1983,11 +1962,6 @@ ob_start(static function (string $html): string { return sky_translate_document_
           <div class="template-tags">
             <span class="tpl-tag" data-i18n="cv_tpl6_tag1"><?= __("cv_tpl6_tag1") ?></span><span class="tpl-tag" data-i18n="cv_tpl6_tag2"><?= __("cv_tpl6_tag2") ?></span>
           </div>
-          <div class="tpl-price-row" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.55rem 0 .15rem;flex-wrap:wrap;">
-              <div style="display:flex;align-items:baseline;gap:.35rem;"><span style="font-size:1.05rem;font-weight:800;color:#fff;">2 AZN</span><span style="font-size:.72rem;color:rgba(185,215,235,.78);">/ <span data-i18n="cv_price_per_cv"><?= __("cv_price_per_cv") ?></span></span></div>
-              <span data-i18n="cv_price_popular" style="display:inline-flex;align-items:center;padding:.18rem .5rem;border-radius:999px;background:rgba(245,158,11,.16);color:#fbbf24;font-size:.68rem;font-weight:700;border:1px solid rgba(245,158,11,.28);"><?= __("cv_price_popular") ?></span>
-            </div>
-            <div style="font-size:.69rem;color:rgba(185,215,235,.72);margin-bottom:.55rem;" data-i18n="cv_price_repeat_note"><?= __("cv_price_repeat_note") ?></div>
             <div class="template-card-actions">
             <button class="tpl-select-btn tpl-select-btn-default" id="tpl-6-btn" onclick="selectTemplate('tpl-6','ATS-Friendly Pro')" data-i18n="cv_tpl_btn_select"><?= __("cv_tpl_btn_select") ?></button>
             <button class="tpl-preview-btn" onclick="openPreviewModal('tpl-6')" data-i18n="cv_tpl_btn_preview">👁️ <?= __("cv_btn_preview") ?></button>
@@ -3042,12 +3016,21 @@ function buildCvExportPayload(action) {
 
 async function saveCvWithPayment() {
   const payload = buildCvExportPayload('save');
-  if (payload) openCvPaymentModal(payload);
+  if (!payload) return;
+  const saved = await saveCvToPrivateArchive(payload);
+  if (saved) {
+    if (typeof skyToast === 'function') skyToast(tr('CV şəxsi arxivinizdə yadda saxlanıldı.'), '✅', 3200);
+    loadSavedCvs();
+  } else {
+    if (typeof skyToast === 'function') skyToast(tr('CV yadda saxlanmadı. Zəhmət olmasa yenidən cəhd edin.'), '⚠️', 3500);
+  }
 }
 
 async function submitCVOrder() {
   const payload = buildCvExportPayload('download');
-  if (payload) openCvPaymentModal(payload);
+  if (!payload) return;
+  openCvPrintWindow(payload.html, payload.title);
+  if (typeof skyToast === 'function') skyToast(tr('CV hazırdır — Çap/PDF pəncərəsi açıldı.'), '✅', 3200);
 }
 
 async function persistCvRecord() {
