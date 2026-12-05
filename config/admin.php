@@ -18,7 +18,7 @@ if (is_file(__DIR__ . '/secrets.php')) {
 }
 
 if (!defined('SKY_ADMIN_USER')) {
-    define('SKY_ADMIN_USER', defined('SKY_SECRET_ADMIN_USER') ? SKY_SECRET_ADMIN_USER : 'admin');
+    define('SKY_ADMIN_USER', defined('SKY_SECRET_ADMIN_USER') ? SKY_SECRET_ADMIN_USER : 'vusal');
 }
 
 if (!defined('SKY_ADMIN_DEFAULT_HASH')) {

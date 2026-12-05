@@ -300,6 +300,11 @@ $SKY_WEB_DEMOS = [
             <?= render_avatar($user['avatar_url'] ?? '', $user['fullname'] ?? 'User') ?>
             <span class="user-fullname" style="max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><?= e($user['fullname']) ?></span>
           </span>
+          <?php if (($user['role'] ?? '') === 'admin'): ?>
+            <a href="admin/" class="btn-login-nav" style="border-color: rgba(34,211,238,0.25); color: #22d3ee; background: rgba(34, 211, 238, 0.08);">
+              <span>⚙️ Admin Panel</span>
+            </a>
+          <?php endif; ?>
           <a href="auth/logout.php" class="btn-login-nav" style="border-color: rgba(239,68,68,0.25); color: #fca5a5; background: rgba(239, 68, 68, 0.08);">
             <span><?= __('nav_logout', 'Çıxış') ?></span>
           </a>
@@ -343,6 +348,9 @@ $SKY_WEB_DEMOS = [
           <?= render_avatar($user['avatar_url'] ?? '', $user['fullname'] ?? 'User') ?>
           <?= e($user['fullname']) ?>
         </span>
+        <?php if (($user['role'] ?? '') === 'admin'): ?>
+          <a href="admin/" style="border: 1px solid rgba(34,211,238,0.3); color: #22d3ee; background: rgba(34, 211, 238, 0.1); padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap:0.3rem;">⚙️ Admin</a>
+        <?php endif; ?>
         <a href="auth/logout.php" style="border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; background: rgba(239, 68, 68, 0.1); padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center;"><?= __('nav_logout', 'Çıxış') ?></a>
       </div>
     <?php else: ?>
