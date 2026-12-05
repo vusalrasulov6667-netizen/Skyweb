@@ -189,39 +189,70 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
     /* Tabs */
     .cv-tabs {
-      display: flex; gap: 0.35rem; flex-wrap: nowrap; overflow-x: auto;
-      margin-bottom: 1.1rem; padding-bottom: 0.35rem;
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      overflow-x: auto;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.25rem;
       border-bottom: 1px solid rgba(148,163,184,0.12);
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
     .cv-tabs::-webkit-scrollbar { display: none; }
     .cv-tab {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.55rem 0.8rem; border-radius: 10px;
-      font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-      background: transparent; border: 1px solid transparent; color: var(--text-muted);
-      transition: all .2s ease; margin-bottom: 0; flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      transition: all .2s ease;
+      margin-bottom: 0;
+      flex-shrink: 0;
     }
     .cv-tab .tab-icon {
-      width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.1); color: #94a3b8; flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(148,163,184,0.08);
+      border: 1px solid rgba(148,163,184,0.1);
+      color: #94a3b8;
+      flex-shrink: 0;
     }
-    .cv-tab .tab-icon svg { width: 14px; height: 14px; display: block; }
+    .cv-tab .tab-icon svg { width: 12px; height: 12px; display: block; }
     .cv-tab:hover { color: var(--text-secondary); background: rgba(255,255,255,0.03); }
-    .cv-tab.active { color: #fde68a; background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.18); }
-    .cv-tab.active .tab-icon { color: #fbbf24; background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.2); }
+    .cv-tab.active {
+      color: #fde68a;
+      background: rgba(245,158,11,0.08);
+      border-color: rgba(245,158,11,0.18);
+    }
+    .cv-tab.active .tab-icon {
+      color: #fbbf24;
+      background: rgba(245,158,11,0.14);
+      border-color: rgba(245,158,11,0.2);
+    }
     .cv-tab-panel { display: none; }
     .cv-tab-panel.active { display: block; }
 
     /* Form Grid */
-    .cv-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
-    .form-group { margin-bottom: 0.75rem; }
-    .form-label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.3rem; }
+    .cv-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.8rem; }
+    .form-group { margin-bottom: 0.65rem; }
+    .form-label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.25rem; }
     .form-input, .form-select, .form-textarea {
-      width: 100%; padding: 0.75rem 1rem;
+      width: 100%; padding: 0.65rem 0.9rem;
       background: rgba(255,255,255,0.04); border: 1px solid var(--sky-border);
       border-radius: var(--radius-sm); color: var(--text-primary);
-      font-size: 0.9rem; outline: none; font-family: var(--font-main);
+      font-size: 0.85rem; outline: none; font-family: var(--font-main);
       transition: var(--transition); -webkit-appearance: none; appearance: none;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -235,10 +266,10 @@ ob_start(static function (string $html): string { return sky_translate_document_
     /* Exp / Edu Items */
     .exp-item {
       background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
-      border-radius: var(--radius-sm); padding: 1.1rem; margin-bottom: 0.9rem; position: relative;
+      border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 0.7rem; position: relative;
     }
-    .exp-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
-    .exp-item-title { font-size: 0.83rem; font-weight: 700; color: var(--text-secondary); }
+    .exp-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+    .exp-item-title { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
     .exp-remove-btn {
       background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.25);
       color: var(--neon-rose); font-size: 0.73rem; font-weight: 700;
@@ -255,13 +286,13 @@ ob_start(static function (string $html): string { return sky_translate_document_
     .add-item-btn:hover { background: rgba(245,158,11,0.15); }
 
     /* Skills */
-    .skills-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
-    .skill-tag-inp { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .skills-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.55rem; }
+    .skill-tag-inp { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
     .skill-chip {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.28rem 0.75rem; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px;
       background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25);
-      color: var(--neon-amber); font-size: 0.78rem; font-weight: 600;
+      color: var(--neon-amber); font-size: 0.72rem; font-weight: 600;
     }
     .skill-chip button { background: none; border: none; cursor: pointer; color: inherit; padding: 0; line-height: 1; font-size: 0.9rem; }
 
@@ -1564,10 +1595,13 @@ ob_start(static function (string $html): string { return sky_translate_document_
       .template-tags { display: none; }
       .template-card-actions { grid-template-columns: 1fr; gap: 0.3rem; }
       .tpl-preview-btn { display: none; }
-      .cv-tab { font-size: 0.76rem; padding: 0.55rem 0.75rem; }
+      .cv-tab { font-size: 0.68rem; padding: 0.4rem 0.6rem; gap: 0.25rem; }
+      .cv-tab .tab-icon { width: 20px; height: 20px; }
+      .cv-tab .tab-icon svg { width: 10px; height: 10px; }
       .cv-builder-section { padding: 1rem; }
       .skill-tag-inp { flex-direction: column; align-items: stretch; }
       .skill-tag-inp .form-input { max-width: 100% !important; }
+      .form-input, .form-select, .form-textarea { padding: 0.6rem 0.8rem; font-size: 0.82rem; }
       .preview-modal { padding: 0.5rem; }
       .preview-modal-content { height: 95vh; border-radius: var(--radius-lg); }
     }
