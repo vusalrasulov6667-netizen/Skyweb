@@ -4102,8 +4102,8 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <p class="footer-welcome-subtitle"><?= e(__('footer_welcome_subtitle', 'Rəqəmsal imkanlarınızı kəşf etməyə başlayın.')) ?></p>
       </div>
       <div class="footer-platforms" role="list" aria-label="<?= e(__('aria_platforms', 'Platform seçimləri')) ?>">
-        <!-- Wap Platform -->
-        <a href="<?= SKY_LINK_WAP ?>" class="footer-platform-btn wap" aria-label="<?= e(__('footer_platform_wap', 'Wap Tətbiqi')) ?>" target="_blank" rel="noopener">
+        <!-- Wap Platform → Canlı sayt (skyweb.az) -->
+        <a href="https://skyweb.az" class="footer-platform-btn wap" aria-label="<?= e(__('footer_platform_wap', 'Wap Tətbiqi')) ?>" target="_blank" rel="noopener">
           <span class="footer-platform-icon" aria-hidden="true">
             <svg class="footer-svg phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
               <rect class="phone-body" x="5" y="2" width="14" height="20" rx="2" ry="2" />
@@ -4115,8 +4115,8 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
           <span class="footer-platform-label"><?= e(__('footer_platform_wap', 'Wap Tətbiqi')) ?></span>
         </a>
 
-        <!-- Web Platform -->
-        <a href="<?= SKY_LINK_WEB ?>" class="footer-platform-btn web" aria-label="<?= e(__('footer_platform_web', 'Web Tətbiqi')) ?>" target="_blank" rel="noopener">
+        <!-- Web Platform → Canlı sayt (skyweb.az) -->
+        <a href="https://skyweb.az" class="footer-platform-btn web" aria-label="<?= e(__('footer_platform_web', 'Web Tətbiqi')) ?>" target="_blank" rel="noopener">
           <span class="footer-platform-icon" aria-hidden="true">
             <svg class="footer-svg laptop-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
               <rect class="laptop-screen" x="3" y="4" width="18" height="12" rx="2" ry="2" />
@@ -4128,8 +4128,8 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
           <span class="footer-platform-label"><?= e(__('footer_platform_web', 'Web Tətbiqi')) ?></span>
         </a>
 
-        <!-- Google Play Platform -->
-        <a href="<?= SKY_LINK_PLAY ?>" class="footer-platform-btn android" aria-label="<?= e(__('footer_platform_android', 'Google Play')) ?>" target="_blank" rel="noopener noreferrer">
+        <!-- Google Play Platform (yaxın zamanda) -->
+        <button type="button" class="footer-platform-btn android coming-soon" aria-label="<?= e(__('footer_platform_android', 'Google Play')) ?>" title="Yaxın zamanda tətbiqin yüklənməsi mövcud olacaq. Sizin rahatlığınız bizim üçün əhəmiyyətlidir." onclick="event.preventDefault(); skyToast('Yaxın zamanda Google Play-də tətbiqin yüklənməsi mövcud olacaq. Sizin rahatlığınız bizim üçün əhəmiyyətlidir.', '⏳');">
           <span class="footer-platform-icon" aria-hidden="true">
             <svg class="footer-svg play-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path class="play-path" d="M19.14 10.22L6.14 2.8c-.89-.51-2.02.13-2.02 1.16v16.08c0 1.03 1.13 1.67 2.02 1.16L19 13.68c.84-.49.84-1.7 0-2.18z" fill="currentColor" />
@@ -4137,17 +4137,19 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
             </svg>
           </span>
           <span class="footer-platform-label"><?= e(__('footer_platform_android', 'Google Play')) ?></span>
-        </a>
+          <span class="coming-soon-badge">Çox sensor</span>
+        </button>
 
-        <!-- App Store Platform -->
-        <a href="<?= SKY_LINK_APPLE ?>" class="footer-platform-btn ios" aria-label="<?= e(__('footer_platform_ios', 'App Store')) ?>" target="_blank" rel="noopener noreferrer">
+        <!-- App Store Platform (yaxın zamanda) -->
+        <button type="button" class="footer-platform-btn ios coming-soon" aria-label="<?= e(__('footer_platform_ios', 'App Store')) ?>" title="Yaxın zamanda tətbiqin yüklənməsi mövcud olacaq. Sizin rahatlığınız bizim üçün əhəmiyyətlidir." onclick="event.preventDefault(); skyToast('Yaxın zamanda App Store-də tətbiqin yüklənməsi mövcud olacaq. Sizin rahatlığınız bizim üçün əhəmiyyətlidir.', '⏳');">
           <span class="footer-platform-icon" aria-hidden="true">
             <svg class="footer-svg apple-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path class="apple-path" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.58 2.95-1.39z" fill="currentColor" />
             </svg>
           </span>
           <span class="footer-platform-label"><?= e(__('footer_platform_ios', 'App Store')) ?></span>
-        </a>
+          <span class="coming-soon-badge">Çox sensor</span>
+        </button>
       </div>
     </div>
 
