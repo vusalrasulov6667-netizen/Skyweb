@@ -12,6 +12,7 @@
 /config/db*.php
 /config/*credentials*
 data/admin_auth.json
+ftp_commands.txt
 data/sent_emails.txt
 sent_emails.txt
 *.pem

@@ -1,8 +1,0 @@
-open ftp.skyweb.az 21
-user skywedys mzaVFa95M#P6Jad9
-binary
-ls
-cd public_html
-ls
-close
-quit

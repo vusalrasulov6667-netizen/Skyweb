@@ -605,13 +605,12 @@ $updatedAt = $store['updated_at'];
 
         <div class="admin-field" style="margin-bottom:.8rem">
           <label for="admin-username">İstifadəçi adı</label>
-          <input type="text" id="admin-username" name="username" value="vusal" required maxlength="60" autocapitalize="none" autocomplete="username">
+          <input type="text" id="admin-username" name="username" required maxlength="60" autocapitalize="none" autocomplete="username">
         </div>
 
         <div class="admin-field" style="margin-bottom:1rem">
           <label for="admin-password">Şifrə</label>
-          <input type="password" id="admin-password" name="password" value="VUSAL6667" required autocomplete="current-password">
-          <div class="admin-hint">Demo: <b>vusal</b> / <b>VUSAL6667</b></div>
+          <input type="password" id="admin-password" name="password" required autocomplete="current-password">
         </div>
 
         <button type="submit" class="admin-btn admin-btn-primary" style="width:100%"
