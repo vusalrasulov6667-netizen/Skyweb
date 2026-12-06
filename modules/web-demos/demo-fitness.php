@@ -3,154 +3,256 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/fitness-manager.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
 
-$is_admin = isLoggedIn();
+$FIT       = require __DIR__ . '/../../config/demo-fitness.php';
+$lang      = current_lang();
+$t         = $FIT['texts'][$lang] ?? $FIT['texts']['az'];
+$themes    = $FIT['themes'];
+$themeKey  = 'sky';
+$theme     = $themes[$themeKey];
+$is_admin  = isLoggedIn();
 
-// Form post handling
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_POST['action'] ?? '';
-    if ($action === 'add_member') {
-        fit_add_member([
-            'name' => trim($_POST['member_name'] ?? ''),
-            'start_date' => $_POST['start_date'] ?? date('Y-m-d'),
-            'duration_months' => (int)($_POST['duration_months'] ?? 1),
-            'package_type' => $_POST['package_type'] ?? 'Aylıq',
-            'days' => $_POST['days'] ?? 'Həftədə 3 dəfə'
-        ]);
-        header('Location: demo-fitness.php?saved=1');
-        exit;
-    } elseif ($action === 'save_product') {
-        fit_save_product([
-            'id' => $_POST['product_id'] ?? '',
-            'title' => trim($_POST['product_title'] ?? ''),
-            'desc' => trim($_POST['product_desc'] ?? ''),
-            'price' => (float)($_POST['product_price'] ?? 0),
-            'portion' => trim($_POST['product_portion'] ?? '1 porsiya')
-        ]);
-        header('Location: demo-fitness.php?product_saved=1');
-        exit;
+/* ——— Chat thread token (per browser) ——— */
+$thread = (string) ($_COOKIE['skygym_thread'] ?? '');
+if (!preg_match('/^[a-f0-9]{16}$/', $thread)) {
+    $thread = bin2hex(random_bytes(8));
+    setcookie('skygym_thread', $thread, [
+        'expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax',
+    ]);
+    $_COOKIE['skygym_thread'] = $thread;
+}
+$memberCode = (string) ($_COOKIE['skygym_member'] ?? '');
+$me         = fit_member_by_code($memberCode);
+$csrf       = csrf_token();
+
+/** Render a value that is either a 4-language map or a plain string. */
+$tr = static function ($value) use ($lang): string {
+    if (is_array($value)) return (string) ($value[$lang] ?? ($value['az'] ?? ''));
+    return (string) $value;
+};
+
+$members  = fit_get_members();
+$catalog  = fit_get_catalog();
+$recipes  = array_merge($FIT['recipes'], fit_get_recipes());
+$products = [];
+if (empty($catalog)) {
+    $products = $FIT['products'];
+} else {
+    foreach ($catalog as $p) {
+        $products[] = [
+            'id'      => (string) ($p['id'] ?? uniqid()),
+            'title'   => ['az' => (string) ($p['title'] ?? ''), 'en' => (string) ($p['title'] ?? ''), 'ru' => (string) ($p['title'] ?? ''), 'tr' => (string) ($p['title'] ?? '')],
+            'desc'    => ['az' => (string) ($p['desc'] ?? ''), 'en' => (string) ($p['desc'] ?? ''), 'ru' => (string) ($p['desc'] ?? ''), 'tr' => (string) ($p['desc'] ?? '')],
+            'price'   => (float) ($p['price'] ?? 0),
+            'portion' => ['az' => (string) ($p['portion'] ?? ''), 'en' => (string) ($p['portion'] ?? ''), 'ru' => (string) ($p['portion'] ?? ''), 'tr' => (string) ($p['portion'] ?? '')],
+        ];
     }
 }
 
-$members = fit_get_members();
-$catalog = fit_get_catalog();
-
-$demo_texts = [
-    'az' => [
-        'banner_text' => 'Bu nümunə saytdır — Skyweb tərəfindən hazırlanmışdır',
-        'back_to_sky' => 'Skyweb-ə Qayıt',
-        'brand_name' => 'SkyGym',
-        'brand_sub' => 'Peşəkar Fitness & İdarəetmə Paneli',
-        'nav_schedule' => 'Cədvəl',
-        'nav_nutrition' => 'Qida Reseptləri',
-        'nav_store' => 'İdman Qidaları',
-        'nav_members' => 'Üzv Qeydiyyatı',
-        'nav_join' => 'Üzv Ol',
-        'hero_badge' => 'MƏŞQÇİ İDARƏETMƏ SİSTEMİ',
-        'hero_title_1' => 'Məşqçi və Zal',
-        'hero_title_2' => 'İdarəetmə Mərkəzi.',
-        'hero_desc' => 'Məşqçinin qida reseptləri, əlavələr satış barı, üzvlük müddətləri və gündəlik cədvəl — hamısı tək paneldə.',
-        'store_title' => 'Virtual İdman Qidaları Barı',
-        'store_sub' => 'Məşqçinin təyin etdiyi xüsusi əlavələr və porsiya qiymətləri.',
-        'members_title' => 'Zal Üzvlərinin İzlənməsi',
-        'members_sub' => 'Qeydiyyatda olanların başlanğıc tarixi və ödəniş bitmə müddəti.',
-        'th_name' => 'Ad Soyad',
-        'th_start' => 'Başlanğıc',
-        'th_end' => 'Bitmə Tarixi',
-        'th_package' => 'Paket',
-        'th_days' => 'Məşq Günləri',
-        'add_member_btn' => 'Yeni Üzv Əlavə Et',
-        'save_product_btn' => 'Məhsul/Əlavə Əlavə Et',
-        'footer_desc' => 'Bu fitness demo sistemi Skyweb tərəfindən peşəkar məşqçilər üçün hazırlanmışdır.',
-        'all_rights' => 'Bütün hüquqlar qorunur.',
-    ],
-    'en' => [
-        'banner_text' => 'This is a demo website — Created by Skyweb',
-        'back_to_sky' => 'Back to Skyweb',
-        'brand_name' => 'SkyGym',
-        'brand_sub' => 'Professional Fitness & Management Panel',
-        'nav_schedule' => 'Schedule',
-        'nav_nutrition' => 'Nutrition Recipes',
-        'nav_store' => 'Supplements Bar',
-        'nav_members' => 'Members Registry',
-        'nav_join' => 'Join Now',
-        'hero_badge' => 'COACH MANAGEMENT SYSTEM',
-        'hero_title_1' => 'Coach & Gym',
-        'hero_title_2' => 'Management Center.',
-        'hero_desc' => 'Coach nutrition recipes, supplement bar, member subscriptions, and schedule all in one place.',
-        'store_title' => 'Virtual Supplements Bar',
-        'store_sub' => 'Special supplements curated by the coach with per-portion pricing.',
-        'members_title' => 'Gym Members Tracking',
-        'members_sub' => 'Start date and subscription expiry tracking for registered athletes.',
-        'th_name' => 'Full Name',
-        'th_start' => 'Start Date',
-        'th_end' => 'Expiry Date',
-        'th_package' => 'Package',
-        'th_days' => 'Workout Days',
-        'add_member_btn' => 'Add New Member',
-        'save_product_btn' => 'Save Product / Supplement',
-        'footer_desc' => 'This fitness demo system was created by Skyweb for professional coaches.',
-        'all_rights' => 'All rights reserved.',
-    ],
-    'tr' => [
-        'banner_text' => 'Bu bir örnek sitedir — Skyweb tarafından hazırlanmıştır',
-        'back_to_sky' => 'Skyweb\'e Dön',
-        'brand_name' => 'SkyGym',
-        'brand_sub' => 'Profesyonel Fitness & Yönetim Paneli',
-        'nav_schedule' => 'Program',
-        'nav_nutrition' => 'Beslenme Tarifleri',
-        'nav_store' => 'Spor Gıdaları Barı',
-        'nav_members' => 'Üye Kayıtları',
-        'nav_join' => 'Üye Ol',
-        'hero_badge' => 'ANTRENÖR YÖNETİM SİSTEMİ',
-        'hero_title_1' => 'Antrenör ve Salon',
-        'hero_title_2' => 'Yönetim Merkezi.',
-        'hero_desc' => 'Antrenör beslenme tarifleri, takviye barı, üyelik süreleri ve günlük program tek panelde.',
-        'store_title' => 'Sanal Spor Gıdaları Barı',
-        'store_sub' => 'Antrenörün önerdiği özel takviyeler ve porsiyon fiyatları.',
-        'members_title' => 'Salon Üyeleri Takibi',
-        'members_sub' => 'Kayıtlı üyelerin başlangıç tarihi ve üyelik bitiş süreleri.',
-        'th_name' => 'Ad Soyad',
-        'th_start' => 'Başlangıç',
-        'th_end' => 'Bitiş Tarihi',
-        'th_package' => 'Paket',
-        'th_days' => 'Antrenman Günleri',
-        'add_member_btn' => 'Yeni Üye Ekle',
-        'save_product_btn' => 'Ürün / Takviye Kaydet',
-        'footer_desc' => 'Bu fitness demo sistemi Skyweb tarafından profesyonel antrenörler için geliştirilmiştir.',
-        'all_rights' => 'Tüm hakları saklıdır.',
-    ],
-    'ru' => [
-        'banner_text' => 'Это демонстрационный сайт — Создан в Skyweb',
-        'back_to_sky' => 'Назад в Skyweb',
-        'brand_name' => 'SkyGym',
-        'brand_sub' => 'Профессиональный фитнес и панель управления',
-        'nav_schedule' => 'Расписание',
-        'nav_nutrition' => 'Рецепты питания',
-        'nav_store' => 'Бар добавок',
-        'nav_members' => 'Участники клуба',
-        'nav_join' => 'Вступить',
-        'hero_badge' => 'СИСТЕМА УПРАВЛЕНИЯ ТРЕНЕРА',
-        'hero_title_1' => 'Тренер и Зал',
-        'hero_title_2' => 'Центр Управления.',
-        'hero_desc' => 'Рецепты питания тренера, бар добавок, абонементы и расписание в единой панели.',
-        'store_title' => 'Виртуальный бар спортивного питания',
-        'store_sub' => 'Специальные добавки от тренера с ценами за порцию.',
-        'members_title' => 'Отслеживание членов клуба',
-        'members_sub' => 'Даты начала и окончания абонементов зарегистрированных атлетов.',
-        'th_name' => 'Имя Фамилия',
-        'th_start' => 'Начало',
-        'th_end' => 'Окончание',
-        'th_package' => 'Пакет',
-        'th_days' => 'Дни тренировок',
-        'add_member_btn' => 'Добавить участника',
-        'save_product_btn' => 'Сохранить продукт',
-        'footer_desc' => 'Данная фитнес-система разработана Skyweb.',
-        'all_rights' => 'Все права защищены.',
-    ],
+$baseUrl = 'demo-fitness.php?lang=' . urlencode($lang);
+$flash   = '';
+$flashMap = [
+    'member' => $t['reg_ok'],
+    'order'  => $t['order_ok'],
+    'chat'   => $t['chat_sent'],
+    'recipe' => $t['rec_saved'],
+    'csrf'   => $t['chat_wait'],
 ];
 
-$lang = current_lang();
-$t = $demo_texts[$lang] ?? $demo_texts['az'];
+/* ——— POST actions ——— */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = (string) ($_POST['action'] ?? '');
+    $token  = (string) ($_POST['csrf'] ?? '');
+    $anchor = '#members';
+
+    if (!csrf_verify($token)) {
+        header('Location: ' . $baseUrl . '&msg=csrf#top');
+        exit;
+    }
+
+    $limit = static fn(string $s, int $n): string => mb_substr(trim($s), 0, $n);
+    $phoneOk = static fn(string $s): string => (string) preg_replace('/[^0-9+\s()-]/', '', $s);
+
+    if ($action === 'register_member' || $action === 'add_member') {
+        $name  = $limit((string) ($_POST['name'] ?? ''), 80);
+        $phone = $limit($phoneOk((string) ($_POST['phone'] ?? '')), 24);
+        $months = (int) ($_POST['months'] ?? 1);
+        if ($months < 1 || $months > 24) $months = 1;
+        $days    = $limit((string) ($_POST['days'] ?? ''), 60);
+        $package = $limit((string) ($_POST['package'] ?? $t['pkg_monthly']), 40);
+        if ($name !== '' && $phone !== '') {
+            $created = fit_add_member([
+                'name' => $name,
+                'phone' => $phone,
+                'start_date' => date('Y-m-d'),
+                'duration_months' => $months,
+                'package_type' => $package,
+                'days' => $days !== '' ? $days : '—',
+            ]);
+            if (($action === 'register_member') && !empty($created['code'])) {
+                setcookie('skygym_member', (string) $created['code'], [
+                    'expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax',
+                ]);
+            }
+        }
+        header('Location: ' . $baseUrl . ($action === 'register_member' ? '&msg=member' : '') . '#members');
+        exit;
+    }
+
+    if ($action === 'save_product') {
+        if ($is_admin) {
+            $title = $limit((string) ($_POST['product_title'] ?? ''), 80);
+            $price = (float) ($_POST['product_price'] ?? 0);
+            if ($title !== '' && $price > 0) {
+                fit_save_product([
+                    'title' => $title,
+                    'desc' => $limit((string) ($_POST['product_desc'] ?? ''), 200),
+                    'price' => $price,
+                    'portion' => $limit((string) ($_POST['product_portion'] ?? '1 porsiya'), 40),
+                ]);
+            }
+        }
+        header('Location: ' . $baseUrl . '#store');
+        exit;
+    }
+
+    if ($action === 'add_recipe') {
+        if ($is_admin) {
+            $rtitle = $limit((string) ($_POST['title'] ?? ''), 90);
+            $rdesc  = $limit((string) ($_POST['desc'] ?? ''), 400);
+            $period = in_array($_POST['period'] ?? '', ['daily', 'weekly', 'monthly'], true) ? (string) $_POST['period'] : 'daily';
+            $goal   = in_array($_POST['goal'] ?? '', ['lose', 'gain', 'balance'], true) ? (string) $_POST['goal'] : 'balance';
+            $emoji  = $limit((string) ($_POST['emoji'] ?? '🥗'), 8);
+            if ($rtitle !== '' && $rdesc !== '') {
+                fit_add_recipe([
+                    'emoji' => $emoji !== '' ? $emoji : '🥗',
+                    'period' => $period,
+                    'goal' => $goal,
+                    'kcal' => max(0, min(3000, (int) ($_POST['kcal'] ?? 0))),
+                    'protein' => max(0, min(300, (int) ($_POST['protein'] ?? 0))),
+                    'title' => ['az' => $rtitle],
+                    'desc' => ['az' => $rdesc],
+                ]);
+            }
+        }
+        header('Location: ' . $baseUrl . '&msg=recipe#nutrition');
+        exit;
+    }
+
+    if ($action === 'order_product') {
+        $pid = (string) ($_POST['product_id'] ?? '');
+        $picked = null;
+        foreach ($products as $p) {
+            if ((string) $p['id'] === $pid) { $picked = $p; break; }
+        }
+        $name  = $limit((string) ($_POST['name'] ?? ''), 80);
+        $phone = $limit($phoneOk((string) ($_POST['phone'] ?? '')), 24);
+        if ($picked && $name !== '' && $phone !== '') {
+            fit_add_order([
+                'product' => $tr($picked['title']),
+                'price' => (float) $picked['price'],
+                'name' => $name,
+                'phone' => $phone,
+                'note' => $limit((string) ($_POST['note'] ?? ''), 200),
+                'member_code' => (string) ($me['code'] ?? ''),
+            ]);
+        }
+        header('Location: ' . $baseUrl . '&msg=order#store');
+        exit;
+    }
+
+    if ($action === 'chat_send') {
+        $text  = $limit((string) ($_POST['text'] ?? ''), 800);
+        $name  = $limit((string) ($_POST['name'] ?? ''), 80);
+        $phone = $limit($phoneOk((string) ($_POST['phone'] ?? '')), 24);
+        if ($text !== '' && $name !== '') {
+            fit_add_message([
+                'thread' => $thread,
+                'role' => 'client',
+                'name' => $name,
+                'phone' => $phone,
+                'text' => $text,
+            ]);
+        }
+        header('Location: ' . $baseUrl . '&msg=chat#chat');
+        exit;
+    }
+
+    if ($action === 'coach_reply') {
+        $target = (string) ($_POST['thread'] ?? '');
+        $text   = $limit((string) ($_POST['text'] ?? ''), 800);
+        if ($is_admin && preg_match('/^[a-f0-9]{16}$/', $target) && $text !== '') {
+            fit_add_message(['thread' => $target, 'role' => 'coach', 'text' => $text]);
+        }
+        header('Location: ' . $baseUrl . '#chat');
+        exit;
+    }
+
+    header('Location: ' . $baseUrl . $anchor);
+    exit;
+}
+
+$msgKey = (string) ($_GET['msg'] ?? '');
+if (isset($flashMap[$msgKey])) $flash = $flashMap[$msgKey];
+
+$myMessages = fit_thread_messages($thread);
+$threads    = $is_admin ? fit_chat_threads() : [];
+$orders     = $is_admin ? fit_get_orders() : [];
+$rules      = $FIT['rules'][$lang] ?? $FIT['rules']['az'];
+
+/* ——— Theme palette (same maths as the beauty demo, tuned for a dark gym) ——— */
+$hx_arr = static function (string $hex): array {
+    $hex = ltrim(trim($hex), '#');
+    if (strlen($hex) === 3) $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    if (!preg_match('/^[0-9a-fA-F]{6}$/', $hex)) return [0, 255, 255];
+    return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+};
+$hx_hex = static function (array $c): string {
+    return sprintf('#%02x%02x%02x',
+        max(0, min(255, (int) round($c[0]))),
+        max(0, min(255, (int) round($c[1]))),
+        max(0, min(255, (int) round($c[2])))
+    );
+};
+$hx_mix = static function (array $a, array $b, float $t): array {
+    $t = max(0.0, min(1.0, $t));
+    return [$a[0] + ($b[0] - $a[0]) * $t, $a[1] + ($b[1] - $a[1]) * $t, $a[2] + ($b[2] - $a[2]) * $t];
+};
+$hx_rgbs = static function (array $c): string {
+    return max(0, min(255, (int) round($c[0]))) . ', ' . max(0, min(255, (int) round($c[1]))) . ', ' . max(0, min(255, (int) round($c[2])));
+};
+$theme_palette = static function (array $th) use ($hx_arr, $hx_hex, $hx_mix, $hx_rgbs): array {
+    $p    = $hx_arr((string) ($th['primary'] ?? '#00ffff'));
+    $s    = $hx_arr((string) ($th['secondary'] ?? '#10b981'));
+    $deep = [1, 16, 18];
+    $ink  = $hx_mix($deep, $p, 0.05);
+    $surf = $hx_mix($deep, $p, 0.10);
+    return [
+        'bg'      => $hx_hex($hx_mix($deep, $p, 0.03)),
+        'surface' => $hx_hex($surf),
+        'card'    => $hx_hex($hx_mix($deep, $p, 0.13)),
+        'card2'   => $hx_hex($hx_mix($deep, $p, 0.18)),
+        'border'  => 'rgba(' . $hx_rgbs($p) . ', 0.20)',
+        'glow'    => 'rgba(' . $hx_rgbs($p) . ', 0.30)',
+        'accent'  => $hx_hex($p),
+        'accent2' => $hx_hex($s),
+        'accent_rgb' => $hx_rgbs($p),
+    ];
+};
+$palette = $theme_palette($theme);
+
+$avatarLetter = static function (string $name): string {
+    $name = trim($name);
+    return $name === '' ? '?' : mb_strtoupper(mb_substr($name, 0, 1));
+};
+$maskName = static function (string $name): string {
+    $parts = preg_split('/\s+/u', trim($name)) ?: [];
+    if (count($parts) < 2) return (string) ($parts[0] ?? '');
+    return $parts[0] . ' ' . mb_strtoupper(mb_substr($parts[1], 0, 1)) . '.';
+};
+$fmtTime = static function (string $iso): string {
+    $ts = strtotime($iso) ?: time();
+    return date('d.m H:i', $ts);
+};
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($lang) ?>">
@@ -158,35 +260,50 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($t['brand_name']) ?> — <?= e($t['brand_sub']) ?></title>
+  <meta name="description" content="<?= e($t['hero_desc']) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sky-bg: #001a1a;
-      --sky-surface: #002525;
-      --sky-card: #002d2d;
-      --neon-cyan: #00FFFF;
-      --neon-glow: rgba(0, 255, 255, 0.3);
-      --electric-lime: #10b981;
+      --sky-bg: <?= $palette['bg'] ?>;
+      --sky-surface: <?= $palette['surface'] ?>;
+      --sky-card: <?= $palette['card'] ?>;
+      --neon-cyan: <?= $palette['accent'] ?>;
+      --neon-glow: <?= $palette['glow'] ?>;
+      --electric-lime: <?= $palette['accent2'] ?>;
       --amber: #f59e0b;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --border-glass: rgba(0, 255, 255, 0.16);
+      --border-glass: <?= $palette['border'] ?>;
       --font-heading: 'Outfit', sans-serif;
       --font-body: 'Inter', sans-serif;
     }
+    <?php foreach ($themes as $tk => $th): $tp = $theme_palette($th); ?>
+    body[data-theme="<?= e($tk) ?>"] {
+      --sky-bg: <?= $tp['bg'] ?>;
+      --sky-surface: <?= $tp['surface'] ?>;
+      --sky-card: <?= $tp['card'] ?>;
+      --neon-cyan: <?= $tp['accent'] ?>;
+      --neon-glow: <?= $tp['glow'] ?>;
+      --electric-lime: <?= $tp['accent2'] ?>;
+      --border-glass: <?= $tp['border'] ?>;
+      --dk-accent: <?= $tp['accent'] ?>;
+      --dk-accent-rgb: <?= $tp['accent_rgb'] ?>;
+    }
+    <?php endforeach; ?>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
     body {
       background-color: var(--sky-bg);
-      background-image: 
-        radial-gradient(circle at 10% 15%, rgba(0, 255, 255, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 90% 60%, rgba(16, 185, 129, 0.07) 0%, transparent 45%);
+      background-image:
+        radial-gradient(circle at 10% 12%, var(--neon-glow) 0%, transparent 42%),
+        radial-gradient(circle at 92% 55%, var(--neon-glow) 0%, transparent 40%);
       color: var(--text-main);
       font-family: var(--font-body);
       line-height: 1.6;
       overflow-x: hidden;
+      transition: background-color .25s ease;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; }
@@ -213,13 +330,7 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       font-weight: 800;
       font-size: 11px;
     }
-    .demo-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--neon-cyan);
-      font-weight: 600;
-    }
+    .demo-back-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--neon-cyan); font-weight: 600; }
     .demo-back-btn:hover { text-shadow: 0 0 10px var(--neon-cyan); }
 
     .navbar {
@@ -228,153 +339,300 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
       padding: 16px 24px;
       display: flex;
       align-items: center;
+      gap: 16px;
       justify-content: space-between;
+      flex-wrap: wrap;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-heading);
-      font-weight: 900;
-      font-size: 22px;
-      color: #fff;
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-heading); font-weight: 900; font-size: 22px; color: #fff;
     }
     .brand svg { color: var(--neon-cyan); }
-    .nav-links { display: flex; gap: 24px; list-style: none; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; gap: 20px; list-style: none; font-size: 14px; font-weight: 600; }
     .nav-links a { color: var(--text-muted); transition: color 0.2s; }
     .nav-links a:hover { color: var(--neon-cyan); }
+    .nav-tools { display: flex; align-items: center; gap: 12px; }
     .btn-nav {
-      background: var(--neon-cyan);
-      color: #000;
-      font-weight: 800;
-      padding: 8px 20px;
-      border-radius: 999px;
-      box-shadow: 0 0 15px var(--neon-glow);
-      font-size: 13px;
+      background: var(--neon-cyan); color: #001414; font-weight: 800;
+      padding: 8px 20px; border-radius: 999px; box-shadow: 0 0 15px var(--neon-glow); font-size: 13px;
     }
+
+    /* Theme picker */
+    .theme-picker { display: flex; align-items: center; gap: 8px; }
+    .theme-picker .tp-label { font-size: 11px; color: var(--text-muted); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .theme-dots { display: flex; gap: 5px; padding: 4px 7px; background: rgba(0,0,0,.35); border: 1px solid var(--border-glass); border-radius: 999px; }
+    .theme-dot {
+      width: 13px; height: 13px; border-radius: 50%; padding: 0;
+      background: var(--dot); box-shadow: 0 0 0 1px rgba(255,255,255,.28);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .theme-dot:hover { transform: scale(1.2); }
+    .theme-dot.active { box-shadow: 0 0 0 2px #001414, 0 0 0 4px var(--dot); }
 
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    /* Compact Hero */
+    /* Hero */
     .hero {
-      border-radius: 20px;
-      margin: 16px auto 40px;
-      padding: 50px 36px;
-      background: linear-gradient(135deg, rgba(0, 36, 36, 0.95) 0%, rgba(0, 16, 16, 0.98) 100%),
-                  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80') center/cover;
+      position: relative;
+      border-radius: 22px;
+      margin: 8px auto 42px;
+      padding: 64px 40px 56px;
+      overflow: hidden;
       border: 1px solid var(--border-glass);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 24px 50px rgba(0,0,0,.55);
+      background: #001414;
     }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url('../../assets/images/skygym-bg.jpg') center 35%/cover no-repeat;
+      opacity: .55;
+      filter: saturate(.9) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(100deg, rgba(0,18,18,.96) 0%, rgba(0,18,18,.86) 42%, rgba(0,18,18,.35) 100%),
+        radial-gradient(circle at 80% 20%, var(--neon-glow) 0%, transparent 55%);
+    }
+    .hero > * { position: relative; z-index: 1; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(0, 255, 255, 0.1);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0, 0, 0, .45); border: 1px solid var(--neon-cyan); color: var(--neon-cyan);
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-bottom: 18px;
+      backdrop-filter: blur(4px);
     }
     .hero h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.1;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+      font-family: var(--font-heading); font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.06; font-weight: 900; letter-spacing: -.01em; margin-bottom: 16px; max-width: 15ch;
     }
-    .hero h1 .highlight { color: var(--neon-cyan); text-shadow: 0 0 25px rgba(0, 255, 255, 0.3); }
-    .hero p { font-size: 15px; color: #cbd5e1; max-width: 540px; margin-bottom: 24px; }
+    .hero h1 .highlight { color: var(--neon-cyan); text-shadow: 0 0 28px var(--neon-glow); }
+    .hero p { font-size: 15px; color: #d3dde0; max-width: 52ch; margin-bottom: 26px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-tag {
+      font-size: 12px; font-weight: 700; color: #cfe3e3;
+      background: rgba(255,255,255,.07); border: 1px solid var(--border-glass);
+      padding: 7px 13px; border-radius: 999px;
+    }
+    .hero-tag strong { color: var(--neon-cyan); }
+    .welcome-note {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 20px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.08); border: 1px solid var(--border-glass); font-size: 13px;
+    }
+    .welcome-note b { color: var(--neon-cyan); }
 
-    .section-head { text-align: center; margin-bottom: 32px; }
-    .section-head h2 { font-family: var(--font-heading); font-size: 26px; font-weight: 800; color: #fff; }
+    .section-head { text-align: center; margin-bottom: 26px; }
+    .section-head h2 { font-family: var(--font-heading); font-size: 27px; font-weight: 800; color: #fff; }
     .section-head p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
 
-    /* Compact Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-bottom: 50px;
+    .flash {
+      max-width: 1100px; margin: 0 auto 26px; padding: 12px 18px;
+      border-radius: 12px; font-size: 14px; font-weight: 600;
+      background: rgba(16, 185, 129, .12); border: 1px solid rgba(16, 185, 129, .45); color: #bbf7d0;
     }
-    .card-box {
+
+    /* Filter chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+    .chip {
+      background: rgba(255,255,255,.05); border: 1px solid var(--border-glass);
+      color: var(--text-muted); padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; transition: all .15s ease;
+    }
+    .chip:hover { color: #fff; border-color: var(--neon-cyan); }
+    .chip.active { background: var(--neon-cyan); color: #001414; border-color: var(--neon-cyan); }
+    .chip-divider { width: 1px; align-self: stretch; background: var(--border-glass); margin: 2px 6px; }
+
+    /* Recipes */
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 30px; }
+    .recipe-card {
       background: var(--sky-card);
       border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 12px;
+      position: relative; overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-    .card-box h3 { font-family: var(--font-heading); font-size: 18px; color: #fff; margin-bottom: 10px; }
-    .card-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+    .recipe-card::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+      background: linear-gradient(var(--neon-cyan), var(--electric-lime));
+      opacity: .85;
+    }
+    .recipe-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+    .recipe-emoji {
+      width: 46px; height: 46px; display: grid; place-items: center; font-size: 24px;
+      border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid var(--border-glass);
+    }
+    .recipe-card h3 { font-family: var(--font-heading); font-size: 17px; color: #fff; line-height: 1.25; }
+    .recipe-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; flex: 1; }
+    .recipe-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill {
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.07); color: #dbe7e7; border: 1px solid var(--border-glass);
+    }
+    .pill.kcal { color: var(--electric-lime); border-color: rgba(16,185,129,.4); }
+    .pill.protein { color: var(--neon-cyan); border-color: var(--border-glass); }
+    .pill.goal-lose { color: #fca5a5; }
+    .pill.goal-gain { color: #fdba74; }
+    .pill.goal-balance { color: #a7f3d0; }
+    .empty-note { text-align: center; color: var(--text-muted); font-size: 14px; padding: 24px 0; }
+
+    /* Store */
+    .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 34px; }
+    .product-card {
+      background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .product-card h3 { font-family: var(--font-heading); font-size: 16px; color: #fff; }
+    .product-card p { font-size: 12.5px; color: var(--text-muted); flex: 1; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--neon-cyan); }
+    .portion { font-size: 11px; background: rgba(255,255,255,.06); padding: 4px 8px; border-radius: 6px; color: var(--text-muted); }
+    .btn-order {
+      background: transparent; border: 1px solid var(--neon-cyan); color: var(--neon-cyan);
+      font-weight: 800; font-size: 12px; padding: 7px 14px; border-radius: 8px; transition: all .15s ease;
+    }
+    .btn-order:hover { background: var(--neon-cyan); color: #001414; }
+
+    /* Forms */
+    .admin-form, .panel-card {
+      background: rgba(0, 22, 26, .92);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px; padding: 22px; margin-bottom: 34px;
+    }
+    .panel-card h3 { font-family: var(--font-heading); font-size: 16px; margin-bottom: 12px; color: var(--neon-cyan); }
+    .admin-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,.07); border: 1px solid var(--border-glass);
+      padding: 3px 9px; border-radius: 999px; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(0, 18, 18, 0.85);
+      border: 1px solid var(--border-glass);
+      padding: 10px 14px; border-radius: 8px; color: #fff;
+      font-family: inherit; outline: none; font-size: 13px; width: 100%;
+      color-scheme: dark;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--neon-cyan); }
+    .form-group textarea { resize: vertical; min-height: 74px; }
+    .btn-submit {
+      background: var(--neon-cyan); color: #001414; font-weight: 900;
+      padding: 10px 20px; border-radius: 8px; font-size: 13px; box-shadow: 0 0 15px var(--neon-glow);
+    }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border-glass); color: var(--text-muted);
+      padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+
+    /* Rules */
+    .rules-box {
+      position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 46px;
+      border: 1px solid var(--border-glass);
+      background: url('../../assets/images/skygym-bg-2.jpg') center/cover no-repeat;
+    }
+    .rules-box::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0, 16, 18, .96), rgba(0, 16, 18, .80));
+    }
+    .rules-inner { position: relative; z-index: 1; padding: 30px 28px; }
+    .rules-inner h2 { font-family: var(--font-heading); font-size: 25px; color: #fff; margin-bottom: 4px; }
+    .rules-inner > p { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
+    .rules-list { list-style: none; display: grid; gap: 10px; counter-reset: rule; }
+    .rules-list li {
+      counter-increment: rule; position: relative; padding-left: 40px;
+      font-size: 14px; color: #d7e2e2;
+    }
+    .rules-list li::before {
+      content: counter(rule);
+      position: absolute; left: 0; top: 1px;
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--neon-cyan); color: #001414; font-weight: 900; font-size: 13px;
+    }
+
+    /* Chat */
+    .chat-wrap { display: grid; gap: 18px; margin-bottom: 46px; }
+    .chat-box {
+      background: var(--sky-card); border: 1px solid var(--border-glass);
+      border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .chat-log { display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto; padding-right: 4px; }
+    .bubble {
+      max-width: 84%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55;
+      word-break: break-word; white-space: pre-wrap;
+    }
+    .bubble.client { align-self: flex-end; background: var(--neon-cyan); color: #001414; border-bottom-right-radius: 4px; }
+    .bubble.coach { align-self: flex-start; background: rgba(255,255,255,.07); border: 1px solid var(--border-glass); color: #e8f1f1; border-bottom-left-radius: 4px; }
+    .bubble .meta { display: block; font-size: 10px; opacity: .65; margin-top: 3px; }
+    .chat-form { display: grid; gap: 10px; border-top: 1px solid var(--border-glass); padding-top: 14px; }
+    .chat-form textarea { min-height: 64px; }
+    .chat-ident { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .thread {
+      border: 1px solid var(--border-glass); border-radius: 14px; padding: 14px;
+      background: rgba(0,0,0,.2);
+    }
+    .thread summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; color: #e6eeee;
+    }
+    .thread summary::-webkit-details-marker { display: none; }
+    .thread-avatar {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--neon-cyan); color: #001414; font-weight: 900; font-size: 13px;
+    }
+    .thread-body { margin-top: 12px; display: grid; gap: 10px; }
+    .thread-meta { font-size: 11px; color: var(--text-muted); }
 
     /* Tables */
     .table-wrap {
-      background: var(--sky-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      overflow-x: auto;
-      margin-bottom: 50px;
+      background: var(--sky-card); border: 1px solid var(--border-glass);
+      border-radius: 16px; overflow-x: auto; margin-bottom: 30px;
     }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
     th, td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    th { background: rgba(0,0,0,0.2); color: var(--neon-cyan); font-weight: 700; }
+    th { background: rgba(0,0,0,0.2); color: var(--neon-cyan); font-weight: 700; white-space: nowrap; }
     td { color: #cbd5e1; }
+    tr:last-child td { border-bottom: none; }
 
-    /* Forms */
-    .admin-form {
-      background: rgba(0, 30, 40, 0.9);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 50px;
+    /* Order modal */
+    .modal { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+    .modal[hidden] { display: none; }
+    .modal-card {
+      width: min(440px, 100%); background: #04191c; border: 1px solid var(--neon-cyan);
+      border-radius: 18px; padding: 24px; box-shadow: 0 30px 70px rgba(0,0,0,.6);
+      display: grid; gap: 12px;
     }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 4px; }
-    .form-group label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
-    .form-group input, .form-group select {
-      background: rgba(0, 18, 18, 0.8);
-      border: 1px solid var(--border-glass);
-      padding: 10px 14px;
-      border-radius: 8px;
-      color: #fff;
-      font-family: inherit;
-      outline: none;
-      font-size: 13px;
-    }
-    .form-group input:focus { border-color: var(--neon-cyan); }
-    .btn-submit {
-      background: var(--neon-cyan);
-      color: #000;
-      font-weight: 900;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 13px;
-      box-shadow: 0 0 15px var(--neon-glow);
-    }
+    .modal-card h3 { font-family: var(--font-heading); font-size: 18px; color: #fff; }
+    .modal-card .m-sub { font-size: 12px; color: var(--text-muted); margin-top: -8px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
 
-    footer {
-      background: #001212;
-      border-top: 1px solid var(--border-glass);
-      padding: 30px 24px;
-      text-align: center;
-    }
+    footer { background: #001212; border-top: 1px solid var(--border-glass); padding: 30px 24px; text-align: center; }
     footer p { color: var(--text-muted); font-size: 12px; }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       .nav-links { display: none; }
-      .hero { padding: 36px 20px; }
+      .hero { padding: 44px 22px 40px; }
+      .hero h1 { max-width: none; }
+      .chat-ident { grid-template-columns: 1fr; }
+      .navbar { padding: 12px 16px; }
+      .theme-picker .tp-label { display: none; }
+    }
+    @media (max-width: 480px) {
+      .theme-dots { gap: 4px; }
+      .theme-dot { width: 11px; height: 11px; }
+      .btn-nav { padding: 7px 14px; font-size: 12px; }
     }
   </style>
   <link rel="stylesheet" href="assets/demo-kit.css">
   <?= render_i18n_script() ?>
   <script src="../../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
 </head>
-<body data-dk-demo="fitness" data-dk-accent="#00FFFF" data-dk-phone="994503936998" data-dk-sticky data-dk-action="submitBooking" data-dk-sticky-label="Rezerv">
+<body data-dk-demo="fitness" data-theme="sky" data-dk-accent="<?= e($palette['accent']) ?>" data-dk-phone="994503936998" data-dk-sticky data-dk-action="submitBooking" data-dk-sticky-label="Rezerv">
   <script src="assets/demo-kit.js"></script>
 
   <!-- Demo Bar -->
@@ -400,113 +658,309 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
     <ul class="nav-links">
       <li><a href="#nutrition"><?= e($t['nav_nutrition']) ?></a></li>
       <li><a href="#store"><?= e($t['nav_store']) ?></a></li>
+      <li><a href="#chat"><?= e($t['nav_chat']) ?></a></li>
+      <li><a href="#rules"><?= e($t['nav_rules']) ?></a></li>
       <li><a href="#members"><?= e($t['nav_members']) ?></a></li>
     </ul>
-    <a href="#members" class="btn-nav"><?= e($t['nav_join']) ?></a>
+    <div class="nav-tools">
+      <div class="theme-picker" title="<?= e($t['theme_label']) ?>">
+        <span class="tp-label"><?= e($t['theme_label']) ?></span>
+        <div class="theme-dots" role="group" aria-label="<?= e($t['theme_label']) ?>">
+          <?php foreach ($themes as $tk => $th): ?>
+            <button type="button"
+                    class="theme-dot<?= $tk === $themeKey ? ' active' : '' ?>"
+                    data-theme-key="<?= e($tk) ?>"
+                    style="--dot: <?= e($th['primary']) ?>"
+                    aria-label="<?= e($th['label']) ?>"
+                    title="<?= e($th['label']) ?>"></button>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <a href="#join" class="btn-nav"><?= e($t['nav_join']) ?></a>
+    </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
+    <?php if ($flash !== ''): ?>
+      <div class="flash" role="status"><?= e($flash) ?></div>
+    <?php endif; ?>
+
     <!-- Hero -->
     <section class="hero">
       <span class="hero-badge"><?= e($t['hero_badge']) ?></span>
       <h1><?= e($t['hero_title_1']) ?><br><span class="highlight"><?= e($t['hero_title_2']) ?></span></h1>
       <p><?= e($t['hero_desc']) ?></p>
+      <div class="hero-tags">
+        <span class="hero-tag"><strong><?= count($recipes) ?></strong> <?= e($t['nav_nutrition']) ?></span>
+        <span class="hero-tag"><strong><?= count($products) ?></strong> <?= e($t['nav_store']) ?></span>
+        <span class="hero-tag"><?= e($t['chat_title']) ?></span>
+      </div>
+      <?php if ($me): ?>
+        <div class="welcome-note">
+          <?= e($t['welcome']) ?>, <b><?= e((string) ($me['name'] ?? '')) ?></b>
+          <span style="opacity:.7">· <?= e((string) ($me['code'] ?? '')) ?></span>
+        </div>
+      <?php endif; ?>
     </section>
 
-    <!-- Nutrition Recipes (Coach created) -->
+    <!-- Nutrition / recipes -->
     <section id="nutrition">
       <div class="section-head">
-        <h2><?= e($t['nav_nutrition']) ?></h2>
-        <p>Məşqçi tərəfindən xüsusi hazırlanan təmiz qida menyuları</p>
+        <h2><?= e($t['nutrition_title']) ?></h2>
+        <p><?= e($t['nutrition_sub']) ?></p>
       </div>
 
-      <div class="grid-2">
-        <div class="card-box">
-          <div>
-            <h3>🥗 Məşq Sonu Bərpa Kasesi</h3>
-            <p>Toyuq sinəsi, avokado, kinóa və zeytun yağı. Təmiz zülal və sağlam yağ balansı.</p>
-          </div>
-          <span style="color:var(--electric-lime); font-size:12px; font-weight:700;">480 Kcal • 42g Protein</span>
-        </div>
-        <div class="card-box">
-          <div>
-            <h3>🥤 Enerji & Protein Kokteyli</h3>
-            <p>Whey proteini, banan, fıstıq ezmesi və badam südü. Məşqdən 45 dəqiqə əvvəl.</p>
-          </div>
-          <span style="color:var(--electric-lime); font-size:12px; font-weight:700;">320 Kcal • 30g Protein</span>
-        </div>
+      <div class="chip-row" id="recipeFilters">
+        <button type="button" class="chip active" data-filter="period" data-value="all"><?= e($t['filter_all']) ?></button>
+        <button type="button" class="chip" data-filter="period" data-value="daily"><?= e($t['filter_daily']) ?></button>
+        <button type="button" class="chip" data-filter="period" data-value="weekly"><?= e($t['filter_weekly']) ?></button>
+        <button type="button" class="chip" data-filter="period" data-value="monthly"><?= e($t['filter_monthly']) ?></button>
+        <span class="chip-divider" aria-hidden="true"></span>
+        <button type="button" class="chip active" data-filter="goal" data-value="all"><?= e($t['goal_all']) ?></button>
+        <button type="button" class="chip" data-filter="goal" data-value="lose"><?= e($t['goal_lose']) ?></button>
+        <button type="button" class="chip" data-filter="goal" data-value="gain"><?= e($t['goal_gain']) ?></button>
+        <button type="button" class="chip" data-filter="goal" data-value="balance"><?= e($t['goal_balance']) ?></button>
       </div>
+
+      <div class="recipe-grid" id="recipeGrid">
+        <?php if (empty($recipes)): ?>
+          <p class="empty-note" style="grid-column:1/-1;"><?= e($t['recipes_empty']) ?></p>
+        <?php endif; ?>
+        <?php foreach ($recipes as $r):
+            $rp = (string) ($r['period'] ?? 'daily');
+            $rg = (string) ($r['goal'] ?? 'balance');
+            $periodLabel = $t['filter_' . $rp] ?? $rp;
+            $goalLabel = $t['goal_' . $rg] ?? $rg;
+        ?>
+          <article class="recipe-card" data-period="<?= e($rp) ?>" data-goal="<?= e($rg) ?>">
+            <div class="recipe-emoji"><?= e((string) ($r['emoji'] ?? '🥗')) ?></div>
+            <h3><?= e($tr($r['title'] ?? '')) ?></h3>
+            <p><?= e($tr($r['desc'] ?? '')) ?></p>
+            <div class="recipe-meta">
+              <span class="pill"><?= e($periodLabel) ?></span>
+              <span class="pill goal-<?= e($rg) ?>"><?= e($goalLabel) ?></span>
+              <span class="pill kcal"><?= (int) ($r['kcal'] ?? 0) ?> <?= e($t['unit_kcal']) ?></span>
+              <span class="pill protein"><?= (int) ($r['protein'] ?? 0) ?> g <?= e($t['unit_protein']) ?></span>
+            </div>
+          </article>
+        <?php endforeach; ?>
+      </div>
+      <p class="empty-note" id="recipeEmpty" hidden><?= e($t['recipes_empty']) ?></p>
+
+      <?php if ($is_admin): ?>
+        <form method="POST" class="admin-form" id="recipeForm">
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?> — <?= e($t['admin_hint']) ?></span>
+          <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);"><?= e($t['recipe_add_title']) ?></h3>
+          <input type="hidden" name="action" value="add_recipe">
+          <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+          <div class="form-row">
+            <div class="form-group">
+              <label><?= e($t['rec_title']) ?></label>
+              <input type="text" name="title" required maxlength="90" placeholder="Toyuq və düyü">
+            </div>
+            <div class="form-group">
+              <label><?= e($t['rec_emoji']) ?></label>
+              <input type="text" name="emoji" maxlength="8" placeholder="🍗" value="🥗">
+            </div>
+            <div class="form-group">
+              <label><?= e($t['rec_period']) ?></label>
+              <select name="period">
+                <option value="daily"><?= e($t['filter_daily']) ?></option>
+                <option value="weekly"><?= e($t['filter_weekly']) ?></option>
+                <option value="monthly"><?= e($t['filter_monthly']) ?></option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><?= e($t['rec_goal']) ?></label>
+              <select name="goal">
+                <option value="balance"><?= e($t['goal_balance']) ?></option>
+                <option value="lose"><?= e($t['goal_lose']) ?></option>
+                <option value="gain"><?= e($t['goal_gain']) ?></option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><?= e($t['rec_kcal']) ?></label>
+              <input type="number" name="kcal" min="0" max="3000" placeholder="450">
+            </div>
+            <div class="form-group">
+              <label><?= e($t['rec_protein']) ?></label>
+              <input type="number" name="protein" min="0" max="300" placeholder="40">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label><?= e($t['rec_desc']) ?></label>
+            <textarea name="desc" required maxlength="400"></textarea>
+          </div>
+          <button type="submit" class="btn-submit"><?= e($t['rec_save']) ?></button>
+        </form>
+      <?php endif; ?>
     </section>
 
-    <!-- Virtual Supplement Bar (Satış Barı) -->
+    <!-- Supplement store -->
     <section id="store">
       <div class="section-head">
         <h2><?= e($t['store_title']) ?></h2>
         <p><?= e($t['store_sub']) ?></p>
       </div>
 
-      <div class="grid-2">
-        <?php if (empty($catalog)): ?>
-          <div class="card-box">
-            <h3>Whey Protein Isolate</h3>
-            <p>100% təmiz zülal izolyatı. Əzələ bərpası üçün.</p>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-              <strong style="color:var(--neon-cyan); font-size:18px;">4.50 AZN</strong>
-              <span style="font-size:12px; background:rgba(0,255,255,0.1); padding:4px 8px; border-radius:6px;">1 porsiya</span>
-            </div>
-          </div>
-          <div class="card-box">
-            <h3>Pre-Workout Energy</h3>
-            <p>Məşq öncəsi enerji və fokus artırıcı formula.</p>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-              <strong style="color:var(--neon-cyan); font-size:18px;">3.00 AZN</strong>
-              <span style="font-size:12px; background:rgba(0,255,255,0.1); padding:4px 8px; border-radius:6px;">1 porsiya</span>
-            </div>
-          </div>
-        <?php else: ?>
-          <?php foreach ($catalog as $prod): ?>
-            <div class="card-box">
+      <div class="store-grid">
+        <?php foreach ($products as $p): ?>
+          <div class="product-card">
+            <h3><?= e($tr($p['title'])) ?></h3>
+            <p><?= e($tr($p['desc'])) ?></p>
+            <div class="product-foot">
               <div>
-                <h3><?= e($prod['title']) ?></h3>
-                <p><?= e($prod['desc']) ?></p>
+                <span class="price"><?= number_format((float) $p['price'], 2) ?> AZN</span>
+                <span class="portion"><?= e($tr($p['portion'])) ?></span>
               </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-                <strong style="color:var(--neon-cyan); font-size:18px;"><?= number_format($prod['price'], 2) ?> AZN</strong>
-                <span style="font-size:12px; background:rgba(0,255,255,0.1); padding:4px 8px; border-radius:6px;"><?= e($prod['portion']) ?></span>
-              </div>
+              <button type="button" class="btn-order"
+                      data-order-id="<?= e((string) $p['id']) ?>"
+                      data-order-title="<?= e($tr($p['title'])) ?>"
+                      data-order-price="<?= number_format((float) $p['price'], 2) ?> AZN"><?= e($t['order_btn']) ?></button>
             </div>
-          <?php endforeach; ?>
-        <?php endif; ?>
+          </div>
+        <?php endforeach; ?>
       </div>
 
       <?php if ($is_admin): ?>
         <form method="POST" class="admin-form">
-          <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);">Məhsul / Əlavə Əlavə Et (Admin)</h3>
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
+          <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);"><?= e($t['add_product_btn']) ?></h3>
           <input type="hidden" name="action" value="save_product">
+          <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
           <div class="form-row">
             <div class="form-group">
-              <label>Məhsul Adı</label>
-              <input type="text" name="product_title" required placeholder="Məs: BCAA Powder">
+              <label><?= e($t['th_product']) ?></label>
+              <input type="text" name="product_title" required maxlength="80" placeholder="BCAA Powder">
             </div>
             <div class="form-group">
-              <label>Qiymət (AZN)</label>
-              <input type="number" step="0.1" name="product_price" required placeholder="3.50">
+              <label><?= e($t['th_price']) ?> (AZN)</label>
+              <input type="number" step="0.1" min="0.1" name="product_price" required placeholder="3.50">
             </div>
             <div class="form-group">
-              <label>Porsiya Ölçüsü</label>
-              <input type="text" name="product_portion" required placeholder="1 porsiya / 30g">
+              <label><?= e($t['rec_period']) ?></label>
+              <input type="text" name="product_portion" required maxlength="40" placeholder="1 porsiya / 30g">
             </div>
           </div>
           <div class="form-group" style="margin-bottom:14px;">
-            <label>Açıqlama</label>
-            <input type="text" name="product_desc" placeholder="Məhsul haqqında qısa məlumat">
+            <label><?= e($t['rec_desc']) ?></label>
+            <input type="text" name="product_desc" maxlength="200">
           </div>
-          <button type="submit" class="btn-submit"><?= e($t['save_product_btn']) ?></button>
+          <button type="submit" class="btn-submit"><?= e($t['rec_save']) ?></button>
         </form>
       <?php endif; ?>
     </section>
 
-    <!-- Members Registry Section -->
+    <!-- Coach chat -->
+    <section id="chat">
+      <div class="section-head">
+        <h2><?= e($t['chat_title']) ?></h2>
+        <p><?= e($t['chat_sub']) ?></p>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="chat-box">
+          <div class="chat-log" id="chatLog">
+            <?php if (empty($myMessages)): ?>
+              <div class="bubble coach"><?= e($t['chat_intro']) ?><span class="meta"><?= e($t['chat_coach']) ?></span></div>
+            <?php endif; ?>
+            <?php foreach ($myMessages as $m):
+                $isCoach = ($m['role'] ?? 'client') === 'coach';
+            ?>
+              <div class="bubble <?= $isCoach ? 'coach' : 'client' ?>">
+                <?= nl2br(e((string) ($m['text'] ?? ''))) ?>
+                <span class="meta"><?= e($isCoach ? $t['chat_coach'] : $t['chat_you']) ?> · <?= e($fmtTime((string) ($m['at'] ?? ''))) ?></span>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <form method="POST" class="chat-form">
+            <input type="hidden" name="action" value="chat_send">
+            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+            <div class="chat-ident">
+              <div class="form-group">
+                <label><?= e($t['chat_name']) ?></label>
+                <input type="text" name="name" required maxlength="80"
+                       value="<?= e((string) ($me['name'] ?? '')) ?>" placeholder="Elmir">
+              </div>
+              <div class="form-group">
+                <label><?= e($t['chat_phone']) ?></label>
+                <input type="tel" name="phone" maxlength="24"
+                       value="<?= e((string) ($me['phone'] ?? '')) ?>" placeholder="+994 50 000 00 00">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="sr-only" for="chatText"><?= e($t['chat_placeholder']) ?></label>
+              <textarea id="chatText" name="text" required maxlength="800" placeholder="<?= e($t['chat_placeholder']) ?>"></textarea>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="thread-meta"><?= e(empty($myMessages) ? '' : $t['chat_wait']) ?></span>
+              <button type="submit" class="btn-submit"><?= e($t['chat_send']) ?></button>
+            </div>
+          </form>
+        </div>
+
+        <?php if ($is_admin): ?>
+          <div class="panel-card">
+            <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
+            <h3><?= e($t['chat_threads']) ?></h3>
+            <?php if (empty($threads)): ?>
+              <p class="empty-note"><?= e($t['chat_no_threads']) ?></p>
+            <?php else: ?>
+              <?php foreach ($threads as $th):
+                  $lastClient = '';
+                  foreach ($th['messages'] as $mm) {
+                      if (($mm['role'] ?? 'client') === 'client') $lastClient = (string) ($mm['name'] ?? '');
+                  }
+                  $thName = $th['name'] !== '' ? $th['name'] : $lastClient;
+              ?>
+                <details class="thread" style="margin-bottom:10px;">
+                  <summary>
+                    <span class="thread-avatar"><?= e($avatarLetter($thName)) ?></span>
+                    <span><?= e($thName !== '' ? $thName : '—') ?></span>
+                    <span class="thread-meta" style="margin-left:auto;"><?= e($th['phone']) ?> · <?= e($fmtTime((string) ($th['last_at'] ?? ''))) ?></span>
+                  </summary>
+                  <div class="thread-body">
+                    <?php foreach ($th['messages'] as $m):
+                        $isCoach = ($m['role'] ?? 'client') === 'coach';
+                    ?>
+                      <div class="bubble <?= $isCoach ? 'coach' : 'client' ?>">
+                        <?= nl2br(e((string) ($m['text'] ?? ''))) ?>
+                        <span class="meta"><?= e($isCoach ? $t['chat_coach'] : ($thName !== '' ? $thName : $t['chat_you'])) ?> · <?= e($fmtTime((string) ($m['at'] ?? ''))) ?></span>
+                      </div>
+                    <?php endforeach; ?>
+                    <form method="POST" class="chat-form" style="border-top:none; padding-top:0;">
+                      <input type="hidden" name="action" value="coach_reply">
+                      <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                      <input type="hidden" name="thread" value="<?= e($th['thread']) ?>">
+                      <div class="form-group">
+                        <textarea name="text" required maxlength="800" placeholder="<?= e($t['chat_reply_ph']) ?>"></textarea>
+                      </div>
+                      <button type="submit" class="btn-submit"><?= e($t['chat_reply_btn']) ?></button>
+                    </form>
+                  </div>
+                </details>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+    </section>
+
+    <!-- Gym rules -->
+    <section class="rules-box" id="rules">
+      <div class="rules-inner">
+        <h2><?= e($t['rules_title']) ?></h2>
+        <p><?= e($t['rules_sub']) ?></p>
+        <ol class="rules-list">
+          <?php foreach ($rules as $rule): ?>
+            <li><?= e((string) $rule) ?></li>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Members -->
     <section id="members">
       <div class="section-head">
         <h2><?= e($t['members_title']) ?></h2>
@@ -518,6 +972,7 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
           <thead>
             <tr>
               <th><?= e($t['th_name']) ?></th>
+              <?php if ($is_admin): ?><th><?= e($t['th_phone']) ?></th><?php endif; ?>
               <th><?= e($t['th_start']) ?></th>
               <th><?= e($t['th_end']) ?></th>
               <th><?= e($t['th_package']) ?></th>
@@ -527,20 +982,23 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
           <tbody>
             <?php if (empty($members)): ?>
               <tr>
-                <td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">Hələ qeydiyyatda üzv yoxdur.</td>
+                <td colspan="<?= $is_admin ? 6 : 5 ?>" style="text-align:center; color:var(--text-muted); padding:20px;"><?= e($t['members_empty']) ?></td>
               </tr>
             <?php else: ?>
-              <?php foreach ($members as $m): 
-                $start = $m['start_date'] ?? date('Y-m-d');
-                $months = (int)($m['duration_months'] ?? 1);
-                $end = date('Y-m-d', strtotime($start . " + {$months} month"));
+              <?php foreach ($members as $m):
+                  $start  = $m['start_date'] ?? date('Y-m-d');
+                  $months = (int) ($m['duration_months'] ?? 1);
+                  $end    = date('Y-m-d', strtotime($start . ' +' . $months . ' month'));
+                  $mine   = $me && ($me['code'] ?? '') === ($m['code'] ?? '');
+                  $shown  = $is_admin ? (string) ($m['name'] ?? '') : $maskName((string) ($m['name'] ?? ''));
               ?>
-                <tr>
-                  <td><strong><?= e($m['name']) ?></strong></td>
+                <tr<?= $mine ? ' style="background:rgba(255,255,255,.05);"' : '' ?>>
+                  <td><strong><?= e($shown) ?></strong><?php if ($mine): ?> <span class="pill"><?= e($t['chat_you']) ?></span><?php endif; ?></td>
+                  <?php if ($is_admin): ?><td><?= e((string) ($m['phone'] ?? '—')) ?></td><?php endif; ?>
                   <td><?= e($start) ?></td>
                   <td style="color:var(--electric-lime); font-weight:600;"><?= e($end) ?></td>
-                  <td><?= e($m['package_type']) ?></td>
-                  <td><?= e($m['days']) ?></td>
+                  <td><?= e((string) ($m['package_type'] ?? '')) ?></td>
+                  <td><?= e((string) ($m['days'] ?? '')) ?></td>
                 </tr>
               <?php endforeach; ?>
             <?php endif; ?>
@@ -548,35 +1006,84 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
         </table>
       </div>
 
-      <?php if ($is_admin): ?>
-        <form method="POST" class="admin-form">
-          <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);"><?= e($t['add_member_btn']) ?> (Admin)</h3>
-          <input type="hidden" name="action" value="add_member">
+      <!-- Join / registration -->
+      <div class="panel-card" id="join">
+        <h3><?= e($t['reg_title']) ?></h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;"><?= e($t['reg_sub']) ?></p>
+        <form method="POST">
+          <input type="hidden" name="action" value="register_member">
+          <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
           <div class="form-row">
             <div class="form-group">
-              <label>Ad və Soyad</label>
-              <input type="text" name="member_name" required placeholder="Elmir Qasımov">
+              <label><?= e($t['reg_name']) ?></label>
+              <input type="text" name="name" required maxlength="80" value="<?= e((string) ($me['name'] ?? '')) ?>">
             </div>
             <div class="form-group">
-              <label>Başlanğıc Tarixi</label>
-              <input type="date" name="start_date" value="<?= date('Y-m-d') ?>" required>
+              <label><?= e($t['reg_phone']) ?></label>
+              <input type="tel" name="phone" required maxlength="24" value="<?= e((string) ($me['phone'] ?? '')) ?>" placeholder="+994 50 000 00 00">
             </div>
             <div class="form-group">
-              <label>Müddət (Ay)</label>
-              <select name="duration_months">
-                <option value="1">1 Ay (Aylıq)</option>
-                <option value="3">3 Ay</option>
-                <option value="6">6 Ay</option>
-                <option value="12">12 Ay (İllik)</option>
+              <label><?= e($t['reg_package']) ?></label>
+              <select name="package">
+                <option value="<?= e($t['pkg_monthly']) ?>"><?= e($t['pkg_monthly']) ?></option>
+                <option value="<?= e($t['pkg_quarter']) ?>"><?= e($t['pkg_quarter']) ?></option>
+                <option value="<?= e($t['pkg_half']) ?>"><?= e($t['pkg_half']) ?></option>
+                <option value="<?= e($t['pkg_year']) ?>"><?= e($t['pkg_year']) ?></option>
               </select>
             </div>
             <div class="form-group">
-              <label>Məşq Rejimi / Günlər</label>
-              <input type="text" name="days" placeholder="Həftədə 3 dəfə (1, 3, 5)" required>
+              <label><?= e($t['reg_months']) ?></label>
+              <select name="months">
+                <option value="1">1</option>
+                <option value="3">3</option>
+                <option value="6">6</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><?= e($t['reg_days']) ?></label>
+              <input type="text" name="days" maxlength="60" placeholder="Həftədə 3 dəfə (1, 3, 5)">
             </div>
           </div>
-          <button type="submit" class="btn-submit"><?= e($t['add_member_btn']) ?></button>
+          <button type="submit" class="btn-submit"><?= e($t['reg_submit']) ?></button>
         </form>
+      </div>
+
+      <?php if ($is_admin): ?>
+        <div class="panel-card">
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
+          <h3><?= e($t['orders_title']) ?></h3>
+          <?php if (empty($orders)): ?>
+            <p class="empty-note"><?= e($t['orders_empty']) ?></p>
+          <?php else: ?>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th><?= e($t['th_product']) ?></th>
+                    <th><?= e($t['th_price']) ?></th>
+                    <th><?= e($t['th_name']) ?></th>
+                    <th><?= e($t['th_phone']) ?></th>
+                    <th><?= e($t['th_status']) ?></th>
+                    <th><?= e($t['th_date']) ?></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($orders as $o): ?>
+                    <tr>
+                      <td><?= e((string) ($o['product'] ?? '')) ?></td>
+                      <td><?= number_format((float) ($o['price'] ?? 0), 2) ?> AZN</td>
+                      <td><?= e((string) ($o['name'] ?? '')) ?></td>
+                      <td><?= e((string) ($o['phone'] ?? '')) ?></td>
+                      <td><span class="pill"><?= e($t['status_new']) ?></span></td>
+                      <td><?= e($fmtTime((string) ($o['at'] ?? ''))) ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </div>
       <?php endif; ?>
     </section>
   </main>
@@ -585,5 +1092,115 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
     <p><?= e($t['footer_desc']) ?></p>
     <p style="margin-top: 4px;">&copy; <?= date('Y') ?> <?= e($t['brand_name']) ?>. <?= e($t['all_rights']) ?></p>
   </footer>
+
+  <!-- Order modal -->
+  <div class="modal" id="orderModal" hidden>
+    <form method="POST" class="modal-card" id="orderForm">
+      <h3><?= e($t['order_title']) ?></h3>
+      <p class="m-sub" id="orderProduct">—</p>
+      <input type="hidden" name="action" value="order_product">
+      <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+      <input type="hidden" name="product_id" id="orderId" value="">
+      <div class="form-group">
+        <label><?= e($t['order_name']) ?></label>
+        <input type="text" name="name" required maxlength="80" value="<?= e((string) ($me['name'] ?? '')) ?>">
+      </div>
+      <div class="form-group">
+        <label><?= e($t['order_phone']) ?></label>
+        <input type="tel" name="phone" required maxlength="24" value="<?= e((string) ($me['phone'] ?? '')) ?>" placeholder="+994 50 000 00 00">
+      </div>
+      <div class="form-group">
+        <label><?= e($t['order_note']) ?></label>
+        <input type="text" name="note" maxlength="200">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="orderCancel"><?= e($t['order_close']) ?></button>
+        <button type="submit" class="btn-submit"><?= e($t['order_send']) ?></button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  (function () {
+    // ——— Theme picker (persisted per browser) ———
+    var accents = <?= json_encode(array_map(static fn($th) => $th['primary'], $themes)) ?>;
+    var keys = <?= json_encode(array_keys($themes)) ?>;
+    function applyAccent(key) {
+      if (accents[key]) {
+        document.body.dataset.dkAccent = accents[key];
+        document.documentElement.style.setProperty('--dk-accent', accents[key]);
+      }
+    }
+    try {
+      var saved = localStorage.getItem('skygym-theme');
+      if (saved && keys.indexOf(saved) !== -1) document.body.dataset.theme = saved;
+    } catch (e) {}
+    applyAccent(document.body.dataset.theme);
+    document.querySelectorAll('.theme-dot').forEach(function (dot) {
+      var key = dot.dataset.themeKey;
+      dot.classList.toggle('active', key === document.body.dataset.theme);
+      dot.addEventListener('click', function () {
+        document.body.dataset.theme = key;
+        applyAccent(key);
+        document.querySelectorAll('.theme-dot').forEach(function (d) {
+          d.classList.toggle('active', d === dot);
+        });
+        try { localStorage.setItem('skygym-theme', key); } catch (e) {}
+      });
+    });
+
+    // ——— Recipe filters ———
+    var grid = document.getElementById('recipeGrid');
+    var chips = document.querySelectorAll('#recipeFilters .chip');
+    var empty = document.getElementById('recipeEmpty');
+    var state = { period: 'all', goal: 'all' };
+    function applyFilters() {
+      if (!grid) return;
+      var shown = 0;
+      grid.querySelectorAll('.recipe-card').forEach(function (card) {
+        var ok = (state.period === 'all' || card.dataset.period === state.period)
+              && (state.goal === 'all' || card.dataset.goal === state.goal);
+        card.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state[chip.dataset.filter] = chip.dataset.value;
+        document.querySelectorAll('#recipeFilters .chip[data-filter="' + chip.dataset.filter + '"]').forEach(function (c) {
+          c.classList.toggle('active', c === chip);
+        });
+        applyFilters();
+      });
+    });
+
+    // ——— Order modal ———
+    var modal = document.getElementById('orderModal');
+    var orderTitle = document.getElementById('orderProduct');
+    var orderId = document.getElementById('orderId');
+    document.querySelectorAll('.btn-order').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!modal) return;
+        orderId.value = btn.dataset.orderId || '';
+        orderTitle.textContent = (btn.dataset.orderTitle || '') + ' · ' + (btn.dataset.orderPrice || '');
+        modal.hidden = false;
+        var first = modal.querySelector('input[name="name"]');
+        if (first) first.focus();
+      });
+    });
+    function closeModal() { if (modal) modal.hidden = true; }
+    var cancel = document.getElementById('orderCancel');
+    if (cancel) cancel.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    }
+
+    // ——— Chat: keep the newest message in view ———
+    var log = document.getElementById('chatLog');
+    if (log) log.scrollTop = log.scrollHeight;
+  })();
+  </script>
 </body>
 </html>

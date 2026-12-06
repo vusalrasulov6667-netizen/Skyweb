@@ -2,7 +2,41 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-06 (fitness demosu: APEXFIT → SkyGym, ANTRENÖR → MƏŞQÇİ) ✅**
+Son yenilənmə: **2026-12-07 (SkyGym demosu: rəng seçimi, resept meneceri, mağaza, çat, arxa fon) ✅**
+
+## 2026-12-07 — SkyGym demosu tam yenidən quruldu ✅
+
+**Tələb:** fitness demosunda (1) «Məşqçi və Zal İdarəetmə Mərkəzi» mətnini süni
+görünməyən şəkildə yaz, (2) gözəllik salonu demosundakı kimi **rəng seçimi**,
+(3) məşqçinin **gündəlik/həftəlik/aylıq** yeni resept əlavə etməsi + arıqlama/çəki
+artırma üçün filtr, (4) məşqçi ilə **mesajlaşma**, (5) zal qaydaları, (6) məhsul
+sifarişi, (7) idman zalına uyğun **arxa fon şəkli**.
+
+**Yeni/ yenilənmiş fayllar:**
+- `config/demo-fitness.php` — **yeni**: 4 dildə bütün mətnlər, 10 rəng teması,
+  zal qaydaları (4 dil), 8 nümunə resept, 4 nümunə əlavə (məhsul).
+- `config/fitness-manager.php` — JSON data qatı: üzvlər, katalog, reseptlər,
+  sifarişlər, çat (thread başına), `sky_json_write` ilə atomik yazı.
+- `modules/web-demos/demo-fitness.php` — tam yenidən yazıldı: tema seçici
+  (10 dot, `localStorage`-da saxlanır), hero + qaydalar bölməsində arxa fon
+  şəkli, resept filtrləri (period × goal), məşqçi paneli (yalnız giriş edənə),
+  mağaza + sifariş modalı, çat (müştəri + məşqçi cavabı, thread siyahısı),
+  üzvlər cədvəli, qeydiyyat formu, sifariş siyahısı.
+- `assets/images/skygym-bg.jpg`, `skygym-bg-2.jpg` — idman zalı fon şəkilləri.
+- `data/fitness-*.json` — işləmə vaxtı yaranır, `.gitignore`-dadır (push olunmur).
+
+**Mətn dəyişikliyi (AZ):** hero etiketi `MƏŞQÇİ VƏ ZAL İDARƏETMƏ MƏRKƏZİ`,
+başlıq `Zalın bütün işi — bir yerdə.` (EN/RU/TR də eyni məntiqlə yeniləndi).
+
+**Yolüstü xəta:** üzv cərgəsində iç-içə `<?= … <?= … ?> … ?>` **parse error**
+verdi (sətir 996) → `<?php if ($mine): ?>` formasına keçirildi.
+
+**Yoxlama:** `php -l` təmiz (3 fayl); 4 dil HTTP 200, fatal/warning **0**,
+`SkyGym` hər dildə var; CDP ilə tam səhifə screenshot — konsol **təmiz**,
+10 tema dotu işləyir (`sky #00ffff` → `fire #ff6b2d`), fon şəkli yüklənir,
+8 resept kartı + 6 qayda görünür. Formalar real POST ilə yoxlanıldı
+(qeydiyyat/çat/sifariş → 302, JSON faylları yazıldı, sonra silindi).
+`parity.php` 0/0/0, `pages_smoke.php` ALL PASS.
 
 ## 2026-12-06 — Fitness demosu: SkyGym adı + MƏŞQÇİ etiketi ✅
 

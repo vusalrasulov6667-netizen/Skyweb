@@ -3,8 +3,21 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-06 (fitness demosu SkyGym + MƏŞQÇİ; 500/500 bank yaşıl)**
+> Son yenilənmə: **2026-12-07 (SkyGym demosu: tema seçimi, resept meneceri, mağaza, çat) ✅**
 
+> ### 2026-12-07 (son) — SkyGym demosu tam yeniləndi
+>
+> `modules/web-demos/demo-fitness.php` + **yeni** `config/demo-fitness.php`:
+> - **Rəng seçimi** (gözəllik demosundakı kimi): 10 tema dotu, seçim brauzerdə saxlanılır.
+> - **Arxa fon**: hero və qaydalar bölməsində idman zalı şəkilləri (`assets/images/skygym-bg*.jpg`).
+> - **Resept meneceri** (məşqçi paneli): gündəlik/həftəlik/aylıq + arıqlama/çəki artırma/formada
+>   qalma filtrləri; məşqçi yeni resept əlavə edir (`config/fitness-manager.php` → `data/*.json`).
+> - **Mesajlaşma**: müştəri məşqçiyə yazır, məşqçi panelidən cavab verir (thread başlıqla).
+> - **Mağaza**: əlavələr + sifariş modalı; **qaydalar** 4 dildə; **üzvlər** cədvəli + qeydiyyat.
+> - Mətn: AZ hero `MƏŞQÇİ VƏ ZAL İDARƏETMƏ MƏRKƏZİ` / `Zalın bütün işi — bir yerdə.`
+> - Yoxlama: `php -l` təmiz, 4 dil 200 + 0 fatal/warning, CDP screenshot konsolu təmiz,
+>   tema dəyişimi işləyir, formalar 302 + JSON yazır; `parity` 0/0/0, `pages_smoke` ALL PASS.
+>
 > ### 2026-12-06 (son) — Fitness demosu: `APEXFIT` → `SkyGym`, `ANTRENÖR` → `MƏŞQÇİ`
 >
 > İdman bölməsindən açılan `modules/web-demos/demo-fitness.php` demo saytı:
