@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    - export REPOPATH=/home/skywedys/repositories/Skyweb
+    - export DEPLOYPATH=/home/skywedys/public_html
+    - export BACKUP=/home/skywedys/deploy-backups
+    - /bin/mkdir -p "$BACKUP"
+    - /bin/cp -a "$DEPLOYPATH/config/config.php" "$BACKUP/config.php.$(date +%Y%m%d_%H%M%S)" 2>/dev/null || true
+    - /bin/cp -a "$DEPLOYPATH/config/admin.php" "$BACKUP/admin.php.$(date +%Y%m%d_%H%M%S)" 2>/dev/null || true
+    - /bin/cp -a "$DEPLOYPATH/database/skyweb.sqlite" "$BACKUP/skyweb.sqlite.$(date +%Y%m%d_%H%M%S)" 2>/dev/null || true
+    - /usr/bin/rsync -a --exclude '.git/' --exclude '.cpanel.yml' --exclude '.gitignore' --exclude 'ftp_commands.txt' --exclude '*.bak*' --exclude '*.md' --exclude 'config/config.php' --exclude 'config/admin.php' --exclude 'config/secrets.php' --exclude 'database/skyweb.sqlite' --exclude 'data/' --exclude 'uploads/' --exclude 'sessions/' --exclude 'logs/' "$REPOPATH/" "$DEPLOYPATH/"
