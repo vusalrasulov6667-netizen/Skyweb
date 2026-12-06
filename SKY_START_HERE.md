@@ -3,9 +3,44 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-04 (canlı deploy bərpa olundu — sabah buradan davam et)**
+> Son yenilənmə: **2026-12-06 (500/500 bank tamamlandı — bütün testlər yaşıl)**
 >
-> ### 2026-12-04 — AKTİV VƏZİYYƏT («sky» yazanda BURADAN davam et)
+> ### 2026-12-06 — AKTİV VƏZİYYƏT («sky» yazanda BURADAN davam et)
+>
+> **Yeni iş axını (2026-12-06-dan):** istifadəçinin tələbi ilə yayım artıq **Hosting.az**
+> üzərindədir. Railway və birbaşa hostinqə deploy **QADAĞANDIR**. Qayda:
+> kod dəyişikliyi → test → `git commit` + `git push origin main` → istifadəçi faylları
+> **əl ilə** GitHub-dan Hosting.az-a yükləyir. Hər commit-dən sonra push olduğunu yoxla.
+>
+> **500/500 bank BİTDİ və yaşıldır:**
+> - `assets/data/quiz-bank.json` — **500 sual**, hər biri 4 dildə (topic/q/4 variant),
+>   `answer` 0–3, dublikat yox, hər dildə 4 fərqli variant.
+> - `assets/data/riddle-bank.json` — **485 tapmaca**, kodda olan 15 köhnə tapmacaya
+>   əlavə olunur → **500**. Hər biri 4 dildə (r/o/a/h), `a` aralıqda, dublikat yox.
+> - Brauzer bankı `bankUrl` + `?v=<filemtime>` ilə **lazy** yükləyir; şəbəkə xətasında
+>   köhnə 25/15 fallback qalır (`fetch` səssiz keçir).
+> - `modules/games/index.php`: `pickSession()` hər sessiyada 500-dən **25 təsadüfi**
+>   sual seçir, `optionShift()` (index % 4) qorunur; tapmacada tam bank qarışdırılır.
+> - `modules/games/live.php`-nin çatışmayan i18n açarları əlavə olunub:
+>   `scratch/i18n_audit.php` → **missing 0** (4 dildə).
+>
+> **Yoxlama (2026-12-06, hamısı PASS):**
+> `games_quiz_i18n_check.php` → FALLBACK 25 / BANK 500 / RIDDLE 485+15=500 / 4 dil OK;
+> `games_riddles_i18n_check.php` → 15 riddle, 164 literal, 4 dil OK;
+> `cdp_games_quiz_check.js` → **55 OK / 0 FAIL**; `cdp_games_riddles_check.js` →
+> **89 OK / 0 FAIL**; `parity.php` **0/0/0**; `pages_smoke.php` **20/20**;
+> `cdp_errors.js` 4 dil → 0; `cdp_measure.js` 320–1920 → yatay scroll yox.
+>
+> **NÖVBƏTİ ADDIMLAR:**
+> 1. Bank məzmununu genişləndirmək lazımdırsa, `scratch/bank/validate.cjs` ilə
+>    sxem/dublikat/4 dil yoxlamasını işlət (`node scratch/bank/validate.cjs`).
+> 2. Viktorina mövzu etiketləri çox fraqmentlidir (~118 başlıq); istəsən 5 əsas
+>    mövzuya (coğrafiya/tarix/idman/incəsənət/təbiət) normallaşdır.
+> 3. İstəyə bağlı: bank JSON-larını gzip/Brotli ilə daha da kiçiltmək.
+> 4. Hər dəyişiklikdən sonra `git add -A && git commit && git push origin main`;
+>    Hosting.az-a yükləmə **əl ilə** istifadəçi tərəfindən edilir.
+>
+> ### 2026-12-04 — tarixi qeyd (canlı deploy bərpası)
 >
 > **Nə oldu:** istifadəçi 2 günlük yeniləmələrin canlı saytda görünmədiyini bildirdi.
 > Səbəb: bütün dəyişikliklər yalnız lokal diskdə idi, commit/push olunmamışdı;

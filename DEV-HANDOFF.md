@@ -2,7 +2,42 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-04 (canlı deploy bərpası + .htaccess 500 düzəlişi ✅)**
+Son yenilənmə: **2026-12-06 (500 sual + 500 tapmaca bankı tamamlandı ✅)**
+
+## 2026-12-06 — Brend Viktorinası 500 sual + Brend Tapmacaları 500 tapmaca ✅
+
+**Tələb:** Viktorinada 500 sual, tapmacalarda 500 tapmaca olsun (2026-12-03-dən qalan 1 nömrəli prioritet).
+
+**Vəziyyət:** bank faylları və inteqrasiya əvvəlki sessiyalarda yazılmışdı, lakin handoff
+qeydləri «başlamayıb» yazırdı. Bu sessiyada hamısı **yenidən yoxlanıldı və təsdiqləndi**.
+
+**Fayllar:**
+- `assets/data/quiz-bank.json` — 500 sual; hər element `topic/q/options` 4 dildə
+  (az/en/ru/tr), `answer` 0–3. Hər dildə 4 fərqli, boş olmayan variant.
+- `assets/data/riddle-bank.json` — 485 tapmaca; kodda olan 15 köhnə tapmaca ilə
+  birlikdə **500**. Hər element `r/o/a/h` 4 dildə, cavab indeksi aralıqda.
+- `modules/games/index.php` — `bankUrl` (`?v=filemtime`), lazy `fetch`,
+  `pickSession(quizBank, 25)`, `optionShift()` (index % 4), tapmaca bankı tam qarışdırılır,
+  şəbəkə xətasında kirilmiş 25/15 fallback qalır.
+- `config/i18n-literals.php` + `live.php` açarları — `i18n_audit.php` **missing 0**.
+
+**Yeni yoxlama aləti:** `scratch/bank/validate.cjs` — sxem, 4 dil, boş dəyər,
+dublikat sual/tapmaca, cavab aralığı, variant dublikatı yoxlayır. Nəticə: **PROBLEMS 0**.
+
+**Yoxlama (hamısı PASS):**
+- `php scratch/games_quiz_i18n_check.php` → FALLBACK 25, BANK 500,
+  RIDDLE 485+15=500, SCORING 4, OPTION ROTATION, BANK FETCH, AZ/EN/RU/TR OK.
+- `php scratch/games_riddles_i18n_check.php` → 15 riddle, 164 literal, 4 dil OK.
+- `node scratch/cdp_games_quiz_check.js` → **55 OK / 0 FAIL** (25 random sual, fırlanan
+  cavab, 100 bal, restart, guest gate, 4 dil).
+- `node scratch/cdp_games_riddles_check.js` → **89 OK / 0 FAIL** (bir dəfə race ilə
+  düşdü, təkrar işlədildi və keçdi).
+- `php scratch/parity.php` → 0/0/0; `php scratch/i18n_audit.php` → missing 0;
+  `php scratch/pages_smoke.php` → 20/20; `node scratch/cdp_errors.js` 4 dil → 0;
+  `node scratch/cdp_measure.js` 320–1920 → yatay scroll yox.
+
+**İş axını dəyişikliyi:** yayım artıq **Hosting.az**. Railway/deploy istifadə olunmur.
+Hər dəyişiklik GitHub `main`-ə push edilir, Hosting.az-a yükləmə istifadəçi tərəfindən əl ilə edilir.
 
 ## 2026-12-04 — 2 günlük yeniləmələr canlıya çıxdı, sürət optimizasiyası tamamlandı ✅
 
