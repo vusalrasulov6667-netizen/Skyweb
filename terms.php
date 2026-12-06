@@ -7,6 +7,14 @@ require_once __DIR__ . '/config/config.php';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title><?= e(__('terms_title', 'İstifadə Şərtləri')) ?> — <?= SITE_NAME ?></title>
+
+    <link rel="canonical" href="https://skyweb.az/terms.php">
+  <meta name="description" content="Skyweb.az istifadə şərtləri: sayt və xidmətlərdən istifadə qaydaları, hüquq və öhdəliklər.">
+  <meta property="og:title" content="İstifadə Şərtləri — Skyweb.az">
+  <meta property="og:description" content="Skyweb.az istifadə şərtləri: sayt və xidmətlərdən istifadə qaydaları, hüquq və öhdəliklər.">
+  <meta property="og:url" content="https://skyweb.az/terms.php">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   
   <!-- PWA & Mobil Tənzimləmələr -->
   <link rel="manifest" href="manifest.json">

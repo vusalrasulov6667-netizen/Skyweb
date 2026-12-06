@@ -194,9 +194,14 @@ $SKY_WEB_DEMOS = [
   <meta name="theme-color" content="#080a1c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="assets/uploads/1b7acda823126b63d3350ccc5fe1bfe3.png">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   
   <title><?= e(__('site_title', 'Skyweb.az — Rəqəmsal Gələcəyin Ekosistemi')) ?></title>
+  <style>.sky-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <link rel="canonical" href="https://skyweb.az/">
+  <meta property="og:url" content="https://skyweb.az/">
+  <meta name="twitter:card" content="summary">
 
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

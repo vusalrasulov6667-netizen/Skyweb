@@ -7,6 +7,14 @@ require_once __DIR__ . '/config/config.php';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title><?= e(__('faq_title', 'Tez-tez Verilən Suallar (FAQ)')) ?> — <?= SITE_NAME ?></title>
+
+    <link rel="canonical" href="https://skyweb.az/faq.php">
+  <meta name="description" content="Skyweb.az xidmətləri, qiymətlər, CV hazırlama və mini oyunlar haqqında tez-tez verilən suallar.">
+  <meta property="og:title" content="Tez-tez Verilən Suallar (FAQ) — Skyweb.az">
+  <meta property="og:description" content="Skyweb.az xidmətləri, qiymətlər, CV hazırlama və mini oyunlar haqqında tez-tez verilən suallar.">
+  <meta property="og:url" content="https://skyweb.az/faq.php">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   
   <!-- PWA & Mobil Tənzimləmələr -->
   <link rel="manifest" href="manifest.json">

@@ -7,6 +7,14 @@ require_once __DIR__ . '/config/config.php';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title><?= e(__('privacy_title', 'Gizlilik Siyasəti')) ?> — <?= SITE_NAME ?></title>
+
+    <link rel="canonical" href="https://skyweb.az/privacy.php">
+  <meta name="description" content="Skyweb.az gizlilik siyasəti: fərdi məlumatların toplanması, istifadəsi və qorunması qaydaları.">
+  <meta property="og:title" content="Gizlilik Siyasəti — Skyweb.az">
+  <meta property="og:description" content="Skyweb.az gizlilik siyasəti: fərdi məlumatların toplanması, istifadəsi və qorunması qaydaları.">
+  <meta property="og:url" content="https://skyweb.az/privacy.php">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   
   <!-- PWA & Mobil Tənzimləmələr -->
   <link rel="manifest" href="manifest.json">
