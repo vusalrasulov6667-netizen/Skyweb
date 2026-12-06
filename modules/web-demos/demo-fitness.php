@@ -1021,6 +1021,7 @@ $fmtTime = static function (string $iso): string {
             </div>
           <?php endforeach; ?>
           <p class="program-cta"><?= e($t['program_cta']) ?> <a href="#chat"><?= e($t['nav_chat']) ?></a></p>
+          <p class="program-start"><a href="#program" class="btn-nav"><?= e($t['lesson_start']) ?></a></p>
         </div>
       <?php $firstPanel = false; endforeach; ?>
     </section>

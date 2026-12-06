@@ -99,6 +99,7 @@ $ft = [
         'members_empty' => 'Hələ qeydiyyatda üzv yoxdur.',
         'reg_title' => 'Zala üzv ol',
         'reg_sub' => 'Formu doldur, məşqçi səninlə əlaqə saxlasın. Qeydiyyatdan sonra adın üzvlər siyahısında görünəcək.',
+        'lesson_start' => 'Dərsə Başla',
         'reg_name' => 'Ad və soyad',
         'reg_phone' => 'Telefon',
         'reg_package' => 'Paket',
