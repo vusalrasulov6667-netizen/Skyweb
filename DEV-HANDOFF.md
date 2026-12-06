@@ -2,7 +2,40 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-07 (SkyGym demosu: rəng seçimi, resept meneceri, mağaza, çat, arxa fon) ✅**
+Son yenilənmə: **2026-12-07 (SkyGym: məşq proqramı animasiyaları, üzv gizliliyi, qayda mətni) ✅**
+
+## 2026-12-07 (2) — Məşq proqramı bölməsi + üzv gizliliyi ✅
+
+**Tələb (istifadəçi):**
+1. Qaydalarda «aparatı yerinə qoy» → «**istifadə etdiyin alətləri** yerinə qoy, **tərini** dəsmalla sil».
+2. «Zala yazıl» → «**Zala üzv ol**»; qeydiyyat bölməsi üzvlər siyahısının **üstünə düşməsin**, ayrı bölmə olsun.
+3. Üzvlər siyahısını **yalnız məşqçi/rehber** görsün; üzv yalnız **öz** sətrini görsün.
+4. Yeni **«Məşq proqramı»** bölməsi: 1/2/3/5 günlük proqramlar, hər hərəkət üçün **animasiya**,
+   adı, hansı əzələyə işlədiyi və set/təkrar sayı — 4 dildə.
+
+**Nə edildi:**
+- `config/fitness-programs.php` — **yeni**: 10 hərəkət (ad, hədəf əzələ, set/təkrar, texnika qeydi)
+  və 4 proqram (1/2/3/5 gün), hamısı 4 dildə.
+- `modules/web-demos/demo-fitness.php`:
+  - `#program` bölməsi: tab-lar + gün başlıqları + hərəkət kartları.
+  - Hər kartda **SVG skelet animasiyası** (JS `requestAnimationFrame`, pozalar arası yumşaq keçid,
+    3–3,6 saniyəlik dövr): çömbəlmə, ölü çəkmə, addım, yerdən qalxma, plank, turnik, çiyinə qaldırma,
+    qol bükülməsi, əyik çəkmə, qarın. Yalnız görünən kartlar animasiya olunur (IntersectionObserver).
+  - Qeydiyyat `#members`-dən çıxarıldı → ayrı `#join` bölməsi (naviqasiyada «Zala üzv ol»).
+  - **Gizlilik:** `$is_admin` → bütün üzvlər + telefon; üzv → yalnız öz sətri (tam ad);
+    qonaq → kilidli izah + «Zala üzv ol» düyməsi.
+  - Naviqasiyaya «Məşq proqramı» linki; 6 link üçün media query (dar ekranda sıxlıq azaldılır).
+- `config/demo-fitness.php`: qayda mətni 4 dildə yeniləndi, `nav_join`/`reg_title` →
+  «Zala üzv ol / Become a member / Стать участником / Salona üye ol», 11 yeni UI açarı
+  (`program_*`, `members_*_note`) hər 4 dildə.
+
+**Yoxlama:** `php -l` təmiz; 4 dil HTTP 200, fatal/warning **0**, 40 hərəkət kartı render olunur;
+CDP: konsol təmiz, tab keçidi işləyir, animasiyalar çəkilir (zoomlu kart skrinşotları ilə əl ilə yoxlanıldı);
+qeydiyyatdan sonra üzv yalnız öz sətrini görür, qonaq kilidli paneli görür;
+`parity.php` 0/0/0, `pages_smoke.php` ALL PASS; `$t` açarları: 4 dildə 123/123, istifadə 112, undefined 0.
+
+**Qeyd:** animasiyalar **vektor (SVG)** demo-lardır — video fayl deyil. Real mp4 istənilsə,
+kart strukturuna `video` sahəsi əlavə edilib `autoplay loop muted` ilə göstərilə bilər.
 
 ## 2026-12-07 — SkyGym demosu tam yenidən quruldu ✅
 

@@ -1421,7 +1421,7 @@ $fmtTime = static function (string $iso): string {
         b: { hip: [104, 120], torso: 12, arm: 176, fore: 182, thigh: 142, shin: 205, foot: 90, thigh2: 212, shin2: 160 }
       },
       pushup: {
-        dur: 2800, shadow: [113, 156, 66],
+        dur: 3200, shadow: [113, 156, 66],
         a: { hip: [108, 116], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
         b: { hip: [108, 128], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
       },
@@ -1441,7 +1441,7 @@ $fmtTime = static function (string $iso): string {
         b: { hip: [100, 106], torso: 2, arm: 8, fore: 4, thigh: 180, shin: 180, foot: 90, db: true }
       },
       curl: {
-        dur: 2600, shadow: [100, 178, 44],
+        dur: 3200, shadow: [100, 178, 44],
         a: { hip: [100, 108], torso: 6, arm: 182, fore: 182, thigh: 180, shin: 180, foot: 90, db: true },
         b: { hip: [100, 108], torso: 6, arm: 182, fore: 40, thigh: 180, shin: 180, foot: 90, db: true }
       },
@@ -1451,7 +1451,7 @@ $fmtTime = static function (string $iso): string {
         b: { hip: [104, 116], torso: 62, arm: 202, fore: 330, thigh: 174, shin: 180, foot: 90, db: true }
       },
       crunch: {
-        dur: 3000, shadow: [95, 160, 54],
+        dur: 3400, shadow: [95, 160, 54],
         a: { hip: [90, 152], torso: 270, hand: [36, 146], thigh: 44, shin: 130, foot: 90 },
         b: { hip: [90, 152], torso: 305, hand: [36, 146], thigh: 44, shin: 130, foot: 90 }
       }

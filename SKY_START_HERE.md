@@ -3,9 +3,21 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-07 (SkyGym demosu: tema seçimi, resept meneceri, mağaza, çat) ✅**
+> Son yenilənmə: **2026-12-07 (SkyGym: məşq proqramı animasiyaları, üzv gizliliyi) ✅**
 
-> ### 2026-12-07 (son) — SkyGym demosu tam yeniləndi
+> ### 2026-12-07 (ən son) — SkyGym: «Məşq proqramı» + üzv gizliliyi
+>
+> `modules/web-demos/demo-fitness.php` + **yeni** `config/fitness-programs.php`:
+> - **Məşq proqramı** bölməsi: 1 / 2 / 3 / 5 günlük proqram tab-ları, hər hərəkət kartında
+>   **SVG skelet animasiyası** (JS, 3–3,6 s dövr, yalnız görünən kartlar), ad, hədəf əzələ, set/təkrar.
+> - **Qeydiyyat ayrı bölmə**: «Zala üzv ol» (`#join`), üzvlər cədvəlinin üstünə düşmür.
+> - **Gizlilik**: məşqçi/rehber bütün üzvləri + telefonu görür; üzv yalnız öz sətrini;
+>   qonaq kilidli izahı görür. Qeydiyyatdan sonra ad üzvlər siyahısında görünür.
+> - Qayda mətni: «istifadə etdiyin alətləri yerinə qoy, tərini dəsmalla sil».
+> - Yoxlama: `php -l` təmiz, 4 dil 200 + 0 fatal/warning, CDP konsol təmiz, `parity` 0/0/0,
+>   `pages_smoke` ALL PASS, `$t` açarları 123/123.
+>
+> ### 2026-12-07 — SkyGym demosu tam yeniləndi
 >
 > `modules/web-demos/demo-fitness.php` + **yeni** `config/demo-fitness.php`:
 > - **Rəng seçimi** (gözəllik demosundakı kimi): 10 tema dotu, seçim brauzerdə saxlanılır.
