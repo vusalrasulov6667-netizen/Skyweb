@@ -1283,57 +1283,6 @@ $fmtTime = static function (string $iso): string {
       </div>
     </section>
   </main>
-  <!-- CV Builder -->
-  <section id="cv-builder" class="cv-section">
-    <div class="section-head">
-      <h2><?= e($t['cv_title']) ?></h2>
-      <p><?= e($t['cv_sub']) ?></p>
-    </div>
-    <div class="panel-card">
-      <?php if ($me): ?>
-        <p class="members-note" style="margin:0 0 14px; text-align:left;">
-          <?= e($t['welcome']) ?>, <b style="color:var(--neon-cyan)"><?= e((string) ($me['name'] ?? '')) ?></b>
-          <span style="opacity:.7">· <?= e((string) ($me['code'] ?? '')) ?></span>
-        </p>
-      <?php else: ?>
-        <p class="members-note" style="margin:0 0 14px; text-align:left;">
-          Qonaqstanda CV yarasa bilərsiniz. Qeydiyyatdan sonra icra edilir.
-        </p>
-      <?php endif; ?>
-      <form method="POST" id="cvForm">
-        <input type="hidden" name="action" value="generate_cv">
-        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-        <div class="form-row">
-          <div class="form-group">
-            <label><?= e($t['cv_name']) ?></label>
-            <input type="text" name="name" required maxlength="80" placeholder="<?= e($t['cv_name']) ?>">
-          </div>
-          <div class="form-group">
-            <label><?= e($t['cv_role']) ?></label>
-            <select name="role">
-              <option value="taleb"><?= e($t['cv_role']) ?></option>
-              <option value="mesqci"><?= e($t['mesqci']) ?></option>
-              <option value="rehber"><?= e($t['rehber']) ?></option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label><?= e($t['cv_experience']) ?></label>
-            <input type="number" name="experience" min="0" max="50" placeholder="0-50" value="0">
-          </div>
-          <div class="form-group">
-            <label><?= e($t['cv_skills']) ?></label>
-            <input type="text" name="skills" placeholder="Məsələn: JavaScript, React, Node.js, SQL" maxlength="120">
-          </div>
-        </div>
-        <div style="display:flex; justify-content:center; gap:10px; margin:20px 0;">
-          <button type="submit" class="btn-submit"><?= e($t['cv_generate']) ?></button>
-          <button type="reset" class="btn-reset" style="background:var(--sky-card); border:1px solid var(--border-glass); color:var(--text-muted); padding:8px 16px; border-radius:8px;">Təmamla</button>
-        </div>
-        <div id="cvResult" style="margin-top:20px; min-height:80px;"></div>
-      </form>
-    </div>
-  </section>
-  </main>
 
   <footer>
     <p><?= e($t['footer_desc']) ?></p>
