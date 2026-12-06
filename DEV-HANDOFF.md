@@ -27,8 +27,8 @@ AZ səhifədə `SkyGym` + `MƏŞQÇİ İDARƏETMƏ SİSTEMİ` görünür, `APEXF
 `lang_scope_check.php`-də 1 köhnə FAIL qalır — `modules/cv-builder` giriş tələb edir və
 login səhifəsinə yönləndirir (bu dəyişikliklə bağlı deyil).
 
-**Qeyd:** `modules/web-demos/demo-video.php`-də «APEXFIT Turbo Training» portfolio
-nümunəsi olaraq qaldı (ayrı demo). İstifadəçi istəsə o da dəyişdiriləcək.
+**Qeyd:** `modules/web-demos/demo-video.php`-dəki «APEXFIT Turbo Training» portfolio
+nümunəsi də istifadəçinin təsdiqi ilə **`SkyGym Turbo Training` / `SkyGym Gym Club`** oldu.
 
 ## 2026-12-06 — Brend Viktorinası 500 sual + Brend Tapmacaları 500 tapmaca ✅
 

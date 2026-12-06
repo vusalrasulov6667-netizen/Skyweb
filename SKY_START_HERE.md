@@ -13,6 +13,7 @@
 > - **Kritik:** demo əvvəl ümumiyyətlə açılmırdı — `isLoggedIn()` üçün `config/config.php`
 >   yüklənmirdi və `$t['nav_join']` açarı yox idi (2 fatal error). Hər ikisi düzəldildi.
 > - Yoxlama: `php -l` təmiz, 4 dil 200 + 0 fatal/warning, `parity` 0/0/0, `pages_smoke` ALL PASS.
+> - `demo-video.php`-dəki «APEXFIT Turbo Training» nümunəsi də **SkyGym** oldu.
 >
 > ### 2026-12-06 — AKTİV VƏZİYYƏT («sky» yazanda BURADAN davam et)
 >
