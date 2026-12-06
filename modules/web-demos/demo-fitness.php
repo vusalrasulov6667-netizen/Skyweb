@@ -1428,8 +1428,8 @@ $fmtTime = static function (string $iso): string {
       },
       plank: {
         dur: 3400, shadow: [113, 156, 66],
-        a: { hip: [108, 120], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'core' },
-        b: { hip: [108, 122], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'core' }
+        a: { hip: [108, 115], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'core' },
+        b: { hip: [108, 115], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'core' }
       },
       pullup: {
         dur: 3200, shadow: [100, 186, 28],
