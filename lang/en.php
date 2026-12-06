@@ -553,7 +553,7 @@ return array (
   'demo_title_whatsapp' => 'ChatSales — WhatsApp Commerce Store',
   'demo_title_pharmacy' => 'Shefa Pharmacy — Online Pharmacy & Med',
   'demo_title_beauty' => 'Sky Beauty — Beauty & Hair Lounge',
-  'demo_title_fitness' => 'APEXFIT — Performance Fitness Club',
+  'demo_title_fitness' => 'SkyGym — Performance Fitness Club',
   'demo_title_education' => 'EduVerse — Tech & Career Academy',
   'demo_title_video' => 'CineSky — Video Production Studio',
   'demo_title_cafe' => 'Velvet Brew — Coffee Shop & Bakery',

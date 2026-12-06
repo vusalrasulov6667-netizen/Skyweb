@@ -545,7 +545,7 @@ return array (
   'demo_title_whatsapp' => 'ChatSatış — WhatsApp каталог продаж',
   'demo_title_pharmacy' => 'Şəfa Aptek — Онлайн аптека и здоровье',
   'demo_title_beauty' => 'Sky Beauty — Салон красоты и ухода',
-  'demo_title_fitness' => 'APEXFIT — Фитнес-клуб и тренажеры',
+  'demo_title_fitness' => 'SkyGym — Фитнес-клуб и тренажеры',
   'demo_title_education' => 'EduVerse — Академия IT и образования',
   'demo_title_video' => 'CineSky — Студия видеопроизводства',
   'demo_title_cafe' => 'Velvet Brew — Кофейня и десерты',

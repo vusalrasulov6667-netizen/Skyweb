@@ -553,7 +553,7 @@ return array (
   'demo_title_whatsapp' => 'ChatSatış — WhatsApp Satış Kataloğu',
   'demo_title_pharmacy' => 'Şifa Eczanesi — Online Eczane & Medikal',
   'demo_title_beauty' => 'Sky Beauty — Güzellik Salonu',
-  'demo_title_fitness' => 'APEXFIT — Fitness & Spor Salonu',
+  'demo_title_fitness' => 'SkyGym — Fitness & Spor Salonu',
   'demo_title_education' => 'EduVerse — Eğitim & Akademi Merkezi',
   'demo_title_video' => 'CineSky — Video Prodüksiyon Stüdyosu',
   'demo_title_cafe' => 'Velvet Brew — Kahve Evi & Pastane',

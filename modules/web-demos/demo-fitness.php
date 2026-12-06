@@ -38,13 +38,13 @@ $demo_texts = [
     'az' => [
         'banner_text' => 'Bu nümunə saytdır — Skyweb tərəfindən hazırlanmışdır',
         'back_to_sky' => 'Skyweb-ə Qayıt',
-        'brand_name' => 'APEXFIT',
+        'brand_name' => 'SkyGym',
         'brand_sub' => 'Peşəkar Fitness & İdarəetmə Paneli',
         'nav_schedule' => 'Cədvəl',
         'nav_nutrition' => 'Qida Reseptləri',
         'nav_store' => 'İdman Qidaları',
         'nav_members' => 'Üzv Qeydiyyatı',
-        'hero_badge' => 'ANTRENÖR İDARƏETMƏ SİSTEMİ',
+        'hero_badge' => 'MƏŞQÇİ İDARƏETMƏ SİSTEMİ',
         'hero_title_1' => 'Məşqçi və Zal',
         'hero_title_2' => 'İdarəetmə Mərkəzi.',
         'hero_desc' => 'Məşqçinin qida reseptləri, əlavələr satış barı, üzvlük müddətləri və gündəlik cədvəl — hamısı tək paneldə.',
@@ -65,7 +65,7 @@ $demo_texts = [
     'en' => [
         'banner_text' => 'This is a demo website — Created by Skyweb',
         'back_to_sky' => 'Back to Skyweb',
-        'brand_name' => 'APEXFIT',
+        'brand_name' => 'SkyGym',
         'brand_sub' => 'Professional Fitness & Management Panel',
         'nav_schedule' => 'Schedule',
         'nav_nutrition' => 'Nutrition Recipes',
@@ -92,7 +92,7 @@ $demo_texts = [
     'tr' => [
         'banner_text' => 'Bu bir örnek sitedir — Skyweb tarafından hazırlanmıştır',
         'back_to_sky' => 'Skyweb\'e Dön',
-        'brand_name' => 'APEXFIT',
+        'brand_name' => 'SkyGym',
         'brand_sub' => 'Profesyonel Fitness & Yönetim Paneli',
         'nav_schedule' => 'Program',
         'nav_nutrition' => 'Beslenme Tarifleri',
@@ -119,7 +119,7 @@ $demo_texts = [
     'ru' => [
         'banner_text' => 'Это демонстрационный сайт — Создан в Skyweb',
         'back_to_sky' => 'Назад в Skyweb',
-        'brand_name' => 'APEXFIT',
+        'brand_name' => 'SkyGym',
         'brand_sub' => 'Профессиональный фитнес и панель управления',
         'nav_schedule' => 'Расписание',
         'nav_nutrition' => 'Рецепты питания',
@@ -579,7 +579,7 @@ $t = $demo_texts[$lang] ?? $demo_texts['az'];
 
   <footer>
     <p><?= e($t['footer_desc']) ?></p>
-    <p style="margin-top: 4px;">&copy; <?= date('Y') ?> APEXFIT. <?= e($t['all_rights']) ?></p>
+    <p style="margin-top: 4px;">&copy; <?= date('Y') ?> <?= e($t['brand_name']) ?>. <?= e($t['all_rights']) ?></p>
   </footer>
 </body>
 </html>

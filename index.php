@@ -110,7 +110,7 @@ $SKY_WEB_DEMOS = [
         'icon'   => '🏋️',
         'accent' => '#c084fc',
         'img'    => 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80',
-        'title'  => ['demo_title_fitness', 'APEXFIT — Fitnes & İdman Zalı'],
+        'title'  => ['demo_title_fitness', 'SkyGym — Fitnes & İdman Zalı'],
         'badge'  => ['demo_badge_fitness', 'İdman & Fitnes'],
         'desc'   => ['demo_desc_fitness', 'Gündəlik dərslər cədvəli filtri, interaktiv məşq video icmalları, məşqçi rezervasiyası və illik endirimli abunəlik kalkulyatoru.'],
         'result' => ['demo_result_fitness', 'Abunəlik: illik −25%'],
