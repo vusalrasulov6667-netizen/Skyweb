@@ -1459,48 +1459,48 @@ $fmtTime = static function (string $iso): string {
     var POSES = {
       squat: {
         dur: 3600, shadow: [100, 178, 46],
-        a: { hip: [100, 110], torso: 10, arm: 200, fore: 330, thigh: 180, shin: 185, foot: 85, bar: 'back', knee: 165, bodyTilt: 5 },
-        b: { hip: [100, 125], torso: 25, arm: 200, fore: 330, thigh: 150, shin: 195, foot: 85, bar: 'back', knee: 150, bodyTilt: -2 }
+        a: { hip: [100, 110], torso: 10, arm: 200, fore: 330, thigh: 180, shin: 185, foot: 85, bar: 'back', knee: 165, bodyTilt: 5, muscle: 'quads' },
+        b: { hip: [100, 125], torso: 25, arm: 200, fore: 330, thigh: 150, shin: 195, foot: 85, bar: 'back', knee: 150, bodyTilt: -2, muscle: 'quads' }
       },
       deadlift: {
         dur: 3200, shadow: [104, 178, 48],
-        a: { hip: [100, 108], torso: 10, arm: 178, fore: 178, thigh: 182, shin: 182, foot: 90, bar: 'hands' },
-        b: { hip: [104, 114], torso: 62, arm: 180, fore: 180, thigh: 172, shin: 178, foot: 90, bar: 'hands' }
+        a: { hip: [100, 108], torso: 10, arm: 178, fore: 178, thigh: 182, shin: 182, foot: 90, bar: 'hands', knee: 108, muscle: 'back' },
+        b: { hip: [104, 114], torso: 62, arm: 180, fore: 180, thigh: 172, shin: 178, foot: 90, bar: 'hands', knee: 114, muscle: 'back' }
       },
       lunge: {
         dur: 3200, shadow: [104, 178, 50],
-        a: { hip: [100, 108], torso: 8, arm: 180, fore: 180, thigh: 178, shin: 182, foot: 90, thigh2: 184, shin2: 178 },
-        b: { hip: [104, 120], torso: 12, arm: 176, fore: 182, thigh: 142, shin: 205, foot: 90, thigh2: 212, shin2: 160 }
+        a: { hip: [100, 108], torso: 8, arm: 180, fore: 180, thigh: 178, shin: 182, foot: 90, thigh2: 184, shin2: 178, knee: 165, muscle: 'legs' },
+        b: { hip: [104, 120], torso: 12, arm: 176, fore: 182, thigh: 142, shin: 205, foot: 90, thigh2: 212, shin2: 160, knee: 150, muscle: 'legs' }
       },
       pushup: {
         dur: 3200, shadow: [113, 156, 66],
-        a: { hip: [108, 116], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
-        b: { hip: [108, 128], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
+        a: { hip: [108, 116], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'chest' },
+        b: { hip: [108, 128], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'chest' }
       },
       plank: {
         dur: 3400, shadow: [113, 156, 66],
-        a: { hip: [108, 120], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
-        b: { hip: [108, 122], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
+        a: { hip: [108, 120], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'core' },
+        b: { hip: [108, 122], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1, muscle: 'core' }
       },
       pullup: {
         dur: 3200, shadow: [100, 186, 28],
-        a: { hip: [100, 124], torso: 0, hand: [100, 40], thigh: 180, shin: 180, foot: 90, bar: 'fixed', bend: 1 },
-        b: { hip: [100, 98], torso: 0, hand: [100, 40], thigh: 176, shin: 184, foot: 90, bar: 'fixed', bend: 1 }
+        a: { hip: [100, 124], torso: 0, hand: [100, 40], thigh: 180, shin: 180, foot: 90, bar: 'fixed', bend: 1, muscle: 'lats' },
+        b: { hip: [100, 98], torso: 0, hand: [100, 40], thigh: 176, shin: 184, foot: 90, bar: 'fixed', bend: 1, muscle: 'lats' }
       },
       press: {
         dur: 3000, shadow: [100, 178, 44],
-        a: { hip: [100, 108], torso: 4, arm: 130, fore: 175, thigh: 180, shin: 180, foot: 90, db: true },
-        b: { hip: [100, 106], torso: 2, arm: 8, fore: 4, thigh: 180, shin: 180, foot: 90, db: true }
+        a: { hip: [100, 108], torso: 4, arm: 130, fore: 175, thigh: 180, shin: 180, foot: 90, db: true, muscle: 'shoulders' },
+        b: { hip: [100, 106], torso: 2, arm: 8, fore: 4, thigh: 180, shin: 180, foot: 90, db: true, muscle: 'shoulders' }
       },
       curl: {
         dur: 3200, shadow: [100, 178, 44],
-        a: { hip: [100, 108], torso: 6, arm: 182, fore: 182, thigh: 180, shin: 180, foot: 90, db: true },
-        b: { hip: [100, 108], torso: 6, arm: 182, fore: 40, thigh: 180, shin: 180, foot: 90, db: true }
+        a: { hip: [100, 108], torso: 6, arm: 182, fore: 182, thigh: 180, shin: 180, foot: 90, db: true, muscle: 'biceps' },
+        b: { hip: [100, 108], torso: 6, arm: 182, fore: 40, thigh: 180, shin: 180, foot: 90, db: true, muscle: 'biceps' }
       },
       row: {
         dur: 3000, shadow: [104, 178, 50],
-        a: { hip: [104, 116], torso: 62, arm: 182, fore: 182, thigh: 174, shin: 180, foot: 90, db: true },
-        b: { hip: [104, 116], torso: 62, arm: 202, fore: 330, thigh: 174, shin: 180, foot: 90, db: true }
+        a: { hip: [104, 116], torso: 62, arm: 182, fore: 182, thigh: 174, shin: 180, foot: 90, db: true, muscle: 'back' },
+        b: { hip: [104, 116], torso: 62, arm: 202, fore: 330, thigh: 174, shin: 180, foot: 90, db: true, muscle: 'back' }
       },
       crunch: {
         dur: 3400, shadow: [95, 160, 54],
