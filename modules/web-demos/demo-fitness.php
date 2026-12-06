@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../config/fitness-manager.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
 
 $FIT       = require __DIR__ . '/../../config/demo-fitness.php';
+$PROG      = require __DIR__ . '/../../config/fitness-programs.php';
 $lang      = current_lang();
 $t         = $FIT['texts'][$lang] ?? $FIT['texts']['az'];
 $themes    = $FIT['themes'];
@@ -30,7 +31,32 @@ $tr = static function ($value) use ($lang): string {
     return (string) $value;
 };
 
+/** Kiçik SVG fiqur — hər hərəkət üçün eyni skelet, JS onu canlandırır. */
+$figureSvg = static function (string $anim): string {
+    return '<svg class="ex-fig" data-anim="' . e($anim) . '" viewBox="0 0 200 200" aria-hidden="true">'
+        . '<ellipse class="ex-shadow" cx="100" cy="176" rx="44" ry="7"/>'
+        . '<g class="ex-glow">'
+        . '<line class="ex-limb ex-far ex-thigh2"/><line class="ex-limb ex-far ex-shin2"/><line class="ex-limb ex-far ex-foot2"/>'
+        . '<line class="ex-limb ex-torso"/><line class="ex-limb ex-thigh"/><line class="ex-limb ex-shin"/><line class="ex-limb ex-foot"/>'
+        . '<line class="ex-limb ex-arm"/><line class="ex-limb ex-fore"/>'
+        . '<circle class="ex-head" r="9"/>'
+        . '<g class="ex-bar" opacity="0"><line class="ex-bar-line" x1="-36" y1="0" x2="36" y2="0"/>'
+        . '<circle class="ex-plate" cx="-30" cy="0" r="8"/><circle class="ex-plate" cx="30" cy="0" r="8"/></g>'
+        . '<g class="ex-dbg" opacity="0"><circle class="ex-plate" r="6"/></g>'
+        . '</g></svg>';
+};
+
 $members  = fit_get_members();
+/* Gizlilik: məşqçi hamısını, üzv yalnız öz sətrini, qonaq heç kəsi görmür. */
+$visibleMembers = [];
+if ($is_admin) {
+    $visibleMembers = $members;
+} elseif ($me) {
+    $visibleMembers = array_values(array_filter(
+        $members,
+        static fn($m) => (string) ($m['code'] ?? '') === (string) ($me['code'] ?? '')
+    ));
+}
 $catalog  = fit_get_catalog();
 $recipes  = array_merge($FIT['recipes'], fit_get_recipes());
 $products = [];
@@ -588,6 +614,91 @@ $fmtTime = static function (string $iso): string {
     .thread-body { margin-top: 12px; display: grid; gap: 10px; }
     .thread-meta { font-size: 11px; color: var(--text-muted); }
 
+    /* Workout programs */
+    .program-tabs {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px;
+    }
+    .program-tab {
+      background: rgba(255,255,255,.05); border: 1px solid var(--border-glass);
+      color: var(--text-muted); padding: 10px 20px; border-radius: 14px;
+      font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px;
+      transition: all .16s ease;
+    }
+    .program-tab b { font-family: var(--font-heading); font-size: 20px; line-height: 1; }
+    .program-tab:hover { color: #fff; border-color: var(--neon-cyan); }
+    .program-tab.active {
+      background: var(--neon-cyan); border-color: var(--neon-cyan); color: #001414;
+      box-shadow: 0 0 22px var(--neon-glow);
+    }
+    .program-panel { display: none; }
+    .program-panel.active { display: block; }
+    .program-note {
+      text-align: center; color: var(--text-muted); font-size: 13.5px;
+      max-width: 62ch; margin: 0 auto 20px;
+    }
+    .program-day { margin-bottom: 26px; }
+    .day-title {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-heading); font-size: 17px; color: #fff;
+      margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-glass);
+    }
+    .day-num {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--neon-cyan); color: #001414; font-size: 13px; font-weight: 900;
+    }
+    .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+    .ex-card {
+      background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .ex-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan); box-shadow: 0 16px 34px rgba(0,0,0,.4); }
+    .ex-stage {
+      position: relative; background:
+        radial-gradient(circle at 50% 32%, var(--neon-glow) 0%, transparent 62%),
+        linear-gradient(160deg, rgba(0,0,0,.55), rgba(0,0,0,.15));
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .ex-fig { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.92; }
+    .ex-fig .ex-limb { stroke: var(--neon-cyan); stroke-width: 6.5; stroke-linecap: round; fill: none; }
+    .ex-fig .ex-limb.ex-far { stroke: var(--electric-lime); opacity: .45; stroke-width: 6; }
+    .ex-fig .ex-head { fill: var(--neon-cyan); }
+    .ex-fig .ex-glow { filter: drop-shadow(0 0 6px var(--neon-glow)); }
+    .ex-fig .ex-shadow { fill: rgba(0,0,0,.45); }
+    .ex-fig .ex-bar-line { stroke: #cbd5e1; stroke-width: 4; stroke-linecap: round; }
+    .ex-fig .ex-plate { fill: #94a3b8; stroke: #e2e8f0; stroke-width: 1.5; }
+    .ex-fig .ex-db { fill: #94a3b8; }
+    .ex-loop {
+      position: absolute; right: 10px; top: 10px; font-size: 10px; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted);
+      background: rgba(0,0,0,.45); border: 1px solid var(--border-glass);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .ex-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .ex-body h4 { font-family: var(--font-heading); font-size: 15.5px; color: #fff; line-height: 1.25; }
+    .ex-cue { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; flex: 1; }
+    .ex-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ex-meta .pill { font-size: 10.5px; }
+    .program-cta {
+      text-align: center; font-size: 13px; color: var(--text-muted);
+      border: 1px dashed var(--border-glass); border-radius: 14px; padding: 14px 18px;
+    }
+    .program-cta a { color: var(--neon-cyan); font-weight: 800; }
+    .members-note {
+      font-size: 12.5px; color: var(--text-muted); text-align: center;
+      margin: -10px auto 16px; max-width: 60ch;
+    }
+    .members-locked {
+      text-align: center; background: var(--sky-card); border: 1px solid var(--border-glass);
+      border-radius: 16px; padding: 34px 22px; margin-bottom: 26px;
+    }
+    .members-locked .lock-ico {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      margin: 0 auto 12px; background: rgba(255,255,255,.06); border: 1px solid var(--border-glass);
+      color: var(--neon-cyan); font-size: 20px;
+    }
+    .members-locked p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; }
+
     /* Tables */
     .table-wrap {
       background: var(--sky-card); border: 1px solid var(--border-glass);
@@ -658,6 +769,7 @@ $fmtTime = static function (string $iso): string {
     <ul class="nav-links">
       <li><a href="#nutrition"><?= e($t['nav_nutrition']) ?></a></li>
       <li><a href="#store"><?= e($t['nav_store']) ?></a></li>
+      <li><a href="#program"><?= e($t['nav_program']) ?></a></li>
       <li><a href="#chat"><?= e($t['nav_chat']) ?></a></li>
       <li><a href="#rules"><?= e($t['nav_rules']) ?></a></li>
       <li><a href="#members"><?= e($t['nav_members']) ?></a></li>
@@ -849,6 +961,58 @@ $fmtTime = static function (string $iso): string {
           <button type="submit" class="btn-submit"><?= e($t['rec_save']) ?></button>
         </form>
       <?php endif; ?>
+    </section>
+
+    <!-- Workout programs -->
+    <section id="program">
+      <div class="section-head">
+        <h2><?= e($t['program_title']) ?></h2>
+        <p><?= e($t['program_sub']) ?></p>
+      </div>
+
+      <div class="program-tabs" role="tablist">
+        <?php $firstTab = true; foreach ($programs as $pk => $p): ?>
+          <button type="button" class="program-tab<?= $firstTab ? ' active' : '' ?>"
+                  data-program="<?= e($pk) ?>" role="tab" aria-selected="<?= $firstTab ? 'true' : 'false' ?>">
+            <b><?= e($pk) ?></b> <?= e($t['program_tab_' . $pk] ?? $t['program_day']) ?>
+          </button>
+        <?php $firstTab = false; endforeach; ?>
+      </div>
+
+      <?php $firstPanel = true; foreach ($programs as $pk => $p): ?>
+        <div class="program-panel<?= $firstPanel ? ' active' : '' ?>" data-panel="<?= e($pk) ?>">
+          <p class="program-note"><?= e($tr($p['note'])) ?></p>
+          <?php foreach ($p['days'] as $di => $day): ?>
+            <?php if (count($p['days']) > 1): ?>
+              <h3 class="day-title"><span class="day-num"><?= $di + 1 ?></span> <?= e($tr($day['name'])) ?></h3>
+            <?php endif; ?>
+            <div class="ex-grid">
+              <?php foreach ($day['ex'] as $exKey):
+                  $exr = $exerciseLib[$exKey] ?? null;
+                  if (!$exr) continue;
+                  $isTime = $exKey === 'plank';
+              ?>
+                <article class="ex-card">
+                  <div class="ex-stage">
+                    <?= $figureSvg((string) ($exr['anim'] ?? $exKey)) ?>
+                    <span class="ex-loop">loop</span>
+                  </div>
+                  <div class="ex-body">
+                    <h4><?= e($tr($exr['name'])) ?></h4>
+                    <p class="ex-cue"><?= e($tr($exr['cue'])) ?></p>
+                    <div class="ex-meta">
+                      <span class="pill kcal"><?= (int) $exr['sets'] ?> <?= e($t['program_sets']) ?> ×
+                        <?= (int) $exr['reps'] ?> <?= e($isTime ? $t['program_seconds'] : $t['program_reps']) ?></span>
+                      <span class="pill protein"><?= e($t['program_target']) ?>: <?= e($tr($exr['muscle'])) ?></span>
+                    </div>
+                  </div>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          <?php endforeach; ?>
+          <p class="program-cta"><?= e($t['program_cta']) ?> <a href="#chat"><?= e($t['nav_chat']) ?></a></p>
+        </div>
+      <?php $firstPanel = false; endforeach; ?>
     </section>
 
     <!-- Coach chat -->
