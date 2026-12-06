@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/lang.php';
+require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/fitness-manager.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
 
@@ -44,6 +44,7 @@ $demo_texts = [
         'nav_nutrition' => 'Qida Reseptləri',
         'nav_store' => 'İdman Qidaları',
         'nav_members' => 'Üzv Qeydiyyatı',
+        'nav_join' => 'Üzv Ol',
         'hero_badge' => 'MƏŞQÇİ İDARƏETMƏ SİSTEMİ',
         'hero_title_1' => 'Məşqçi və Zal',
         'hero_title_2' => 'İdarəetmə Mərkəzi.',
@@ -71,6 +72,7 @@ $demo_texts = [
         'nav_nutrition' => 'Nutrition Recipes',
         'nav_store' => 'Supplements Bar',
         'nav_members' => 'Members Registry',
+        'nav_join' => 'Join Now',
         'hero_badge' => 'COACH MANAGEMENT SYSTEM',
         'hero_title_1' => 'Coach & Gym',
         'hero_title_2' => 'Management Center.',
@@ -98,6 +100,7 @@ $demo_texts = [
         'nav_nutrition' => 'Beslenme Tarifleri',
         'nav_store' => 'Spor Gıdaları Barı',
         'nav_members' => 'Üye Kayıtları',
+        'nav_join' => 'Üye Ol',
         'hero_badge' => 'ANTRENÖR YÖNETİM SİSTEMİ',
         'hero_title_1' => 'Antrenör ve Salon',
         'hero_title_2' => 'Yönetim Merkezi.',
@@ -125,6 +128,7 @@ $demo_texts = [
         'nav_nutrition' => 'Рецепты питания',
         'nav_store' => 'Бар добавок',
         'nav_members' => 'Участники клуба',
+        'nav_join' => 'Вступить',
         'hero_badge' => 'СИСТЕМА УПРАВЛЕНИЯ ТРЕНЕРА',
         'hero_title_1' => 'Тренер и Зал',
         'hero_title_2' => 'Центр Управления.',
