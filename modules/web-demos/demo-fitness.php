@@ -5,6 +5,8 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
 $FIT       = require __DIR__ . '/../../config/demo-fitness.php';
 $PROG      = require __DIR__ . '/../../config/fitness-programs.php';
+$exerciseLib = $PROG['exercises'];
+$programs    = $PROG['programs'];
 $lang      = current_lang();
 $t         = $FIT['texts'][$lang] ?? $FIT['texts']['az'];
 $themes    = $FIT['themes'];
@@ -39,7 +41,7 @@ $figureSvg = static function (string $anim): string {
         . '<line class="ex-limb ex-far ex-thigh2"/><line class="ex-limb ex-far ex-shin2"/><line class="ex-limb ex-far ex-foot2"/>'
         . '<line class="ex-limb ex-torso"/><line class="ex-limb ex-thigh"/><line class="ex-limb ex-shin"/><line class="ex-limb ex-foot"/>'
         . '<line class="ex-limb ex-arm"/><line class="ex-limb ex-fore"/>'
-        . '<circle class="ex-head" r="9"/>'
+        . '<circle class="ex-head" r="8"/>'
         . '<g class="ex-bar" opacity="0"><line class="ex-bar-line" x1="-36" y1="0" x2="36" y2="0"/>'
         . '<circle class="ex-plate" cx="-30" cy="0" r="8"/><circle class="ex-plate" cx="30" cy="0" r="8"/></g>'
         . '<g class="ex-dbg" opacity="0"><circle class="ex-plate" r="6"/></g>'
@@ -1131,6 +1133,15 @@ $fmtTime = static function (string $iso): string {
         <p><?= e($t['members_sub']) ?></p>
       </div>
 
+      <?php if (!$is_admin && !$me): ?>
+        <div class="members-locked">
+          <div class="lock-ico">🔒</div>
+          <p><?= e($t['members_locked']) ?></p>
+          <a href="#join" class="btn-nav"><?= e($t['nav_join']) ?></a>
+        </div>
+      <?php else: ?>
+      <p class="members-note"><?= e($is_admin ? $t['members_admin_note'] : $t['members_own_note']) ?></p>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -1144,12 +1155,12 @@ $fmtTime = static function (string $iso): string {
             </tr>
           </thead>
           <tbody>
-            <?php if (empty($members)): ?>
+            <?php if (empty($visibleMembers)): ?>
               <tr>
                 <td colspan="<?= $is_admin ? 6 : 5 ?>" style="text-align:center; color:var(--text-muted); padding:20px;"><?= e($t['members_empty']) ?></td>
               </tr>
             <?php else: ?>
-              <?php foreach ($members as $m):
+              <?php foreach ($visibleMembers as $m):
                   $start  = $m['start_date'] ?? date('Y-m-d');
                   $months = (int) ($m['duration_months'] ?? 1);
                   $end    = date('Y-m-d', strtotime($start . ' +' . $months . ' month'));
@@ -1169,11 +1180,60 @@ $fmtTime = static function (string $iso): string {
           </tbody>
         </table>
       </div>
+      <?php endif; ?>
 
-      <!-- Join / registration -->
-      <div class="panel-card" id="join">
-        <h3><?= e($t['reg_title']) ?></h3>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;"><?= e($t['reg_sub']) ?></p>
+      <?php if ($is_admin): ?>
+        <div class="panel-card">
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
+          <h3><?= e($t['orders_title']) ?></h3>
+          <?php if (empty($orders)): ?>
+            <p class="empty-note"><?= e($t['orders_empty']) ?></p>
+          <?php else: ?>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th><?= e($t['th_product']) ?></th>
+                    <th><?= e($t['th_price']) ?></th>
+                    <th><?= e($t['th_name']) ?></th>
+                    <th><?= e($t['th_phone']) ?></th>
+                    <th><?= e($t['th_status']) ?></th>
+                    <th><?= e($t['th_date']) ?></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($orders as $o): ?>
+                    <tr>
+                      <td><?= e((string) ($o['product'] ?? '')) ?></td>
+                      <td><?= number_format((float) ($o['price'] ?? 0), 2) ?> AZN</td>
+                      <td><?= e((string) ($o['name'] ?? '')) ?></td>
+                      <td><?= e((string) ($o['phone'] ?? '')) ?></td>
+                      <td><span class="pill"><?= e($t['status_new']) ?></span></td>
+                      <td><?= e($fmtTime((string) ($o['at'] ?? ''))) ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </div>
+      <?php endif; ?>
+    </section>
+
+    <!-- Join / membership (separate from the member list) -->
+    <section id="join">
+      <div class="section-head">
+        <h2><?= e($t['reg_title']) ?></h2>
+        <p><?= e($t['reg_sub']) ?></p>
+      </div>
+
+      <div class="panel-card">
+        <?php if ($me): ?>
+          <p class="members-note" style="margin:0 0 14px; text-align:left;">
+            <?= e($t['welcome']) ?>, <b style="color:var(--neon-cyan)"><?= e((string) ($me['name'] ?? '')) ?></b>
+            <span style="opacity:.7">· <?= e((string) ($me['code'] ?? '')) ?></span>
+          </p>
+        <?php endif; ?>
         <form method="POST">
           <input type="hidden" name="action" value="register_member">
           <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
@@ -1212,43 +1272,6 @@ $fmtTime = static function (string $iso): string {
           <button type="submit" class="btn-submit"><?= e($t['reg_submit']) ?></button>
         </form>
       </div>
-
-      <?php if ($is_admin): ?>
-        <div class="panel-card">
-          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
-          <h3><?= e($t['orders_title']) ?></h3>
-          <?php if (empty($orders)): ?>
-            <p class="empty-note"><?= e($t['orders_empty']) ?></p>
-          <?php else: ?>
-            <div class="table-wrap" style="margin-bottom:0;">
-              <table>
-                <thead>
-                  <tr>
-                    <th><?= e($t['th_product']) ?></th>
-                    <th><?= e($t['th_price']) ?></th>
-                    <th><?= e($t['th_name']) ?></th>
-                    <th><?= e($t['th_phone']) ?></th>
-                    <th><?= e($t['th_status']) ?></th>
-                    <th><?= e($t['th_date']) ?></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php foreach ($orders as $o): ?>
-                    <tr>
-                      <td><?= e((string) ($o['product'] ?? '')) ?></td>
-                      <td><?= number_format((float) ($o['price'] ?? 0), 2) ?> AZN</td>
-                      <td><?= e((string) ($o['name'] ?? '')) ?></td>
-                      <td><?= e((string) ($o['phone'] ?? '')) ?></td>
-                      <td><span class="pill"><?= e($t['status_new']) ?></span></td>
-                      <td><?= e($fmtTime((string) ($o['at'] ?? ''))) ?></td>
-                    </tr>
-                  <?php endforeach; ?>
-                </tbody>
-              </table>
-            </div>
-          <?php endif; ?>
-        </div>
-      <?php endif; ?>
     </section>
   </main>
 
@@ -1364,6 +1387,243 @@ $fmtTime = static function (string $iso): string {
     // ——— Chat: keep the newest message in view ———
     var log = document.getElementById('chatLog');
     if (log) log.scrollTop = log.scrollHeight;
+  })();
+  </script>
+
+  <script>
+  /* ——— Məşq hərəkətlərinin animasiyası (SVG skelet) ——— */
+  (function () {
+    var L = { torso: 46, neck: 16, upper: 24, fore: 24, thigh: 32, shin: 32, foot: 13 };
+
+    /* Bucaqlar «yuxarı»dan ölçülür: 0 = yuxarı, 90 = sağ, 180 = aşağı. */
+    var POSES = {
+      squat: {
+        dur: 3000, shadow: [100, 178, 46],
+        a: { hip: [100, 108], torso: 8, arm: 200, fore: 340, thigh: 184, shin: 184, foot: 90, bar: 'back' },
+        b: { hip: [100, 120], torso: 26, arm: 200, fore: 340, thigh: 150, shin: 200, foot: 90, bar: 'back' }
+      },
+      deadlift: {
+        dur: 3200, shadow: [104, 178, 48],
+        a: { hip: [100, 108], torso: 10, arm: 178, fore: 178, thigh: 182, shin: 182, foot: 90, bar: 'hands' },
+        b: { hip: [104, 114], torso: 62, arm: 180, fore: 180, thigh: 172, shin: 178, foot: 90, bar: 'hands' }
+      },
+      lunge: {
+        dur: 3200, shadow: [104, 178, 50],
+        a: { hip: [100, 108], torso: 8, arm: 180, fore: 180, thigh: 178, shin: 182, foot: 90, thigh2: 184, shin2: 178 },
+        b: { hip: [104, 120], torso: 12, arm: 176, fore: 182, thigh: 142, shin: 205, foot: 90, thigh2: 212, shin2: 160 }
+      },
+      pushup: {
+        dur: 2800, shadow: [125, 156, 66],
+        a: { hip: [120, 116], torso: 92, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
+        b: { hip: [120, 128], torso: 92, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
+      },
+      plank: {
+        dur: 3400, shadow: [125, 156, 66],
+        a: { hip: [120, 120], torso: 90, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
+        b: { hip: [120, 122], torso: 90, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
+      },
+      pullup: {
+        dur: 3200, shadow: [100, 186, 28],
+        a: { hip: [100, 124], torso: 0, hand: [100, 40], thigh: 180, shin: 180, foot: 90, bar: 'fixed', bend: 1 },
+        b: { hip: [100, 98], torso: 0, hand: [100, 40], thigh: 176, shin: 184, foot: 90, bar: 'fixed', bend: 1 }
+      },
+      press: {
+        dur: 3000, shadow: [100, 178, 44],
+        a: { hip: [100, 108], torso: 4, arm: 130, fore: 175, thigh: 180, shin: 180, foot: 90, db: true },
+        b: { hip: [100, 106], torso: 2, arm: 8, fore: 4, thigh: 180, shin: 180, foot: 90, db: true }
+      },
+      curl: {
+        dur: 2600, shadow: [100, 178, 44],
+        a: { hip: [100, 108], torso: 6, arm: 182, fore: 182, thigh: 180, shin: 180, foot: 90, db: true },
+        b: { hip: [100, 108], torso: 6, arm: 182, fore: 40, thigh: 180, shin: 180, foot: 90, db: true }
+      },
+      row: {
+        dur: 3000, shadow: [104, 178, 50],
+        a: { hip: [104, 116], torso: 62, arm: 182, fore: 182, thigh: 174, shin: 180, foot: 90, db: true },
+        b: { hip: [104, 116], torso: 62, arm: 202, fore: 330, thigh: 174, shin: 180, foot: 90, db: true }
+      },
+      crunch: {
+        dur: 3000, shadow: [80, 160, 54],
+        a: { hip: [72, 152], torso: 270, arm: 300, fore: 20, thigh: 44, shin: 130, foot: 90 },
+        b: { hip: [72, 152], torso: 305, arm: 320, fore: 40, thigh: 44, shin: 130, foot: 90 }
+      }
+    };
+
+    function J(o, a, len) {
+      var r = a * Math.PI / 180;
+      return [o[0] + Math.sin(r) * len, o[1] - Math.cos(r) * len];
+    }
+
+    /* İki bəndli IK: çiyin və əl verilir, dirsək tapılır. */
+    function IK(s, h, l1, l2, bend) {
+      var dx = h[0] - s[0], dy = h[1] - s[1];
+      var d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+      d = Math.min(d, l1 + l2 - 0.01);
+      var a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+      var hh = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+      var mx = s[0] + dx * a / d, my = s[1] + dy * a / d;
+      var px = -dy / d, py = dx / d;
+      return [mx + px * hh * (bend || 1), my + py * hh * (bend || 1)];
+    }
+
+    function mixPose(a, b, t) {
+      var p = {};
+      ['torso', 'arm', 'fore', 'thigh', 'shin', 'foot', 'thigh2', 'shin2', 'foot2', 'bend'].forEach(function (k) {
+        var av = a[k] === undefined ? (b[k] === undefined ? 0 : b[k]) : a[k];
+        var bv = b[k] === undefined ? av : b[k];
+        p[k] = av + (bv - av) * t;
+      });
+      ['hip', 'hand'].forEach(function (k) {
+        if (a[k]) {
+          p[k] = [a[k][0] + (b[k][0] - a[k][0]) * t, a[k][1] + (b[k][1] - a[k][1]) * t];
+        }
+      });
+      p.bar = a.bar || b.bar || null;
+      p.db = a.db || b.db;
+      return p;
+    }
+
+    function setLine(el, A, B) {
+      el.setAttribute('x1', A[0].toFixed(1));
+      el.setAttribute('y1', A[1].toFixed(1));
+      el.setAttribute('x2', B[0].toFixed(1));
+      el.setAttribute('y2', B[1].toFixed(1));
+    }
+
+    function draw(refs, id, t) {
+      var ex = POSES[id];
+      var p = mixPose(ex.a, ex.b, t);
+      var hip = p.hip;
+      var sh = J(hip, p.torso, L.torso);
+      var head = J(sh, p.torso, L.neck);
+
+      var knee = J(hip, p.thigh, L.thigh);
+      var ankle = J(knee, p.shin, L.shin);
+      var toe = J(ankle, p.foot, L.foot);
+
+      var knee2 = J(hip, p.thigh2 || p.thigh, L.thigh);
+      var ankle2 = J(knee2, p.shin2 || p.shin, L.shin);
+      var toe2 = J(ankle2, p.foot2 || p.foot, L.foot);
+
+      var elbow, hand;
+      if (p.hand) {
+        hand = p.hand;
+        elbow = IK(sh, hand, L.upper, L.fore, p.bend);
+      } else {
+        elbow = J(sh, p.arm, L.upper);
+        hand = J(elbow, p.fore, L.fore);
+      }
+
+      setLine(refs.torso, hip, sh);
+      setLine(refs.thigh, hip, knee);
+      setLine(refs.shin, knee, ankle);
+      setLine(refs.foot, ankle, toe);
+      setLine(refs.thigh2, [hip[0] - 5, hip[1]], [knee2[0] - 5, knee2[1]]);
+      setLine(refs.shin2, [knee2[0] - 5, knee2[1]], [ankle2[0] - 5, ankle2[1]]);
+      setLine(refs.foot2, [ankle2[0] - 5, ankle2[1]], [toe2[0] - 5, toe2[1]]);
+      setLine(refs.arm, sh, elbow);
+      setLine(refs.fore, elbow, hand);
+      refs.head.setAttribute('cx', head[0].toFixed(1));
+      refs.head.setAttribute('cy', head[1].toFixed(1));
+
+      if (p.bar === 'back') {
+        refs.bar.setAttribute('opacity', '1');
+        refs.bar.setAttribute('transform',
+          'translate(' + sh[0].toFixed(1) + ',' + (sh[1] - 4).toFixed(1) + ') rotate(0)');
+        refs.db.setAttribute('opacity', '0');
+      } else if (p.bar === 'hands') {
+        refs.bar.setAttribute('opacity', '1');
+        refs.bar.setAttribute('transform', 'translate(' + hand[0].toFixed(1) + ',' + hand[1].toFixed(1) + ') rotate(0)');
+        refs.db.setAttribute('opacity', '0');
+      } else if (p.bar === 'fixed') {
+        refs.bar.setAttribute('opacity', '1');
+        refs.bar.setAttribute('transform', 'translate(100,32) rotate(0)');
+        refs.db.setAttribute('opacity', '0');
+      } else {
+        refs.bar.setAttribute('opacity', '0');
+      }
+
+      if (p.db) {
+        refs.db.setAttribute('opacity', '1');
+        refs.db.setAttribute('transform', 'translate(' + hand[0].toFixed(1) + ',' + hand[1].toFixed(1) + ')');
+      } else if (p.bar !== 'fixed') {
+        refs.db.setAttribute('opacity', '0');
+      }
+    }
+
+    var nodes = [];
+    document.querySelectorAll('.ex-fig').forEach(function (svg, i) {
+      var id = svg.dataset.anim;
+      if (!POSES[id]) return;
+      var q = function (s) { return svg.querySelector('.' + s); };
+      var refs = {
+        torso: q('ex-torso'), thigh: q('ex-thigh'), shin: q('ex-shin'), foot: q('ex-foot'),
+        thigh2: q('ex-thigh2'), shin2: q('ex-shin2'), foot2: q('ex-foot2'),
+        arm: q('ex-arm'), fore: q('ex-fore'), head: q('ex-head'),
+        bar: q('ex-bar'), db: q('ex-dbg')
+      };
+      var sh = svg.querySelector('.ex-shadow');
+      var shp = POSES[id].shadow;
+      if (sh && shp) {
+        sh.setAttribute('cx', shp[0]);
+        sh.setAttribute('cy', shp[1]);
+        sh.setAttribute('rx', shp[2]);
+      }
+      nodes.push({ refs: refs, id: id, dur: POSES[id].dur, offset: i * 340, visible: false });
+    });
+
+    if (!nodes.length) return;
+
+    var io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var node = nodes.find(function (n) { return n.refs.torso.closest('svg') === en.target; });
+          if (node) node.visible = en.isIntersecting;
+        });
+      }, { rootMargin: '120px' });
+    }
+
+    nodes.forEach(function (n) {
+      if (io) io.observe(n.refs.torso.closest('svg'));
+      else n.visible = true;
+      draw(n.refs, n.id, 0);
+    });
+
+    var t0 = performance.now();
+    function frame(now) {
+      nodes.forEach(function (n) {
+        if (!n.visible) return;
+        var phase = ((now - t0 + n.offset) % n.dur) / n.dur;
+        var t = (1 - Math.cos(phase * Math.PI * 2)) / 2;
+        draw(n.refs, n.id, t);
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    /* ——— Proqram tabları ——— */
+    var tabs = document.querySelectorAll('.program-tab');
+    var panels = document.querySelectorAll('.program-panel');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var key = tab.dataset.program;
+        tabs.forEach(function (x) {
+          var on = x === tab;
+          x.classList.toggle('active', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (p) { p.classList.toggle('active', p.dataset.panel === key); });
+        nodes.forEach(function (n) { n.visible = false; });
+        var active = document.querySelector('.program-panel.active');
+        if (active) {
+          active.querySelectorAll('.ex-fig').forEach(function (svg) {
+            var node = nodes.find(function (n) { return n.refs.torso.closest('svg') === svg; });
+            if (node) node.visible = true;
+          });
+        }
+      });
+    });
   })();
   </script>
 </body>
