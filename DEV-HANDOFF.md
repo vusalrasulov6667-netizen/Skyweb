@@ -2,7 +2,33 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-06 (500 sual + 500 tapmaca bankı tamamlandı ✅)**
+Son yenilənmə: **2026-12-06 (fitness demosu: APEXFIT → SkyGym, ANTRENÖR → MƏŞQÇİ) ✅**
+
+## 2026-12-06 — Fitness demosu: SkyGym adı + MƏŞQÇİ etiketi ✅
+
+**Tələb:** `APEXFIT` → `SkyGym`; `ANTRENÖR` → `məşqçi` sözü (demo idman bölməsindən açılır).
+
+**Düzəliş:**
+- `modules/web-demos/demo-fitness.php`: 4 dildə `brand_name` `SkyGym`; footer artıq
+  `$t['brand_name']` işlədir; AZ `hero_badge` → `MƏŞQÇİ İDARƏETMƏ SİSTEMİ`
+  (EN `COACH…`, RU `СИСТЕМА УПРАВЛЕНИЯ ТРЕНЕРА` onsuz da məşqçi sözünü verirdi;
+  TR `ANTRENÖR` türk dilində düzgün qarşılıqdır, ona görə saxlanıldı).
+- `lang/{az,en,ru,tr}.php` + `index.php` → `demo_title_fitness` `SkyGym — …`.
+
+**Yolüstü tapılan 2 kritik xəta (demo tamamilə açılmırdı):**
+1. `isLoggedIn()` çağırılırdı, amma `config/config.php` yüklənmirdi → **fatal error**.
+   İndi `require_once config/config.php` (o da `lang.php`-ni özü çəkir).
+2. `$t['nav_join']` açarı 4 dil blokunun heç birində yox idi → `e(null)` **fatal**.
+   `Üzv Ol / Join Now / Üye Ol / Вступить` əlavə olundu.
+
+**Yoxlama:** `php -l` təmiz; 4 dil HTTP 200 və HTML-də `Fatal/Warning` **0**;
+AZ səhifədə `SkyGym` + `MƏŞQÇİ İDARƏETMƏ SİSTEMİ` görünür, `APEXFIT` qalmayıb;
+`parity.php` 0/0/0; `pages_smoke.php` **ALL PASS**.
+`lang_scope_check.php`-də 1 köhnə FAIL qalır — `modules/cv-builder` giriş tələb edir və
+login səhifəsinə yönləndirir (bu dəyişikliklə bağlı deyil).
+
+**Qeyd:** `modules/web-demos/demo-video.php`-də «APEXFIT Turbo Training» portfolio
+nümunəsi olaraq qaldı (ayrı demo). İstifadəçi istəsə o da dəyişdiriləcək.
 
 ## 2026-12-06 — Brend Viktorinası 500 sual + Brend Tapmacaları 500 tapmaca ✅
 

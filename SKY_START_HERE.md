@@ -3,7 +3,16 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-06 (500/500 bank tamamlandı — bütün testlər yaşıl)**
+> Son yenilənmə: **2026-12-06 (fitness demosu SkyGym + MƏŞQÇİ; 500/500 bank yaşıl)**
+
+> ### 2026-12-06 (son) — Fitness demosu: `APEXFIT` → `SkyGym`, `ANTRENÖR` → `MƏŞQÇİ`
+>
+> İdman bölməsindən açılan `modules/web-demos/demo-fitness.php` demo saytı:
+> - Brend 4 dildə **SkyGym** (`lang/*.php` və `index.php`-dəki `demo_title_fitness` daxil).
+> - AZ hero etiketi **MƏŞQÇİ İDARƏETMƏ SİSTEMİ** (EN/ru onsuz da coach/тренер; TR `ANTRENÖR` saxlanıldı).
+> - **Kritik:** demo əvvəl ümumiyyətlə açılmırdı — `isLoggedIn()` üçün `config/config.php`
+>   yüklənmirdi və `$t['nav_join']` açarı yox idi (2 fatal error). Hər ikisi düzəldildi.
+> - Yoxlama: `php -l` təmiz, 4 dil 200 + 0 fatal/warning, `parity` 0/0/0, `pages_smoke` ALL PASS.
 >
 > ### 2026-12-06 — AKTİV VƏZİYYƏT («sky» yazanda BURADAN davam et)
 >
