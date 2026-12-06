@@ -376,7 +376,7 @@ $fmtTime = static function (string $iso): string {
       font-family: var(--font-heading); font-weight: 900; font-size: 22px; color: #fff;
     }
     .brand svg { color: var(--neon-cyan); }
-    .nav-links { display: flex; gap: 20px; list-style: none; font-size: 14px; font-weight: 600; }
+    .nav-links { display: flex; gap: 16px; list-style: none; font-size: 13.5px; font-weight: 600; }
     .nav-links a { color: var(--text-muted); transition: color 0.2s; }
     .nav-links a:hover { color: var(--neon-cyan); }
     .nav-tools { display: flex; align-items: center; gap: 12px; }
@@ -727,6 +727,14 @@ $fmtTime = static function (string $iso): string {
     footer { background: #001212; border-top: 1px solid var(--border-glass); padding: 30px 24px; text-align: center; }
     footer p { color: var(--text-muted); font-size: 12px; }
 
+    @media (max-width: 1180px) {
+      .theme-picker .tp-label { display: none; }
+      .nav-links { gap: 13px; font-size: 12.8px; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { gap: 10px; font-size: 12px; }
+      .btn-nav { padding: 7px 14px; font-size: 12px; }
+    }
     @media (max-width: 820px) {
       .nav-links { display: none; }
       .hero { padding: 44px 22px 40px; }
@@ -997,7 +1005,7 @@ $fmtTime = static function (string $iso): string {
                 <article class="ex-card">
                   <div class="ex-stage">
                     <?= $figureSvg((string) ($exr['anim'] ?? $exKey)) ?>
-                    <span class="ex-loop">loop</span>
+                    <span class="ex-loop">↻</span>
                   </div>
                   <div class="ex-body">
                     <h4><?= e($tr($exr['name'])) ?></h4>
@@ -1165,7 +1173,7 @@ $fmtTime = static function (string $iso): string {
                   $months = (int) ($m['duration_months'] ?? 1);
                   $end    = date('Y-m-d', strtotime($start . ' +' . $months . ' month'));
                   $mine   = $me && ($me['code'] ?? '') === ($m['code'] ?? '');
-                  $shown  = $is_admin ? (string) ($m['name'] ?? '') : $maskName((string) ($m['name'] ?? ''));
+                  $shown  = ($is_admin || $mine) ? (string) ($m['name'] ?? '') : $maskName((string) ($m['name'] ?? ''));
               ?>
                 <tr<?= $mine ? ' style="background:rgba(255,255,255,.05);"' : '' ?>>
                   <td><strong><?= e($shown) ?></strong><?php if ($mine): ?> <span class="pill"><?= e($t['chat_you']) ?></span><?php endif; ?></td>
@@ -1398,7 +1406,7 @@ $fmtTime = static function (string $iso): string {
     /* Bucaqlar «yuxarı»dan ölçülür: 0 = yuxarı, 90 = sağ, 180 = aşağı. */
     var POSES = {
       squat: {
-        dur: 3000, shadow: [100, 178, 46],
+        dur: 3400, shadow: [100, 178, 46],
         a: { hip: [100, 108], torso: 8, arm: 200, fore: 340, thigh: 184, shin: 184, foot: 90, bar: 'back' },
         b: { hip: [100, 120], torso: 26, arm: 200, fore: 340, thigh: 150, shin: 200, foot: 90, bar: 'back' }
       },
@@ -1413,14 +1421,14 @@ $fmtTime = static function (string $iso): string {
         b: { hip: [104, 120], torso: 12, arm: 176, fore: 182, thigh: 142, shin: 205, foot: 90, thigh2: 212, shin2: 160 }
       },
       pushup: {
-        dur: 2800, shadow: [125, 156, 66],
-        a: { hip: [120, 116], torso: 92, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
-        b: { hip: [120, 128], torso: 92, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
+        dur: 2800, shadow: [113, 156, 66],
+        a: { hip: [108, 116], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
+        b: { hip: [108, 128], torso: 92, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
       },
       plank: {
-        dur: 3400, shadow: [125, 156, 66],
-        a: { hip: [120, 120], torso: 90, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
-        b: { hip: [120, 122], torso: 90, hand: [176, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
+        dur: 3400, shadow: [113, 156, 66],
+        a: { hip: [108, 120], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 },
+        b: { hip: [108, 122], torso: 90, hand: [168, 150], thigh: 248, shin: 250, foot: 20, bend: -1 }
       },
       pullup: {
         dur: 3200, shadow: [100, 186, 28],
@@ -1443,9 +1451,9 @@ $fmtTime = static function (string $iso): string {
         b: { hip: [104, 116], torso: 62, arm: 202, fore: 330, thigh: 174, shin: 180, foot: 90, db: true }
       },
       crunch: {
-        dur: 3000, shadow: [80, 160, 54],
-        a: { hip: [72, 152], torso: 270, arm: 300, fore: 20, thigh: 44, shin: 130, foot: 90 },
-        b: { hip: [72, 152], torso: 305, arm: 320, fore: 40, thigh: 44, shin: 130, foot: 90 }
+        dur: 3000, shadow: [95, 160, 54],
+        a: { hip: [90, 152], torso: 270, hand: [36, 146], thigh: 44, shin: 130, foot: 90 },
+        b: { hip: [90, 152], torso: 305, hand: [36, 146], thigh: 44, shin: 130, foot: 90 }
       }
     };
 
