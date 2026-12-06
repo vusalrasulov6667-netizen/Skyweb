@@ -1,16 +1,79 @@
-# SkyWeb — sürət optimizasiyası (gzip + statik cache)
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+   php_value error_log "/home/skywedys/logs/php.error.log"
+   php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+   php_value error_log "/home/skywedys/logs/php.error.log"
+   php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the "ea-php82" package as the default "PHP" programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# === Skyweb security & SEO starter (added automatically) ===
+Options -Indexes
+<FilesMatch "(^|/)\.(htaccess|htpasswd|user\.ini|env|git)(\.|$)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(md|sqlite|sql|log|ini|lock|bak|old|example\.php|gitignore)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^database/ - [F,L]
+  RewriteRule ^config/ - [F,L]
+  RewriteRule ^logs/ - [F,L]
+</IfModule>
+# === end Skyweb starter ===
+
+# sensitive json
+<FilesMatch "^(\.clwpos|composer\.(json|lock)|package(-lock)?\.json|secrets\.json|config\.json)$">
+  Require all denied
+</FilesMatch>
+
+# === Skyweb favicon redirect ===
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^favicon\.ico$ /icon.svg [L,R=302]
+</IfModule>
+# === end Skyweb favicon redirect ===
+
+# block legacy reset-code log
+<FilesMatch "^sent_emails\\.txt$">
+  Require all denied
+</FilesMatch>
+
+# health check: internal only
+<Files "health.php">
+  Require all denied
+</Files>
+
+# block backup/editor copies (PHP source disclosure)
+<FilesMatch "(\.bak-|\.bak$|\.old$|\.orig$|\.save$|\.swp$|~$)">
+  Require all denied
+</FilesMatch>
+
+# === SkyWeb — sürət optimizasiyası (gzip + statik cache) ===
 # Bütün direktivlər IfModule ilə qorunur: modul yüklənməyibsə səhifə 500 vermir.
 
 # 1) PHP çıxışını sıxışdır (mod_php) — HTML səhifələr 3-8x kiçilir.
-#    IfModule: PHP-fpm/başqa serverdə bu sətir 500 xətası verməsin.
 <IfModule php_module>
   php_flag zlib.output_compression on
 </IfModule>
+<IfModule php8_module>
+  php_flag zlib.output_compression on
+</IfModule>
 
-# 2) Apache mod_deflate — statik fayllar üçün.
-#    Qeyd: AddOutputFilterByType mod_filter tələb edir; bu serverdə mod_filter
-#    söndürülüb, ona görə SetOutputFilter (core) + FilesMatch istifadə olunur.
-#    PHP/HTML sıxışdırması yuxarıdaki zlib.output_compression ilə edilir.
+# 2) Apache mod_deflate — statik fayllar üçün (mod_filter olmadan SetOutputFilter).
 <IfModule mod_deflate.c>
   <FilesMatch "\.(?:css|js|mjs|json|xml|svg)$">
     SetOutputFilter DEFLATE
@@ -18,9 +81,11 @@
 </IfModule>
 
 # 3) Statik resurslar uzun müddət cache-lənsin (versiyalı URL-lər sayəsində təhlükəsiz).
-<FilesMatch "\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$">
-  Header set Cache-Control "public, max-age=604800"
-</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
