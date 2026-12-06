@@ -1458,9 +1458,9 @@ $fmtTime = static function (string $iso): string {
     /* Bucaqlar «yuxarı»dan ölçülür: 0 = yuxarı, 90 = sağ, 180 = aşağı. */
     var POSES = {
       squat: {
-        dur: 3400, shadow: [100, 178, 46],
-        a: { hip: [100, 108], torso: 8, arm: 200, fore: 340, thigh: 184, shin: 184, foot: 90, bar: 'back' },
-        b: { hip: [100, 120], torso: 26, arm: 200, fore: 340, thigh: 150, shin: 200, foot: 90, bar: 'back' }
+        dur: 3600, shadow: [100, 178, 46],
+        a: { hip: [100, 110], torso: 10, arm: 200, fore: 330, thigh: 180, shin: 185, foot: 85, bar: 'back', knee: 165, bodyTilt: 5 },
+        b: { hip: [100, 125], torso: 25, arm: 200, fore: 330, thigh: 150, shin: 195, foot: 85, bar: 'back', knee: 150, bodyTilt: -2 }
       },
       deadlift: {
         dur: 3200, shadow: [104, 178, 48],
