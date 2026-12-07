@@ -1659,6 +1659,165 @@ $fmtTime = static function (string $iso): string {
   ctx.lineWidth = 5 * scale;
   ctx.stroke();
 }
+  // Draw human-like figure instead of stick figure
+  var ex = POSES[id];
+  var p = mixPose(ex.a, ex.b, t);
+  var cx = 150, cy = 100;
+  var scale = 0.8;
+  
+  // Helper to convert pose to screen coords
+  function toScreen(pose) {
+  return {
+  head: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale],
+  shoulder: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale - 20 * scale],
+  elbow: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale - 40 * scale],
+  hand: [cx + (pose.hand[0] - 100) * scale, cy - (pose.hand[1] - 100) * scale],
+  hip: [cx + (pose.hip[0] - 100) * scale, cy],
+  knee: [cx + (pose.hip[0] - 100) * scale, cy + 20 * scale],
+  foot: [cx + (pose.foot[0] - 100) * scale, cy + 40 * scale]
+  };
+  }
+  
+  var s = toScreen(p);
+  
+  // Head
+  ctx.beginPath();
+  ctx.arc(s.head[0], s.head[1], 8 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffcc99';
+  ctx.fill();
+  
+  // Torso
+  ctx.beginPath();
+  ctx.moveTo(s.shoulder[0], s.shoulder[1]);
+  ctx.lineTo(s.hip[0], s.hip[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 6 * scale;
+  ctx.stroke();
+  
+  // Arms
+  ctx.beginPath();
+  ctx.moveTo(s.shoulder[0], s.shoulder[1]);
+  ctx.lineTo(s.elbow[0], s.elbow[1]);
+  ctx.lineTo(s.hand[0], s.hand[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 4 * scale;
+  ctx.stroke();
+  
+  // Legs
+  ctx.beginPath();
+  ctx.moveTo(s.hip[0], s.hip[1]);
+  ctx.lineTo(s.knee[0], s.knee[1]);
+  ctx.lineTo(s.foot[0], s.foot[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 5 * scale;
+  ctx.stroke();
+}
+  // Draw human-like figure instead of stick figure
+  var ex = POSES[id];
+  var p = mixPose(ex.a, ex.b, t);
+  var cx = 150, cy = 100;
+  var scale = 0.8;
+  
+  // Helper to convert pose to screen coords
+  function toScreen(pose) {
+  return {
+  head: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale],
+  shoulder: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale - 20 * scale],
+  elbow: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale - 40 * scale],
+  hand: [cx + (pose.hand[0] - 100) * scale, cy - (pose.hand[1] - 100) * scale],
+  hip: [cx + (pose.hip[0] - 100) * scale, cy],
+  knee: [cx + (pose.hip[0] - 100) * scale, cy + 20 * scale],
+  foot: [cx + (pose.foot[0] - 100) * scale, cy + 40 * scale]
+  };
+  }
+  
+  var s = toScreen(p);
+  
+  // Head
+  ctx.beginPath();
+  ctx.arc(s.head[0], s.head[1], 8 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffcc99';
+  ctx.fill();
+  
+  // Torso
+  ctx.beginPath();
+  ctx.moveTo(s.shoulder[0], s.shoulder[1]);
+  ctx.lineTo(s.hip[0], s.hip[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 6 * scale;
+  ctx.stroke();
+  
+  // Arms
+  ctx.beginPath();
+  ctx.moveTo(s.shoulder[0], s.shoulder[1]);
+  ctx.lineTo(s.elbow[0], s.elbow[1]);
+  ctx.lineTo(s.hand[0], s.hand[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 4 * scale;
+  ctx.stroke();
+  
+  // Legs
+  ctx.beginPath();
+  ctx.moveTo(s.hip[0], s.hip[1]);
+  ctx.lineTo(s.knee[0], s.knee[1]);
+  ctx.lineTo(s.foot[0], s.foot[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 5 * scale;
+  ctx.stroke();
+}
+  // Draw human-like figure instead of stick figure
+  var ex = POSES[id];
+  var p = mixPose(ex.a, ex.b, t);
+  var cx = 150, cy = 100;
+  var scale = 0.8;
+  
+  // Helper to convert pose to screen coords
+  function toScreen(pose) {
+  return {
+  head: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale],
+  shoulder: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale - 20 * scale],
+  elbow: [cx + (pose.hip[0] - 100) * scale, cy - (pose.hip[1] - 100) * scale - 40 * scale],
+  hand: [cx + (pose.hand[0] - 100) * scale, cy - (pose.hand[1] - 100) * scale],
+  hip: [cx + (pose.hip[0] - 100) * scale, cy],
+  knee: [cx + (pose.hip[0] - 100) * scale, cy + 20 * scale],
+  foot: [cx + (pose.foot[0] - 100) * scale, cy + 40 * scale]
+  };
+  }
+  
+  var s = toScreen(p);
+  
+  // Head
+  ctx.beginPath();
+  ctx.arc(s.head[0], s.head[1], 8 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffcc99';
+  ctx.fill();
+  
+  // Torso
+  ctx.beginPath();
+  ctx.moveTo(s.shoulder[0], s.shoulder[1]);
+  ctx.lineTo(s.hip[0], s.hip[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 6 * scale;
+  ctx.stroke();
+  
+  // Arms
+  ctx.beginPath();
+  ctx.moveTo(s.shoulder[0], s.shoulder[1]);
+  ctx.lineTo(s.elbow[0], s.elbow[1]);
+  ctx.lineTo(s.hand[0], s.hand[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 4 * scale;
+  ctx.stroke();
+  
+  // Legs
+  ctx.beginPath();
+  ctx.moveTo(s.hip[0], s.hip[1]);
+  ctx.lineTo(s.knee[0], s.knee[1]);
+  ctx.lineTo(s.foot[0], s.foot[1]);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 5 * scale;
+  ctx.stroke();
+}
       var ex = POSES[id];
       var p = mixPose(ex.a, ex.b, t);
       var hip = p.hip;
