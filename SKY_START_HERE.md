@@ -16,8 +16,10 @@
 > - **Sıxılma:** lokal gzip, canlı Brotli (`Content-Encoding: br`) artıq işləyir — dəyişiklik yox.
 > - **Əlavə:** admin flash/upload mesajları da 4 dilə keçirildi (25 açar,
 >   `sky_partner_msg()` helper-i); `lang_scope_check` artıq **bütün səhifələrdə ALL PASS**.
-> - Yoxlama: parity 0/0/0, pages_smoke 32/32, i18n_audit 0, cdp_errors 0, cdp_measure daşma yox.
->   Təfərrüat: `DEV-HANDOFF.md` → 2026-12-08 bölməsi. Push: `e95b214` (`origin/main`).
+> - **Admin panelinin özü tam 4 dildə:** 76 `admin_*` açarı, `data-i18n`, panelə xas
+>   AZ/EN/RU/TR linkləri, bütün flash mesajları tərcümə olunur; CDP keçid auditi 0 qalıq.
+> - Yoxlama: parity 0/0/0, pages_smoke 36/36, i18n_audit 0, cdp_errors 0, cdp_measure daşma yox.
+>   Təfərrüat: `DEV-HANDOFF.md` → 2026-12-08 bölməsi. Push: `4fb3bd8` (`origin/main`).
 >
 > ### 2026-12-07 (ən son) — SkyGym: «Məşq proqramı» + üzv gizliliyi
 >

@@ -61,12 +61,30 @@ placeholder-ləri ilə; `lang.php` yüklənməyən CLI testlərində AZ default 
 cv-builder FAIL-i düzəldildi: qorunan səhifə login-ə yönləndikdə `?lang=` itirilirdi;
 indice test əvvəlcə homepage-dən EN cookie jar-ı alır → **bütün 25 səhifə ALL PASS**.
 
+**Admin panelinin özü 4 dilə keçirildi (istifadəçi tapşırığı, eyni gün):**
+- `admin/index.php` → `<html lang="<?= current_lang() ?>">`, `render_i18n_script()` +
+  `sky-i18n.js`, 66 görünən mətn `data-i18n` + `__()` ilə, bütün flash mesajları
+  `sky_partner_msg()` ilə (placeholder-lər: `{minutes}`, `{count}`).
+- Panelə xas **AZ / EN / RU / TR** keçid linkləri (`.admin-lang-switch`,
+  `lang_url()` ilə — saytın homepage seçicisindən ayrı, `lang_scope_check` təmiz qalır).
+- `lang/*.php` → 76 yeni `admin_*` açarı (AZ/EN/RU/TR); `parity` 0/0/0.
+- Testlər: giriş səhifəsi 4 dildə 200 (`<html lang>` düzgün, PHP xəta 0);
+  admin sessiyası ilə panel probe 4 dildə 200, 22 `data-i18n` düyünü; CDP
+  `cdp_errors` 0 (favicon üçün inline icon əlavə olundu), `audit_switch_check`
+  admin panelində az→en/ru/tr **TOTAL 0**; `admin_i18n_flash_e2e.php` yanlış şifrə
+  flash-ı 4 dildə **ALL PASS**. `pages_smoke` 36/36, `i18n_audit` 0/0/0/0,
+  `lang_scope_check` 26 səhifə **ALL PASS**.
+- Alətlər: `scratch/add_admin_panel_keys.cjs`, `scratch/transform_admin_i18n.cjs`,
+  `scratch/admin_i18n_flash_e2e.php`; `pages_i18n_audit.php` dinamik `data-i18n`
+  dəyərlərini (PHP ifadəsini) artıq yanlış missing saymır.
+
 **Commit/push:** `9b312eb` (admin footer i18n), `d31f255` (blog səhifələri — avtomatik
 «Save current state» iş axını ilə), `f474812` (bank mövzuları), `f091e17` (handoff),
-`e95b214` (flash mesajları) — hamısı `origin/main`-də, iş ağacı təmizdir.
+`e95b214` (flash mesajları), `537da4f` (handoff), `4fb3bd8` (admin paneli) — hamısı
+`origin/main`-də, iş ağacı təmizdir.
 Canlıya yükləmə istifadəçi tərəfindən **əl ilə** Hosting.az-a edilməlidir (yeni blog səhifələri,
 `lang/*.php`, `blog.php`, `sitemap.xml`, `quiz-bank.json`, `config/partners.php`,
-`admin/partner-action.php`; `.htaccess` dəyişmədi).
+`admin/partner-action.php`, `admin/index.php`; `.htaccess` dəyişmədi).
 
 ## 2026-12-07 (2) — Məşq proqramı bölməsi + üzv gizliliyi ✅
 
