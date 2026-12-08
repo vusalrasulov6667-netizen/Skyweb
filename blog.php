@@ -131,7 +131,7 @@ require_once __DIR__ . '/config/config.php';
           <div class="blog-date" data-i18n="blog_post1_meta"><?= __('blog_post1_meta', '02 İyun 2026 // Freelance') ?></div>
           <h2 class="blog-title" data-i18n="blog_post1_title"><?= __('blog_post1_title', 'Azərbaycanda Freelance bazarının inkişaf tempi') ?></h2>
           <p class="blog-desc" data-i18n="blog_post1_desc"><?= __('blog_post1_desc', 'Süni intellekt və uzaqdan iş modellərinin yayılması ilə yerli mütəxəssislər artıq qlobal bazarda iş tapırlar. Məsafədən işləməyin üstünlükləri, hüquqi tənzimlənməsi və Skyweb vasitəsilə necə sərbəst qazanmağa başlamaq olar?') ?></p>
-          <a href="#" class="blog-link"><span data-i18n="blog_read_more"><?= __('blog_read_more', 'Məqaləni Oxu →') ?></span></a>
+          <a href="blog-post1.php" class="blog-link"><span data-i18n="blog_read_more"><?= __('blog_read_more', 'Məqaləni Oxu →') ?></span></a>
         </div>
       </article>
 
@@ -141,7 +141,7 @@ require_once __DIR__ . '/config/config.php';
           <div class="blog-date" data-i18n="blog_post2_meta"><?= __('blog_post2_meta', '28 May 2026 // CV Hazırlama') ?></div>
           <h2 class="blog-title" data-i18n="blog_post2_title"><?= __('blog_post2_title', 'ATS standartlarına uyğun CV necə olmalıdır?') ?></h2>
           <p class="blog-desc" data-i18n="blog_post2_desc"><?= __('blog_post2_desc', 'Böyük şirkətlərin HR şöbələri artıq süni intellekt əsaslı ATS (Applicant Tracking System) alətlərindən istifadə edirlər. CV-nizin bu sistemlərdən keçməsi üçün şablonun, açar sözlərin və strukturun önəmi.') ?></p>
-          <a href="#" class="blog-link"><span data-i18n="blog_read_more"><?= __('blog_read_more', 'Məqaləni Oxu →') ?></span></a>
+          <a href="blog-post2.php" class="blog-link"><span data-i18n="blog_read_more"><?= __('blog_read_more', 'Məqaləni Oxu →') ?></span></a>
         </div>
       </article>
 
@@ -151,7 +151,7 @@ require_once __DIR__ . '/config/config.php';
           <div class="blog-date" data-i18n="blog_post3_meta"><?= __('blog_post3_meta', '24 May 2026 // SMM & Reklam') ?></div>
           <h2 class="blog-title" data-i18n="blog_post3_title"><?= __('blog_post3_title', 'Mini oyunlar (Gamification) ilə sayt satışlarını artırmaq') ?></h2>
           <p class="blog-desc" data-i18n="blog_post3_desc"><?= __('blog_post3_desc', 'Sadə reklamların effektivliyi düşdüyü bir dövrdə mini oyunlar vasitəsilə müştəriləri veb-saytda saxlamaq və onlara endirim kuponları təqdim etmək satışı necə 45% artırır? Praktik nümunələrlə.') ?></p>
-          <a href="#" class="blog-link"><span data-i18n="blog_read_more"><?= __('blog_read_more', 'Məqaləni Oxu →') ?></span></a>
+          <a href="blog-post3.php" class="blog-link"><span data-i18n="blog_read_more"><?= __('blog_read_more', 'Məqaləni Oxu →') ?></span></a>
         </div>
       </article>
     </div>
