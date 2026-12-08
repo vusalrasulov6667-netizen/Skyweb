@@ -1,10 +1,10 @@
 [
  {
   "topic": {
-   "az": "Azərbaycan təbiəti",
-   "en": "Azerbaijan nature",
-   "ru": "Природа Азербайджана",
-   "tr": "Azerbaycan doğası"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qızılağac Milli Parkı nəyə görə məşhurdur?",
@@ -42,10 +42,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Göyöl gölü hansı zəlzələ nəticəsində yaranmışdır?",
@@ -83,10 +83,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Xəzər dənizində yerləşən ən böyük Azərbaycan adası hansıdır?",
@@ -124,10 +124,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Tərtər çayı hansı böyük çayın qoludur?",
@@ -165,10 +165,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Atabəylər (Eldənizlər) dövlətinin banisi kimdir?",
@@ -206,10 +206,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Qaraqoyunlu dövlətinin bədii ədəbiyyatda \"Həqiqi\" təxəllüsü ilə şeirlər yazan hökmdarı kimdir?",
@@ -247,10 +247,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan ədəbiyyatı",
-   "en": "Azerbaijan literature",
-   "ru": "Азербайджанская литература",
-   "tr": "Azerbaycan edebiyatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan dramaturgiyasının əsasını qoyan \"Təmsilati-Təbriz\" əsərinin müəllifi kimdir?",
@@ -288,10 +288,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan ədəbiyyatı",
-   "en": "Azerbaijan literature",
-   "ru": "Азербайджанская литература",
-   "tr": "Azerbaycan edebiyatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məşhur \"Molla Nəsrəddin\" jurnalının banisi və redaktoru kim olmuşdur?",
@@ -329,10 +329,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan musiqisi",
-   "en": "Azerbaijan music",
-   "ru": "Азербайджанская музыка",
-   "tr": "Azerbaycan müziği"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Dünyada ilk şərq operası olan \"Leyli və Məcnun\" neçənci ildə səhnələşdirilmişdir?",
@@ -370,10 +370,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan musiqisi",
-   "en": "Azerbaijan music",
-   "ru": "Азербайджанская музыка",
-   "tr": "Azerbaycan müziği"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Simfonik muğam janrının yaradıcısı kimdir?",
@@ -411,10 +411,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən uzun çayı hansıdır?",
@@ -452,10 +452,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Sahəsinə görə dünyanın ən böyük okeanı hansıdır?",
@@ -493,10 +493,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Avstraliya qitəsinin ən böyük şəhəri hansıdır?",
@@ -534,10 +534,10 @@
  },
  {
   "topic": {
-   "az": "Dünya tarixi",
-   "en": "World history",
-   "ru": "Всемирная история",
-   "tr": "Dünya tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Qədim Misirdə böyük ehramlar hansı hökmdarın şərəfinə ucaldılmışdır?",
@@ -575,10 +575,10 @@
  },
  {
   "topic": {
-   "az": "Dünya tarixi",
-   "en": "World history",
-   "ru": "Всемирная история",
-   "tr": "Dünya tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Birinci Dünya Müharibəsi neçənci illərdə baş vermişdir?",
@@ -616,10 +616,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəş sistemində ən böyük planet hansıdır?",
@@ -657,10 +657,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan bədənində ən böyük daxili organ hansıdır?",
@@ -698,10 +698,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Fotosintez zamanı bitkilər hansı qazı xaric edir?",
@@ -739,10 +739,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Suyun kimyəvi formulu necədir?",
@@ -780,10 +780,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşıq sürəti vakuumda təxminən nə qədərdir?",
@@ -903,10 +903,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət və Mədəniyyət",
-   "en": "Art and Culture",
-   "ru": "Искусство и культура",
-   "tr": "Sanat ve Kültür"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məşhur \"Mona Liza\" əsərinin rəssamı kimdir?",
@@ -944,10 +944,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət və Mədəniyyət",
-   "en": "Art and Culture",
-   "ru": "Искусство и культура",
-   "tr": "Sanat ve Kültür"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Motsart hansı ölkənin bəstəkarıdır?",
@@ -985,10 +985,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi biliklər",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel kültür"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qriqorian təqviminə görə bir ildə neçə gün var (uzun il istisna olmaqla)?",
@@ -1026,10 +1026,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Şahdağ Milli Parkı Azərbaycanın hansı hissəsində yerləşir?",
@@ -1067,10 +1067,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Abşeron yarımadasında yerləşən məşhur təbii qaz məşəli hansıdır?",
@@ -1108,10 +1108,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Şəki xan sarayı neçənci əsrdə tikilmişdir?",
@@ -1149,10 +1149,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Qarabağ xanlığının pənahi şəhəri kimi əsası qoyulan məşhur qalası hansıdır?",
@@ -1190,10 +1190,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan ədəbiyyatı",
-   "en": "Azerbaijan literature",
-   "ru": "Азербайджанская литература",
-   "tr": "Azerbaycan edebiyatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Dədə Qorqud boylarında baş qəhrəmanlardan biri kimi tanınan igid kimdir?",
@@ -1231,10 +1231,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan ədəbiyyatı",
-   "en": "Azerbaijan literature",
-   "ru": "Азербайджанская литература",
-   "tr": "Azerbaycan edebiyatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Hüseyn Cavidin Məhəmməd peyğəmbərin dövründən bəhs edən mənzum dramı hansıdır?",
@@ -1272,10 +1272,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Yaponiyanın paytaxtı hansı şəhərdir?",
@@ -1313,10 +1313,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Kanadanın rəsmi paytaxtı hansı şəhərdir?",
@@ -1354,10 +1354,10 @@
  },
  {
   "topic": {
-   "az": "Dünya tarixi",
-   "en": "World history",
-   "ru": "Всемирная история",
-   "tr": "Dünya tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Şərqi və Qərbi Roma imperiyasına bölünmə neçənci ildə baş vermişdir?",
@@ -1395,10 +1395,10 @@
  },
  {
   "topic": {
-   "az": "Dünya tarixi",
-   "en": "World history",
-   "ru": "Всемирная история",
-   "tr": "Dünya tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "İstanbul (Kustantiniyyə) neçənci ildə Osmanlı imperiyası tərəfindən fəth edilmişdir?",
@@ -1436,10 +1436,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Cazibə qanununu kəşf edən alim kimdir?",
@@ -1477,10 +1477,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dövri cədvəli (elementlərin dövri sistemini) yaradan alim kimdir?",
@@ -1518,10 +1518,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan skeletində təxminən neçə sümük var?",
@@ -1641,10 +1641,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət və Mədəniyyət",
-   "en": "Art and Culture",
-   "ru": "Искусство и культура",
-   "tr": "Sanat ve Kültür"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Luvr muzeyi hansı şəhərdə yerləşir?",
@@ -1682,10 +1682,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət və Mədəniyyət",
-   "en": "Art and Culture",
-   "ru": "Искусство и культура",
-   "tr": "Sanat ve Kültür"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məşhur \"Romeo və Cülyetta\" faciəsinin müəllifi kimdir?",
@@ -1723,10 +1723,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi biliklər",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel kültür"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yer kürəsinin neçə faizi su ilə örtülüdür?",
@@ -1764,10 +1764,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi biliklər",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel kültür"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kompüterin mərkəzi emal qurğusu necə adlanır?",
@@ -1805,10 +1805,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Naxçıvan Muxtar Respublikasını Azərbaycanın əsas ərazisindən ayıran hansı ölkənin ərazisidir?",
@@ -1846,10 +1846,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Xəzər dənizinin səviyyəsi dünya okeanı səviyyəsindən necədir?",
@@ -1887,10 +1887,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Səfəvilər dövlətinin ilk paytaxtı hansı şəhər olmuşdur?",
@@ -1928,10 +1928,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Nadir şah Əfşar hansı imperiyanın hökmdarı kimi tanınır?",
@@ -1969,10 +1969,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Atmosferdə ən çox yayılan qaz hansıdır?",
@@ -2010,10 +2010,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yer kürəsinin təbii peyki hansıdır?",
@@ -2092,10 +2092,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi biliklər",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel kültür"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Böyük Britaniyanın pul vahidi nədir?",
@@ -2133,10 +2133,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Mingəçevir su anbarı hansı çay üzərində yaradılmışdır?",
@@ -2174,10 +2174,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Xınalıq kəndi Azərbaycanın hansı rayonunda yerləşir?",
@@ -2215,10 +2215,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycan Xalq Cümhuriyyəti neçənci ildə elan edilmişdir?",
@@ -2256,10 +2256,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Şah İsmayıl Xətai hansı dövlətin banisi və ilk hökmdarıdır?",
@@ -2297,10 +2297,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan ədəbiyyatı",
-   "en": "Azerbaijan literature",
-   "ru": "Азербайджанская литература",
-   "tr": "Azerbaycan edebiyatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məhəmmədhüseyn Şəhriyarın məşhur \"Heydərbabaya salam\" poeması hansı dildə yazılmışdır?",
@@ -2338,10 +2338,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan ədəbiyyatı",
-   "en": "Azerbaijan literature",
-   "ru": "Азербайджанская литература",
-   "tr": "Azerbaycan edebiyatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məhəmməd Füzulinin məşhur \"Leyli və Məcnun\" poeması hansı ildə tamamlanmışdır?",
@@ -2379,10 +2379,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Afrikanın ən yüksək zirvəsi hansıdır?",
@@ -2420,10 +2420,10 @@
  },
  {
   "topic": {
-   "az": "Dünya coğrafiyası",
-   "en": "World geography",
-   "ru": "География мира",
-   "tr": "Dünya coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Braziliyanın rəsmi dövlət dili hansıdır?",
@@ -2461,10 +2461,10 @@
  },
  {
   "topic": {
-   "az": "Dünya tarixi",
-   "en": "World history",
-   "ru": "Всемирная история",
-   "tr": "Dünya tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Böyük Fransız İnqilabı neçənci ildə başlamışdır?",
@@ -2502,10 +2502,10 @@
  },
  {
   "topic": {
-   "az": "Dünya tarixi",
-   "en": "World history",
-   "ru": "Всемирная история",
-   "tr": "Dünya tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Amerikanın Müstəqillik Bəyannaməsi neçənci ildə qəbul edilmişdir?",
@@ -2543,10 +2543,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsanın genetik kodunu daşıyan molekul necə adlanır?",
@@ -2584,10 +2584,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kimyəvi elementlərin dövri sistemində ilk element hansıdır?",
@@ -2707,10 +2707,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət və Mədəniyyət",
-   "en": "Art and Culture",
-   "ru": "Искусство и культура",
-   "tr": "Sanat ve Kültür"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "İspaniyanın Barselona şəhərində yerləşən məşhur \"Saqrada Familia\" kilsəsinin memarı kimdir?",
@@ -2748,10 +2748,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət və Mədəniyyət",
-   "en": "Art and Culture",
-   "ru": "Искусство и культура",
-   "tr": "Sanat ve Kültür"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məşhur \"9-cu Simfoniya\" və \"Oda an die Freude\" əsərinin bəstəkarı kimdir?",
@@ -2789,10 +2789,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi biliklər",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel kültür"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir sutka neçə saniyəyə bərabərdir?",
@@ -2830,10 +2830,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi biliklər",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel kültür"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dünya okeanının ən dərin nöqtəsi hansıdır?",
@@ -2871,10 +2871,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Böyük Qafqaz silsiləsində yerləşən Tufandağ zirvəsinin hündürlüyü təxminən nə qədərdir?",
@@ -2912,10 +2912,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan coğrafiyası",
-   "en": "Azerbaijan geography",
-   "ru": "География Азербайджана",
-   "tr": "Azerbaycan coğrafyası"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Talış dağlarının ən yüksək zirvəsi hansıdır?",
@@ -2953,10 +2953,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Qafqaz Albaniyasının qədim paytaxtı hansı şəhər olmuşdur?",
@@ -2994,10 +2994,10 @@
  },
  {
   "topic": {
-   "az": "Azərbaycan tarixi",
-   "en": "Azerbaijan history",
-   "ru": "История Азербайджана",
-   "tr": "Azerbaycan tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Nizami Gəncəvi neçənci əsrdə yaşamışdır?",
@@ -3035,10 +3035,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Radioaktivlik kəşfinə görə Nobel mükafatı alan məşhur alim qadın kimdir?",
@@ -3076,10 +3076,10 @@
  },
  {
   "topic": {
-   "az": "Elm və Təbiət",
-   "en": "Science and Nature",
-   "ru": "Наука и природа",
-   "tr": "Bilim ve Doğa"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Nisbilik nəzəriyyəsinin müəllifi kimdir?",
@@ -3158,10 +3158,10 @@
  },
  {
   "topic": {
-   "az": "Paytaxt",
-   "en": "Capital",
-   "ru": "Столица",
-   "tr": "Başkent"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Azərbaycanın paytaxtı hansı şəhərdir?",
@@ -3240,10 +3240,10 @@
  },
  {
   "topic": {
-   "az": "Dövlətçilik",
-   "en": "Statehood",
-   "ru": "Государственность",
-   "tr": "Devletçilik"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Şərqin ilk demokratik respublikası hansıdır?",
@@ -3281,10 +3281,10 @@
  },
  {
   "topic": {
-   "az": "Müstəqillik",
-   "en": "Independence",
-   "ru": "Независимость",
-   "tr": "Bağımsızlık"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycan müstəqilliyini hansı ildə bərpa edib?",
@@ -3322,10 +3322,10 @@
  },
  {
   "topic": {
-   "az": "Konstitusiya",
-   "en": "Constitution",
-   "ru": "Конституция",
-   "tr": "Anayasa"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycanın müstəqillikdən sonra ilk Konstitusiyası hansı ildə qəbul edilib?",
@@ -3363,10 +3363,10 @@
  },
  {
   "topic": {
-   "az": "Şəxsiyyət",
-   "en": "Personality",
-   "ru": "Личность",
-   "tr": "Kişilik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycanın ümummilli lideri kimdir?",
@@ -3404,10 +3404,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Nizami Gəncəvinin beş poeması hansı adla tanınır?",
@@ -3445,10 +3445,10 @@
  },
  {
   "topic": {
-   "az": "Füzuli",
-   "en": "Fuzuli",
-   "ru": "Физули",
-   "tr": "Fuzuli"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məhəmməd Füzuli hansı dillərdə yazıb?",
@@ -3486,10 +3486,10 @@
  },
  {
   "topic": {
-   "az": "Nəsimi",
-   "en": "Nasimi",
-   "ru": "Насими",
-   "tr": "Nesimi"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "İmadəddin Nəsimi hansı sahədə məşhurdur?",
@@ -3527,10 +3527,10 @@
  },
  {
   "topic": {
-   "az": "Dramaturgiya",
-   "en": "Dramaturgy",
-   "ru": "Драматургия",
-   "tr": "Dramaturji"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan dramaturgiyasının banisi kim sayılır?",
@@ -3568,10 +3568,10 @@
  },
  {
   "topic": {
-   "az": "Opera",
-   "en": "Opera",
-   "ru": "Опера",
-   "tr": "Opera"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Şərqdə ilk opera hansı hesab olunur?",
@@ -3609,10 +3609,10 @@
  },
  {
   "topic": {
-   "az": "Muğam",
-   "en": "Mugham",
-   "ru": "Мугам",
-   "tr": "Muğam"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Muğam nədir?",
@@ -3650,10 +3650,10 @@
  },
  {
   "topic": {
-   "az": "Alətlər",
-   "en": "Instruments",
-   "ru": "Инструменты",
-   "tr": "Çalgılar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Tar hansı növ musiqi alətidir?",
@@ -3691,10 +3691,10 @@
  },
  {
   "topic": {
-   "az": "Alətlər",
-   "en": "Instruments",
-   "ru": "Инструменты",
-   "tr": "Çalgılar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Kamança hansı alət qrupuna aiddir?",
@@ -3732,10 +3732,10 @@
  },
  {
   "topic": {
-   "az": "Alətlər",
-   "en": "Instruments",
-   "ru": "Инструменты",
-   "tr": "Çalgılar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Balaban hansı növ alətdir?",
@@ -3773,10 +3773,10 @@
  },
  {
   "topic": {
-   "az": "Aşıq sənəti",
-   "en": "Ashiq art",
-   "ru": "Искусство ашугов",
-   "tr": "Aşık sanatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Saz ənənəvi olaraq hansı sənətlə bağlıdır?",
@@ -3814,10 +3814,10 @@
  },
  {
   "topic": {
-   "az": "Epos",
-   "en": "Epic",
-   "ru": "Эпос",
-   "tr": "Destan"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Kitabi-Dədə Qorqud» nədir?",
@@ -3855,10 +3855,10 @@
  },
  {
   "topic": {
-   "az": "Şuşa",
-   "en": "Shusha",
-   "ru": "Шуша",
-   "tr": "Şuşa"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Azərbaycanın musiqi paytaxtı sayılan şəhər hansıdır?",
@@ -3896,10 +3896,10 @@
  },
  {
   "topic": {
-   "az": "Memarlıq",
-   "en": "Architecture",
-   "ru": "Архитектура",
-   "tr": "Mimarlık"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Qız Qalası hansı şəhərdə yerləşir?",
@@ -3937,10 +3937,10 @@
  },
  {
   "topic": {
-   "az": "Memarlıq",
-   "en": "Architecture",
-   "ru": "Архитектура",
-   "tr": "Mimarlık"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Şirvanşahlar Sarayı harada yerləşir?",
@@ -3978,10 +3978,10 @@
  },
  {
   "topic": {
-   "az": "Qobustan",
-   "en": "Gobustan",
-   "ru": "Гобустан",
-   "tr": "Gobustan"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Qobustan nə ilə məşhurdur?",
@@ -4019,10 +4019,10 @@
  },
  {
   "topic": {
-   "az": "Atəşgah",
-   "en": "Ateshgah",
-   "ru": "Атешгях",
-   "tr": "Ateşgah"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Atəşgah məbədi hansı rayonda yerləşir?",
@@ -4060,10 +4060,10 @@
  },
  {
   "topic": {
-   "az": "İçərişəhər",
-   "en": "Icherisheher",
-   "ru": "Ичеришехер",
-   "tr": "İçerişehir"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«İçərişəhər» nədir?",
@@ -4101,10 +4101,10 @@
  },
  {
   "topic": {
-   "az": "Şirvanşahlar",
-   "en": "Shirvanshahs",
-   "ru": "Ширваншахи",
-   "tr": "Şirvanşahlar"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Şirvanşahlar dövləti hansı bölgədə mövcud olub?",
@@ -4142,10 +4142,10 @@
  },
  {
   "topic": {
-   "az": "Səfəvilər",
-   "en": "Safavids",
-   "ru": "Сефевиды",
-   "tr": "Safeviler"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Səfəvilər sülaləsi hansı şəhərdən yaranıb?",
@@ -4183,10 +4183,10 @@
  },
  {
   "topic": {
-   "az": "Səfəvilər",
-   "en": "Safavids",
-   "ru": "Сефевиды",
-   "tr": "Safeviler"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Səfəvilər dövlətinin banisi kimdir?",
@@ -4224,10 +4224,10 @@
  },
  {
   "topic": {
-   "az": "Qafqaz Albaniyası",
-   "en": "Caucasian Albania",
-   "ru": "Кавказская Албания",
-   "tr": "Kafkas Albanyası"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Qafqaz Albaniyası hansı ərazidə yerləşirdi?",
@@ -4265,10 +4265,10 @@
  },
  {
   "topic": {
-   "az": "Manna",
-   "en": "Manna",
-   "ru": "Манна",
-   "tr": "Manna"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Manna dövləti hansı dövrdə mövcud olub?",
@@ -4306,10 +4306,10 @@
  },
  {
   "topic": {
-   "az": "Atropatena",
-   "en": "Atropatene",
-   "ru": "Атропатена",
-   "tr": "Atropatena"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Atropatena dövləti hansı tarixi şəxsin adını daşıyır?",
@@ -4347,10 +4347,10 @@
  },
  {
   "topic": {
-   "az": "Neft",
-   "en": "Oil",
-   "ru": "Нефть",
-   "tr": "Petrol"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "XIX əsrin sonunda Bakı nə ilə məşhurlaşdı?",
@@ -4388,10 +4388,10 @@
  },
  {
   "topic": {
-   "az": "Neft",
-   "en": "Oil",
-   "ru": "Нефть",
-   "tr": "Petrol"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bakı neft sənayesi ilə bağlı məşhur qardaşlar hansılardır?",
@@ -4429,10 +4429,10 @@
  },
  {
   "topic": {
-   "az": "Sovet dövrü",
-   "en": "Soviet era",
-   "ru": "Советский период",
-   "tr": "Sovyet dönemi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycanda sovet hakimiyyəti hansı ildə quruldu?",
@@ -4470,10 +4470,10 @@
  },
  {
   "topic": {
-   "az": "Novruz",
-   "en": "Novruz",
-   "ru": "Новруз",
-   "tr": "Nevruz"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Novruz bayramı nəyi simvollaşdırır?",
@@ -4511,10 +4511,10 @@
  },
  {
   "topic": {
-   "az": "Xalçaçılıq",
-   "en": "Carpet weaving",
-   "ru": "Ковроткачество",
-   "tr": "Halıcılık"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan xalça sənəti hansı təşkilat tərəfindən qeyri-maddi irs kimi tanınıb?",
@@ -4552,10 +4552,10 @@
  },
  {
   "topic": {
-   "az": "Kəlağayı",
-   "en": "Kelaghayi",
-   "ru": "Кялагаи",
-   "tr": "Kelagayı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Kəlağayı nədir?",
@@ -4593,10 +4593,10 @@
  },
  {
   "topic": {
-   "az": "Mətbəx",
-   "en": "Cuisine",
-   "ru": "Кухня",
-   "tr": "Mutfak"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Novruz süfrəsinin ənənəvi şirniyyatlarından biri hansıdır?",
@@ -4634,10 +4634,10 @@
  },
  {
   "topic": {
-   "az": "Mətbəx",
-   "en": "Cuisine",
-   "ru": "Кухня",
-   "tr": "Mutfak"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Dolma əsasən nədən hazırlanır?",
@@ -4675,10 +4675,10 @@
  },
  {
   "topic": {
-   "az": "Mətbəx",
-   "en": "Cuisine",
-   "ru": "Кухня",
-   "tr": "Mutfak"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Plovun əsas tərkib hissəsi nədir?",
@@ -4716,10 +4716,10 @@
  },
  {
   "topic": {
-   "az": "Mətbəx",
-   "en": "Cuisine",
-   "ru": "Кухня",
-   "tr": "Mutfak"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Düşbərə nədir?",
@@ -4757,10 +4757,10 @@
  },
  {
   "topic": {
-   "az": "Dil",
-   "en": "Language",
-   "ru": "Язык",
-   "tr": "Dil"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan dili hansı dil ailəsinə aiddir?",
@@ -4798,10 +4798,10 @@
  },
  {
   "topic": {
-   "az": "Əlifba",
-   "en": "Alphabet",
-   "ru": "Алфавит",
-   "tr": "Alfabe"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan hazırda hansı əlifbadan istifadə edir?",
@@ -4839,10 +4839,10 @@
  },
  {
   "topic": {
-   "az": "Satira",
-   "en": "Satire",
-   "ru": "Сатира",
-   "tr": "Hiciv"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Mirzə Ələkbər Sabir hansı janrda məşhurlaşıb?",
@@ -4880,10 +4880,10 @@
  },
  {
   "topic": {
-   "az": "Mətbuat",
-   "en": "Press",
-   "ru": "Пресса",
-   "tr": "Basın"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Molla Nəsrəddin» jurnalının yaradıcısı kimdir?",
@@ -4921,10 +4921,10 @@
  },
  {
   "topic": {
-   "az": "Mətbuat",
-   "en": "Press",
-   "ru": "Пресса",
-   "tr": "Basın"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycanda ilk qəzet hansıdır?",
@@ -4962,10 +4962,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Xurşidbanu Natəvan kimdir?",
@@ -5003,10 +5003,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Molla Pənah Vaqif hansı xanlığın sarayında vəzir olub?",
@@ -5044,10 +5044,10 @@
  },
  {
   "topic": {
-   "az": "Aşıq sənəti",
-   "en": "Ashiq art",
-   "ru": "Искусство ашугов",
-   "tr": "Aşık sanatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Aşıq Ələsgər kimdir?",
@@ -5085,10 +5085,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Məhəmmədhüseyn Şəhriyar hansı xalqın şairidir?",
@@ -5126,10 +5126,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Gülüstan» poemasının müəllifi kimdir?",
@@ -5167,10 +5167,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Səməd Vurğun hansı sahədə məşhur olub?",
@@ -5208,10 +5208,10 @@
  },
  {
   "topic": {
-   "az": "Ədəbiyyat",
-   "en": "Literature",
-   "ru": "Литература",
-   "tr": "Edebiyat"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Rəsul Rza hansı sahədə fəaliyyət göstərib?",
@@ -5249,10 +5249,10 @@
  },
  {
   "topic": {
-   "az": "AXC",
-   "en": "ADR",
-   "ru": "АДР",
-   "tr": "ADR"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "AXC-nin əsas qurucularından biri kimdir?",
@@ -5290,10 +5290,10 @@
  },
  {
   "topic": {
-   "az": "AXC",
-   "en": "ADR",
-   "ru": "АДР",
-   "tr": "ADR"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "AXC-nin ilk baş naziri kim idi?",
@@ -5331,10 +5331,10 @@
  },
  {
   "topic": {
-   "az": "AXC",
-   "en": "ADR",
-   "ru": "АДР",
-   "tr": "ADR"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "AXC parlamentinin sədri kim seçilmişdi?",
@@ -5372,10 +5372,10 @@
  },
  {
   "topic": {
-   "az": "20 Yanvar",
-   "en": "Black January",
-   "ru": "Чёрный январь",
-   "tr": "20 Ocak"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "20 Yanvar faciəsi hansı ildə baş verib?",
@@ -5413,10 +5413,10 @@
  },
  {
   "topic": {
-   "az": "Xocalı",
-   "en": "Khojaly",
-   "ru": "Ходжалы",
-   "tr": "Hocalı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Xocalı soyqırımı hansı ildə törədilib?",
@@ -5454,10 +5454,10 @@
  },
  {
   "topic": {
-   "az": "Qarabağ",
-   "en": "Karabakh",
-   "ru": "Карабах",
-   "tr": "Karabakh"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "İkinci Qarabağ müharibəsi hansı ildə baş verib?",
@@ -5495,10 +5495,10 @@
  },
  {
   "topic": {
-   "az": "Şuşa",
-   "en": "Shusha",
-   "ru": "Шуша",
-   "tr": "Şuşa"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Şuşa şəhəri hansı tarixdə azad edilib?",
@@ -5536,10 +5536,10 @@
  },
  {
   "topic": {
-   "az": "Zəfər Günü",
-   "en": "Victory Day",
-   "ru": "День Победы",
-   "tr": "Zafer Günü"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycanda Zəfər Günü hansı tarixdə qeyd olunur?",
@@ -5577,10 +5577,10 @@
  },
  {
   "topic": {
-   "az": "Təhsil",
-   "en": "Education",
-   "ru": "Образование",
-   "tr": "Eğitim"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Bakı Dövlət Universiteti hansı ildə yaradılıb?",
@@ -5618,10 +5618,10 @@
  },
  {
   "topic": {
-   "az": "Memarlıq",
-   "en": "Architecture",
-   "ru": "Архитектура",
-   "tr": "Mimarlık"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Heydər Əliyev Mərkəzinin memarı kimdir?",
@@ -5659,10 +5659,10 @@
  },
  {
   "topic": {
-   "az": "Bakı",
-   "en": "Baku",
-   "ru": "Баку",
-   "tr": "Bakü"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Alov Qüllələri hansı şəhərdə yerləşir?",
@@ -5700,10 +5700,10 @@
  },
  {
   "topic": {
-   "az": "Eurovision",
-   "en": "Eurovision",
-   "ru": "Евровидение",
-   "tr": "Eurovision"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan «Eurovision» mahnı müsabiqəsində ilk dəfə hansı ildə qalib gəlib?",
@@ -5741,10 +5741,10 @@
  },
  {
   "topic": {
-   "az": "Eurovision",
-   "en": "Eurovision",
-   "ru": "Евровидение",
-   "tr": "Eurovision"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Eurovision» mahnı müsabiqəsi Bakıda hansı ildə keçirilib?",
@@ -5782,10 +5782,10 @@
  },
  {
   "topic": {
-   "az": "Muğam",
-   "en": "Mugham",
-   "ru": "Мугам",
-   "tr": "Muğam"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Alim Qasımov hansı sənət sahəsində məşhurdur?",
@@ -5823,10 +5823,10 @@
  },
  {
   "topic": {
-   "az": "Musiqi",
-   "en": "Music",
-   "ru": "Музыка",
-   "tr": "Müzik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Rəşid Behbudov kimdir?",
@@ -5864,10 +5864,10 @@
  },
  {
   "topic": {
-   "az": "Musiqi",
-   "en": "Music",
-   "ru": "Музыка",
-   "tr": "Müzik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Müslüm Maqomayev hansı sahədə tanınıb?",
@@ -5905,10 +5905,10 @@
  },
  {
   "topic": {
-   "az": "Musiqi",
-   "en": "Music",
-   "ru": "Музыка",
-   "tr": "Müzik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Fikrət Əmirov hansı əsərin bəstəkarıdır?",
@@ -5946,10 +5946,10 @@
  },
  {
   "topic": {
-   "az": "Musiqi",
-   "en": "Music",
-   "ru": "Музыка",
-   "tr": "Müzik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Qara Qarayev nə ilə məşhurdur?",
@@ -5987,10 +5987,10 @@
  },
  {
   "topic": {
-   "az": "Musiqi",
-   "en": "Music",
-   "ru": "Музыка",
-   "tr": "Müzik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Niyazi hansı sahədə məşhur idi?",
@@ -6028,10 +6028,10 @@
  },
  {
   "topic": {
-   "az": "Opera",
-   "en": "Opera",
-   "ru": "Опера",
-   "tr": "Opera"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Şövkət Məmmədova kimdir?",
@@ -6069,10 +6069,10 @@
  },
  {
   "topic": {
-   "az": "Musiqi",
-   "en": "Music",
-   "ru": "Музыка",
-   "tr": "Müzik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Bülbül təxəllüsü ilə tanınan sənətkar kimdir?",
@@ -6110,10 +6110,10 @@
  },
  {
   "topic": {
-   "az": "Himn",
-   "en": "Anthem",
-   "ru": "Гимн",
-   "tr": "Marş"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan himninin sözlərinin müəllifi kimdir?",
@@ -6151,10 +6151,10 @@
  },
  {
   "topic": {
-   "az": "Himn",
-   "en": "Anthem",
-   "ru": "Гимн",
-   "tr": "Marş"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan himninin musiqisini kim bəstələyib?",
@@ -6192,10 +6192,10 @@
  },
  {
   "topic": {
-   "az": "Elm",
-   "en": "Science",
-   "ru": "Наука",
-   "tr": "Bilim"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Lütfi Zadə hansı sahədə tanınmış alimdir?",
@@ -6233,10 +6233,10 @@
  },
  {
   "topic": {
-   "az": "Elm",
-   "en": "Science",
-   "ru": "Наука",
-   "tr": "Bilim"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Lev Landau hansı sahədə Nobel mükafatı alıb?",
@@ -6274,10 +6274,10 @@
  },
  {
   "topic": {
-   "az": "Elm",
-   "en": "Science",
-   "ru": "Наука",
-   "tr": "Bilim"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kərim Kərimov hansı sahədə çalışmışdır?",
@@ -6315,10 +6315,10 @@
  },
  {
   "topic": {
-   "az": "Tibb",
-   "en": "Medicine",
-   "ru": "Медицина",
-   "tr": "Tıp"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Zərifə Əliyeva hansı peşə sahibi idi?",
@@ -6356,10 +6356,10 @@
  },
  {
   "topic": {
-   "az": "Babək",
-   "en": "Babak",
-   "ru": "Бабек",
-   "tr": "Babek"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Babək hansı hərəkata rəhbərlik edib?",
@@ -6397,10 +6397,10 @@
  },
  {
   "topic": {
-   "az": "Nadir şah",
-   "en": "Nadir Shah",
-   "ru": "Надир-шах",
-   "tr": "Nadir Şah"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Nadir şah hansı dövlətin hökmdarı olub?",
@@ -6438,10 +6438,10 @@
  },
  {
   "topic": {
-   "az": "İpək yolu",
-   "en": "Silk Road",
-   "ru": "Шёлковый путь",
-   "tr": "İpek Yolu"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Orta əsrlərdə Azərbaycan hansı ticarət yolunun üzərində yerləşirdi?",
@@ -6479,10 +6479,10 @@
  },
  {
   "topic": {
-   "az": "Bakı",
-   "en": "Baku",
-   "ru": "Баку",
-   "tr": "Bakü"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Bibiheybət məscidi hansı şəhərdə yerləşir?",
@@ -6520,10 +6520,10 @@
  },
  {
   "topic": {
-   "az": "Gəncə",
-   "en": "Ganja",
-   "ru": "Гянджа",
-   "tr": "Gence"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Azərbaycanın ikinci ən böyük şəhəri hansıdır?",
@@ -6561,10 +6561,10 @@
  },
  {
   "topic": {
-   "az": "Nizami",
-   "en": "Nizami",
-   "ru": "Низами",
-   "tr": "Nizami"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Nizami Gəncəvi hansı şəhərdə anadan olub?",
@@ -6602,10 +6602,10 @@
  },
  {
   "topic": {
-   "az": "Opera",
-   "en": "Opera",
-   "ru": "Опера",
-   "tr": "Opera"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Koroğlu» operasının bəstəkarı kimdir?",
@@ -6643,10 +6643,10 @@
  },
  {
   "topic": {
-   "az": "Operetta",
-   "en": "Operetta",
-   "ru": "Оперетта",
-   "tr": "Operet"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Arşın mal alan» əsəri hansı janrdadır?",
@@ -6684,10 +6684,10 @@
  },
  {
   "topic": {
-   "az": "Muğam",
-   "en": "Mugham",
-   "ru": "Мугам",
-   "tr": "Muğam"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Muğam üçlüyünə hansı alətlər daxildir?",
@@ -6725,10 +6725,10 @@
  },
  {
   "topic": {
-   "az": "Alətlər",
-   "en": "Instruments",
-   "ru": "Инструменты",
-   "tr": "Çalgılar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Qaval (dəf) hansı növ alətdir?",
@@ -6766,10 +6766,10 @@
  },
  {
   "topic": {
-   "az": "Aşıq sənəti",
-   "en": "Ashiq art",
-   "ru": "Искусство ашугов",
-   "tr": "Aşık sanatı"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Aşıq hansı sənətin daşıyıcısıdır?",
@@ -6807,10 +6807,10 @@
  },
  {
   "topic": {
-   "az": "Novruz",
-   "en": "Novruz",
-   "ru": "Новруз",
-   "tr": "Nevruz"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Novruzda «səməni» nədir?",
@@ -6848,10 +6848,10 @@
  },
  {
   "topic": {
-   "az": "Xocalı",
-   "en": "Khojaly",
-   "ru": "Ходжалы",
-   "tr": "Hocalı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Xocalı faciəsi hansı tarixdə baş verib?",
@@ -6889,10 +6889,10 @@
  },
  {
   "topic": {
-   "az": "Müqavilə",
-   "en": "Treaty",
-   "ru": "Договор",
-   "tr": "Antlaşma"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Türkmənçay müqaviləsi hansı ildə imzalanıb?",
@@ -6930,10 +6930,10 @@
  },
  {
   "topic": {
-   "az": "Müqavilə",
-   "en": "Treaty",
-   "ru": "Договор",
-   "tr": "Antlaşma"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Gülüstan müqaviləsi hansı ildə bağlanıb?",
@@ -6971,10 +6971,10 @@
  },
  {
   "topic": {
-   "az": "Neft",
-   "en": "Oil",
-   "ru": "Нефть",
-   "tr": "Petrol"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bakı nefti hansı adla da tanınır?",
@@ -7012,10 +7012,10 @@
  },
  {
   "topic": {
-   "az": "Neft",
-   "en": "Oil",
-   "ru": "Нефть",
-   "tr": "Petrol"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dünyada ilk neft quyusu hansı ildə Bibiheybətdə qazılıb?",
@@ -7053,10 +7053,10 @@
  },
  {
   "topic": {
-   "az": "Sovet dövrü",
-   "en": "Soviet era",
-   "ru": "Советский период",
-   "tr": "Sovyet dönemi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycan SSR hansı ilə qədər mövcud olub?",
@@ -7094,10 +7094,10 @@
  },
  {
   "topic": {
-   "az": "Prezident",
-   "en": "President",
-   "ru": "Президент",
-   "tr": "Cumhurbaşkanı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Heydər Əliyev Azərbaycan Prezidenti vəzifəsinə hansı ildə seçilib?",
@@ -7135,10 +7135,10 @@
  },
  {
   "topic": {
-   "az": "Prezident",
-   "en": "President",
-   "ru": "Президент",
-   "tr": "Cumhurbaşkanı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "İlham Əliyev hansı ildə Prezident seçilib?",
@@ -7176,10 +7176,10 @@
  },
  {
   "topic": {
-   "az": "Bayraq",
-   "en": "Flag",
-   "ru": "Флаг",
-   "tr": "Bayrak"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan bayrağının rəngləri hansılardır?",
@@ -7217,10 +7217,10 @@
  },
  {
   "topic": {
-   "az": "Bayraq",
-   "en": "Flag",
-   "ru": "Флаг",
-   "tr": "Bayrak"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azərbaycan bayrağında nə təsvir olunub?",
@@ -7258,10 +7258,10 @@
  },
  {
   "topic": {
-   "az": "Nizami",
-   "en": "Nizami",
-   "ru": "Низами",
-   "tr": "Nizami"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Nizami Gəncəvinin məqbərəsi hansı şəhərdədir?",
@@ -7299,10 +7299,10 @@
  },
  {
   "topic": {
-   "az": "Xeyriyyəçilik",
-   "en": "Philanthropy",
-   "ru": "Благотворительность",
-   "tr": "Hayırseverlik"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Hacı Zeynalabdin Tağıyev nə ilə tanınır?",
@@ -7340,10 +7340,10 @@
  },
  {
   "topic": {
-   "az": "Təhsil",
-   "en": "Education",
-   "ru": "Образование",
-   "tr": "Eğitim"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "İlk qız məktəbi Bakıda kimin vəsaiti ilə açılıb?",
@@ -7381,10 +7381,10 @@
  },
  {
   "topic": {
-   "az": "Qarabağ",
-   "en": "Karabakh",
-   "ru": "Карабах",
-   "tr": "Karabakh"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "«Xarıbülbül» nəyin simvoludur?",
@@ -7422,10 +7422,10 @@
  },
  {
   "topic": {
-   "az": "Atçılıq",
-   "en": "Horse breeding",
-   "ru": "Коневодство",
-   "tr": "Atçılık"
+   "az": "İdman",
+   "en": "Sports",
+   "ru": "Спорт",
+   "tr": "Spor"
   },
   "q": {
    "az": "Qarabağ atları nə ilə məşhurdur?",
@@ -7463,10 +7463,10 @@
  },
  {
   "topic": {
-   "az": "İrəvan xanlığı",
-   "en": "Iravan Khanate",
-   "ru": "Иреванское ханство",
-   "tr": "Revan Hanlığı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "İrəvan xanlığı hansı ərazidə yerləşirdi?",
@@ -7504,10 +7504,10 @@
  },
  {
   "topic": {
-   "az": "Qədim dövlətlər",
-   "en": "Ancient states",
-   "ru": "Древние государства",
-   "tr": "Antik devletler"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Azərbaycan ərazisi hansı qədim imperiyanın tərkibində olub?",
@@ -7545,10 +7545,10 @@
  },
  {
   "topic": {
-   "az": "Şəki",
-   "en": "Shaki",
-   "ru": "Шеки",
-   "tr": "Şeki"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Şəki xan sarayı hansı şəhərdə yerləşir?",
@@ -7586,10 +7586,10 @@
  },
  {
   "topic": {
-   "az": "Şəbəkə",
-   "en": "Shebeke",
-   "ru": "Шебеке",
-   "tr": "Şebeke"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Şəbəkə» sənəti nədir?",
@@ -7627,10 +7627,10 @@
  },
  {
   "topic": {
-   "az": "Xaqani",
-   "en": "Khagani",
-   "ru": "Хагани",
-   "tr": "Hagani"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Xaqani Şirvani hansı sahədə məşhurdur?",
@@ -7668,10 +7668,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Fransanın paytaxtı hansı şəhərdir?",
@@ -7709,10 +7709,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Avstraliyanın paytaxtı hansı şəhərdir?",
@@ -7750,10 +7750,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Kanadanın paytaxtı hansı şəhərdir?",
@@ -7791,10 +7791,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Braziliyanın paytaxtı hansı şəhərdir?",
@@ -7832,10 +7832,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Türkiyənin paytaxtı hansı şəhərdir?",
@@ -7873,10 +7873,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Qazaxıstanın paytaxtı hansı şəhərdir?",
@@ -7914,10 +7914,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Yeni Zelandiyanın paytaxtı hansı şəhərdir?",
@@ -7955,10 +7955,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Misirin paytaxtı hansı şəhərdir?",
@@ -7996,10 +7996,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Argentinanın paytaxtı hansı şəhərdir?",
@@ -8037,10 +8037,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Cənubi Afrikanın inzibati paytaxtı hansı şəhərdir?",
@@ -8078,10 +8078,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "İsveçrənin paytaxtı hansı şəhərdir?",
@@ -8119,10 +8119,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Mərakeşin paytaxtı hansı şəhərdir?",
@@ -8160,10 +8160,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Vyetnamın paytaxtı hansı şəhərdir?",
@@ -8201,10 +8201,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Tailandın paytaxtı hansı şəhərdir?",
@@ -8242,10 +8242,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Yunanıstanın paytaxtı hansı şəhərdir?",
@@ -8283,10 +8283,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Norveçin paytaxtı hansı şəhərdir?",
@@ -8324,10 +8324,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Çilinin paytaxtı hansı şəhərdir?",
@@ -8365,10 +8365,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Keniyanın paytaxtı hansı şəhərdir?",
@@ -8406,10 +8406,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hindistanın paytaxtı hansı şəhərdir?",
@@ -8447,10 +8447,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Çinin paytaxtı hansı şəhərdir?",
@@ -8488,10 +8488,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Səudiyyə Ərəbistanının paytaxtı hansı şəhərdir?",
@@ -8529,10 +8529,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "İranın paytaxtı hansı şəhərdir?",
@@ -8570,10 +8570,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Ukraynanın paytaxtı hansı şəhərdir?",
@@ -8611,10 +8611,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Polşanın paytaxtı hansı şəhərdir?",
@@ -8652,10 +8652,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Avstriyanın paytaxtı hansı şəhərdir?",
@@ -8693,10 +8693,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Belçikanın paytaxtı hansı şəhərdir?",
@@ -8734,10 +8734,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Danimarkanın paytaxtı hansı şəhərdir?",
@@ -8775,10 +8775,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "İsveçin paytaxtı hansı şəhərdir?",
@@ -8816,10 +8816,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Meksikanın paytaxtı hansı şəhərdir?",
@@ -8857,10 +8857,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Kolumbiyanın paytaxtı hansı şəhərdir?",
@@ -8898,10 +8898,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Perunun paytaxtı hansı şəhərdir?",
@@ -8939,10 +8939,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Nigeriyanın paytaxtı hansı şəhərdir?",
@@ -8980,10 +8980,10 @@
  },
  {
   "topic": {
-   "az": "Dünya paytaxtları",
-   "en": "World capitals",
-   "ru": "Столицы мира",
-   "tr": "Dünya başkentleri"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Pakistanın paytaxtı hansı şəhərdir?",
@@ -9021,10 +9021,10 @@
  },
  {
   "topic": {
-   "az": "Çaylar",
-   "en": "Rivers",
-   "ru": "Реки",
-   "tr": "Nehirler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Qahirədən hansı çay keçir?",
@@ -9062,10 +9062,10 @@
  },
  {
   "topic": {
-   "az": "Okeanlar və dənizlər",
-   "en": "Oceans and seas",
-   "ru": "Океаны и моря",
-   "tr": "Okyanuslar ve denizler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Yer üzündə ən böyük okean hansıdır?",
@@ -9103,10 +9103,10 @@
  },
  {
   "topic": {
-   "az": "Səhralar",
-   "en": "Deserts",
-   "ru": "Пустыни",
-   "tr": "Çöller"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən böyük isti səhrası hansıdır?",
@@ -9144,10 +9144,10 @@
  },
  {
   "topic": {
-   "az": "Dağlar",
-   "en": "Mountains",
-   "ru": "Горы",
-   "tr": "Dağlar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dəniz səviyyəsindən ən yüksək dağ hansıdır?",
@@ -9185,10 +9185,10 @@
  },
  {
   "topic": {
-   "az": "Dağlar",
-   "en": "Mountains",
-   "ru": "Горы",
-   "tr": "Dağlar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Ən uzun materik dağ silsiləsi hansıdır?",
@@ -9226,10 +9226,10 @@
  },
  {
   "topic": {
-   "az": "Ölkələr",
-   "en": "Countries",
-   "ru": "Страны",
-   "tr": "Ülkeler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Ərazisinə görə ən böyük ölkə hansıdır?",
@@ -9267,10 +9267,10 @@
  },
  {
   "topic": {
-   "az": "Ölkələr",
-   "en": "Countries",
-   "ru": "Страны",
-   "tr": "Ülkeler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən kiçik suveren dövləti hansıdır?",
@@ -9308,10 +9308,10 @@
  },
  {
   "topic": {
-   "az": "Adalar",
-   "en": "Islands",
-   "ru": "Острова",
-   "tr": "Adalar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən böyük adası hansıdır?",
@@ -9349,10 +9349,10 @@
  },
  {
   "topic": {
-   "az": "Okeanlar və dənizlər",
-   "en": "Oceans and seas",
-   "ru": "Океаны и моря",
-   "tr": "Okyanuslar ve denizler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı okean çökəkliyi ən dərindir?",
@@ -9390,10 +9390,10 @@
  },
  {
   "topic": {
-   "az": "Göllər",
-   "en": "Lakes",
-   "ru": "Озёра",
-   "tr": "Göller"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Səth sahəsinə görə ən böyük şirin su gölü hansıdır?",
@@ -9431,10 +9431,10 @@
  },
  {
   "topic": {
-   "az": "Göllər",
-   "en": "Lakes",
-   "ru": "Озёра",
-   "tr": "Göller"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən dərin gölü hansıdır?",
@@ -9472,10 +9472,10 @@
  },
  {
   "topic": {
-   "az": "Çaylar",
-   "en": "Rivers",
-   "ru": "Реки",
-   "tr": "Nehirler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Parisin içindən hansı çay keçir?",
@@ -9513,10 +9513,10 @@
  },
  {
   "topic": {
-   "az": "Çaylar",
-   "en": "Rivers",
-   "ru": "Реки",
-   "tr": "Nehirler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Londranın içindən hansı çay keçir?",
@@ -9554,10 +9554,10 @@
  },
  {
   "topic": {
-   "az": "Çaylar",
-   "en": "Rivers",
-   "ru": "Реки",
-   "tr": "Nehirler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Roma şəhərindən hansı çay keçir?",
@@ -9595,10 +9595,10 @@
  },
  {
   "topic": {
-   "az": "Çaylar",
-   "en": "Rivers",
-   "ru": "Реки",
-   "tr": "Nehirler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Bağdaddan hansı çay keçir?",
@@ -9636,10 +9636,10 @@
  },
  {
   "topic": {
-   "az": "Çaylar",
-   "en": "Rivers",
-   "ru": "Реки",
-   "tr": "Nehirler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Vyana şəhərindən hansı çay keçir?",
@@ -9677,10 +9677,10 @@
  },
  {
   "topic": {
-   "az": "Dağlar",
-   "en": "Mountains",
-   "ru": "Горы",
-   "tr": "Dağlar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı dağ silsiləsi Avropanı Asiyadan ayırır?",
@@ -9718,10 +9718,10 @@
  },
  {
   "topic": {
-   "az": "Səhralar",
-   "en": "Deserts",
-   "ru": "Пустыни",
-   "tr": "Çöller"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Botsvananın böyük hissəsini hansı səhra örtür?",
@@ -9759,10 +9759,10 @@
  },
  {
   "topic": {
-   "az": "Mərcan rifləri",
-   "en": "Coral reefs",
-   "ru": "Коралловые рифы",
-   "tr": "Mercan resifleri"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dünyanın ən böyük mərcan rifi sistemi hansıdır?",
@@ -9800,10 +9800,10 @@
  },
  {
   "topic": {
-   "az": "Okeanlar və dənizlər",
-   "en": "Oceans and seas",
-   "ru": "Океаны и моря",
-   "tr": "Okyanuslar ve denizler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı dəniz Avropa ilə Afrika arasındadır?",
@@ -9841,10 +9841,10 @@
  },
  {
   "topic": {
-   "az": "Okeanlar və dənizlər",
-   "en": "Oceans and seas",
-   "ru": "Океаны и моря",
-   "tr": "Okyanuslar ve denizler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı okean Afrika ilə Avstraliya arasındadır?",
@@ -9882,10 +9882,10 @@
  },
  {
   "topic": {
-   "az": "Boğazlar və kanallar",
-   "en": "Straits and canals",
-   "ru": "Проливы и каналы",
-   "tr": "Boğazlar ve kanallar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı boğaz Avropanı Afrikadan ayırır?",
@@ -9923,10 +9923,10 @@
  },
  {
   "topic": {
-   "az": "Boğazlar və kanallar",
-   "en": "Straits and canals",
-   "ru": "Проливы и каналы",
-   "tr": "Boğazlar ve kanallar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı kanal Aralıq dənizini Qırmızı dənizlə birləşdirir?",
@@ -9964,10 +9964,10 @@
  },
  {
   "topic": {
-   "az": "Boğazlar və kanallar",
-   "en": "Straits and canals",
-   "ru": "Проливы и каналы",
-   "tr": "Boğazlar ve kanallar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı kanal Atlantik okeanını Sakit okeanla birləşdirir?",
@@ -10005,10 +10005,10 @@
  },
  {
   "topic": {
-   "az": "Şəlalələr",
-   "en": "Waterfalls",
-   "ru": "Водопады",
-   "tr": "Şelaleler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən hündür şəlaləsi hansıdır?",
@@ -10046,10 +10046,10 @@
  },
  {
   "topic": {
-   "az": "Meşələr",
-   "en": "Forests",
-   "ru": "Леса",
-   "tr": "Ormanlar"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Amazon meşəsinin ən böyük hissəsi hansı ölkədədir?",
@@ -10087,10 +10087,10 @@
  },
  {
   "topic": {
-   "az": "Qitələr",
-   "en": "Continents",
-   "ru": "Континенты",
-   "tr": "Kıtalar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı qitədə ən çox ölkə var?",
@@ -10128,10 +10128,10 @@
  },
  {
   "topic": {
-   "az": "Qitələr",
-   "en": "Continents",
-   "ru": "Континенты",
-   "tr": "Kıtalar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Hansı qitədə daimi sakin yoxdur?",
@@ -10169,10 +10169,10 @@
  },
  {
   "topic": {
-   "az": "Yarımadalar",
-   "en": "Peninsulas",
-   "ru": "Полуострова",
-   "tr": "Yarımadalar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Dünyanın ən böyük yarımadası hansıdır?",
@@ -10210,10 +10210,10 @@
  },
  {
   "topic": {
-   "az": "Dağlar",
-   "en": "Mountains",
-   "ru": "Горы",
-   "tr": "Dağlar"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Yaponiyanın ən hündür dağı hansıdır?",
@@ -10251,10 +10251,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Eyfel qülləsi hansı şəhərdə yerləşir?",
@@ -10292,10 +10292,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Kolizey hansı şəhərdə yerləşir?",
@@ -10333,10 +10333,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Böyük Çin səddi hansı ölkədədir?",
@@ -10374,10 +10374,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Maçu Pikçu hansı ölkədə yerləşir?",
@@ -10415,10 +10415,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Petra hansı ölkədə yerləşir?",
@@ -10456,10 +10456,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Tac Mahal Hindistanın hansı şəhərində yerləşir?",
@@ -10497,10 +10497,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Azadlıq heykəli hansı şəhərdə yerləşir?",
@@ -10538,10 +10538,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Xilaskar Məsih heykəli hansı şəhərdə yerləşir?",
@@ -10579,10 +10579,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Gizə piramidaları hansı ölkədə yerləşir?",
@@ -10620,10 +10620,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Akropol hansı şəhərdə yerləşir?",
@@ -10661,10 +10661,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Stounhenc hansı ölkədə yerləşir?",
@@ -10702,10 +10702,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Anqkor Vat hansı ölkədə yerləşir?",
@@ -10743,10 +10743,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Borobudur hansı ölkədə yerləşir?",
@@ -10784,10 +10784,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Aya Sofya hansı şəhərdə yerləşir?",
@@ -10825,10 +10825,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Kreml hansı şəhərdə yerləşir?",
@@ -10866,10 +10866,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Əlhambra hansı şəhərdə yerləşir?",
@@ -10907,10 +10907,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Noyşvanşteyn qəsri hansı ölkədə yerləşir?",
@@ -10948,10 +10948,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Sidney Opera Teatrı hansı ölkədə yerləşir?",
@@ -10989,10 +10989,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Qızıl Qapı körpüsü hansı şəhərdə yerləşir?",
@@ -11030,10 +11030,10 @@
  },
  {
   "topic": {
-   "az": "Abidələr",
-   "en": "Landmarks",
-   "ru": "Достопримечательности",
-   "tr": "Anıtlar"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Saqrada Familiya hansı şəhərdə yerləşir?",
@@ -11071,10 +11071,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Dəclə və Fərat çayları arasında hansı qədim sivilizasiya yaranmışdır?",
@@ -11112,10 +11112,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Hammurapi qanunları hansı qədim dövlətdə yaradılmışdır?",
@@ -11153,10 +11153,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Hansı qədim yunan polisi birbaşa demokratiyanın inkişafı ilə tanınır?",
@@ -11194,10 +11194,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Böyük İskəndər hansı qədim krallığın hökmdarı idi?",
@@ -11235,10 +11235,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Roma imperiyasının ilk imperatoru kim idi?",
@@ -11276,10 +11276,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "79-cu ildə Pompeyini hansı vulkan basdırmışdı?",
@@ -11317,10 +11317,10 @@
  },
  {
   "topic": {
-   "az": "Qədim tarix",
-   "en": "Ancient history",
-   "ru": "Древняя история",
-   "tr": "Antik tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Bizans imperiyasının paytaxtı hansı şəhər idi?",
@@ -11358,10 +11358,10 @@
  },
  {
   "topic": {
-   "az": "Orta əsrlər tarixi",
-   "en": "Medieval history",
-   "ru": "Средневековая история",
-   "tr": "Orta Çağ tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Abbasilər xilafətinin paytaxtı hansı şəhər idi?",
@@ -11399,10 +11399,10 @@
  },
  {
   "topic": {
-   "az": "Orta əsrlər tarixi",
-   "en": "Medieval history",
-   "ru": "Средневековая история",
-   "tr": "Orta Çağ tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Hastinqs döyüşü hansı ildə baş verdi?",
@@ -11440,10 +11440,10 @@
  },
  {
   "topic": {
-   "az": "Orta əsrlər tarixi",
-   "en": "Medieval history",
-   "ru": "Средневековая история",
-   "tr": "Orta Çağ tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Magna Carta hansı ildə möhürlənib?",
@@ -11481,10 +11481,10 @@
  },
  {
   "topic": {
-   "az": "Kəşflər",
-   "en": "Exploration",
-   "ru": "Географические открытия",
-   "tr": "Keşifler"
+   "az": "Coğrafiya",
+   "en": "Geography",
+   "ru": "География",
+   "tr": "Coğrafya"
   },
   "q": {
    "az": "Xristofor Kolumb Amerikaya ilk dəfə hansı ildə çatdı?",
@@ -11522,10 +11522,10 @@
  },
  {
   "topic": {
-   "az": "Orta əsrlər tarixi",
-   "en": "Medieval history",
-   "ru": "Средневековая история",
-   "tr": "Orta Çağ tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Konstantinopol osmanlıların əlinə hansı ildə keçdi?",
@@ -11563,10 +11563,10 @@
  },
  {
   "topic": {
-   "az": "İncəsənət tarixi",
-   "en": "Art history",
-   "ru": "История искусства",
-   "tr": "Sanat tarihi"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Mona Liza əsərini kim çəkmişdir?",
@@ -11604,10 +11604,10 @@
  },
  {
   "topic": {
-   "az": "Reformasiya",
-   "en": "Reformation",
-   "ru": "Реформация",
-   "tr": "Reform"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "1517-ci ildə Protestant Reformasiyasını kim başlatdı?",
@@ -11645,10 +11645,10 @@
  },
  {
   "topic": {
-   "az": "Müasir tarix",
-   "en": "Modern history",
-   "ru": "Новая история",
-   "tr": "Yakın tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "ABŞ İstiqlal Bəyannaməsi hansı ildə qəbul edildi?",
@@ -11686,10 +11686,10 @@
  },
  {
   "topic": {
-   "az": "Müasir tarix",
-   "en": "Modern history",
-   "ru": "Новая история",
-   "tr": "Yakın tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Fransız inqilabı hansı ildə başladı?",
@@ -11727,10 +11727,10 @@
  },
  {
   "topic": {
-   "az": "Müasir tarix",
-   "en": "Modern history",
-   "ru": "Новая история",
-   "tr": "Yakın tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Napoleon 1815-ci ildə hansı döyüşdə son məğlubiyyətə uğradı?",
@@ -11768,10 +11768,10 @@
  },
  {
   "topic": {
-   "az": "Müasir tarix",
-   "en": "Modern history",
-   "ru": "Новая история",
-   "tr": "Yakın tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Titanik hansı ildə batdı?",
@@ -11809,10 +11809,10 @@
  },
  {
   "topic": {
-   "az": "Birinci Dünya müharibəsi",
-   "en": "World War I",
-   "ru": "Первая мировая война",
-   "tr": "Birinci Dünya Savaşı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Birinci Dünya müharibəsi hansı ildə başladı?",
@@ -11850,10 +11850,10 @@
  },
  {
   "topic": {
-   "az": "İkinci Dünya müharibəsi",
-   "en": "World War II",
-   "ru": "Вторая мировая война",
-   "tr": "İkinci Dünya Savaşı"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "İkinci Dünya müharibəsi hansı ildə başa çatdı?",
@@ -11891,10 +11891,10 @@
  },
  {
   "topic": {
-   "az": "Soyuq müharibə",
-   "en": "Cold War",
-   "ru": "Холодная война",
-   "tr": "Soğuk Savaş"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Berlin divarı hansı ildə söküldü?",
@@ -11932,10 +11932,10 @@
  },
  {
   "topic": {
-   "az": "Kosmik tədqiqatlar",
-   "en": "Space exploration",
-   "ru": "Космонавтика",
-   "tr": "Uzay araştırmaları"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Aya ilk dəfə kim ayaq basmışdır?",
@@ -11973,10 +11973,10 @@
  },
  {
   "topic": {
-   "az": "Siyasi tarix",
-   "en": "Political history",
-   "ru": "Политическая история",
-   "tr": "Siyasi tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "Türkiyə Respublikasının ilk Prezidenti kim idi?",
@@ -12014,10 +12014,10 @@
  },
  {
   "topic": {
-   "az": "Siyasi tarix",
-   "en": "Political history",
-   "ru": "Политическая история",
-   "tr": "Siyasi tarih"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "1994-cü ildə Cənubi Afrikanın ilk qaradərili prezidenti kim oldu?",
@@ -12055,10 +12055,10 @@
  },
  {
   "topic": {
-   "az": "Orta əsrlər tarixi",
-   "en": "Medieval history",
-   "ru": "Средневековая история",
-   "tr": "Orta Çağ tarihi"
+   "az": "Tarix",
+   "en": "History",
+   "ru": "История",
+   "tr": "Tarih"
   },
   "q": {
    "az": "1206-cı ildə Monqol imperiyasının əsasını kim qoydu?",
@@ -12096,10 +12096,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qızılın kimyəvi simvolu hansıdır?",
@@ -12137,10 +12137,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəşə ən yaxın planet hansıdır?",
@@ -12178,10 +12178,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hüceyrənin enerji mərkəzi hansı orqanoiddir?",
@@ -12219,10 +12219,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşığın vakuumda sürəti təxminən nə qədərdir?",
@@ -12260,10 +12260,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Fotosintez üçün bitkilər hansı qazı udur?",
@@ -12301,10 +12301,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yer atmosferində ən çox yayılmış qaz hansıdır?",
@@ -12342,10 +12342,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan ürəyinin neçə kamerası var?",
@@ -12383,10 +12383,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Suyun kimyəvi formulu hansıdır?",
@@ -12424,10 +12424,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Cismləri Yerə doğru çəkən qüvvə necə adlanır?",
@@ -12465,10 +12465,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Həyatın ən kiçik vahidi nədir?",
@@ -12506,10 +12506,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı planet Qırmızı Planet adlanır?",
@@ -12547,10 +12547,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "DNT abbreviaturası nə deməkdir?",
@@ -12588,10 +12588,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Elektrik müqavimətinin vahidi hansıdır?",
@@ -12629,10 +12629,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Otaq temperaturunda təmiz suyun pH dəyəri neçədir?",
@@ -12670,10 +12670,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan bədənində ən uzun sümük hansıdır?",
@@ -12711,10 +12711,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəş sisteminin mərkəzində hansı ulduz yerləşir?",
@@ -12752,10 +12752,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsanlar nəfəs almaq üçün əsasən hansı qazı istifadə edir?",
@@ -12793,10 +12793,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Təbiətdə ən sərt maddə hansıdır?",
@@ -12834,10 +12834,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı qan hüceyrələri oksigen daşıyır?",
@@ -12875,10 +12875,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı planet öz halqaları ilə məşhurdur?",
@@ -12916,10 +12916,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Natriumin kimyəvi simvolu hansıdır?",
@@ -12957,10 +12957,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qüvvənin BS vahidi hansıdır?",
@@ -12998,10 +12998,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı orqanlar sidik əmələ gətirmək üçün qanı süzür?",
@@ -13039,10 +13039,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yerin neçə təbii peyki var?",
@@ -13080,10 +13080,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşıq hansı mühitdə ən sürətli yayılır?",
@@ -13121,10 +13121,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Atom nömrəsi 1 olan element hansıdır?",
@@ -13162,10 +13162,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bitkilər günəş işığından istifadə edərək qida hazırlamaq üçün hansı prosesdən keçir?",
@@ -13203,10 +13203,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dünyanın ən böyük məməlisi hansıdır?",
@@ -13244,10 +13244,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan bədəninin ən böyük orqanı hansıdır?",
@@ -13285,10 +13285,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Elektrik enerjisini işığa çevirən cihaz hansıdır?",
@@ -13326,10 +13326,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Səs hansı mühitdə yayıla bilməz?",
@@ -13367,10 +13367,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Xörək duzunun kimyəvi formulu hansıdır?",
@@ -13408,10 +13408,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı planet Yerin əkizi adlanır?",
@@ -13449,10 +13449,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bitkinin hansı hissəsi torpaqdan su udur?",
@@ -13490,10 +13490,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Tezliyin ölçü vahidi hansıdır?",
@@ -13531,10 +13531,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yetkin insanın bədənində neçə sümük var?",
@@ -13572,10 +13572,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yer hansı qalaktikada yerləşir?",
@@ -13613,10 +13613,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Mədədə hansı turşu var?",
@@ -13695,10 +13695,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Temperaturu ölçən cihaz hansıdır?",
@@ -13736,10 +13736,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Fotosintez nəticəsində hansı qaz ayrılır?",
@@ -13777,10 +13777,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Nyutonun üçüncü qanunu nəyi ifadə edir?",
@@ -13818,10 +13818,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəş sistemində ən kiçik planet hansıdır?",
@@ -13859,10 +13859,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı orqan qanı bədənə vurur?",
@@ -13900,10 +13900,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı maddə halının sabit forma və həcmi var?",
@@ -13941,10 +13941,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşığın bir ildə getdiyi məsafə necə adlanır?",
@@ -13982,10 +13982,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dəmirin kimyəvi simvolu hansıdır?",
@@ -14023,10 +14023,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Beyin və onurğa beynini əhatə edən sistem hansıdır?",
@@ -14064,10 +14064,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəşdən ən uzaq planet hansıdır?",
@@ -14105,10 +14105,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Mayenin buxara çevrilmə prosesi necə adlanır?",
@@ -14146,10 +14146,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kütlənin BS vahidi hansıdır?",
@@ -14187,10 +14187,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hüceyrədə genetik material harada saxlanılır?",
@@ -14228,10 +14228,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Otaq temperaturunda maye olan metal hansıdır?",
@@ -14269,10 +14269,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qütb parıltıları (aurora) nədən yaranır?",
@@ -14310,10 +14310,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Nəfəs almaq üçün əsas orqanlar hansılardır?",
@@ -14351,10 +14351,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Böyük Qırmızı Ləkə hansı planetdəki fırtınadır?",
@@ -14392,10 +14392,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kaliumun kimyəvi simvolu hansıdır?",
@@ -14433,10 +14433,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qidadakı enerji hansı vahidlə ölçülür?",
@@ -14474,10 +14474,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Səthlər arasında hərəkətə qarşı çıxan qüvvə necə adlanır?",
@@ -14515,10 +14515,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yerdə gecə və gündüzü nə yaradır?",
@@ -14556,10 +14556,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəşdə ən çox hansı element var?",
@@ -14597,10 +14597,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "A, B və O qan qruplarını hansı sistem əhatə edir?",
@@ -14638,10 +14638,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Mənfi yükə malik atom hissəciyi hansıdır?",
@@ -14679,10 +14679,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Nisbilik nəzəriyyəsi ilə tanınan alim kimdir?",
@@ -14720,10 +14720,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hər maqnitin neçə qütbü var?",
@@ -14761,10 +14761,10 @@
  },
  {
   "topic": {
-   "az": "Geologiya",
-   "en": "Geology",
-   "ru": "Геология",
-   "tr": "Jeoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Soyumuş lavadan əmələ gələn süxur necə adlanır?",
@@ -14802,10 +14802,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı quş ən böyük yumurta qoyur?",
@@ -14843,10 +14843,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan bədəninin normal temperaturu təxminən nə qədərdir?",
@@ -14884,10 +14884,10 @@
  },
  {
   "topic": {
-   "az": "Ətraf mühit",
-   "en": "Environment",
-   "ru": "Окружающая среда",
-   "tr": "Çevre"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Aşağıdakılardan hansı istixana qazıdır?",
@@ -14925,10 +14925,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kompüter çiplərində ən çox hansı element istifadə olunur?",
@@ -14966,10 +14966,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Əyri güzgü istifadə edən teleskop hansıdır?",
@@ -15007,10 +15007,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Elektrik cərəyanının BS vahidi hansıdır?",
@@ -15048,10 +15048,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bitki hüceyrəsinin divarı nədən ibarətdir?",
@@ -15089,10 +15089,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Səsin havadakı sürəti təxminən nə qədərdir?",
@@ -15130,10 +15130,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı planet yanı üstə fırlanır?",
@@ -15171,10 +15171,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Gümüşün kimyəvi simvolu hansıdır?",
@@ -15212,10 +15212,10 @@
  },
  {
   "topic": {
-   "az": "Ətraf mühit",
-   "en": "Environment",
-   "ru": "Окружающая среда",
-   "tr": "Çevre"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yeri ultrabənövşəyi şüalardan qoruyan təbəqə hansıdır?",
@@ -15253,10 +15253,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı orqan insulin istehsal edir?",
@@ -15294,10 +15294,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Enerjinin yaradıla və ya məhv edilə bilməyəcəyini hansı qanun bildirir?",
@@ -15335,10 +15335,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Su dəniz səviyyəsində hansı temperaturda qaynayır?",
@@ -15376,10 +15376,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan bədənində ən böyük vəz hansıdır?",
@@ -15417,10 +15417,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Ulduzun parlaqlığını ölçən kəmiyyət necə adlanır?",
@@ -15458,10 +15458,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Elektronların paylaşılması ilə yaranan kimyəvi rabitə necə adlanır?",
@@ -15499,10 +15499,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İnsan bədənində ən böyük arteriya hansıdır?",
@@ -15540,10 +15540,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəş sistemində cazibə qüvvəsi ən güclü olan planet hansıdır?",
@@ -15581,10 +15581,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Atmosfer təzyiqini ölçən cihaz hansıdır?",
@@ -15622,10 +15622,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşığın bir mühitdən digərinə keçərkən əyilməsi necə adlanır?",
@@ -15663,10 +15663,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Rəngini dəyişməsi ilə tanınan heyvan hansıdır?",
@@ -15704,10 +15704,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Nəfəs almada əsas rol oynayan əzələ hansıdır?",
@@ -15745,10 +15745,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəşdən sonra Yerə ən yaxın ulduz hansıdır?",
@@ -15786,10 +15786,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qurğuşunun kimyəvi simvolu hansıdır?",
@@ -15827,10 +15827,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Enerjinin BS vahidi hansıdır?",
@@ -15868,10 +15868,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Fotosintezdə istifadə olunan yaşıl piqment hansıdır?",
@@ -15909,10 +15909,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Penitsillini kim kəşf edib?",
@@ -15950,10 +15950,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəş sistemində neçə planet var?",
@@ -15991,10 +15991,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Gözün hansı hissəsi fokuslamaq üçün formasını dəyişir?",
@@ -16032,10 +16032,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "pH dəyəri 7-dən aşağı olan maddə necə adlanır?",
@@ -16073,10 +16073,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kometanın quyruğu hansı istiqamətə yönəlir?",
@@ -16114,10 +16114,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir baytda neçə bit var?",
@@ -16155,10 +16155,10 @@
  },
  {
   "topic": {
-   "az": "Astronomiya",
-   "en": "Astronomy",
-   "ru": "Астрономия",
-   "tr": "Astronomi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Aya ilk dəfə kim ayaq basıb?",
@@ -16196,10 +16196,10 @@
  },
  {
   "topic": {
-   "az": "Biologiya",
-   "en": "Biology",
-   "ru": "Биология",
-   "tr": "Biyoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Tək hüceyrədən ibarət orqanizm hansıdır?",
@@ -16237,10 +16237,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Beyni qoruyan sümük hansıdır?",
@@ -16278,10 +16278,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İstilik udan reaksiya necə adlanır?",
@@ -16319,10 +16319,10 @@
  },
  {
   "topic": {
-   "az": "Fizika",
-   "en": "Physics",
-   "ru": "Физика",
-   "tr": "Fizik"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşığı bir nöqtədə toplayan linza hansıdır?",
@@ -16360,10 +16360,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "O3 formulu olan qaz hansıdır?",
@@ -16401,10 +16401,10 @@
  },
  {
   "topic": {
-   "az": "İnsan bədəni",
-   "en": "Human body",
-   "ru": "Тело человека",
-   "tr": "İnsan vücudu"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bədəni infeksiyalardan qoruyan hüceyrələr hansılardır?",
@@ -16442,10 +16442,10 @@
  },
  {
   "topic": {
-   "az": "Kimya",
-   "en": "Chemistry",
-   "ru": "Химия",
-   "tr": "Kimya"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kalsiumun kimyəvi simvolu hansıdır?",
@@ -16483,10 +16483,10 @@
  },
  {
   "topic": {
-   "az": "Texnologiya",
-   "en": "Technology",
-   "ru": "Технологии",
-   "tr": "Teknoloji"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Kompüterdə təlimatları icra edən əsas komponent hansıdır?",
@@ -17713,10 +17713,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Titanik filminin rejissoru kimdir?",
@@ -17754,10 +17754,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Caws filminin rejissoru kimdir?",
@@ -17795,10 +17795,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "İlk Ulduz döyüşləri filmi hansı ildə çıxıb?",
@@ -17836,10 +17836,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Titanikdə Cek rolunu kim ifa edib?",
@@ -17877,10 +17877,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Xaç atası filminin rejissoru kimdir?",
@@ -17918,10 +17918,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Akademiya mükafatının məşhur adı nədir?",
@@ -17959,10 +17959,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Disneyin ilk tam metrajlı animasiya filmi hansıdır?",
@@ -18000,10 +18000,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Psixo filminin rejissoru kimdir?",
@@ -18041,10 +18041,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Pulp Fiction filminin rejissoru kimdir?",
@@ -18082,10 +18082,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Harri Potter rolunu kim ifa edib?",
@@ -18123,10 +18123,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Inception filminin rejissoru kimdir?",
@@ -18164,10 +18164,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Jurassic Park romanının müəllifi kimdir?",
@@ -18205,10 +18205,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Bollivud kino sənayesi hansı ölkədədir?",
@@ -18246,10 +18246,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Matrix filmində Neo rolunu kim ifa edib?",
@@ -18287,10 +18287,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Kasablanka filmi hansı ildə çıxıb?",
@@ -18328,10 +18328,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qızılın kimyəvi simvolu nədir?",
@@ -18369,10 +18369,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yer üzündə neçə qitə var?",
@@ -18410,10 +18410,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşığın vakuumda sürəti təqribən nə qədərdir?",
@@ -18451,10 +18451,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Dəniz səviyyəsində su neçə dərəcədə qaynayır?",
@@ -18492,10 +18492,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yaponiyanın pul vahidi nədir?",
@@ -18533,10 +18533,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Ən kiçik sadə ədəd hansıdır?",
@@ -18574,10 +18574,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Romeo və Cülyetta əsərinin müəllifi kimdir?",
@@ -18615,10 +18615,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Qırmızı planet kimi tanınan planet hansıdır?",
@@ -18656,10 +18656,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Eyfel qülləsi hansı şəhərdədir?",
@@ -18697,10 +18697,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Artıq gün olan ildə neçə gün var?",
@@ -18738,10 +18738,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir gündə neçə saat var?",
@@ -18779,10 +18779,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir həftədə neçə gün var?",
@@ -18820,10 +18820,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "İşıqforun hansı rəngi keçməyə icazə verir?",
@@ -18861,10 +18861,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Temperaturu ölçmək üçün hansı alətdən istifadə olunur?",
@@ -18902,10 +18902,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir saatdə neçə dəqiqə var?",
@@ -18943,10 +18943,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Donmuş suya nə deyilir?",
@@ -18984,10 +18984,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Üçbucağın neçə tərəfi var?",
@@ -19025,10 +19025,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hansı ay hər il ən azı 28 günə malikdir?",
@@ -19066,10 +19066,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Günəş işığı sayəsində hansı vitamin sintez olunur?",
@@ -19107,10 +19107,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Atmosfer təzyiqini hansı alət ölçür?",
@@ -19148,10 +19148,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Hörümçəyin neçə ayağı var?",
@@ -19189,10 +19189,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Standart gitarda neçə sim var?",
@@ -19230,10 +19230,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bitkilər hansı qazı udur?",
@@ -19271,10 +19271,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Adi velosipedin neçə təkəri var?",
@@ -19927,10 +19927,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "«Qoy Güc səninlə olsun» ifadəsi hansı filmə aiddir?",
@@ -19968,10 +19968,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Şindlerin siyahısı filminin rejissoru kimdir?",
@@ -20009,10 +20009,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Marvel filmlərində Dəmir adam rolunu kim ifa edib?",
@@ -20050,10 +20050,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "İlk Oskar mükafatı hansı ildə verilib?",
@@ -20091,10 +20091,10 @@
  },
  {
   "topic": {
-   "az": "Kino",
-   "en": "Cinema",
-   "ru": "Кино",
-   "tr": "Sinema"
+   "az": "İncəsənət",
+   "en": "Art",
+   "ru": "Искусство",
+   "tr": "Sanat"
   },
   "q": {
    "az": "Şir kralı filmini hansı studiya istehsal edib?",
@@ -20132,10 +20132,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yetkin insan skeletində neçə sümük var?",
@@ -20173,10 +20173,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yer atmosferində ən çox hansı qaz var?",
@@ -20214,10 +20214,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Harri Potter kitablarının müəllifi kimdir?",
@@ -20255,10 +20255,10 @@
  },
  {
   "topic": {
-   "az": "Ümumi bilik",
-   "en": "General knowledge",
-   "ru": "Общие знания",
-   "tr": "Genel bilgi"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Suyun kimyəvi formulu nədir?",
@@ -20296,10 +20296,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir dəqiqədə neçə saniyə var?",
@@ -20337,10 +20337,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Arılar nə istehsal edir?",
@@ -20378,10 +20378,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Elektrik cərəyanının vahidi nədir?",
@@ -20419,10 +20419,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Yerin forması necədir?",
@@ -20460,10 +20460,10 @@
  },
  {
   "topic": {
-   "az": "Gündəlik həyat",
-   "en": "Everyday facts",
-   "ru": "Повседневные факты",
-   "tr": "Günlük bilgiler"
+   "az": "Təbiət",
+   "en": "Nature",
+   "ru": "Природа",
+   "tr": "Doğa"
   },
   "q": {
    "az": "Bir ildə neçə ay var?",
