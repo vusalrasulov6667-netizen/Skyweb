@@ -3993,25 +3993,25 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
           <?php if ($skyPartnerAdmin): ?>
           <div class="footer-partners-admin">
             <details class="fp-add-wrap">
-              <summary class="fp-admin-btn fp-admin-btn-add">+ Brend Əlavə Et</summary>
+              <summary class="fp-admin-btn fp-admin-btn-add" data-i18n="partner_admin_add"><?= e(__('partner_admin_add', '+ Brend Əlavə Et')) ?></summary>
               <form class="fp-add-form" method="post" action="admin/partner-action.php" enctype="multipart/form-data">
                 <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                 <input type="hidden" name="action" value="add">
 
                 <label class="fp-field">
-                  <span>Brend adı</span>
-                  <input type="text" name="name" maxlength="120" placeholder="Məs: Bravo Supermarket">
+                  <span data-i18n="partner_admin_name"><?= e(__('partner_admin_name', 'Brend adı')) ?></span>
+                  <input type="text" name="name" maxlength="120" data-i18n-placeholder="partner_admin_name_ph" placeholder="<?= e(__('partner_admin_name_ph', 'Məs: Bravo Supermarket')) ?>">
                 </label>
                 <label class="fp-field">
-                  <span>Loqo (PNG/JPG/WEBP/GIF)</span>
+                  <span data-i18n="partner_admin_logo"><?= e(__('partner_admin_logo', 'Loqo (PNG/JPG/WEBP/GIF)')) ?></span>
                   <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/gif">
                 </label>
                 <label class="fp-field">
-                  <span>Vebsayt (istəyə bağlı)</span>
-                  <input type="url" name="url" maxlength="300" placeholder="https://brend.az">
+                  <span data-i18n="partner_admin_site"><?= e(__('partner_admin_site', 'Vebsayt (istəyə bağlı)')) ?></span>
+                  <input type="url" name="url" maxlength="300" data-i18n-placeholder="partner_admin_site_ph" placeholder="<?= e(__('partner_admin_site_ph', 'https://brend.az')) ?>">
                 </label>
 
-                <button type="submit" class="fp-admin-btn fp-admin-btn-primary">Brendi əlavə et</button>
+                <button type="submit" class="fp-admin-btn fp-admin-btn-primary" data-i18n="partner_admin_add_btn"><?= e(__('partner_admin_add_btn', 'Brendi əlavə et')) ?></button>
               </form>
             </details>
 
@@ -4019,8 +4019,8 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
               <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
               <input type="hidden" name="action" value="toggle">
               <input type="hidden" name="visible" value="<?= $skyPartnerVisible ? '0' : '1' ?>">
-              <button type="submit" class="fp-admin-btn <?= $skyPartnerVisible ? 'fp-admin-btn-on' : 'fp-admin-btn-off' ?>">
-                <?= $skyPartnerVisible ? 'Saytda gizlət' : 'Saytda göstər' ?>
+              <button type="submit" class="fp-admin-btn <?= $skyPartnerVisible ? 'fp-admin-btn-on' : 'fp-admin-btn-off' ?>" data-i18n="<?= $skyPartnerVisible ? 'partner_admin_hide' : 'partner_admin_show' ?>">
+                <?= e($skyPartnerVisible ? __('partner_admin_hide', 'Saytda gizlət') : __('partner_admin_show', 'Saytda göstər')) ?>
               </button>
             </form>
           </div>
@@ -4030,11 +4030,11 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <?php if ($skyPartnerAdmin): ?>
         <div class="fp-admin-note">
           <?php if (!$skyPartnerVisible): ?>
-            Bölmə gizlidir — ziyarətçilər görmür.
+            <span data-i18n="partner_admin_secret_note"><?= e(__('partner_admin_secret_note', 'Bölmə gizlidir — ziyarətçilər görmür.')) ?></span>
           <?php elseif ($skyPartnerActive === 0): ?>
-            Bölmə aktivdir, lakin aktiv brend yoxdur.
+            <span data-i18n="partner_admin_empty_active"><?= e(__('partner_admin_empty_active', 'Bölmə aktivdir, lakin aktiv brend yoxdur.')) ?></span>
           <?php else: ?>
-            Saytda <?= (int) $skyPartnerActive ?> brend görünür.
+            <span><span data-i18n="partner_admin_visible_prefix"><?= e(__('partner_admin_visible_prefix', 'Saytda')) ?></span> <?= (int) $skyPartnerActive ?> <span data-i18n="partner_admin_visible_tail"><?= e(__('partner_admin_visible_tail', 'brend görünür.')) ?></span></span>
           <?php endif; ?>
         </div>
 
@@ -4070,25 +4070,28 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
                   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                   <input type="hidden" name="action" value="toggle_item">
                   <input type="hidden" name="id" value="<?= e((string) ($partner['id'] ?? '')) ?>">
-                  <button type="submit" class="fp-chip-btn" title="<?= $pOff ? 'Saytda göstər' : 'Saytda gizlət' ?>">
-                    <?= $pOff ? 'Göstər' : 'Gizlət' ?>
+                  <button type="submit" class="fp-chip-btn" data-i18n-title="<?= $pOff ? 'partner_admin_show' : 'partner_admin_hide' ?>" title="<?= e($pOff ? __('partner_admin_show', 'Saytda göstər') : __('partner_admin_hide', 'Saytda gizlət')) ?>">
+                    <span data-i18n="<?= $pOff ? 'partner_admin_show_short' : 'partner_admin_hide_short' ?>"><?= e($pOff ? __('partner_admin_show_short', 'Göstər') : __('partner_admin_hide_short', 'Gizlət')) ?></span>
                   </button>
                 </form>
+                <?php
+                  $pConfirm = str_replace('{name}', $pName !== '' ? $pName : __('partner_admin_brand_default', 'Brend'), __('partner_admin_delete_confirm', '«{name}» silinsin?'));
+                ?>
                 <form method="post" action="admin/partner-action.php" class="fp-item-form"
-                      onsubmit="return confirm('«<?= e($pName !== '' ? $pName : 'Brend') ?>» silinsin?');">
+                      onsubmit="return confirm('<?= e($pConfirm) ?>');">
                   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                   <input type="hidden" name="action" value="delete">
                   <input type="hidden" name="id" value="<?= e((string) ($partner['id'] ?? '')) ?>">
-                  <button type="submit" class="fp-chip-btn fp-chip-btn-del" title="Brendi sil">Sil</button>
+                  <button type="submit" class="fp-chip-btn fp-chip-btn-del" data-i18n-title="partner_admin_delete_title" data-i18n="partner_admin_delete" title="<?= e(__('partner_admin_delete_title', 'Brendi sil')) ?>"><?= e(__('partner_admin_delete', 'Sil')) ?></button>
                 </form>
               </div>
               <?php endif; ?>
-              <?php if ($pOff): ?><span class="fp-item-badge">gizli</span><?php endif; ?>
+              <?php if ($pOff): ?><span class="fp-item-badge" data-i18n="partner_admin_hidden_badge"><?= e(__('partner_admin_hidden_badge', 'gizli')) ?></span><?php endif; ?>
             </li>
           <?php endforeach; ?>
         </ul>
         <?php elseif ($skyPartnerAdmin): ?>
-        <p class="footer-partners-empty">Hələ brend yoxdur — «+ Brend Əlavə Et» ilə başlayın.</p>
+        <p class="footer-partners-empty" data-i18n="partner_admin_empty"><?= e(__('partner_admin_empty', 'Hələ brend yoxdur — «+ Brend Əlavə Et» ilə başlayın.')) ?></p>
         <?php endif; ?>
       </section>
       <?php endif; ?>
