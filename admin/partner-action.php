@@ -38,7 +38,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 /* ── Yalnız admin ───────────────────────────────────────────── */
 if (!sky_admin_is_logged_in()) {
     http_response_code(403);
-    echo 'Forbidden — yalnız administrator.';
+    echo sky_partner_msg('partner_forbidden', 'Forbidden — yalnız administrator.');
     exit;
 }
 
@@ -46,7 +46,7 @@ sky_admin_touch();
 
 /* ── CSRF ───────────────────────────────────────────────────── */
 if (!csrf_verify((string) ($_POST['csrf'] ?? ''))) {
-    sky_partners_flash('error', 'Təhlükəsizlik xətası (CSRF). Səhifəni yeniləyib yenidən cəhd edin.');
+    sky_partners_flash('error', sky_partner_msg('partner_flash_csrf', 'Təhlükəsizlik xətası (CSRF). Səhifəni yeniləyib yenidən cəhd edin.'));
     sky_partner_action_back();
 }
 
@@ -65,7 +65,7 @@ switch ($action) {
 
         $data = sky_partners_load();
         if (count($data['items']) >= 60) {
-            sky_partners_flash('error', 'Maksimum 60 brendə çatdınız. Yeni əlavə etmək üçün birini silin.');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_max', 'Maksimum 60 brendə çatdınız. Yeni əlavə etmək üçün birini silin.'));
             sky_partner_action_back();
         }
 
@@ -78,7 +78,7 @@ switch ($action) {
         $logo = $logo ?? '';
 
         if ($name === '' && $logo === '') {
-            sky_partners_flash('error', 'Brend adı və ya loqo tələb olunur.');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_name_logo', 'Brend adı və ya loqo tələb olunur.'));
             sky_partner_action_back();
         }
 
@@ -87,7 +87,7 @@ switch ($action) {
             if ($logo !== '') {
                 sky_partners_delete_logo_file($logo);
             }
-            sky_partners_flash('error', 'Vebsayt ünvanı düzgün deyil. Nümunə: https://brend.az');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_url', 'Vebsayt ünvanı düzgün deyil. Nümunə: https://brend.az'));
             sky_partner_action_back();
         }
 
@@ -102,15 +102,16 @@ switch ($action) {
         $autoOpened = sky_partners_auto_publish($data);
 
         if (sky_partners_save($data)) {
-            sky_partners_flash('success', '«' . ($name !== '' ? $name : 'Loqo') . '» əlavə olundu.'
+            $label = $name !== '' ? $name : sky_partner_msg('partner_flash_logo_default', 'Loqo');
+            sky_partners_flash('success', sky_partner_msg('partner_flash_added', '«{name}» əlavə olundu.', ['name' => $label])
                 . ($autoOpened
-                    ? ' Bölmə də avtomatik saytda görünür edildi.'
-                    : (empty($data['visible']) ? ' Bölmə hələ gizlidir — «Saytda göstər» düyməsini basın.' : '')));
+                    ? ' ' . sky_partner_msg('partner_flash_auto_opened', 'Bölmə də avtomatik saytda görünür edildi.')
+                    : (empty($data['visible']) ? ' ' . sky_partner_msg('partner_flash_still_hidden', 'Bölmə hələ gizlidir — «Saytda göstər» düyməsini basın.') : '')));
         } else {
             if ($logo !== '') {
                 sky_partners_delete_logo_file($logo);
             }
-            sky_partners_flash('error', 'Yadda saxlamaq alınmadı (`data/partners.json`).');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_save_failed', 'Yadda saxlamaq alınmadı (`data/partners.json`).'));
         }
         sky_partner_action_back();
         break;
@@ -133,14 +134,14 @@ switch ($action) {
                 }
             }
             if ($data['visible'] && $active === 0) {
-                sky_partners_flash('warning', 'Bölmə aktiv edildi, lakin hələ aktiv brend yoxdur — saytda heç nə görünməyəcək.');
+                sky_partners_flash('warning', sky_partner_msg('partner_flash_no_active', 'Bölmə aktiv edildi, lakin hələ aktiv brend yoxdur — saytda heç nə görünməyəcək.'));
             } else {
                 sky_partners_flash('success', $data['visible']
-                    ? 'Bölmə saytda GÖRÜNÜR edildi.'
-                    : 'Bölmə saytda GİZLİDİR.');
+                    ? sky_partner_msg('partner_flash_section_visible', 'Bölmə saytda GÖRÜNÜR edildi.')
+                    : sky_partner_msg('partner_flash_section_hidden', 'Bölmə saytda GİZLİDİR.'));
             }
         } else {
-            sky_partners_flash('error', 'Yadda saxlamaq alınmadı (`data/partners.json`).');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_save_failed', 'Yadda saxlamaq alınmadı (`data/partners.json`).'));
         }
         sky_partner_action_back();
         break;
@@ -162,18 +163,21 @@ switch ($action) {
         }
 
         if (!$hit) {
-            sky_partners_flash('error', 'Brend tapılmadı.');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_not_found', 'Brend tapılmadı.'));
             sky_partner_action_back();
         }
 
         $autoOpened = sky_partners_auto_publish($data);
 
         if (sky_partners_save($data)) {
-            sky_partners_flash('success', '«' . ($label !== '' ? $label : 'Brend') . '» '
-                . ($nowVisible ? 'saytda göstərilir.' : 'saytda gizlədildi.')
-                . ($autoOpened ? ' Bölmə də avtomatik saytda görünür edildi.' : ''));
+            $label = $label !== '' ? $label : sky_partner_msg('partner_admin_brand_default', 'Brend');
+            $state = $nowVisible
+                ? sky_partner_msg('partner_flash_item_shown', 'saytda göstərilir.')
+                : sky_partner_msg('partner_flash_item_hidden', 'saytda gizlədildi.');
+            sky_partners_flash('success', sky_partner_msg('partner_flash_item_toggle', '«{name}» {state}', ['name' => $label, 'state' => $state])
+                . ($autoOpened ? ' ' . sky_partner_msg('partner_flash_auto_opened', 'Bölmə də avtomatik saytda görünür edildi.') : ''));
         } else {
-            sky_partners_flash('error', 'Yadda saxlamaq alınmadı (`data/partners.json`).');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_save_failed', 'Yadda saxlamaq alınmadı (`data/partners.json`).'));
         }
         sky_partner_action_back();
         break;
@@ -197,7 +201,7 @@ switch ($action) {
         }
 
         if (!$hit) {
-            sky_partners_flash('error', 'Brend tapılmadı.');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_not_found', 'Brend tapılmadı.'));
             sky_partner_action_back();
         }
 
@@ -205,14 +209,15 @@ switch ($action) {
             if ($removedLogo !== '') {
                 sky_partners_delete_logo_file($removedLogo);
             }
-            sky_partners_flash('success', '«' . ($label !== '' ? $label : 'Brend') . '» silindi.');
+            $label = $label !== '' ? $label : sky_partner_msg('partner_admin_brand_default', 'Brend');
+            sky_partners_flash('success', sky_partner_msg('partner_flash_deleted', '«{name}» silindi.', ['name' => $label]));
         } else {
-            sky_partners_flash('error', 'Yadda saxlamaq alınmadı (`data/partners.json`).');
+            sky_partners_flash('error', sky_partner_msg('partner_flash_save_failed', 'Yadda saxlamaq alınmadı (`data/partners.json`).'));
         }
         sky_partner_action_back();
         break;
 
     default:
-        sky_partners_flash('error', 'Naməlum əməliyyat.');
+        sky_partners_flash('error', sky_partner_msg('partner_flash_unknown', 'Naməlum əməliyyat.'));
         sky_partner_action_back();
 }

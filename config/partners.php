@@ -22,6 +22,21 @@ if (!defined('SKY_PARTNERS_UPLOAD_URL')) {
     define('SKY_PARTNERS_UPLOAD_URL', 'uploads/partners');
 }
 
+/**
+ * Translate an admin-facing partner message. Works even when lang.php is not
+ * loaded (CLI tests include this file directly), in which case the AZ default
+ * is used. `{placeholder}` values are replaced afterwards.
+ */
+if (!function_exists('sky_partner_msg')) {
+    function sky_partner_msg(string $key, string $azDefault, array $vars = []): string {
+        $text = function_exists('__') ? __($key, $azDefault) : $azDefault;
+        foreach ($vars as $name => $value) {
+            $text = str_replace('{' . $name . '}', (string) $value, $text);
+        }
+        return $text;
+    }
+}
+
 /** Standart (boş + gizli) vəziyyət */
 function sky_partners_defaults(): array {
     return ['visible' => false, 'updated_at' => '', 'items' => []];
@@ -220,30 +235,30 @@ function sky_partners_upload_logo(?array $file, ?string &$error = null): ?string
     }
 
     if ($file['error'] !== UPLOAD_ERR_OK) {
-        $error = 'Loqo yüklənmədi (xəta kodu: ' . (int) $file['error'] . ').';
+        $error = sky_partner_msg('partner_upload_error_code', 'Loqo yüklənmədi (xəta kodu: {code}).', ['code' => (int) $file['error']]);
         return null;
     }
 
     if (($file['size'] ?? 0) > 3 * 1024 * 1024) {
-        $error = 'Loqo ölçüsü 3 MB-dan çox ola bilməz.';
+        $error = sky_partner_msg('partner_upload_size', 'Loqo ölçüsü 3 MB-dan çox ola bilməz.');
         return null;
     }
 
     $info = @getimagesize($file['tmp_name']);
     if ($info === false) {
-        $error = 'Fayl şəkil deyil. PNG, JPG, WEBP və ya GIF yükləyin.';
+        $error = sky_partner_msg('partner_upload_not_image', 'Fayl şəkil deyil. PNG, JPG, WEBP və ya GIF yükləyin.');
         return null;
     }
 
     $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/gif' => 'gif'];
     $mime = $info['mime'] ?? '';
     if (!isset($allowed[$mime])) {
-        $error = 'Dəstəklənməyən format: ' . e((string) $mime) . '. PNG, JPG, WEBP, GIF.';
+        $error = sky_partner_msg('partner_upload_format', 'Dəstəklənməyən format: {mime}. PNG, JPG, WEBP, GIF.', ['mime' => (string) $mime]);
         return null;
     }
 
     if (!is_dir(SKY_PARTNERS_UPLOAD_DIR) && !@mkdir(SKY_PARTNERS_UPLOAD_DIR, 0775, true) && !is_dir(SKY_PARTNERS_UPLOAD_DIR)) {
-        $error = 'Loqo qovluğu yaradıla bilmədi.';
+        $error = sky_partner_msg('partner_upload_dir', 'Loqo qovluğu yaradıla bilmədi.');
         return null;
     }
 
@@ -251,7 +266,7 @@ function sky_partners_upload_logo(?array $file, ?string &$error = null): ?string
     $target = SKY_PARTNERS_UPLOAD_DIR . DIRECTORY_SEPARATOR . $filename;
 
     if (!@move_uploaded_file($file['tmp_name'], $target)) {
-        $error = 'Loqo faylı saxlanıla bilmədi.';
+        $error = sky_partner_msg('partner_upload_save', 'Loqo faylı saxlanıla bilmədi.');
         return null;
     }
 
