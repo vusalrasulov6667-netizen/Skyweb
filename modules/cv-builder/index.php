@@ -4,10 +4,8 @@
  * Ağıllı CV Builder, Şablonlar, PDF Export
  */
 require_once __DIR__ . '/../../config/config.php';
-if (!isLoggedIn()) {
-    header('Location: ' . SITE_URL . '/auth/login.php?return=' . urlencode(SITE_URL . '/modules/cv-builder/index.php'));
-    exit;
-}
+// CV yaratmaq, baxmaq və PDF yükləmək üçün qeydiyyat tələb olunmur.
+// Qonaq saxlama axını api/cv-service.php-də sessiya əsaslı guest qovluğu ilə işləyir.
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
