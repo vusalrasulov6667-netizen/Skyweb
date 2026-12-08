@@ -53,10 +53,20 @@ Son yenilənmə: **2026-12-08 (yarımçıq işlər: blog məqalələri, admin fo
 `verify_literal_i18n.cjs` → auth/API/SkyBot-da 65 unikal literal, hamısı 4 dildə mövcud
 (köhnə `SKYWEB_AUDIT_PROGRESS.md` Phase 2 qeydi artıq aktual deyil).
 
+**Əlavə (eyni gün, son toxunuş):** admin footer flash mesajları da 4 dilə keçirildi —
+`admin/partner-action.php` + `config/partners.php` → 25 yeni `partner_flash_*` /
+`partner_upload_*` açarı, `sky_partner_msg()` helper-i (`{name}`, `{code}`, `{state}`, `{mime}`
+placeholder-ləri ilə; `lang.php` yüklənməyən CLI testlərində AZ default qaytarır). Script:
+`scratch/add_partner_flash_keys.cjs`. Həmçinin `scratch/lang_scope_check.php`-də köhnə
+cv-builder FAIL-i düzəldildi: qorunan səhifə login-ə yönləndikdə `?lang=` itirilirdi;
+indice test əvvəlcə homepage-dən EN cookie jar-ı alır → **bütün 25 səhifə ALL PASS**.
+
 **Commit/push:** `9b312eb` (admin footer i18n), `d31f255` (blog səhifələri — avtomatik
-«Save current state» iş axını ilə), `f474812` (bank mövzuları) — hamısı `origin/main`-də.
+«Save current state» iş axını ilə), `f474812` (bank mövzuları), `f091e17` (handoff),
+`e95b214` (flash mesajları) — hamısı `origin/main`-də, iş ağacı təmizdir.
 Canlıya yükləmə istifadəçi tərəfindən **əl ilə** Hosting.az-a edilməlidir (yeni blog səhifələri,
-`lang/*.php`, `blog.php`, `sitemap.xml`, `quiz-bank.json`, `.htaccess` dəyişmədi).
+`lang/*.php`, `blog.php`, `sitemap.xml`, `quiz-bank.json`, `config/partners.php`,
+`admin/partner-action.php`; `.htaccess` dəyişmədi).
 
 ## 2026-12-07 (2) — Məşq proqramı bölməsi + üzv gizliliyi ✅
 

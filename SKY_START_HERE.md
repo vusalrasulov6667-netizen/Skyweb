@@ -14,8 +14,10 @@
 > - **Viktorina:** 113 mövzu etikəti 5 kateqoriyaya (Coğrafiya/Tarix/İdman/İncəsənət/Təbiət) endirildi;
 >   `quiz-bank.json` 500 sual, `validate` 0 problem, CDP **55 OK / 0 FAIL**.
 > - **Sıxılma:** lokal gzip, canlı Brotli (`Content-Encoding: br`) artıq işləyir — dəyişiklik yox.
+> - **Əlavə:** admin flash/upload mesajları da 4 dilə keçirildi (25 açar,
+>   `sky_partner_msg()` helper-i); `lang_scope_check` artıq **bütün səhifələrdə ALL PASS**.
 > - Yoxlama: parity 0/0/0, pages_smoke 32/32, i18n_audit 0, cdp_errors 0, cdp_measure daşma yox.
->   Təfərrüat: `DEV-HANDOFF.md` → 2026-12-08 bölməsi. Push: `f474812` (`origin/main`).
+>   Təfərrüat: `DEV-HANDOFF.md` → 2026-12-08 bölməsi. Push: `e95b214` (`origin/main`).
 >
 > ### 2026-12-07 (ən son) — SkyGym: «Məşq proqramı» + üzv gizliliyi
 >
