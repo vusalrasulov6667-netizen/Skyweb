@@ -2,7 +2,61 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-07 (SkyGym: məşq proqramı animasiyaları, üzv gizliliyi, qayda mətni) ✅**
+Son yenilənmə: **2026-12-08 (yarımçıq işlər: blog məqalələri, admin footer i18n, mövzu normalizasiyası) ✅**
+
+## 2026-12-08 — Qalan yarımçıq işlər tamamlandı ✅
+
+**Tələb:** «skywebdə yarımçıq qalanları tamamlayaq» — qeydlərdə açıq qalan maddələrin hamısı sırayla işləndi.
+
+1. **Blog məqalə səhifələri** (köhnə `href="#"`):
+   - Yeni `blog-post1.php`, `blog-post2.php`, `blog-post3.php` — `privacy.php` shell-i ilə,
+     hər məqalədə 3 bölmə + giriş + nəticə + «Bloga qayıt» linki; canon/OG/Twitter meta
+     hər məqalə üçün ayrı. `blog.php`-dəki 3 kart linki indi real səhifələrə gedir.
+   - `lang/{az,en,ru,tr}.php` → 25 yeni açar (hər post üçün `seo`, `s1..s3` title/text,
+     `outro` + `blog_back`), hamısı 4 dildə real məzmun. `sitemap.xml` 3 yeni URL ilə yeniləndi.
+   - Testlər: `pages_smoke` **32/32 ALL PASS** (8 səhifə × 4 dil), `parity` 0/0/0,
+     `pages_i18n_audit` 0 missing, `i18n_audit` 0 missing, `lang_scope_check` yeni səhifələrdə
+     dil seçicisi yox + TR irsi OK (köhnə cv-builder FAIL qalır — giriş tələb edir),
+     `cdp_errors` 4 dil → 0, `cdp_measure` 320–1920 → daşma yox,
+     `audit_switch_check` 3 məqalə × 3 keçid → **TOTAL 0**.
+   - Scratch aləti: `build_blog_articles.cjs` (idempotent generator).
+
+2. **Partnyor test brendi təmizləndi:** `data/partners.json` → `items: []`, `visible: false`
+   («Baku Coffee Co.» / `example.com` silindi). **Diqqət:** `data/` gitignore və cPanel deploy-da
+   istisna olduğu üçün bu dəyişiklik yalnız lokaldadır; canlıda brend varsa, admin panelindən
+   silmək və ya Hosting.az üzərindən `data/partners.json` redaktə etmək lazımdır.
+
+3. **Admin footer idarəetmə sətirləri 4 dilə keçirildi** (keçmişdə «8 sətir AZ qalır» qeydi):
+   `index.php` → 21 `partner_admin_*` açarı `__()` + `data-i18n` / `data-i18n-placeholder` /
+   `data-i18n-title` ilə (form etiketləri, düymələr, qeydlər, silmə confirm-i, «gizli» nişanı).
+   `lang/*.php` → 21 açar × 4 dil. Admin girişi ilə render probe: az/en/ru/tr hamısı 200,
+   tərcümə görünür, PHP xətası 0.
+
+4. **Viktorina mövzuları normallaşdırıldı:** `assets/data/quiz-bank.json` — 113 fraqmentli
+   mövzu etikəti **5 əsas mövzuya** endirildi (az/en/ru/tr): `Coğrafiya/Geography/География/Coğrafya`,
+   `Tarix/History/История/Tarih`, `İdman/Sports/Спорт/Spor`,
+   `İncəsənət/Art/Искусство/Sanat`, `Təbiət/Nature/Природа/Doğa`.
+   Paylanma: Təbiət 174, İncəsənət 139, Coğrafiya 87, Tarix 67, İdman 33.
+   Suallar, variantlar, cavablar və 25-lik fallback dəyişmədi. Scratch aləti:
+   `scratch/bank/normalize_topics.cjs` (bütün 113 açar üçün açıq xəritə, naməlum etikətdə xəta verir).
+   Yoxlama: `validate.cjs` PROBLEMS 0; `games_quiz_i18n_check.php` bütün OK;
+   `cdp_games_quiz_check.js` **55 OK / 0 FAIL** (yeni mövzu etikətləri modalda görünür).
+
+5. **Bank sıxılması yoxlanıldı (dəyişiklik tələb olmadı):** kök `.htaccess`-də `json`
+   `SetOutputFilter DEFLATE` ilə örtülüdür; lokal Apache gzip (`Content-Encoding: gzip`) verir.
+   Canlı `https://skyweb.az/assets/data/quiz-bank.json` isə **`Content-Encoding: br`** qaytarır
+   (Hosting.az Brotli açıq) — yəni həm lokal, həm production artıq sıxılır. `sw.js` bank URL-lərini
+   network-first oxuyur, `?v=<mtime>` yeni versiyanı avtomatik ayırır.
+
+**Yoxlama (hamısı PASS):** `php -l` bütün dəyişən PHP faylları, `node --check`, `parity` 0/0/0,
+`pages_smoke` 32/32, `i18n_audit` 0/0/0/0, `cdp_errors` 10 URL → 0, `cdp_measure` 12 en → daşma yox.
+`verify_literal_i18n.cjs` → auth/API/SkyBot-da 65 unikal literal, hamısı 4 dildə mövcud
+(köhnə `SKYWEB_AUDIT_PROGRESS.md` Phase 2 qeydi artıq aktual deyil).
+
+**Commit/push:** `9b312eb` (admin footer i18n), `d31f255` (blog səhifələri — avtomatik
+«Save current state» iş axını ilə), `f474812` (bank mövzuları) — hamısı `origin/main`-də.
+Canlıya yükləmə istifadəçi tərəfindən **əl ilə** Hosting.az-a edilməlidir (yeni blog səhifələri,
+`lang/*.php`, `blog.php`, `sitemap.xml`, `quiz-bank.json`, `.htaccess` dəyişmədi).
 
 ## 2026-12-07 (2) — Məşq proqramı bölməsi + üzv gizliliyi ✅
 

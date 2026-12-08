@@ -3,8 +3,20 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-07 (SkyGym: məşq proqramı animasiyaları, üzv gizliliyi) ✅**
+> Son yenilənmə: **2026-12-08 (yarımçıq işlər tamamlandı: blog məqalələri, admin footer i18n, 5 mövzu, bank sıxılması yoxlanıldı) ✅**
 
+> ### 2026-12-08 (ən son) — qalan yarımçıq işlərin hamısı
+>
+> - **Blog:** `blog-post1.php` / `blog-post2.php` / `blog-post3.php` — real məqalə səhifələri,
+>   `blog.php`-dəki `href="#"` linkləri əvəz olundu; 25 yeni açar × 4 dil; sitemap yeniləndi.
+> - **Admin footer:** 21 `partner_admin_*` açarı ilə bütün partnyor idarəetmə sətirləri 4 dildə.
+> - **Test partnyori:** `data/partners.json` → 0 brend (yalnız lokal; canlı üçün əl ilə təmizləmə lazım).
+> - **Viktorina:** 113 mövzu etikəti 5 kateqoriyaya (Coğrafiya/Tarix/İdman/İncəsənət/Təbiət) endirildi;
+>   `quiz-bank.json` 500 sual, `validate` 0 problem, CDP **55 OK / 0 FAIL**.
+> - **Sıxılma:** lokal gzip, canlı Brotli (`Content-Encoding: br`) artıq işləyir — dəyişiklik yox.
+> - Yoxlama: parity 0/0/0, pages_smoke 32/32, i18n_audit 0, cdp_errors 0, cdp_measure daşma yox.
+>   Təfərrüat: `DEV-HANDOFF.md` → 2026-12-08 bölməsi. Push: `f474812` (`origin/main`).
+>
 > ### 2026-12-07 (ən son) — SkyGym: «Məşq proqramı» + üzv gizliliyi
 >
 > `modules/web-demos/demo-fitness.php` + **yeni** `config/fitness-programs.php`:
