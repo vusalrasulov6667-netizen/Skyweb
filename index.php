@@ -134,7 +134,7 @@ $SKY_WEB_DEMOS = [
         'icon'   => '🎬',
         'accent' => '#00e5ff',
         'img'    => 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=900&q=80',
-        'title'  => ['demo_title_video', 'CineSky — Video Prodakşn Studiyası'],
+        'title'  => ['demo_title_video', 'SKYMEDIA — Video Prodakşn Studiyası'],
         'badge'  => ['demo_badge_video', 'Video Prodakşn'],
         'desc'   => ['demo_desc_video', '4K reklam filmləri, dron aerofotoqrafiyası və sosial media (Reels) üçün canlı video pleyerli şouril və büdcə kalkulyatoru.'],
         'result' => ['demo_result_video', '4K şouril: canlı pleyer'],

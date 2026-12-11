@@ -555,7 +555,7 @@ return array (
   'demo_title_beauty' => 'Sky Beauty — Beauty & Hair Lounge',
   'demo_title_fitness' => 'SkyGym — Performance Fitness Club',
   'demo_title_education' => 'EduVerse — Tech & Career Academy',
-  'demo_title_video' => 'CineSky — Video Production Studio',
+  'demo_title_video' => 'SKYMEDIA — Video Production Studio',
   'demo_title_cafe' => 'Velvet Brew — Coffee Shop & Bakery',
   'demo_title_realestate' => 'SkyVilla — Luxury Real Estate Agency',
   'demo_title_grocery' => 'Green Market — Online Grocery Store',

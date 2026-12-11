@@ -547,7 +547,7 @@ return array (
   'demo_title_beauty' => 'Sky Beauty — Салон красоты и ухода',
   'demo_title_fitness' => 'SkyGym — Фитнес-клуб и тренажеры',
   'demo_title_education' => 'EduVerse — Академия IT и образования',
-  'demo_title_video' => 'CineSky — Студия видеопроизводства',
+  'demo_title_video' => 'SKYMEDIA — Студия видеопроизводства',
   'demo_title_cafe' => 'Velvet Brew — Кофейня и десерты',
   'demo_title_realestate' => 'SkyVilla — Агентство элитной недвижимости',
   'demo_title_grocery' => 'Yaşıl Bazar — Онлайн супермаркет',

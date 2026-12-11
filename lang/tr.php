@@ -555,7 +555,7 @@ return array (
   'demo_title_beauty' => 'Sky Beauty — Güzellik Salonu',
   'demo_title_fitness' => 'SkyGym — Fitness & Spor Salonu',
   'demo_title_education' => 'EduVerse — Eğitim & Akademi Merkezi',
-  'demo_title_video' => 'CineSky — Video Prodüksiyon Stüdyosu',
+  'demo_title_video' => 'SKYMEDIA — Video Prodüksiyon Stüdyosu',
   'demo_title_cafe' => 'Velvet Brew — Kahve Evi & Pastane',
   'demo_title_realestate' => 'SkyVilla — Gayrimenkul Acentesi',
   'demo_title_grocery' => 'Yeşil Pazar — Çevrimiçi Süpermarket',
