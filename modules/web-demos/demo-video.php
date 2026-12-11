@@ -344,7 +344,7 @@ $extra_services = [
     [
         'id' => 'tur', 'price' => 400,
         't' => [
-            'az' => ['name' => 'Tur Organization', 'desc' => 'Seher turlari ve grup turlari ucun tam paket.'],
+            'az' => ['name' => 'Tur Tashkilatı', 'desc' => 'Turlar üçün tam paket xidmeti.'],
             'en' => ['name' => 'Tour Organization', 'desc' => 'Complete packages for city and group tours.'],
             'ru' => ['name' => 'Организация туров', 'desc' => 'Полные пакеты для городских и групповых туров.'],
             'tr' => ['name' => 'Tur Organizasyonu', 'desc' => 'Şehir ve grup turları için tam paketler.'],
