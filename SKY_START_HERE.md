@@ -5,6 +5,20 @@
 >
 > Son yenilənmə: **2026-12-08 (yarımçıq işlər tamamlandı: blog məqalələri, admin footer i18n, 5 mövzu, bank sıxılması yoxlanıldı) ✅**
 
+> ### 2026-12-12 (ən son) — yarımçıq halların berpası + tam audit ✅
+>
+> - **Tapıntı:** 2026-12-11 commit-'te (`abaee64`) `demo-fitness.php`-de 37 setr UTF-8→cp1252 mojibake oldu
+>   (`â€”`, `ðŸ¥—`, `Ã—` — ekranda zibil); `sw.js`-de de 3 comment setri korlanmşdı.
+> - **Düzəliş:** fayl `f9df17a` versiyasından berpa edildi,yalnız favicon linki geri elave olundu
+>   (`git diff f9df17a` →yalnız favicon); sw.js UTF-8-a qayıtdı. Repo-wide mojibake scan → **0**.
+> - **CV-builder guest (8f9bf59) tesdiq:** `cv_guest_e2e.php` ALL PASS; guest index/view → 200 phpErr=0;
+>   `lang_scope_check` indi **bütün sehifelerde ALL PASS**.
+> - **Stale test:** `riddles_board_check.php` indi `config/score-store.php`-i de scan edir → hamısı OK exit=0.
+> - **Audit (PASS):** pages_smoke ALL PASS, parity 0/0/0, i18n_audit missing 0, lang_scope ALL PASS,
+>   quiz/riddles 4 dil OK, verify_literal 65/0, bank validate PROBLEMS 0 (500/485), fitness 4 dil 200
+>   mojibake=0 phpErr=0 (hero,nutrition,store,program,chat,rules,members,join), CDP cdp_errors 0,
+>   cdp_measure 320–1920 dasma yox. Push: 2026-12-12 commit (bax `git log`).
+>
 > ### 2026-12-08 (ən son) — qalan yarımçıq işlərin hamısı
 >
 > - **Blog:** `blog-post1.php` / `blog-post2.php` / `blog-post3.php` — real məqalə səhifələri,

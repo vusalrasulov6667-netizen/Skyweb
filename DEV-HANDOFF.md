@@ -4,6 +4,22 @@
 
 Son yenilənmə: **2026-12-08 (yarımçıq işlər: blog məqalələri, admin footer i18n, mövzu normalizasiyası) ✅**
 
+## 2026-12-12 — Yarımçıq halların berpası + tam audit ✅
+
+**Tələb:** «davam et,½çığı tamamla / tez bitir» — 2026-12-09..11 «Save current state» commit-lerin half-done veziyyeti.
+
+1. **Mojibake (kritik):** `abaee64` (12-11) `demo-fitness.php`-de 37 setri korlamışdı. Fayl `f9df17a`-dan berpa edildi
+   +yalnız favicon elave olundu; `sw.js` 3 comment setri UTF-8-a-; repo-wide mojibake scan 0; `php -l`/`node --check` temiz.
+2. **CV-builder guest (8f9bf59):** `cv_guest_e2e.php` ALL PASS; guest index/view 200 phpErr=0; `lang_scope_check` hamı ALL PASS.
+3. **Stale test:** `riddles_board_check.php` indi `config/score-store.php`-i de oxuyur → OK exit=0.
+4. **Audit (hamısı PASS):** pages_smoke ALL PASS; parity 0/0/0; i18n_audit/pages_i18n_audit missing 0;
+   games quiz/riddles i18n 4 dil OK; verify_literal_i18n 65/0; bank validate PROBLEMS 0 (500 quiz / 485 riddle);
+   fitness 4 dil → 200, mojibake=0, phpErr=0, bütün bölmeler var; CDP cdp_errors (fitness 4 dil + cv-builder) → 0;
+   cdp_measure fitness 320–1920 → yatay dasma yox.
+
+**İş axını:** dəyişiklik → test → `git add -A && git commit && git push origin main` (bu sessiya push edildi);
+Hosting.az-a carica usuário terefinden el ile yuklenir.
+
 ## 2026-12-08 — Qalan yarımçıq işlər tamamlandı ✅
 
 **Tələb:** «skywebdə yarımçıq qalanları tamamlayaq» — qeydlərdə açıq qalan maddələrin hamısı sırayla işləndi.
