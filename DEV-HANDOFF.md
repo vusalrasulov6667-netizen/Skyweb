@@ -4,6 +4,12 @@
 
 Son yenilənmə: **2026-12-08 (yarımçıq işlər: blog məqalələri, admin footer i18n, mövzu normalizasiyası) ✅**
 
+## 2026-12-12 (2) — Video demo: CINESKY → SKYMEDIA + tedbir paketleri ✅
+
+- **Ad:** `CINESKY MEDIA`/`CineSky` → **SKYMEDIA** (demo-video.php hamısı, `index.php` + `lang/*.php` `demo_title_video`); repo-da köhne ad qalıb **0**.
+- **Yeni bölme `#packages`:** 4 tedbir paketi (Toy 900/400, Ad günü 350/150, Nişan 600/250, diger tedbir 500/200) — **video və foto vorz ayri-ayri** gösterilir; her kartda WhatsApp sifariş linki (paket +qiymet metnle). Ek xidmetler: Dekor Dizaynı 150, Party Organization 300, Tur Organization 400 ₼. Hamısı 4 dilde (az/en/ru/tr), nav-a «Paketler» linki elave olundu.
+- **Yoxlama:** `php -l` temiz; 4 dil → 200, SKYMEDIA var, mojibake=0, phpErr=0, `id="packages"` var; `parity` 0/0/0; `pages_smoke` ALL PASS; CDP cdp_errors 4 dil → warningLike=0 (1 köhne 404 resource — kenar asset, bu dnia) — `git grep -i cinesky` php/js-de 0.
+
 ## 2026-12-12 — Yarımçıq halların berpası + tam audit ✅
 
 **Tələb:** «davam et,½çığı tamamla / tez bitir» — 2026-12-09..11 «Save current state» commit-lerin half-done veziyyeti.

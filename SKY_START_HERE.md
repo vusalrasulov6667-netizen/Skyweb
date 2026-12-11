@@ -5,6 +5,11 @@
 >
 > Son yenilənmə: **2026-12-08 (yarımçıq işlər tamamlandı: blog məqalələri, admin footer i18n, 5 mövzu, bank sıxılması yoxlanıldı) ✅**
 
+> ### 2026-12-12 (2, son) — Video demo SKYMEDIA + tedbir paketleri ✅
+> - `CINESKY` → **SKYMEDIA** (demo + index + 4 dil); yeni `#packages` bölmesi: toy/ad günü/nisan/diger tedbir paketleri,
+>   video/foto qiymetleri ayri-ayri + dekor/party/tur ek xidmetleri, hamısı 4 dilde, WhatsApp sifariş. Audit: parity 0/0/0,
+>   pages_smoke PASS, 4 dil 200 mojibake=0. Push: 2026-12-12.
+>
 > ### 2026-12-12 (ən son) — yarımçıq halların berpası + tam audit ✅
 >
 > - **Tapıntı:** 2026-12-11 commit-'te (`abaee64`) `demo-fitness.php`-de 37 setr UTF-8→cp1252 mojibake oldu
