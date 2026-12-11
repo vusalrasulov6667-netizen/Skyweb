@@ -1,6 +1,6 @@
 <?php
 // modules/web-demos/demo-video.php
-// CineSky Media — Video Prodakşn & Rəqəmsal Media Xidmətləri Demo
+// SKYMEDIA Media — Video Prodakşn & Rəqəmsal Media Xidmətləri Demo
 require_once __DIR__ . '/../../config/lang.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
 
@@ -13,12 +13,22 @@ $demo_texts = [
         'demo_banner' => 'Bu canlı nümayiş saytıdır — Skyweb tərəfindən video xidmətləri üçün hazırlanmışdır',
         'back_to_sky' => 'Skyweb-ə Qayıt',
         'order_site' => 'Bu Saytı Sifariş Et',
-        'brand_name' => 'CINESKY MEDIA',
+        'brand_name' => 'SKYMEDIA',
         'brand_sub' => 'Video Prodakşn & Kino Studiyası',
         'nav_home' => 'Ana Səhifə',
         'nav_services' => 'Xidmətlər',
         'nav_portfolio' => 'Şouril & Portfel',
         'nav_calc' => 'Qiymət Kalkulyatoru',
+        'nav_packages' => 'Paketlər',
+        'pk_title' => 'Tədbir Paketləri',
+        'pk_sub' => 'Toy, ad günü, nişan və diger tedbirler üçün video və foto çəkilişi ayrı-ayrı. Qiymetler paketde.',
+        'pk_video' => 'Video çəkiliş',
+        'pk_foto' => 'Foto çokiliş',
+        'pk_incl' => 'Paketə daxildir',
+        'pk_order' => 'WhatsApp-da sifariş et',
+        'x_title' => 'Digər Xidmətlər',
+        'x_sub' => 'Dekor dizaynı, party və tur taşkilatı kimi ek xidmetler.',
+        'x_from' => 'Qiymet: ',
         'nav_contact' => 'Əlaqə',
         'hero_tag' => '🎬 PREMİUM VİDEO PRODAKŞN & 4K ÇƏKİLİŞLƏR',
         'hero_title_1' => 'Hekayənizi Kinematoqrafik',
@@ -63,19 +73,29 @@ $demo_texts = [
         'sound_on' => '🔊 Səsi Bağla',
         'sound_off' => '🔇 Səs Aç',
         'btn_fullscreen' => '⛶ Tam Ekran',
-        'footer_desc' => 'CineSky Media — Skyweb.az tərəfindən video prodakşn şirkətləri, rejissorlar və kreativ agentliklər üçün hazırlanmış tam funksional portfel platforması.',
+        'footer_desc' => 'SKYMEDIA Media — Skyweb.az tərəfindən video prodakşn şirkətləri, rejissorlar və kreativ agentliklər üçün hazırlanmış tam funksional portfel platforması.',
         'all_rights' => 'Bütün hüquqlar qorunur.',
     ],
     'en' => [
         'demo_banner' => 'This is a live demo — Crafted by Skyweb for video production agencies',
         'back_to_sky' => 'Back to Skyweb',
         'order_site' => 'Order This Website',
-        'brand_name' => 'CINESKY MEDIA',
+        'brand_name' => 'SKYMEDIA',
         'brand_sub' => 'Cinematic Video Production',
         'nav_home' => 'Home',
         'nav_services' => 'Services',
         'nav_portfolio' => 'Showreel & Work',
         'nav_calc' => 'Budget Estimator',
+        'nav_packages' => 'Packages',
+        'pk_title' => 'Event Packages',
+        'pk_sub' => 'Video and photo shooting for weddings, birthdays, engagements and other events — priced separately per package.',
+        'pk_video' => 'Video shoot',
+        'pk_foto' => 'Photo shoot',
+        'pk_incl' => 'Package includes',
+        'pk_order' => 'Order on WhatsApp',
+        'x_title' => 'Other Services',
+        'x_sub' => 'Decor design, party and tour organization — add-on services.',
+        'x_from' => 'Price: ',
         'nav_contact' => 'Contact',
         'hero_tag' => '🎬 PREMIUM CINEMA PRODUCTION & 4K AERIALS',
         'hero_title_1' => 'Bringing Your Brand Story to Life',
@@ -120,19 +140,29 @@ $demo_texts = [
         'sound_on' => '🔊 Mute Sound',
         'sound_off' => '🔇 Unmute Sound',
         'btn_fullscreen' => '⛶ Fullscreen',
-        'footer_desc' => 'CineSky Media — Live interactive video showcase engineered by Skyweb.az.',
+        'footer_desc' => 'SKYMEDIA Media — Live interactive video showcase engineered by Skyweb.az.',
         'all_rights' => 'All rights reserved.',
     ],
     'tr' => [
         'demo_banner' => 'Bu canlı demo sitedir — Skyweb tarafından video prodüksiyon ajansları için tasarlanmıştır',
         'back_to_sky' => 'Skyweb\'e Dön',
         'order_site' => 'Bu Siteyi Sipariş Et',
-        'brand_name' => 'CINESKY MEDIA',
+        'brand_name' => 'SKYMEDIA',
         'brand_sub' => 'Video Prodüksiyon & Sinema Stüdyosu',
         'nav_home' => 'Ana Sayfa',
         'nav_services' => 'Hizmetler',
         'nav_portfolio' => 'Showreel & Portföy',
         'nav_calc' => 'Fiyat Hesaplayıcı',
+        'nav_packages' => 'Paketler',
+        'pk_title' => 'Etkinlik Paketleri',
+        'pk_sub' => 'Düğün, doğum günü, nişan ve diğer etkinlikler için video ve fotoğraf çekimi ayrı ayrı fiyatlandırılır.',
+        'pk_video' => 'Video çekimi',
+        'pk_foto' => 'Fotoğraf çekimi',
+        'pk_incl' => 'Pakete dahil',
+        'pk_order' => 'WhatsApp’tan sipariş ver',
+        'x_title' => 'Diğer Hizmetler',
+        'x_sub' => 'Dekor tasarımı, parti ve tur organizasyonu — ek hizmetler.',
+        'x_from' => 'Fiyat: ',
         'nav_contact' => 'İletişim',
         'hero_tag' => '🎬 PREMİUM VİDEO PRODÜKSİYON & 4K ÇEKİM',
         'hero_title_1' => 'Markanızın Hikayesini',
@@ -177,19 +207,29 @@ $demo_texts = [
         'sound_on' => '🔊 Sesi Kapat',
         'sound_off' => '🔇 Sesi Aç',
         'btn_fullscreen' => '⛶ Tam Ekran',
-        'footer_desc' => 'CineSky Media — Skyweb.az tarafından geliştirilmiş video prodüksiyon platformu.',
+        'footer_desc' => 'SKYMEDIA Media — Skyweb.az tarafından geliştirilmiş video prodüksiyon platformu.',
         'all_rights' => 'Tüm hakları saklıdır.',
     ],
     'ru' => [
         'demo_banner' => 'Это интерактивный демо-сайт — создан Skyweb для видеопродакшн студий',
         'back_to_sky' => 'Назад в Skyweb',
         'order_site' => 'Заказать такой сайт',
-        'brand_name' => 'CINESKY MEDIA',
+        'brand_name' => 'SKYMEDIA',
         'brand_sub' => 'Видеопродакшн и киностудия',
         'nav_home' => 'Главная',
         'nav_services' => 'Услуги',
         'nav_portfolio' => 'Шоурил и работы',
         'nav_calc' => 'Калькулятор бюджета',
+        'nav_packages' => 'Пакеты',
+        'pk_title' => 'Пакеты мероприятий',
+        'pk_sub' => 'Видеосъёмка и фотосъёмка для свадеб, дней рождения, помолвок и других событий — цены отдельно в каждом пакете.',
+        'pk_video' => 'Видеосъёмка',
+        'pk_foto' => 'Фотосъёмка',
+        'pk_incl' => 'В пакет входит',
+        'pk_order' => 'Заказать в WhatsApp',
+        'x_title' => 'Другие услуги',
+        'x_sub' => 'Декор, организация вечеринок и туров — дополнительные услуги.',
+        'x_from' => 'Цена: ',
         'nav_contact' => 'Контакты',
         'hero_tag' => '🎬 ПРЕМИУМ ВИДЕОПРОДАКШН И СЪЕМКА 4K',
         'hero_title_1' => 'Воплощаем историю бренда',
@@ -234,7 +274,7 @@ $demo_texts = [
         'sound_on' => '🔊 Выключить звук',
         'sound_off' => '🔇 Включить звук',
         'btn_fullscreen' => '⛶ Полный экран',
-        'footer_desc' => 'CineSky Media — функциональное портфолио для видеостудий от Skyweb.az.',
+        'footer_desc' => 'SKYMEDIA Media — функциональное портфолио для видеостудий от Skyweb.az.',
         'all_rights' => 'Все права защищены.',
     ]
 ];
@@ -1005,7 +1045,7 @@ $video_items = [
     </div>
     <div class="demo-bar-right">
       <a href="../../index.php?lang=<?= e($lang) ?>" class="demo-btn-back">← <?= e($t['back_to_sky']) ?></a>
-      <a href="https://wa.me/994503936998?text=Salam,%20CineSky%20video%20saytı%20haqqında%20məlumat%20almaq%20istəyirəm" target="_blank" class="demo-btn-sky">
+      <a href="https://wa.me/994503936998?text=Salam,%20SKYMEDIA%20video%20saytı%20haqqında%20məlumat%20almaq%20istəyirəm" target="_blank" class="demo-btn-sky">
         <?= e($t['order_site']) ?> →
       </a>
     </div>
@@ -1076,7 +1116,7 @@ $video_items = [
       </div>
       <div class="hero-video-bar">
         <div class="hero-video-meta">
-          <span class="hero-video-title">CineSky Studio Showreel 2026</span>
+          <span class="hero-video-title">SKYMEDIA Studio Showreel 2026</span>
           <span class="hero-video-sub">4K UHD Cinema Reel & Aerials</span>
         </div>
         <div class="hero-video-ctrls">
@@ -1278,7 +1318,7 @@ $video_items = [
       DK.order({
         eyebrow: DK.pick('VİDEO SİFARİŞİ', 'VIDEO ORDER', 'ЗАКАЗ ВИДЕО', 'VİDEO SİPARİŞİ'),
         title: DK.pick('Layihəni müzakirə edək', 'Let\'s discuss your project', 'Обсудим проект', 'Projeyi konuşalım'),
-        brand: 'CineSky Media',
+        brand: 'SKYMEDIA Media',
         summary: DK.pick('Format: ', 'Format: ', 'Формат: ', 'Format: ') + title + client,
         lines: [
           DK.pick('Büdcə kalkulyatorundan dəqiq qiymət ala bilərsiniz.',
@@ -1321,7 +1361,7 @@ $video_items = [
       DK.order({
         eyebrow: DK.pick('BÜDCƏ TƏKLİFİ', 'BUDGET QUOTE', 'СМЕТА', 'BÜTÇE TEKLİFİ'),
         title: DK.pick('Video büdcə təklifi', 'Video budget quote', 'Смета на видео', 'Video bütçe teklifi'),
-        brand: 'CineSky Media',
+        brand: 'SKYMEDIA Media',
         items: items,
         addressRequired: false,
         summary: DK.pick('Təxmini büdcə: ' + total + ' AZN · qiymətə çəkiliş, montaj və icarə daxildir.',
