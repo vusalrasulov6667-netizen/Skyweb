@@ -14,7 +14,7 @@ $themeKey  = 'sky';
 $theme     = $themes[$themeKey];
 $is_admin  = isLoggedIn();
 
-/* â€”â€”â€” Chat thread token (per browser) â€”â€”â€” */
+/* ——— Chat thread token (per browser) ——— */
 $thread = (string) ($_COOKIE['skygym_thread'] ?? '');
 if (!preg_match('/^[a-f0-9]{16}$/', $thread)) {
     $thread = bin2hex(random_bytes(8));
@@ -33,7 +33,7 @@ $tr = static function ($value) use ($lang): string {
     return (string) $value;
 };
 
-/** KiÃ§ik SVG fiqur â€” hÉ™r hÉ™rÉ™kÉ™t Ã¼Ã§Ã¼n eyni skelet, JS onu canlandÄ±rÄ±r. */
+/** Kiçik SVG fiqur — hər hərəkət üçün eyni skelet, JS onu canlandırır. */
 $figureSvg = static function (string $anim): string {
     return '<svg class="ex-fig" data-anim="' . e($anim) . '" viewBox="0 0 200 200" aria-hidden="true">'
         . '<ellipse class="ex-shadow" cx="100" cy="176" rx="44" ry="7"/>'
@@ -49,7 +49,7 @@ $figureSvg = static function (string $anim): string {
 };
 
 $members  = fit_get_members();
-/* Gizlilik: mÉ™ÅŸqÃ§i hamÄ±sÄ±nÄ±, Ã¼zv yalnÄ±z Ã¶z sÉ™trini, qonaq heÃ§ kÉ™si gÃ¶rmÃ¼r. */
+/* Gizlilik: məşqçi hamısını, üzv yalnız öz sətrini, qonaq heç kəsi görmür. */
 $visibleMembers = [];
 if ($is_admin) {
     $visibleMembers = $members;
@@ -86,7 +86,7 @@ $flashMap = [
     'csrf'   => $t['chat_wait'],
 ];
 
-/* â€”â€”â€” POST actions â€”â€”â€” */
+/* ——— POST actions ——— */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
     $token  = (string) ($_POST['csrf'] ?? '');
@@ -114,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'start_date' => date('Y-m-d'),
                 'duration_months' => $months,
                 'package_type' => $package,
-                'days' => $days !== '' ? $days : 'â€”',
+                'days' => $days !== '' ? $days : '—',
             ]);
             if (($action === 'register_member') && !empty($created['code'])) {
                 setcookie('skygym_member', (string) $created['code'], [
@@ -149,10 +149,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $rdesc  = $limit((string) ($_POST['desc'] ?? ''), 400);
             $period = in_array($_POST['period'] ?? '', ['daily', 'weekly', 'monthly'], true) ? (string) $_POST['period'] : 'daily';
             $goal   = in_array($_POST['goal'] ?? '', ['lose', 'gain', 'balance'], true) ? (string) $_POST['goal'] : 'balance';
-            $emoji  = $limit((string) ($_POST['emoji'] ?? 'ðŸ¥—'), 8);
+            $emoji  = $limit((string) ($_POST['emoji'] ?? '🥗'), 8);
             if ($rtitle !== '' && $rdesc !== '') {
                 fit_add_recipe([
-                    'emoji' => $emoji !== '' ? $emoji : 'ðŸ¥—',
+                    'emoji' => $emoji !== '' ? $emoji : '🥗',
                     'period' => $period,
                     'goal' => $goal,
                     'kcal' => max(0, min(3000, (int) ($_POST['kcal'] ?? 0))),
@@ -227,7 +227,7 @@ $threads    = $is_admin ? fit_chat_threads() : [];
 $orders     = $is_admin ? fit_get_orders() : [];
 $rules      = $FIT['rules'][$lang] ?? $FIT['rules']['az'];
 
-/* â€”â€”â€” Theme palette (same maths as the beauty demo, tuned for a dark gym) â€”â€”â€” */
+/* ——— Theme palette (same maths as the beauty demo, tuned for a dark gym) ——— */
 $hx_arr = static function (string $hex): array {
     $hex = ltrim(trim($hex), '#');
     if (strlen($hex) === 3) $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
@@ -287,7 +287,7 @@ $fmtTime = static function (string $iso): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= e($t['brand_name']) ?> â€” <?= e($t['brand_sub']) ?></title>
+  <title><?= e($t['brand_name']) ?> — <?= e($t['brand_sub']) ?></title>
   <meta name="description" content="<?= e($t['hero_desc']) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -753,7 +753,6 @@ $fmtTime = static function (string $iso): string {
   <?= render_i18n_script() ?>
   <script src="../../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <!-- Favicon (inline SVG) -->
-
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
 </head>
 <body data-dk-demo="fitness" data-theme="sky" data-dk-accent="<?= e($palette['accent']) ?>" data-dk-phone="994503936998" data-dk-sticky data-dk-action="submitBooking" data-dk-sticky-label="Rezerv">
@@ -823,7 +822,7 @@ $fmtTime = static function (string $iso): string {
       <?php if ($me): ?>
         <div class="welcome-note">
           <?= e($t['welcome']) ?>, <b><?= e((string) ($me['name'] ?? '')) ?></b>
-          <span style="opacity:.7">Â· <?= e((string) ($me['code'] ?? '')) ?></span>
+          <span style="opacity:.7">· <?= e((string) ($me['code'] ?? '')) ?></span>
         </div>
       <?php endif; ?>
     </section>
@@ -858,7 +857,7 @@ $fmtTime = static function (string $iso): string {
             $goalLabel = $t['goal_' . $rg] ?? $rg;
         ?>
           <article class="recipe-card" data-period="<?= e($rp) ?>" data-goal="<?= e($rg) ?>">
-            <div class="recipe-emoji"><?= e((string) ($r['emoji'] ?? 'ðŸ¥—')) ?></div>
+            <div class="recipe-emoji"><?= e((string) ($r['emoji'] ?? '🥗')) ?></div>
             <h3><?= e($tr($r['title'] ?? '')) ?></h3>
             <p><?= e($tr($r['desc'] ?? '')) ?></p>
             <div class="recipe-meta">
@@ -874,18 +873,18 @@ $fmtTime = static function (string $iso): string {
 
       <?php if ($is_admin): ?>
         <form method="POST" class="admin-form" id="recipeForm">
-          <span class="admin-badge">ðŸ›  <?= e($t['admin_title']) ?> â€” <?= e($t['admin_hint']) ?></span>
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?> — <?= e($t['admin_hint']) ?></span>
           <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);"><?= e($t['recipe_add_title']) ?></h3>
           <input type="hidden" name="action" value="add_recipe">
           <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
           <div class="form-row">
             <div class="form-group">
               <label><?= e($t['rec_title']) ?></label>
-              <input type="text" name="title" required maxlength="90" placeholder="Toyuq vÉ™ dÃ¼yÃ¼">
+              <input type="text" name="title" required maxlength="90" placeholder="Toyuq və düyü">
             </div>
             <div class="form-group">
               <label><?= e($t['rec_emoji']) ?></label>
-              <input type="text" name="emoji" maxlength="8" placeholder="ðŸ—" value="ðŸ¥—">
+              <input type="text" name="emoji" maxlength="8" placeholder="🍗" value="🥗">
             </div>
             <div class="form-group">
               <label><?= e($t['rec_period']) ?></label>
@@ -949,7 +948,7 @@ $fmtTime = static function (string $iso): string {
 
       <?php if ($is_admin): ?>
         <form method="POST" class="admin-form">
-          <span class="admin-badge">ðŸ›  <?= e($t['admin_title']) ?></span>
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
           <h3 style="font-family:var(--font-heading); font-size:16px; margin-bottom:12px; color:var(--neon-cyan);"><?= e($t['add_product_btn']) ?></h3>
           <input type="hidden" name="action" value="save_product">
           <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
@@ -1008,13 +1007,13 @@ $fmtTime = static function (string $iso): string {
                 <article class="ex-card">
                   <div class="ex-stage">
                     <?= $figureSvg((string) ($exr['anim'] ?? $exKey)) ?>
-                    <span class="ex-loop">â†»</span>
+                    <span class="ex-loop">↻</span>
                   </div>
                   <div class="ex-body">
                     <h4><?= e($tr($exr['name'])) ?></h4>
                     <p class="ex-cue"><?= e($tr($exr['cue'])) ?></p>
                     <div class="ex-meta">
-                      <span class="pill kcal"><?= (int) $exr['sets'] ?> <?= e($t['program_sets']) ?> Ã—
+                      <span class="pill kcal"><?= (int) $exr['sets'] ?> <?= e($t['program_sets']) ?> ×
                         <?= (int) $exr['reps'] ?> <?= e($isTime ? $t['program_seconds'] : $t['program_reps']) ?></span>
                       <span class="pill protein"><?= e($t['program_target']) ?>: <?= e($tr($exr['muscle'])) ?></span>
                     </div>
@@ -1047,7 +1046,7 @@ $fmtTime = static function (string $iso): string {
             ?>
               <div class="bubble <?= $isCoach ? 'coach' : 'client' ?>">
                 <?= nl2br(e((string) ($m['text'] ?? ''))) ?>
-                <span class="meta"><?= e($isCoach ? $t['chat_coach'] : $t['chat_you']) ?> Â· <?= e($fmtTime((string) ($m['at'] ?? ''))) ?></span>
+                <span class="meta"><?= e($isCoach ? $t['chat_coach'] : $t['chat_you']) ?> · <?= e($fmtTime((string) ($m['at'] ?? ''))) ?></span>
               </div>
             <?php endforeach; ?>
           </div>
@@ -1080,7 +1079,7 @@ $fmtTime = static function (string $iso): string {
 
         <?php if ($is_admin): ?>
           <div class="panel-card">
-            <span class="admin-badge">ðŸ›  <?= e($t['admin_title']) ?></span>
+            <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
             <h3><?= e($t['chat_threads']) ?></h3>
             <?php if (empty($threads)): ?>
               <p class="empty-note"><?= e($t['chat_no_threads']) ?></p>
@@ -1095,8 +1094,8 @@ $fmtTime = static function (string $iso): string {
                 <details class="thread" style="margin-bottom:10px;">
                   <summary>
                     <span class="thread-avatar"><?= e($avatarLetter($thName)) ?></span>
-                    <span><?= e($thName !== '' ? $thName : 'â€”') ?></span>
-                    <span class="thread-meta" style="margin-left:auto;"><?= e($th['phone']) ?> Â· <?= e($fmtTime((string) ($th['last_at'] ?? ''))) ?></span>
+                    <span><?= e($thName !== '' ? $thName : '—') ?></span>
+                    <span class="thread-meta" style="margin-left:auto;"><?= e($th['phone']) ?> · <?= e($fmtTime((string) ($th['last_at'] ?? ''))) ?></span>
                   </summary>
                   <div class="thread-body">
                     <?php foreach ($th['messages'] as $m):
@@ -1104,7 +1103,7 @@ $fmtTime = static function (string $iso): string {
                     ?>
                       <div class="bubble <?= $isCoach ? 'coach' : 'client' ?>">
                         <?= nl2br(e((string) ($m['text'] ?? ''))) ?>
-                        <span class="meta"><?= e($isCoach ? $t['chat_coach'] : ($thName !== '' ? $thName : $t['chat_you'])) ?> Â· <?= e($fmtTime((string) ($m['at'] ?? ''))) ?></span>
+                        <span class="meta"><?= e($isCoach ? $t['chat_coach'] : ($thName !== '' ? $thName : $t['chat_you'])) ?> · <?= e($fmtTime((string) ($m['at'] ?? ''))) ?></span>
                       </div>
                     <?php endforeach; ?>
                     <form method="POST" class="chat-form" style="border-top:none; padding-top:0;">
@@ -1147,7 +1146,7 @@ $fmtTime = static function (string $iso): string {
 
       <?php if (!$is_admin && !$me): ?>
         <div class="members-locked">
-          <div class="lock-ico">ðŸ”’</div>
+          <div class="lock-ico">🔒</div>
           <p><?= e($t['members_locked']) ?></p>
           <a href="#join" class="btn-nav"><?= e($t['nav_join']) ?></a>
         </div>
@@ -1181,7 +1180,7 @@ $fmtTime = static function (string $iso): string {
               ?>
                 <tr<?= $mine ? ' style="background:rgba(255,255,255,.05);"' : '' ?>>
                   <td><strong><?= e($shown) ?></strong><?php if ($mine): ?> <span class="pill"><?= e($t['chat_you']) ?></span><?php endif; ?></td>
-                  <?php if ($is_admin): ?><td><?= e((string) ($m['phone'] ?? 'â€”')) ?></td><?php endif; ?>
+                  <?php if ($is_admin): ?><td><?= e((string) ($m['phone'] ?? '—')) ?></td><?php endif; ?>
                   <td><?= e($start) ?></td>
                   <td style="color:var(--electric-lime); font-weight:600;"><?= e($end) ?></td>
                   <td><?= e((string) ($m['package_type'] ?? '')) ?></td>
@@ -1196,7 +1195,7 @@ $fmtTime = static function (string $iso): string {
 
       <?php if ($is_admin): ?>
         <div class="panel-card">
-          <span class="admin-badge">ðŸ›  <?= e($t['admin_title']) ?></span>
+          <span class="admin-badge">🛠 <?= e($t['admin_title']) ?></span>
           <h3><?= e($t['orders_title']) ?></h3>
           <?php if (empty($orders)): ?>
             <p class="empty-note"><?= e($t['orders_empty']) ?></p>
@@ -1243,7 +1242,7 @@ $fmtTime = static function (string $iso): string {
         <?php if ($me): ?>
           <p class="members-note" style="margin:0 0 14px; text-align:left;">
             <?= e($t['welcome']) ?>, <b style="color:var(--neon-cyan)"><?= e((string) ($me['name'] ?? '')) ?></b>
-            <span style="opacity:.7">Â· <?= e((string) ($me['code'] ?? '')) ?></span>
+            <span style="opacity:.7">· <?= e((string) ($me['code'] ?? '')) ?></span>
           </p>
         <?php endif; ?>
         <form method="POST">
@@ -1278,7 +1277,7 @@ $fmtTime = static function (string $iso): string {
             </div>
             <div class="form-group">
               <label><?= e($t['reg_days']) ?></label>
-              <input type="text" name="days" maxlength="60" placeholder="HÉ™ftÉ™dÉ™ 3 dÉ™fÉ™ (1, 3, 5)">
+              <input type="text" name="days" maxlength="60" placeholder="Həftədə 3 dəfə (1, 3, 5)">
             </div>
           </div>
           <button type="submit" class="btn-submit"><?= e($t['reg_submit']) ?></button>
@@ -1296,7 +1295,7 @@ $fmtTime = static function (string $iso): string {
   <div class="modal" id="orderModal" hidden>
     <form method="POST" class="modal-card" id="orderForm">
       <h3><?= e($t['order_title']) ?></h3>
-      <p class="m-sub" id="orderProduct">â€”</p>
+      <p class="m-sub" id="orderProduct">—</p>
       <input type="hidden" name="action" value="order_product">
       <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
       <input type="hidden" name="product_id" id="orderId" value="">
@@ -1321,7 +1320,7 @@ $fmtTime = static function (string $iso): string {
 
   <script>
   (function () {
-    // â€”â€”â€” Theme picker (persisted per browser) â€”â€”â€”
+    // ——— Theme picker (persisted per browser) ———
     var accents = <?= json_encode(array_map(static fn($th) => $th['primary'], $themes)) ?>;
     var keys = <?= json_encode(array_keys($themes)) ?>;
     function applyAccent(key) {
@@ -1348,7 +1347,7 @@ $fmtTime = static function (string $iso): string {
       });
     });
 
-    // â€”â€”â€” Recipe filters â€”â€”â€”
+    // ——— Recipe filters ———
     var grid = document.getElementById('recipeGrid');
     var chips = document.querySelectorAll('#recipeFilters .chip');
     var empty = document.getElementById('recipeEmpty');
@@ -1374,7 +1373,7 @@ $fmtTime = static function (string $iso): string {
       });
     });
 
-    // â€”â€”â€” Order modal â€”â€”â€”
+    // ——— Order modal ———
     var modal = document.getElementById('orderModal');
     var orderTitle = document.getElementById('orderProduct');
     var orderId = document.getElementById('orderId');
@@ -1382,7 +1381,7 @@ $fmtTime = static function (string $iso): string {
       btn.addEventListener('click', function () {
         if (!modal) return;
         orderId.value = btn.dataset.orderId || '';
-        orderTitle.textContent = (btn.dataset.orderTitle || '') + ' Â· ' + (btn.dataset.orderPrice || '');
+        orderTitle.textContent = (btn.dataset.orderTitle || '') + ' · ' + (btn.dataset.orderPrice || '');
         modal.hidden = false;
         var first = modal.querySelector('input[name="name"]');
         if (first) first.focus();
@@ -1396,18 +1395,18 @@ $fmtTime = static function (string $iso): string {
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     }
 
-    // â€”â€”â€” Chat: keep the newest message in view â€”â€”â€”
+    // ——— Chat: keep the newest message in view ———
     var log = document.getElementById('chatLog');
     if (log) log.scrollTop = log.scrollHeight;
   })();
   </script>
 
   <script>
-  /* â€”â€”â€” MÉ™ÅŸq hÉ™rÉ™kÉ™tlÉ™rinin animasiyasÄ± (SVG skelet) â€”â€”â€” */
+  /* ——— Məşq hərəkətlərinin animasiyası (SVG skelet) ——— */
   (function () {
     var L = { torso: 46, neck: 16, upper: 24, fore: 24, thigh: 32, shin: 32, foot: 13 };
 
-    /* Bucaqlar Â«yuxarÄ±Â»dan Ã¶lÃ§Ã¼lÃ¼r: 0 = yuxarÄ±, 90 = saÄŸ, 180 = aÅŸaÄŸÄ±. */
+    /* Bucaqlar «yuxarı»dan ölçülür: 0 = yuxarı, 90 = sağ, 180 = aşağı. */
     var POSES = {
       squat: {
         dur: 3600, shadow: [100, 178, 46],
@@ -1466,7 +1465,7 @@ $fmtTime = static function (string $iso): string {
       return [o[0] + Math.sin(r) * len, o[1] - Math.cos(r) * len];
     }
 
-    /* Ä°ki bÉ™ndli IK: Ã§iyin vÉ™ É™l verilir, dirsÉ™k tapÄ±lÄ±r. */
+    /* İki bəndli IK: çiyin və əl verilir, dirsək tapılır. */
     function IK(s, h, l1, l2, bend) {
       var dx = h[0] - s[0], dy = h[1] - s[1];
       var d = Math.sqrt(dx * dx + dy * dy) || 0.001;
@@ -1614,7 +1613,7 @@ $fmtTime = static function (string $iso): string {
     }
     requestAnimationFrame(frame);
 
-    /* â€”â€”â€” Proqram tablarÄ± â€”â€”â€” */
+    /* ——— Proqram tabları ——— */
     var tabs = document.querySelectorAll('.program-tab');
     var panels = document.querySelectorAll('.program-panel');
     tabs.forEach(function (tab) {

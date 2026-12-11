@@ -1,7 +1,7 @@
-﻿// sw.js â€” app-shell cache for static assets only.
+﻿// sw.js — app-shell cache for static assets only.
 // HTML/PHP pages are NEVER cached: a cached demo page could replay an old
 // language switcher long after it was removed from the source.
-// v4: CanlÄ± Viktorina assets are part of the shell; bumping the name forces
+// v4: Canlı Viktorina assets are part of the shell; bumping the name forces
 // phones with an old cache-first worker to drop their stale assets.
 const CACHE_NAME = 'skyweb-shell-v5';
 const ASSETS_TO_CACHE = [
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept documents â€” always go to the network so visitors see the
+  // Never intercept documents — always go to the network so visitors see the
   // current HTML (no stale pills, no stale markup of any kind).
   const acceptsHtml = (request.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (request.mode === 'navigate' || acceptsHtml || /\.php(?:[?#]|$)/.test(url.pathname)) {
