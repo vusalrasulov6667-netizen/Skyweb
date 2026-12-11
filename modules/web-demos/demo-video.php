@@ -23,7 +23,7 @@ $demo_texts = [
         'pk_title' => 'Tədbir Paketləri',
         'pk_sub' => 'Toy, ad günü, nişan və diger tedbirler üçün video və foto çəkilişi ayrı-ayrı. Qiymetler paketde.',
         'pk_video' => 'Video çəkiliş',
-        'pk_foto' => 'Foto çokiliş',
+        'pk_foto' => 'Foto çəkiliş',
         'pk_incl' => 'Paketə daxildir',
         'pk_order' => 'WhatsApp-da sifariş et',
         'x_title' => 'Digər Xidmətlər',
@@ -280,6 +280,77 @@ $demo_texts = [
 ];
 
 $t = $demo_texts[$lang] ?? $demo_texts['az'];
+
+// Tedbir paketleri (toy / ad gunu / nisan / diger) — video ve foto qiymetleri ayri-ayri
+$packages = [
+    [
+        'id' => 'toy', 'video' => 900, 'foto' => 400,
+        't' => [
+            'az' => ['title' => 'Toy Paketi', 'desc' => 'Tam gün toy procedure video + foto xidmeti.', 'feat' => ['2 kamera + dron', 'Kino klipi + highlight reel', '200 fotoluq albom']],
+            'en' => ['title' => 'Wedding Package', 'desc' => 'Full-day wedding video + photo coverage.', 'feat' => ['2 cameras + drone', 'Cinema clip + highlight reel', '200-photo album']],
+            'ru' => ['title' => 'Свадебный пакет', 'desc' => 'Видео + фото на весь день свадьбы.', 'feat' => ['2 камеры + дрон', 'Клип + highlight reel', 'Альбом на 200 фото']],
+            'tr' => ['title' => 'Düğün Paketi', 'desc' => 'Tam gün düğün video + fotoğraf kapsamı.', 'feat' => ['2 kamera + dron', 'Sinema klibi + özet video', '200 fotoğraflık albüm']],
+        ],
+    ],
+    [
+        'id' => 'adgunu', 'video' => 350, 'foto' => 150,
+        't' => [
+            'az' => ['title' => 'Ad Günü Paketi', 'desc' => 'Ad günü tedbirinin video ve foto cekilis.', 'feat' => ['Reels + qisa klip', '100 foto redakte ile', 'Sosial media kontenti']],
+            'en' => ['title' => 'Birthday Package', 'desc' => 'Video + photo for birthday parties.', 'feat' => ['Reel + short clip', '100 edited photos', 'Social media content']],
+            'ru' => ['title' => 'Пакет на День рождения', 'desc' => 'Видео + фото для дня рождения.', 'feat' => ['Рилс + клип', '100 обработанных фото', 'Контент для соцсетей']],
+            'tr' => ['title' => 'Doğum Günü Paketi', 'desc' => 'Doğum günü partisi video + fotoğraf.', 'feat' => ['Reels + kısa klip', '100 düzenlenmiş fotoğraf', 'Sosyal medya içeriği']],
+        ],
+    ],
+    [
+        'id' => 'nisan', 'video' => 600, 'foto' => 250,
+        't' => [
+            'az' => ['title' => 'Nişan Paketi', 'desc' => 'Nişan tedbirinin kino keyfiyyetli cekilis.', 'feat' => ['Kino üslubunda klip', 'Dron cekilis', '150 foto albom']],
+            'en' => ['title' => 'Engagement Package', 'desc' => 'Cinematic coverage of your engagement.', 'feat' => ['Cinematic clip', 'Drone footage', '150-photo album']],
+            'ru' => ['title' => 'Пакет на помолвку', 'desc' => 'Кинематографичная съёмка помолвки.', 'feat' => ['Кинематографичный клип', 'Съёмка с дрона', 'Альбом 150 фото']],
+            'tr' => ['title' => 'Nişan Paketi', 'desc' => 'Nişan töreninin sinematik kapsamı.', 'feat' => ['Sinematik klip', 'Dron çekimi', '150 fotoğraflık albüm']],
+        ],
+    ],
+    [
+        'id' => 'diger', 'video' => 500, 'foto' => 200,
+        't' => [
+            'az' => ['title' => 'Digər Tədbir Paketi', 'desc' => 'Korporativ ve diger tedbirler.', 'feat' => ['Multi-kamera cekilis', 'Recap video', '100 foto']],
+            'en' => ['title' => 'Other Events Package', 'desc' => 'Corporate and other events.', 'feat' => ['Multi-cam shoot', 'Recap video', '100 photos']],
+            'ru' => ['title' => 'Пакет прочих мероприятий', 'desc' => 'Корпоративы и другие события.', 'feat' => ['Многокамерная съёмка', 'Recap video', '100 фото']],
+            'tr' => ['title' => 'Diğer Etkinlik Paketi', 'desc' => 'Kurumsal ve diğer etkinlikler.', 'feat' => ['Çok kameralı çekim', 'Özet video', '100 fotoğraf']],
+        ],
+    ],
+];
+
+// Ek xidmetler (dekor, party, tur) — Marathi interesting design ucun ayri kartlar
+$extra_services = [
+    [
+        'id' => 'decor', 'price' => 150,
+        't' => [
+            'az' => ['name' => 'Dekor Dizaynı', 'desc' => 'Tedbir mecaniza ucun konsept dekor ve montaj.'],
+            'en' => ['name' => 'Decor Design', 'desc' => 'Concept decor and setup for your venue.'],
+            'ru' => ['name' => 'Декор', 'desc' => 'Концептуальный декор и монтаж площадки.'],
+            'tr' => ['name' => 'Dekor Tasarımı', 'desc' => 'Mekanınız için konsept dekor ve kurulum.'],
+        ],
+    ],
+    [
+        'id' => 'party', 'price' => 300,
+        't' => [
+            'az' => ['name' => 'Party Organization', 'desc' => 'Musiqi, geheim ve tam party Programme.'],
+            'en' => ['name' => 'Party Organization', 'desc' => 'Music, catering and full party program.'],
+            'ru' => ['name' => 'Организация вечеринок', 'desc' => 'Музыка, кейтеринг и программа вечера.'],
+            'tr' => ['name' => 'Parti Organizasyonu', 'desc' => 'Müzik, ikram ve tam parti programı.'],
+        ],
+    ],
+    [
+        'id' => 'tur', 'price' => 400,
+        't' => [
+            'az' => ['name' => 'Tur Organization', 'desc' => 'Seher turlari ve grup turlari ucun tam paket.'],
+            'en' => ['name' => 'Tour Organization', 'desc' => 'Complete packages for city and group tours.'],
+            'ru' => ['name' => 'Организация туров', 'desc' => 'Полные пакеты для городских и групповых туров.'],
+            'tr' => ['name' => 'Tur Organizasyonu', 'desc' => 'Şehir ve grup turları için tam paketler.'],
+        ],
+    ],
+];
 
 // Portfolio Video Items
 $video_items = [
@@ -1067,6 +1138,7 @@ $video_items = [
         <a href="#hero" class="nav-link"><?= e($t['nav_home']) ?></a>
         <a href="#portfolio" class="nav-link"><?= e($t['nav_portfolio']) ?></a>
         <a href="#calculator" class="nav-link"><?= e($t['nav_calc']) ?></a>
+        <a href="#packages" class="nav-link"><?= e($t['nav_packages']) ?></a>
         <a href="https://wa.me/994503936998" target="_blank" class="nav-cta-btn"><?= e($t['nav_contact']) ?> →</a>
       </nav>
     </div>
@@ -1236,6 +1308,60 @@ $video_items = [
       </div>
     </div>
   </section>
+
+  <!-- Tedbir Paketleri (video/foto ayri-ayri) -->
+  <section class="calc-sec" id="packages">
+    <div class="calc-card">
+      <div class="sec-head" style="text-align:left; margin-bottom:16px;">
+        <h2 class="sec-title" style="font-size:26px;"><?= e($t['pk_title']) ?></h2>
+        <p class="sec-sub" style="margin:0;"><?= e($t['pk_sub']) ?></p>
+      </div>
+      <div class="pkg-grid">
+        <?php foreach ($packages as $p): $pt = $p['t'][$lang] ?? $p['t']['az']; ?>
+          <article class="pkg-card">
+            <h3><?= e($pt['title']) ?></h3>
+            <p class="pkg-desc"><?= e($pt['desc']) ?></p>
+            <div class="pkg-price"><span>🎥 <?= e($t['pk_video']) ?></span><b><?= (int) $p['video'] ?> ₼</b></div>
+            <div class="pkg-price"><span>📸 <?= e($t['pk_foto']) ?></span><b><?= (int) $p['foto'] ?> ₼</b></div>
+            <p class="pkg-incl"><?= e($t['pk_incl']) ?>:</p>
+            <ul class="pkg-feats">
+              <?php foreach ($pt['feat'] as $f): ?><li><?= e($f) ?></li><?php endforeach; ?>
+            </ul>
+            <a class="btn-calc-submit pkg-order" target="_blank" rel="noopener"
+               href="https://wa.me/994503936998?text=<?= rawurlencode($pt['title'] . ' — 🎥 ' . (int) $p['video'] . ' ₼ / 📸 ' . (int) $p['foto'] . ' ₼') ?>"><?= e($t['pk_order']) ?></a>
+          </article>
+        <?php endforeach; ?>
+      </div>
+
+      <div class="sec-head" style="text-align:left; margin:26px 0 14px;">
+        <h2 class="sec-title" style="font-size:22px;"><?= e($t['x_title']) ?></h2>
+        <p class="sec-sub" style="margin:0;"><?= e($t['x_sub']) ?></p>
+      </div>
+      <div class="pkg-grid">
+        <?php foreach ($extra_services as $s): $st = $s['t'][$lang] ?? $s['t']['az']; ?>
+          <article class="pkg-card">
+            <h3><?= e($st['name']) ?></h3>
+            <p class="pkg-desc"><?= e($st['desc']) ?></p>
+            <div class="pkg-price"><span><?= e($t['x_from']) ?></span><b><?= (int) $s['price'] ?> ₼</b></div>
+            <a class="btn-calc-submit pkg-order" target="_blank" rel="noopener"
+               href="https://wa.me/994503936998?text=<?= rawurlencode($st['name'] . ' — ' . (int) $s['price'] . ' ₼') ?>"><?= e($t['pk_order']) ?></a>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+  <style>
+    .pkg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .pkg-card { background:rgba(255,255,255,.03); border:1px solid rgba(0,240,255,.18); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; transition:border-color .25s, transform .25s; }
+    .pkg-card:hover { border-color:rgba(0,240,255,.5); transform:translateY(-3px); }
+    .pkg-card h3 { margin:0; font-size:17px; color:#fff; }
+    .pkg-desc { margin:0; font-size:13px; color:#9fb3c8; line-height:1.5; }
+    .pkg-price { display:flex; justify-content:space-between; align-items:center; background:rgba(0,240,255,.06); border:1px solid rgba(0,240,255,.15); border-radius:9px; padding:8px 12px; font-size:13px; color:#cfe9ff; }
+    .pkg-price b { color:var(--neon-cyan); font-size:15px; }
+    .pkg-incl { margin:6px 0 0; font-size:11px; font-weight:700; color:#8fa8bd; text-transform:uppercase; letter-spacing:.05em; }
+    .pkg-feats { margin:0; padding-left:18px; font-size:13px; color:#b9cbdb; line-height:1.6; }
+    .pkg-order { display:block; text-align:center; text-decoration:none; margin-top:6px; font-size:13px; padding:10px; }
+  </style>
 
   <!-- Video Lightbox Modal -->
   <div class="video-modal-overlay" id="videoModalOverlay" onclick="if(event.target===this)closeVideoModal()">
