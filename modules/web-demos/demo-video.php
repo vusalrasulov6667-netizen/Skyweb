@@ -286,7 +286,7 @@ $packages = [
     [
         'id' => 'toy', 'video' => 900, 'foto' => 400,
         't' => [
-            'az' => ['title' => 'Toy Paketi', 'desc' => 'Tam gün toy procedure video + foto xidmeti.', 'feat' => ['2 kamera + dron', 'Kino klipi + highlight reel', '200 fotoluq albom']],
+            'az' => ['title' => 'Toy Paketi', 'desc' => 'Tam gün toy tedbirinin video + foto xidmeti.', 'feat' => ['2 kamera + dron', 'Kino klipi + highlight reel', '200 fotoluq albom']],
             'en' => ['title' => 'Wedding Package', 'desc' => 'Full-day wedding video + photo coverage.', 'feat' => ['2 cameras + drone', 'Cinema clip + highlight reel', '200-photo album']],
             'ru' => ['title' => 'Свадебный пакет', 'desc' => 'Видео + фото на весь день свадьбы.', 'feat' => ['2 камеры + дрон', 'Клип + highlight reel', 'Альбом на 200 фото']],
             'tr' => ['title' => 'Düğün Paketi', 'desc' => 'Tam gün düğün video + fotoğraf kapsamı.', 'feat' => ['2 kamera + dron', 'Sinema klibi + özet video', '200 fotoğraflık albüm']],
@@ -295,7 +295,7 @@ $packages = [
     [
         'id' => 'adgunu', 'video' => 350, 'foto' => 150,
         't' => [
-            'az' => ['title' => 'Ad Günü Paketi', 'desc' => 'Ad günü tedbirinin video ve foto cekilis.', 'feat' => ['Reels + qisa klip', '100 foto redakte ile', 'Sosial media kontenti']],
+            'az' => ['title' => 'Ad Günü Paketi', 'desc' => 'Ad günü tedbirinin video və foto xidmeti.', 'feat' => ['Reels + kısa klip', '100 foto redakte ilə', 'Sosial media kontenti']],
             'en' => ['title' => 'Birthday Package', 'desc' => 'Video + photo for birthday parties.', 'feat' => ['Reel + short clip', '100 edited photos', 'Social media content']],
             'ru' => ['title' => 'Пакет на День рождения', 'desc' => 'Видео + фото для дня рождения.', 'feat' => ['Рилс + клип', '100 обработанных фото', 'Контент для соцсетей']],
             'tr' => ['title' => 'Doğum Günü Paketi', 'desc' => 'Doğum günü partisi video + fotoğraf.', 'feat' => ['Reels + kısa klip', '100 düzenlenmiş fotoğraf', 'Sosyal medya içeriği']],
@@ -304,7 +304,7 @@ $packages = [
     [
         'id' => 'nisan', 'video' => 600, 'foto' => 250,
         't' => [
-            'az' => ['title' => 'Nişan Paketi', 'desc' => 'Nişan tedbirinin kino keyfiyyetli cekilis.', 'feat' => ['Kino üslubunda klip', 'Dron cekilis', '150 foto albom']],
+            'az' => ['title' => 'Nişan Paketi', 'desc' => 'Nişan tedbirinin video + foto xidmeti.', 'feat' => ['Kino üslubunda klip', 'Dron xidmeti', '150 foto albom']],
             'en' => ['title' => 'Engagement Package', 'desc' => 'Cinematic coverage of your engagement.', 'feat' => ['Cinematic clip', 'Drone footage', '150-photo album']],
             'ru' => ['title' => 'Пакет на помолвку', 'desc' => 'Кинематографичная съёмка помолвки.', 'feat' => ['Кинематографичный клип', 'Съёмка с дрона', 'Альбом 150 фото']],
             'tr' => ['title' => 'Nişan Paketi', 'desc' => 'Nişan töreninin sinematik kapsamı.', 'feat' => ['Sinematik klip', 'Dron çekimi', '150 fotoğraflık albüm']],
@@ -313,7 +313,7 @@ $packages = [
     [
         'id' => 'diger', 'video' => 500, 'foto' => 200,
         't' => [
-            'az' => ['title' => 'Digər Tədbir Paketi', 'desc' => 'Korporativ ve diger tedbirler.', 'feat' => ['Multi-kamera cekilis', 'Recap video', '100 foto']],
+            'az' => ['title' => 'Digər Tədbir Paketi', 'desc' => 'Korporativ tedbirler xidmeti.', 'feat' => ['Multi-kamera xidmeti', 'Recap video', '100 foto']],
             'en' => ['title' => 'Other Events Package', 'desc' => 'Corporate and other events.', 'feat' => ['Multi-cam shoot', 'Recap video', '100 photos']],
             'ru' => ['title' => 'Пакет прочих мероприятий', 'desc' => 'Корпоративы и другие события.', 'feat' => ['Многокамерная съёмка', 'Recap video', '100 фото']],
             'tr' => ['title' => 'Diğer Etkinlik Paketi', 'desc' => 'Kurumsal ve diğer etkinlikler.', 'feat' => ['Çok kameralı çekim', 'Özet video', '100 fotoğraf']],
@@ -321,12 +321,12 @@ $packages = [
     ],
 ];
 
-// Ek xidmetler (dekor, party, tur) — Marathi interesting design ucun ayri kartlar
+// Ek xidmetler (dekor, party, tur) — ayri kartlar
 $extra_services = [
     [
         'id' => 'decor', 'price' => 150,
         't' => [
-            'az' => ['name' => 'Dekor Dizaynı', 'desc' => 'Tedbir mecaniza ucun konsept dekor ve montaj.'],
+            'az' => ['name' => 'Dekor Dizaynı', 'desc' => 'Konsept dekor və montaj xidmeti.'],
             'en' => ['name' => 'Decor Design', 'desc' => 'Concept decor and setup for your venue.'],
             'ru' => ['name' => 'Декор', 'desc' => 'Концептуальный декор и монтаж площадки.'],
             'tr' => ['name' => 'Dekor Tasarımı', 'desc' => 'Mekanınız için konsept dekor ve kurulum.'],
@@ -335,7 +335,7 @@ $extra_services = [
     [
         'id' => 'party', 'price' => 300,
         't' => [
-            'az' => ['name' => 'Party Organization', 'desc' => 'Musiqi, geheim ve tam party Programme.'],
+            'az' => ['name' => 'Party Tashkilatı', 'desc' => 'Musiqi, ikram və tam party proqramı.'],
             'en' => ['name' => 'Party Organization', 'desc' => 'Music, catering and full party program.'],
             'ru' => ['name' => 'Организация вечеринок', 'desc' => 'Музыка, кейтеринг и программа вечера.'],
             'tr' => ['name' => 'Parti Organizasyonu', 'desc' => 'Müzik, ikram ve tam parti programı.'],
