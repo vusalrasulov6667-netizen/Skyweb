@@ -730,7 +730,7 @@ async function submitPayment(e) {
   document.getElementById('payFormSection').style.display = 'none';
   document.getElementById('paySuccess').style.display = '';
   document.getElementById('paySuccessMsg').textContent =
-    name + ', sifarişiniz qəbul edildi! Tezliklə WhatsApp (+994 55 000 00 00) vasitəsilə sizinlə əlaqə saxlayacağıq.';
+    name + ', sifarişiniz qəbul edildi! Tezliklə WhatsApp (+994 55 270 21 25) vasitəsilə sizinlə əlaqə saxlayacağıq.';
   btn.textContent = orig;
   btn.disabled = false;
 }

@@ -38,7 +38,10 @@ define('SITE_URL', $skyScheme . '://' . $skyHost . $skyBasePath);
 define('SITE_NAME',     'Skyweb.az');
 define('SITE_TAGLINE',  'Rəqəmsal Gələcəyin Ekosistemi');
 define('SITE_EMAIL',    'info@skyweb.az');
-define('SITE_PHONE',    '+994 55 000 00 00');
+define('SITE_PHONE',            '+994 50 769 25 66');
+define('SITE_PHONE_TEL',        '+994507692566');
+define('SITE_WHATSAPP',         '+994 55 270 21 25');
+define('SITE_WHATSAPP_DIGITS',  '994552702125');
 
 // Platforma keçidləri ("Skyweb Hər Cihazda Yanınızda!" bloku + footer)
 // Tətbiqlər mağazada dərc olunduqdan sonra PLAY / APPLE ünvanlarını

@@ -68,18 +68,6 @@ $SKY_WEB_DEMOS = [
         'result' => ['demo_result_food', 'Çatdırılma zonası: avtomatik hesablama'],
     ],
     [
-        'slug'   => 'whatsapp',
-        'file'   => 'demo-whatsapp.php',
-        'cats'   => ['ecommerce'],
-        'icon'   => '💬',
-        'accent' => '#22c55e',
-        'img'    => 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=900&q=80',
-        'title'  => ['demo_title_whatsapp', 'ChatSatış — WhatsApp Satış Kataloqu'],
-        'badge'  => ['demo_badge_whatsapp', 'WhatsApp Ticarət'],
-        'desc'   => ['demo_desc_whatsapp', 'Instagram və kiçik bizneslər üçün müştərinin seçdiyi məhsulları avtomatik WhatsApp sifariş mesajına çevirən platforma.'],
-        'result' => ['demo_result_whatsapp', 'Sifariş mesajı: avtomatik formalaşır'],
-    ],
-    [
         'slug'   => 'pharmacy',
         'file'   => 'demo-pharmacy.php',
         'cats'   => ['health'],
@@ -174,6 +162,18 @@ $SKY_WEB_DEMOS = [
         'badge'  => ['demo_badge_grocery', 'Supermarket & Qida'],
         'desc'   => ['demo_desc_grocery', 'Meyvə-tərəvəz və orqanik məhsullar, canlı flash-deals geri sayım taymeri, sürətli kuryer zonaları və keşbek kartı.'],
         'result' => ['demo_result_grocery', 'Flash deal: canlı geri sayım'],
+    ],
+    [
+        'slug'   => 'market',
+        'file'   => 'demo-market.php',
+        'cats'   => ['ecommerce'],
+        'icon'   => '🛒',
+        'accent' => '#22c55e',
+        'img'    => 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=900&q=80',
+        'title'  => ['demo_title_market', 'SkyMarket — Marketlər üçün Proqram'],
+        'badge'  => ['demo_badge_market', 'Market Proqramı'],
+        'desc'   => ['demo_desc_market', 'Marketlər üçün satış, anbar və müştəri idarəetməsi — vahid proqram. Təqdimat hazırlanır.'],
+        'result' => ['demo_result_market', 'Satış + anbar: vahid proqram'],
     ],
 ];
 
@@ -2721,7 +2721,7 @@ $SKY_WEB_DEMOS = [
 
       <!-- ── Sky 2 & Sky 3: Side Cards Stack ── -->
       <div class="hero-side-cards-stack">
-        <!-- Sky 2: Web Sayt & Xidmətlər (10 Demos Showcase) -->
+        <!-- Sky 2: Web Sayt & Xidmətlər (11 Demos Showcase) -->
         <div class="sky-side-card sky-side-services" id="card-services-demo" onclick="openWebServicesModal()" role="button" tabindex="0" aria-label="<?= e(__('hero_tab_services_title', 'Veb Sayt & Xidmətlər')) ?>" onkeydown="if(event.key==='Enter'||event.key===' ')openWebServicesModal()">
           <div class="cv-hero-widget-head">
             <div class="cv-hero-icon" style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.32); width:42px; height:42px; border-radius:12px;">
@@ -2737,18 +2737,17 @@ $SKY_WEB_DEMOS = [
             </div>
           </div>
           <p class="cv-hero-desc" data-i18n="hero_tab_services_desc">
-            <?= e(__('hero_tab_services_desc', 'Geyim, yemək, WhatsApp ticarət, aptek və kiçik bizneslər üçün hazır satış saytları.')) ?>
+            <?= e(__('hero_tab_services_desc', 'Geyim, yemək, aptek və kiçik bizneslər üçün hazır satış saytları.')) ?>
           </p>
           <div class="cv-hero-chips" style="margin-bottom:0.45rem;">
             <span class="cv-hero-chip">👗 <span data-i18n="demo_cat_clothing"><?= e(__('demo_cat_clothing', 'Geyim')) ?></span></span>
             <span class="cv-hero-chip">🍔 <span data-i18n="demo_cat_food"><?= e(__('demo_cat_food', 'Yemək')) ?></span></span>
-            <span class="cv-hero-chip">💬 <span data-i18n="demo_cat_whatsapp"><?= e(__('demo_cat_whatsapp', 'WhatsApp')) ?></span></span>
             <span class="cv-hero-chip">💊 <span data-i18n="demo_cat_pharmacy"><?= e(__('demo_cat_pharmacy', 'Aptek')) ?></span></span>
-            <span class="cv-hero-chip" style="background:rgba(0,229,255,0.12); border-color:rgba(0,229,255,0.38); color:#00e5ff; font-weight:700;">+6 Demo</span>
+            <span class="cv-hero-chip" style="background:rgba(0,229,255,0.12); border-color:rgba(0,229,255,0.38); color:#00e5ff; font-weight:700;">+8 Demo</span>
           </div>
           <div style="margin-top:auto; padding-top:0.4rem;">
             <span class="cv-hero-btn" onclick="event.stopPropagation(); openWebServicesModal();" role="button" tabindex="0">
-              <span data-i18n="btn_view_demos"><?= e(__('btn_view_demos', '10 Demo Sayta Bax')) ?></span>
+              <span data-i18n="btn_view_demos"><?= e(__('btn_view_demos', '11 Demo Sayta Bax')) ?></span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </span>
           </div>
@@ -4173,7 +4172,6 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <a href="privacy.php"><?= e(__('footer_privacy', 'Gizlilik')) ?></a>
         <a href="terms.php"><?= e(__('footer_terms', 'Şərtlər')) ?></a>
         <a href="#contact"><?= e(__('nav_contact', 'Əlaqə')) ?></a>
-        <a href="admin/" class="footer-admin-link" rel="nofollow"><?= e(__('footer_admin_link', 'Admin')) ?></a>
       </div>
     </div>
   </div>
@@ -4208,7 +4206,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
               </svg>
             </div>
-            <a href="tel:+994550000000" class="contact-link"><?= SITE_PHONE ?></a>
+            <a href="tel:<?= e(SITE_PHONE_TEL) ?>" class="contact-link"><?= e(SITE_PHONE) ?></a>
           </div>
           <div class="contact-item">
             <div class="contact-item-icon whatsapp-icon-box" aria-hidden="true">
@@ -4216,7 +4214,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.456h.008c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
               </svg>
             </div>
-            <a href="https://wa.me/994550000000" target="_blank" rel="noopener noreferrer" class="contact-link"><?= SITE_PHONE ?></a>
+            <a href="https://wa.me/<?= e(SITE_WHATSAPP_DIGITS) ?>" target="_blank" rel="noopener noreferrer" class="contact-link"><?= e(SITE_WHATSAPP) ?></a>
           </div>
           <div class="contact-item">
             <div class="contact-item-icon" aria-hidden="true">
@@ -4252,7 +4250,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
               <div class="form-group">
                 <label class="form-label" for="contact-phone"><?= e(__('contact_phone', 'Telefon *')) ?></label>
                 <input type="tel" id="contact-phone" name="phone" class="form-input"
-                       placeholder="+994 55 000 00 00" required>
+                       placeholder="<?= e(SITE_PHONE) ?>" required>
               </div>
             </div>
 
@@ -4384,7 +4382,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
       <div>
         <div style="font-size:0.75rem; font-weight:800; color:var(--neon-cyan); letter-spacing:0.08em; text-transform:uppercase;" data-i18n="demos_modal_kicker"><?= e(__('demos_modal_kicker', '✨ 11 İNTERAKTİV DEMO PORTFELİ')) ?></div>
         <h3 class="sky-demos-title" id="web-services-modal-title" data-i18n="demos_modal_title"><?= e(__('demos_modal_title', 'Veb Sayt & Rəqəmsal Xidmətlər')) ?></h3>
-        <p class="sky-demos-desc" data-i18n="demos_modal_sub"><?= e(__('demos_modal_sub', 'Geyim, yemək, WhatsApp ticarət, aptek, tibbi xidmətlər, gözəllik, idman, video prodakşn və təhsil üçün canlı interaktiv satış saytları')) ?></p>
+        <p class="sky-demos-desc" data-i18n="demos_modal_sub"><?= e(__('demos_modal_sub', 'Geyim, yemək, aptek, tibbi xidmətlər, gözəllik, idman, video prodakşn və təhsil üçün canlı interaktiv satış saytları')) ?></p>
       </div>
       <button class="sky-demos-close" onclick="closeWebServicesModal()" aria-label="<?= e(__('btn_close', 'Bağla')) ?>">&times;</button>
     </div>
