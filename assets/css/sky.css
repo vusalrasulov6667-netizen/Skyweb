@@ -2043,9 +2043,9 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
-    padding: 4.25rem 0.75rem 1rem;
+    padding: 0.85rem 0.75rem 1rem;
     padding:
-      calc(env(safe-area-inset-top, 0px) + 4.25rem)
+      calc(env(safe-area-inset-top, 0px) + 0.85rem)
       calc(env(safe-area-inset-right, 0px) + 0.75rem)
       calc(env(safe-area-inset-bottom, 0px) + 1rem)
       calc(env(safe-area-inset-left, 0px) + 0.75rem);
@@ -2061,8 +2061,9 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
 
   .sky-modal-content,
   .sky-modal-content.glass-card {
-    padding: 1.75rem 1.1rem 1.25rem;
+    padding: 3.6rem 1.1rem 1.25rem;
     border-radius: 20px;
+    background: #01202b;
     /* No backdrop-filter/transform here: they would trap the fixed close button */
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -2075,29 +2076,27 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
 
   .sky-modal-close {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 10px);
-    right: calc(env(safe-area-inset-right, 0px) + 10px);
+    top: calc(env(safe-area-inset-top, 0px) + 0.85rem);
+    right: calc(env(safe-area-inset-right, 0px) + 0.85rem);
     width: 46px;
     height: 46px;
     font-size: 1.9rem;
-    color: #f8fafc;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 24px rgba(2, 8, 24, 0.35);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     z-index: 2100;
   }
 
   .sky-modal-close:hover,
   .sky-modal .sky-modal-close:hover {
-    background: rgba(15, 23, 42, 0.9);
-    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.55);
+    color: var(--neon-cyan);
   }
 
   .sky-modal-close:active,
   .sky-modal .sky-modal-close:active {
-    background: rgba(15, 23, 42, 0.97);
+    background: rgba(15, 23, 42, 0.75);
     color: var(--neon-cyan);
   }
 }
