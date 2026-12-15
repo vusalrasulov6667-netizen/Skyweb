@@ -10,651 +10,872 @@ $demo_texts = [
         'banner_text' => 'Bu nümunə saytdır — Skyweb tərəfindən hazırlanmışdır',
         'back_to_sky' => 'Skyweb-ə Qayıt',
         'brand_name' => 'Sky EDU',
-        'brand_tag' => 'Müasir Texnologiya & Karyera Akademiyası',
-        'nav_courses' => 'Kurslar',
-        'nav_mentors' => 'Təlimçilər',
+        'brand_tag' => 'Universitetə Hazırlıq Akademiyası',
+        'nav_subjects' => 'Fənlər',
+        'nav_groups' => 'Qruplar',
+        'nav_mentors' => 'Müəllimlər',
         'nav_pricing' => 'Qiymətlər',
-        'nav_reviews' => 'Rəylər',
-        'nav_enroll' => 'Dərsə Başla',
-        'hero_badge' => '2026-CI İLİN ƏN ÇOX TƏLƏB OLUNAN İT İXTİSASLARI',
-        'hero_title_1' => 'Gələcəyin Bacarıqlarını',
-        'hero_title_2' => 'Bu Gün Mənimsəyin',
-        'hero_desc' => 'Təcrübəli sənaye mütəxəssislərindən real layihələr üzərində öyrənin. Beynəlxalq sertifikat və karyera zəmanəti.',
-        'hero_cta' => 'Bütün Kursları Kəşf Et',
-        'hero_trial' => 'Ödənişsiz Sınaq Dərsi',
-        'stat_students' => '4,500+ Məzun',
-        'stat_rating' => '4.9/5 Tələbə Reytinqi',
-        'stat_hired' => '88% Karyera Uğuru',
-        'cat_all' => 'Hamısı',
-        'cat_dev' => 'Proqramlaşdırma',
-        'cat_design' => 'UI/UX Dizayn',
-        'cat_data' => 'Süni İntellekt & Data',
-        'cat_marketing' => 'Rəqəmsal Marketinq',
-        'courses_title' => 'Populyar Tədris Proqramları',
-        'courses_sub' => 'Sıfırdan junior və middle səviyyəsinə qədər praktiki dərslər.',
-        'lessons_count' => 'Dərs',
-        'hours_count' => 'Saat',
-        'level_all' => 'Sıfırdan Başlayanlar',
-        'btn_preview' => 'Video İcmal',
-        'btn_enroll' => 'Qeydiyyatdan Keç',
-        'mentors_title' => 'Təcrübəli Təlimçilərimiz',
-        'mentors_sub' => 'Aparıcı texnologiya şirkətlərində çalışan aparıcı mentorlar.',
-        'pricing_title' => 'Tədris Paketləri',
-        'pricing_sub' => 'Hədəflərinizə uyğun təhsil formatını seçin.',
-        'plan_standard' => 'Standart Kurs',
-        'plan_bootcamp' => 'Karyera Bootcamp',
-        'plan_vip' => '1-on-1 Mentorluq',
-        'plan_best' => 'ƏN POPULYAR',
-        'plan_choose' => 'Müraciət Et',
-        'reviews_title' => 'Tələbələrimizin Uğur Hekayələri',
-        'reviews_sub' => 'Məzunlarımız hazırda harada çalışırlar?',
-        'form_title' => 'Təhsil Məsləhətçisi ilə Əlaqə',
-        'form_sub' => 'Hansı sahənin sizə uyğun olduğunu bilmirsiniz? Məlumatlarınızı yazın, pulsuz istiqamətləndirək.',
-        'form_name' => 'Adınız və Soyadınız',
-        'form_phone' => 'Telefon Nömrəniz',
-        'form_course' => 'Maraqlandığınız Sahə',
-        'form_submit' => 'Pulsuz Konsultasiya Al',
-        'form_success' => 'Müraciətiniz qəbul olundu! Təhsil koordinatorumuz 15 dəqiqəyə zəng edəcək.',
-        'modal_title' => 'Kursun Video İcmalı',
-        'modal_syllabus' => 'Proqram Silabusu:',
-        'modal_close' => 'Bağla',
-        'modal_join' => 'Bu Kursa Qeydiyyat',
-        'wa_consult' => 'WhatsApp Məsləhət',
-        'plan_feat_mentor' => 'Canlı mentor sessiyaları və tapşırıq analizi',
-        'plan_feat_portfolio' => 'Portfelio üçün 4 real kommersiya layihəsi',
-        'plan_feat_intern' => 'Aparıcı İT şirkətlərində təcrübə zəmanəti',
-        'plan_feat_cv' => 'CV və LinkedIn profil optimizasiyası',
-        'plan_feat_vip_hours' => 'Fərdi təlimçi ilə 24 saat canlı dərs',
-        'plan_feat_vip_feedback' => 'Sürətli kod yoxlanışı və gündəlik feedback',
-        'plan_feat_vip_rec' => 'Xarici şirkətlərə birbaşa tövsiyə məktubu',
-        'rev_1_text' => '"React və Node.js kursundan sonra 3 ay ərzində junior developer olaraq bank sektorunda ilk işimi tapdım. Mentorların dəstəyi inanılmaz idi!"',
-        'rev_2_text' => '"UI/UX kursu təkcə dizayn alətlərini deyil, həm də biznes düşüncəsini və istifadəçi psixologiyasını öyrətdi. Hazırda Upwork-də uğurla fəaliyyət göstərirəm."',
-        'rev_3_text' => '"Python və Data Science proqramı sayəsində sıfırdan maşın öyrənməsi modelləri qurmağı öyrəndim. Müasir AI kitabxanaları ilə işləmək böyük üstünlükdür."',
-        'stat_lbl_graduates' => 'Məzunlar',
+        'nav_exam' => 'Sınaq İmtahanı',
+        'nav_board' => 'Uğur Lövhəsi',
+        'nav_enroll' => 'Qeydiyyat',
+        'hero_badge' => 'I–IV QRUP ÜZRƏ DİM FORMATINDA HAZIRLIQ',
+        'hero_title_1' => 'Universitetə qəbulunuzu',
+        'hero_title_2' => 'Sky EDU ilə təmin edin',
+        'hero_desc' => 'Azərbaycanda tədris olunan 9 əsas fənn üzrə I–IV qruplara hazırlıq: təcrübəli müəllimlər, həftəlik sınaq imtahanları və nəticəyə əsaslanan inkişaf.',
+        'hero_cta' => 'Fənləri kəşf et',
+        'hero_trial' => 'Pulsuz sınaq imtahanı',
+        'stat_students' => '2,500+ Tələbə',
+        'stat_rating' => '4.9/5 Məmnuniyyət',
+        'stat_admitted' => '87% Qəbul',
+        'stat_lbl_students' => 'Tələbə',
         'stat_lbl_satisfaction' => 'Məmnuniyyət',
-        'stat_lbl_employed' => 'İşə Qəbul',
-        'footer_desc' => 'Bu veb-sayt onlayn təhsil platformaları, kurslar və təlim mərkəzləri üçün Skyweb tərəfindən hazırlanmış nümunədir.',
+        'stat_lbl_admitted' => 'Universitetə qəbul',
+        'hero_img_alt' => 'Sky EDU tələbələri dərsdə',
+        'subjects_title' => 'Fənlər və Qəbul Qrupları',
+        'subjects_sub' => 'DİM proqramına uyğun 9 fənn, I–IV qruplar üzrə birləşdirilmiş.',
+        'groups_heading' => 'Qəbul qrupları',
+        'group_1' => 'I qrup',
+        'group_2' => 'II qrup',
+        'group_3' => 'III qrup',
+        'group_4' => 'IV qrup',
+        'group_1_desc' => 'Texniki və mühəndislik ixtisasları',
+        'group_2_desc' => 'Tibb, biologiya və aqrar ixtisaslar',
+        'group_3_desc' => 'Humanitar, hüquq və pedaqoji ixtisaslar',
+        'group_4_desc' => 'İqtisadiyyat, idarəetmə və beynəlxalq münasibətlər',
+        'group_package' => 'Qrup paketi',
+        'group_choose' => 'Paketi seç',
+        'all_subjects_heading' => 'Bütün fənlər',
+        'subject_price_note' => '1 fənn',
+        'subject_enroll' => 'Qeydiyyat',
+        'subject_exam' => 'Sınaq imtahanı',
+        'mentors_title' => 'Müəllimlərimiz',
+        'mentors_sub' => 'Sahəsində təcrübəli, DİM formatında hazırlıq keçən müəllimlər.',
+        'mentor_exp' => 'il təcrübə',
+        'mentor_subjects' => 'Fənlər',
+        'teacher_role_1' => 'Riyaziyyat və Fizika müəllimi',
+        'teacher_role_2' => 'Azərbaycan dili və Ədəbiyyat müəlliməsi',
+        'teacher_role_3' => 'Kimya və Biologiya müəllimi',
+        'teacher_role_4' => 'İngilis dili müəlliməsi',
+        'teacher_role_5' => 'Tarix müəllimi',
+        'teacher_role_6' => 'Rus dili müəlliməsi',
+        'pricing_title' => 'Hazırlıq Paketləri',
+        'pricing_sub' => 'Hədəfinizə uyğun formatı seçin — fərdi fənn, qrup paketi və ya 1-on-1.',
+        'plan_single' => 'Tək fənn',
+        'plan_group' => 'Qrup paketi',
+        'plan_vip' => '1-on-1 fərdi',
+        'plan_best' => 'ƏN POPULYAR',
+        'plan_choose' => 'Müraciət et',
+        'plan_single_f1' => 'İstənilən 1 fənn üzrə tam hazırlıq',
+        'plan_single_f2' => 'Canlı və yazılmış dərslər, iş vərəqləri',
+        'plan_single_f3' => 'Bütün sınaq imtahanlarında iştirak',
+        'plan_group_f1' => 'Bir qəbul qrupu üzrə 3 fənn',
+        'plan_group_f2' => 'Həftəlik DİM formatında sınaq imtahanları',
+        'plan_group_f3' => 'Müəllimlərin cavab izahları və mentor dəstəyi',
+        'plan_group_f4' => 'Bütün dərs materialları və nəticə hesabatı',
+        'plan_vip_f1' => 'Fərdi müəllimlə 24 saat canlı dərs',
+        'plan_vip_f2' => 'Şəxsi hazırlıq planı və gündəlik nəzarət',
+        'plan_vip_f3' => 'Fərdi sınaq imtahanları və valideyn hesabatı',
+        'bundles_title' => 'Endirimli Xüsusi Təkliflər',
+        'bundles_sub' => 'Bir neçə fənni birlikdə götürün və daha çox qənaət edin.',
+        'bundle_offer' => 'XÜSUSİ TƏKLİF',
+        'bundle_save' => 'Qənaət',
+        'bundle_old' => 'Əvvəl',
+        'bundle_choose' => 'Paketi seç',
+        'bundle_1_name' => '2 Fənn Paketi',
+        'bundle_1_desc' => 'İstənilən 2 fənn birlikdə',
+        'bundle_1_f1' => 'İstənilən 2 fənn üzrə tam giriş',
+        'bundle_1_f2' => 'Bütün canlı dərslər və materiallar',
+        'bundle_1_f3' => 'Sınaq imtahanlarında iştirak',
+        'bundle_2_name' => '4 Fənn Paketi',
+        'bundle_2_desc' => 'I–IV qrup üzrə istənilən 4 fənn',
+        'bundle_2_f1' => '4 fənn üzrə bütün dərslər',
+        'bundle_2_f2' => 'Bütün sınaq imtahanları və nəticə hesabatı',
+        'bundle_2_f3' => 'Müəllim dəstəyi və sual-cavab sessiyaları',
+        'bundle_2_f4' => 'Qəbul strategiyası üzrə konsultasiya',
+        'bundle_3_name' => '4 Fənn + 1-on-1 Mentor',
+        'bundle_3_desc' => '4 fənn paketi + fərdi müəllim dəstəyi',
+        'bundle_3_f1' => '4 fənn paketinin bütün imkanları',
+        'bundle_3_f2' => 'Fərdi müəllimlə 24 saat canlı dərs',
+        'bundle_3_f3' => 'Şəxsi hazırlıq planı və həftəlik hesabat',
+        'bundle_3_f4' => 'Test strategiyası və müsahibə hazırlığı',
+        'bundle_note' => 'Birkart / Tamkart ilə faizsiz hissə-hissə ödəniş mümkündür.',
+        'how_title' => 'Necə İşləyir?',
+        'how_sub' => '4 sadə addımla universitetə hazırlığınıza başlayın.',
+        'step_1_t' => 'Qeydiyyat',
+        'step_1_d' => 'Onlayn formanı doldurun və ya WhatsApp ilə yazın — sizi 15 dəqiqəyə çağıraq.',
+        'step_2_t' => 'Səviyyə testi və plan',
+        'step_2_d' => 'Bilik səviyyənizi müəyyən edib qrupunuza uyğun fərdi hazırlıq planı tərtib edirik.',
+        'step_3_t' => 'Dərslər və sınaqlar',
+        'step_3_d' => 'Canlı dərslərlə mövzuları mənimsəyin, həftəlik sınaq imtahanlarında özünüzü yoxlayın.',
+        'step_4_t' => 'Qəbul uğuru',
+        'step_4_d' => 'Nəticələrinizi izləyin, zəif mövzuları bağlayın və universitetə qəbulunuzu təmin edin.',
+        'services_title' => 'Xidmətlərimiz',
+        'services_sub' => 'Hazırlıq boyunca sizi dəstəkləyən xidmətlər.',
+        'svc_1_t' => 'Təcrübəli müəllimlər',
+        'svc_1_d' => 'DİM proqramını dərindən bilən, nəticəyə fokuslanan müəllimlər.',
+        'svc_2_t' => 'DİM formatında sınaqlar',
+        'svc_2_d' => 'Həftəlik sınaq imtahanları, dərhal nəticə və cavab izahları.',
+        'svc_3_t' => 'Qrup və fərdi dərslər',
+        'svc_3_d' => 'Qəbul qruplarına uyğun qrup dərsləri və ya 1-on-1 format.',
+        'svc_4_t' => 'Valideyn hesabatı',
+        'svc_4_d' => 'Davamiyyət, nəticə dinamikası və müəllim rəyləri barədə məlumat.',
+        'board_title' => 'Uğurlu Tələbələrin Lövhəsi',
+        'board_sub' => 'Yüksək DİM balı toplayan tələbələrimiz və qəbul olduqları ixtisaslar.',
+        'board_score' => 'bal',
+        'board_rank' => 'yer',
+        'board_q1' => '"Həftəlik sınaqlar sayəsində öz səviyyəmi dəqiq gördüm və nəticəmi 380-dən yuxarı qaldırdım."',
+        'board_q2' => '"Müəllimlərin cavab izahları zəif mövzularımı tez bağlamağa kömək etdi."',
+        'board_q3' => '"Biologiya və kimyadan məşğələlər Tibb Universitetinə qəbulumda həlledici oldu."',
+        'board_q4' => '"Sınaq imtahanlarında özümü real imtahan şəraitində yoxlamaq mənə böyük inam verdi."',
+        'board_q5' => '"Riyaziyyat üzrə fərdi planım sayəsində IV qrupda yüksək bal topladım."',
+        'board_q6' => '"Tarix fənnində xronologiyanı sistemli təkrar etmək nəticəmi əhəmiyyətli dərəcədə artırdı."',
+        'board_1_uni' => 'ADA Universiteti',
+        'board_1_spec' => 'Kompüter elmləri · I qrup',
+        'board_2_uni' => 'Azərbaycan Dövlət Neft və Sənaye Universiteti',
+        'board_2_spec' => 'Neft-qaz mühəndisliyi · I qrup',
+        'board_3_uni' => 'Azərbaycan Tibb Universiteti',
+        'board_3_spec' => 'Müalicə işi · II qrup',
+        'board_4_uni' => 'Bakı Dövlət Universiteti',
+        'board_4_spec' => 'Hüquqşünaslıq · III qrup',
+        'board_5_uni' => 'Azərbaycan Dövlət İqtisad Universiteti (UNEC)',
+        'board_5_spec' => 'Beynəlxalq iqtisadiyyat · IV qrup',
+        'board_6_uni' => 'Azərbaycan Dövlət Pedaqoji Universiteti',
+        'board_6_spec' => 'Tarix müəllimliyi · III qrup',
+        'exam_title' => 'Sınaq İmtahanları',
+        'exam_sub' => 'Qısa formatda onlayn sınaq: 5 sual, 5 dəqiqə. Nəticə, izahlar və reytinq dərhal açıqlanır.',
+        'exam_questions' => 'sual',
+        'exam_minutes' => 'dəqiqə',
+        'exam_start' => 'İmtahana qoşul',
+        'exam_reg_title' => 'İmtahana qeydiyyat',
+        'exam_reg_sub' => 'Adınızı və telefon nömrənizi yazın, sonra imtahana başlayın.',
+        'exam_name' => 'Adınız və Soyadınız',
+        'exam_name_ph' => 'Məsələn: Rəşad Əliyev',
+        'exam_phone' => 'Telefon nömrəniz',
+        'exam_phone_ph' => '+994 50 123 45 67',
+        'exam_selected' => 'Seçilmiş fənn',
+        'exam_begin' => 'İmtahana başla',
+        'exam_prev' => 'Əvvəlki',
+        'exam_next' => 'Növbəti',
+        'exam_finish' => 'İmtahanı bitir',
+        'exam_time_left' => 'Qalan vaxt',
+        'exam_progress' => 'Sual',
+        'exam_q_of' => '/',
+        'exam_submitting' => 'Yoxlanılır...',
+        'exam_result_title' => 'İmtahan nəticəniz',
+        'exam_correct' => 'Doğru cavab',
+        'exam_wrong' => 'Səhv cavab',
+        'exam_percent' => 'Faiz',
+        'exam_rank' => 'Ümumi reytinqdə yeriniz',
+        'exam_subject_rank' => 'Fənn üzrə yeriniz',
+        'exam_review_title' => 'Cavabların izahı',
+        'exam_your_answer' => 'Sizin cavabınız',
+        'exam_correct_answer' => 'Düzgün cavab',
+        'exam_unanswered' => 'Cavab verilməyib',
+        'exam_explain' => 'İzah',
+        'exam_retry' => 'Yenidən cəhd et',
+        'exam_other' => 'Başqa fənn seç',
+        'exam_board_title' => 'Reytinq Cədvəli',
+        'exam_board_sub' => 'Ən yüksək nəticələr',
+        'exam_board_rank' => 'Yer',
+        'exam_board_name' => 'Tələbə',
+        'exam_board_subject' => 'Fənn',
+        'exam_board_score' => 'Bal',
+        'exam_board_percent' => 'Faiz',
+        'exam_board_empty' => 'Hələ nəticə yoxdur.',
+        'exam_err_name' => 'Adınızı ən azı 2 hərflə yazın.',
+        'exam_err_phone' => 'Düzgün telefon nömrəsi yazın.',
+        'exam_err_submit' => 'Nəticəni göndərmək alınmadı. Yenidən cəhd edin.',
+        'exam_time_up' => 'Vaxt bitdi! İmtahan avtomatik yoxlanılır...',
+        'exam_close' => 'Bağla',
+        'form_title' => 'Təhsil Məsləhətçisi ilə Əlaqə',
+        'form_sub' => 'Hansı qrup və fənlərin sizə uyğun olduğunu bilmirsiniz? Məlumatlarınızı yazın, pulsuz istiqamətləndirək.',
+        'form_benefit_1' => 'Qeydiyyatdan keçən ilk 20 tələbəyə 15% endirim',
+        'form_benefit_2' => 'Birkart / Tamkart ilə faizsiz hissə-hissə ödəniş',
+        'form_name' => 'Adınız və Soyadınız',
+        'form_name_ph' => 'Məsələn: Rəşad Əliyev',
+        'form_phone' => 'Telefon Nömrəniz',
+        'form_phone_ph' => '+994 50 234 56 78',
+        'form_course' => 'Maraqlandığınız fənn və ya paket',
+        'form_submit' => 'Pulsuz Konsultasiya Al',
+        'footer_desc' => 'Bu veb-sayt universitetə hazırlıq mərkəzləri və təhsil platformaları üçün Skyweb tərəfindən hazırlanmış nümunədir.',
         'all_rights' => 'Bütün hüquqlar qorunur.',
     ],
     'en' => [
         'banner_text' => 'This is a demo website — Created by Skyweb',
         'back_to_sky' => 'Back to Skyweb',
         'brand_name' => 'Sky EDU',
-        'brand_tag' => 'Next-Gen Tech & Career Academy',
-        'nav_courses' => 'Courses',
-        'nav_mentors' => 'Mentors',
+        'brand_tag' => 'University Preparation Academy',
+        'nav_subjects' => 'Subjects',
+        'nav_groups' => 'Groups',
+        'nav_mentors' => 'Teachers',
         'nav_pricing' => 'Pricing',
-        'nav_reviews' => 'Stories',
-        'nav_enroll' => 'Get Started',
-        'hero_badge' => 'MOST IN-DEMAND TECH SKILLS OF 2026',
-        'hero_title_1' => 'Master Future Skills.',
-        'hero_title_2' => 'Accelerate Career.',
-        'hero_desc' => 'Learn from leading industry practitioners through real-world hands-on projects. Recognized certificates & career support.',
-        'hero_cta' => 'Explore All Courses',
-        'hero_trial' => 'Free Trial Lesson',
-        'stat_students' => '4,500+ Graduates',
-        'stat_rating' => '4.9/5 Student Rating',
-        'stat_hired' => '88% Hiring Rate',
-        'cat_all' => 'All Programs',
-        'cat_dev' => 'Development',
-        'cat_design' => 'UI/UX Design',
-        'cat_data' => 'AI & Data Science',
-        'cat_marketing' => 'Digital Marketing',
-        'courses_title' => 'Top Career Programs',
-        'courses_sub' => 'Hands-on curriculum engineered from novice to industry-ready pro.',
-        'lessons_count' => 'Lessons',
-        'hours_count' => 'Hours',
-        'level_all' => 'Beginner to Advanced',
-        'btn_preview' => 'Video Preview',
-        'btn_enroll' => 'Enroll Now',
-        'mentors_title' => 'Learn From Top Practitioners',
-        'mentors_sub' => 'Senior engineers & product designers from global tech hubs.',
-        'pricing_title' => 'Tuition Plans',
-        'pricing_sub' => 'Pick the optimal plan suited to your learning goals.',
-        'plan_standard' => 'Single Course',
-        'plan_bootcamp' => 'Career Bootcamp',
-        'plan_vip' => '1-on-1 Mentorship',
-        'plan_best' => 'MOST POPULAR',
-        'plan_choose' => 'Enroll in Plan',
-        'reviews_title' => 'Graduate Success Stories',
-        'reviews_sub' => 'See where our alumni work after graduation.',
-        'form_title' => 'Talk to an Academic Advisor',
-        'form_sub' => 'Unsure which tech path fits your goals? Request a free consultation.',
-        'form_name' => 'Full Name',
-        'form_phone' => 'Phone Number',
-        'form_course' => 'Interested Program',
-        'form_submit' => 'Request Free Advice',
-        'form_success' => 'Thank you! An academic coordinator will contact you in 15 minutes.',
-        'modal_title' => 'Course Syllabus & Video Preview',
-        'modal_syllabus' => 'Curriculum Breakdown:',
-        'modal_close' => 'Close',
-        'modal_join' => 'Enroll in this Program',
-        'wa_consult' => 'WhatsApp Advice',
-        'plan_feat_mentor' => 'Live mentor sessions & homework code review',
-        'plan_feat_portfolio' => '4 commercial projects for your portfolio',
-        'plan_feat_intern' => 'Internship guarantee at leading tech companies',
-        'plan_feat_cv' => 'Career coaching & LinkedIn profile optimization',
-        'plan_feat_vip_hours' => '24 hours of 1-on-1 private instruction',
-        'plan_feat_vip_feedback' => 'Instant code reviews & daily feedback',
-        'plan_feat_vip_rec' => 'Direct recommendation letter to global firms',
-        'rev_1_text' => '"After the React and Node.js course, I landed my first junior developer role in the banking sector within 3 months. Incredible mentor support!"',
-        'rev_2_text' => '"The UI/UX course taught not only design tools, but also business acumen and user psychology. Currently thriving on Upwork!"',
-        'rev_3_text' => '"Thanks to Python and Data Science, I learned how to build machine learning models from scratch. Hands-on AI skills are a huge advantage."',
-        'stat_lbl_graduates' => 'Graduates',
+        'nav_exam' => 'Trial Exam',
+        'nav_board' => 'Success Board',
+        'nav_enroll' => 'Enroll',
+        'hero_badge' => 'DIM-FORMAT PREPARATION FOR GROUPS I–IV',
+        'hero_title_1' => 'Secure your university',
+        'hero_title_2' => 'admission with Sky EDU',
+        'hero_desc' => 'Preparation for Groups I–IV in 9 core school subjects: experienced teachers, weekly trial exams and result-driven progress.',
+        'hero_cta' => 'Explore subjects',
+        'hero_trial' => 'Free trial exam',
+        'stat_students' => '2,500+ Students',
+        'stat_rating' => '4.9/5 Satisfaction',
+        'stat_admitted' => '87% Admitted',
+        'stat_lbl_students' => 'Students',
         'stat_lbl_satisfaction' => 'Satisfaction',
-        'stat_lbl_employed' => 'Employed',
-        'footer_desc' => 'This demo was created by Skyweb to demonstrate high-converting online academies & course portals.',
+        'stat_lbl_admitted' => 'University admission',
+        'hero_img_alt' => 'Sky EDU students in class',
+        'subjects_title' => 'Subjects & Admission Groups',
+        'subjects_sub' => '9 subjects aligned with the DIM programme, grouped across Groups I–IV.',
+        'groups_heading' => 'Admission groups',
+        'group_1' => 'Group I',
+        'group_2' => 'Group II',
+        'group_3' => 'Group III',
+        'group_4' => 'Group IV',
+        'group_1_desc' => 'Engineering and technical majors',
+        'group_2_desc' => 'Medicine, biology and agricultural majors',
+        'group_3_desc' => 'Humanities, law and education majors',
+        'group_4_desc' => 'Economics, management and international relations',
+        'group_package' => 'Group package',
+        'group_choose' => 'Choose package',
+        'all_subjects_heading' => 'All subjects',
+        'subject_price_note' => '1 subject',
+        'subject_enroll' => 'Enroll',
+        'subject_exam' => 'Trial exam',
+        'mentors_title' => 'Our Teachers',
+        'mentors_sub' => 'Experienced teachers focused on DIM-style exam preparation.',
+        'mentor_exp' => 'years of experience',
+        'mentor_subjects' => 'Subjects',
+        'teacher_role_1' => 'Mathematics & Physics Teacher',
+        'teacher_role_2' => 'Azerbaijani Language & Literature Teacher',
+        'teacher_role_3' => 'Chemistry & Biology Teacher',
+        'teacher_role_4' => 'English Teacher',
+        'teacher_role_5' => 'History Teacher',
+        'teacher_role_6' => 'Russian Teacher',
+        'pricing_title' => 'Preparation Packages',
+        'pricing_sub' => 'Choose the format that fits your goal — single subject, group package or 1-on-1.',
+        'plan_single' => 'Single Subject',
+        'plan_group' => 'Group Package',
+        'plan_vip' => '1-on-1 Private',
+        'plan_best' => 'MOST POPULAR',
+        'plan_choose' => 'Apply now',
+        'plan_single_f1' => 'Full preparation in any 1 subject',
+        'plan_single_f2' => 'Live and recorded lessons, worksheets',
+        'plan_single_f3' => 'Access to all trial exams',
+        'plan_group_f1' => '3 subjects of one admission group',
+        'plan_group_f2' => 'Weekly DIM-style trial exams',
+        'plan_group_f3' => 'Teacher explanations and mentor support',
+        'plan_group_f4' => 'All study materials and progress report',
+        'plan_vip_f1' => '24 hours of live lessons with a private teacher',
+        'plan_vip_f2' => 'Personal study plan and daily supervision',
+        'plan_vip_f3' => 'Individual trial exams and parent reports',
+        'bundles_title' => 'Special Discount Offers',
+        'bundles_sub' => 'Take several subjects together and save more.',
+        'bundle_offer' => 'SPECIAL OFFER',
+        'bundle_save' => 'You save',
+        'bundle_old' => 'Was',
+        'bundle_choose' => 'Choose package',
+        'bundle_1_name' => '2-Subject Bundle',
+        'bundle_1_desc' => 'Any 2 subjects together',
+        'bundle_1_f1' => 'Full access to any 2 subjects',
+        'bundle_1_f2' => 'All live lessons and materials',
+        'bundle_1_f3' => 'Participation in trial exams',
+        'bundle_2_name' => '4-Subject Bundle',
+        'bundle_2_desc' => 'Any 4 subjects from Groups I–IV',
+        'bundle_2_f1' => 'All lessons in 4 subjects',
+        'bundle_2_f2' => 'All trial exams and progress report',
+        'bundle_2_f3' => 'Teacher support and Q&A sessions',
+        'bundle_2_f4' => 'Admission strategy consultation',
+        'bundle_3_name' => '4 Subjects + 1-on-1 Mentor',
+        'bundle_3_desc' => '4-subject bundle + private teacher support',
+        'bundle_3_f1' => 'Everything in the 4-subject bundle',
+        'bundle_3_f2' => '24 hours of live lessons with a private teacher',
+        'bundle_3_f3' => 'Personal study plan and weekly report',
+        'bundle_3_f4' => 'Test strategy and interview preparation',
+        'bundle_note' => 'Interest-free installments available with Birkart / Tamkart.',
+        'how_title' => 'How It Works',
+        'how_sub' => 'Start preparing for university in 4 simple steps.',
+        'step_1_t' => 'Registration',
+        'step_1_d' => 'Fill in the online form or message us on WhatsApp — we will call you in 15 minutes.',
+        'step_2_t' => 'Level test & plan',
+        'step_2_d' => 'We assess your level and create a personal preparation plan for your group.',
+        'step_3_t' => 'Lessons & mock exams',
+        'step_3_d' => 'Master topics in live lessons and test yourself in weekly trial exams.',
+        'step_4_t' => 'Admission success',
+        'step_4_d' => 'Track your results, close weak topics and secure your university admission.',
+        'services_title' => 'Our Services',
+        'services_sub' => 'Support services throughout your preparation.',
+        'svc_1_t' => 'Experienced teachers',
+        'svc_1_d' => 'Teachers who know the DIM programme deeply and focus on results.',
+        'svc_2_t' => 'DIM-style mock exams',
+        'svc_2_d' => 'Weekly trial exams with instant results and answer explanations.',
+        'svc_3_t' => 'Group and private lessons',
+        'svc_3_d' => 'Group classes matched to admission groups or 1-on-1 format.',
+        'svc_4_t' => 'Parent reports',
+        'svc_4_d' => 'Attendance, performance dynamics and teacher feedback.',
+        'board_title' => 'Top Students Board',
+        'board_sub' => 'Our students with high DIM scores and the majors they were admitted to.',
+        'board_score' => 'score',
+        'board_rank' => 'place',
+        'board_q1' => '"Thanks to weekly mock exams I saw my real level and raised my score above 380."',
+        'board_q2' => '"The teachers\' answer explanations helped me close my weak topics quickly."',
+        'board_q3' => '"Biology and chemistry classes were decisive for my admission to the Medical University."',
+        'board_q4' => '"Testing myself under real exam conditions gave me great confidence."',
+        'board_q5' => '"My individual maths plan helped me score high in Group IV."',
+        'board_q6' => '"Systematic revision of history timelines significantly improved my result."',
+        'board_1_uni' => 'ADA University',
+        'board_1_spec' => 'Computer Science · Group I',
+        'board_2_uni' => 'Azerbaijan State Oil and Industry University',
+        'board_2_spec' => 'Petroleum Engineering · Group I',
+        'board_3_uni' => 'Azerbaijan Medical University',
+        'board_3_spec' => 'General Medicine · Group II',
+        'board_4_uni' => 'Baku State University',
+        'board_4_spec' => 'Law · Group III',
+        'board_5_uni' => 'Azerbaijan State University of Economics (UNEC)',
+        'board_5_spec' => 'International Economics · Group IV',
+        'board_6_uni' => 'Azerbaijan State Pedagogical University',
+        'board_6_spec' => 'History Teaching · Group III',
+        'exam_title' => 'Trial Exams',
+        'exam_sub' => 'A quick online trial: 5 questions, 5 minutes. Your score, explanations and rank are shown instantly.',
+        'exam_questions' => 'questions',
+        'exam_minutes' => 'min',
+        'exam_start' => 'Join exam',
+        'exam_reg_title' => 'Exam registration',
+        'exam_reg_sub' => 'Enter your name and phone number, then start the exam.',
+        'exam_name' => 'Full Name',
+        'exam_name_ph' => 'e.g. Rashad Aliyev',
+        'exam_phone' => 'Phone number',
+        'exam_phone_ph' => '+994 50 123 45 67',
+        'exam_selected' => 'Selected subject',
+        'exam_begin' => 'Start exam',
+        'exam_prev' => 'Previous',
+        'exam_next' => 'Next',
+        'exam_finish' => 'Finish exam',
+        'exam_time_left' => 'Time left',
+        'exam_progress' => 'Question',
+        'exam_q_of' => '/',
+        'exam_submitting' => 'Checking...',
+        'exam_result_title' => 'Your Result',
+        'exam_correct' => 'Correct',
+        'exam_wrong' => 'Wrong',
+        'exam_percent' => 'Percent',
+        'exam_rank' => 'Overall rank',
+        'exam_subject_rank' => 'Subject rank',
+        'exam_review_title' => 'Answer explanations',
+        'exam_your_answer' => 'Your answer',
+        'exam_correct_answer' => 'Correct answer',
+        'exam_unanswered' => 'Not answered',
+        'exam_explain' => 'Explanation',
+        'exam_retry' => 'Try again',
+        'exam_other' => 'Choose another subject',
+        'exam_board_title' => 'Leaderboard',
+        'exam_board_sub' => 'Top results',
+        'exam_board_rank' => 'Rank',
+        'exam_board_name' => 'Student',
+        'exam_board_subject' => 'Subject',
+        'exam_board_score' => 'Score',
+        'exam_board_percent' => 'Percent',
+        'exam_board_empty' => 'No results yet.',
+        'exam_err_name' => 'Enter your name (at least 2 characters).',
+        'exam_err_phone' => 'Enter a valid phone number.',
+        'exam_err_submit' => 'Could not submit the result. Please try again.',
+        'exam_time_up' => 'Time is up! Submitting automatically...',
+        'exam_close' => 'Close',
+        'form_title' => 'Talk to an Academic Advisor',
+        'form_sub' => 'Not sure which group or subjects fit you? Leave your details and get free guidance.',
+        'form_benefit_1' => '15% discount for the first 20 students who register',
+        'form_benefit_2' => 'Interest-free installments with Birkart / Tamkart',
+        'form_name' => 'Full Name',
+        'form_name_ph' => 'e.g. Rashad Aliyev',
+        'form_phone' => 'Phone Number',
+        'form_phone_ph' => '+994 50 234 56 78',
+        'form_course' => 'Subject or package of interest',
+        'form_submit' => 'Get Free Consultation',
+        'footer_desc' => 'This demo website was created by Skyweb for university preparation centres and education platforms.',
         'all_rights' => 'All rights reserved.',
     ],
     'tr' => [
         'banner_text' => 'Bu bir örnek sitedir — Skyweb tarafından hazırlanmıştır',
         'back_to_sky' => 'Skyweb\'e Dön',
         'brand_name' => 'Sky EDU',
-        'brand_tag' => 'Geleceğin Teknoloji & Kariyer Akademisi',
-        'nav_courses' => 'Kurslar',
-        'nav_mentors' => 'Eğitmenler',
+        'brand_tag' => 'Üniversiteye Hazırlık Akademisi',
+        'nav_subjects' => 'Dersler',
+        'nav_groups' => 'Gruplar',
+        'nav_mentors' => 'Öğretmenler',
         'nav_pricing' => 'Fiyatlar',
-        'nav_reviews' => 'Yorumlar',
-        'nav_enroll' => 'Hemen Başla',
-        'hero_badge' => '2026\'NIN EN ÇOK ARANAN TEKNOLOJİ YETENEKLERİ',
-        'hero_title_1' => 'Geleceğin Becerilerini',
-        'hero_title_2' => 'Bugün Kazanın',
-        'hero_desc' => 'Sektörün uzmanlarından canlı projeler üzerinde öğrenin. Uluslararası sertifika ve kariyer mentörlüğü desteği.',
-        'hero_cta' => 'Kursları Keşfet',
-        'hero_trial' => 'Ücretsiz Deneme Dersi',
-        'stat_students' => '4,500+ Mezun',
+        'nav_exam' => 'Deneme Sınavı',
+        'nav_board' => 'Başarı Panosu',
+        'nav_enroll' => 'Kayıt',
+        'hero_badge' => 'I–IV. GRUP İÇİN DİM FORMATINDA HAZIRLIK',
+        'hero_title_1' => 'Üniversite kabulünüzü',
+        'hero_title_2' => 'Sky EDU ile garantileyin',
+        'hero_desc' => '9 temel ders üzere I–IV. gruplara hazırlık: deneyimli öğretmenler, haftalık deneme sınavları ve sonuca dayalı gelişim.',
+        'hero_cta' => 'Dersleri keşfet',
+        'hero_trial' => 'Ücretsiz deneme sınavı',
+        'stat_students' => '2.500+ Öğrenci',
         'stat_rating' => '4.9/5 Memnuniyet',
-        'stat_hired' => '%88 İşe Yerleşme',
-        'cat_all' => 'Tümü',
-        'cat_dev' => 'Yazılım',
-        'cat_design' => 'UI/UX Tasarım',
-        'cat_data' => 'Yapay Zeka & Veri',
-        'cat_marketing' => 'Dijital Pazarlama',
-        'courses_title' => 'Popüler Eğitim Programları',
-        'courses_sub' => 'Sıfırdan profesyonel seviyeye uygulamalı eğitim içeriği.',
-        'lessons_count' => 'Ders',
-        'hours_count' => 'Saat',
-        'level_all' => 'Başlangıçtan İleriye',
-        'btn_preview' => 'Video Önizleme',
-        'btn_enroll' => 'Kursa Katıl',
-        'mentors_title' => 'Alanında Uzman Eğitmenler',
-        'mentors_sub' => 'Önde gelen teknoloji firmalarında aktif çalışan tecrübeli mentörler.',
-        'pricing_title' => 'Eğitim Paketleri',
-        'pricing_sub' => 'Kariyer hedeflerinize uygun eğitim planını belirleyin.',
-        'plan_standard' => 'Tek Kurs',
-        'plan_bootcamp' => 'Kariyer Kampı',
-        'plan_vip' => 'Birebir Mentörlük',
-        'plan_best' => 'EN ÇOK SEÇİLEN',
-        'plan_choose' => 'Paketi Seç',
-        'reviews_title' => 'Öğrenci Başarı Hikayeleri',
-        'reviews_sub' => 'Mezunlarımız prestijli firmalarda kariyerlerine başladı.',
-        'form_title' => 'Eğitim Danışmanımızla Görüşün',
-        'form_sub' => 'Hangi alanın size uygun olduğunu birlikte belirleyelim.',
-        'form_name' => 'Adınız Soyadınız',
-        'form_phone' => 'Telefon Numaranız',
-        'form_course' => 'İlgilendiğiniz Alan',
-        'form_submit' => 'Ücretsiz Danışmanlık Al',
-        'form_success' => 'Talebiniz alındı! Eğitim danışmanımız 15 dakika içinde arayacaktır.',
-        'modal_title' => 'Kurs Tanıtımı ve Video İnceleme',
-        'modal_syllabus' => 'Müfredat Başlıkları:',
-        'modal_close' => 'Kapat',
-        'modal_join' => 'Bu Kursa Kaydol',
-        'wa_consult' => 'WhatsApp Danışman',
-        'plan_feat_mentor' => 'Canlı mentör oturumları ve ödev analizi',
-        'plan_feat_portfolio' => 'Portföyünüz için 4 gerçek ticari proje',
-        'plan_feat_intern' => 'Önde gelen teknoloji firmalarında staj garantisi',
-        'plan_feat_cv' => 'CV ve LinkedIn profil optimizasyonu',
-        'plan_feat_vip_hours' => 'Birebir eğitmenle 24 saat canlı özel ders',
-        'plan_feat_vip_feedback' => 'Hızlı kod inceleme ve günlük geri bildirim',
-        'plan_feat_vip_rec' => 'Küresel şirketlere doğrudan referans mektubu',
-        'rev_1_text' => '"React ve Node.js kursundan sonra 3 ay içinde bankacılık sektöründe junior yazılımcı olarak işe başladım. Mentör desteği harikaydı!"',
-        'rev_2_text' => '"UI/UX kursu sadece araçları değil, iş mantığını ve kullanıcı psikolojisini de öğretti. Şu an Upwork\'te serbest tasarımcıyım."',
-        'rev_3_text' => '"Python ve Veri Bilimi programı sayesinde sıfırdan makine öğrenimi modelleri kurmayı öğrendim. Modern AI kütüphaneleriyle çalışmak büyük avantaj."',
-        'stat_lbl_graduates' => 'Mezun',
+        'stat_admitted' => '%87 Yerleşme',
+        'stat_lbl_students' => 'Öğrenci',
         'stat_lbl_satisfaction' => 'Memnuniyet',
-        'stat_lbl_employed' => 'İstihdam',
-        'footer_desc' => 'Bu demo, eğitim kurumları ve online akademi projeleri için Skyweb tarafından hazırlanmıştır.',
+        'stat_lbl_admitted' => 'Üniversiteye yerleşme',
+        'hero_img_alt' => 'Sky EDU öğrencileri derste',
+        'subjects_title' => 'Dersler ve Kabul Grupları',
+        'subjects_sub' => 'DİM programına uygun 9 ders, I–IV. gruplar halinde düzenlenmiştir.',
+        'groups_heading' => 'Kabul grupları',
+        'group_1' => 'I. Grup',
+        'group_2' => 'II. Grup',
+        'group_3' => 'III. Grup',
+        'group_4' => 'IV. Grup',
+        'group_1_desc' => 'Mühendislik ve teknik bölümler',
+        'group_2_desc' => 'Tıp, biyoloji ve tarım bölümleri',
+        'group_3_desc' => 'Beşeri bilimler, hukuk ve eğitim bölümleri',
+        'group_4_desc' => 'Ekonomi, yönetim ve uluslararası ilişkiler',
+        'group_package' => 'Grup paketi',
+        'group_choose' => 'Paketi seç',
+        'all_subjects_heading' => 'Tüm dersler',
+        'subject_price_note' => '1 ders',
+        'subject_enroll' => 'Kayıt ol',
+        'subject_exam' => 'Deneme sınavı',
+        'mentors_title' => 'Öğretmenlerimiz',
+        'mentors_sub' => 'Alanında deneyimli, DİM formatında hazırlık yapan öğretmenler.',
+        'mentor_exp' => 'yıl deneyim',
+        'mentor_subjects' => 'Dersler',
+        'teacher_role_1' => 'Matematik ve Fizik Öğretmeni',
+        'teacher_role_2' => 'Azerbaycan Dili ve Edebiyatı Öğretmeni',
+        'teacher_role_3' => 'Kimya ve Biyoloji Öğretmeni',
+        'teacher_role_4' => 'İngilizce Öğretmeni',
+        'teacher_role_5' => 'Tarih Öğretmeni',
+        'teacher_role_6' => 'Rusça Öğretmeni',
+        'pricing_title' => 'Hazırlık Paketleri',
+        'pricing_sub' => 'Hedefinize uygun formatı seçin — tek ders, grup paketi veya birebir.',
+        'plan_single' => 'Tek Ders',
+        'plan_group' => 'Grup Paketi',
+        'plan_vip' => 'Birebir Özel',
+        'plan_best' => 'EN ÇOK TERCİH EDİLEN',
+        'plan_choose' => 'Başvur',
+        'plan_single_f1' => 'İstediğiniz 1 dersten tam hazırlık',
+        'plan_single_f2' => 'Canlı ve kayıtlı dersler, çalışma kağıtları',
+        'plan_single_f3' => 'Tüm deneme sınavlarına erişim',
+        'plan_group_f1' => 'Bir kabul grubundan 3 ders',
+        'plan_group_f2' => 'Haftalık DİM formatında deneme sınavları',
+        'plan_group_f3' => 'Öğretmen açıklamaları ve mentör desteği',
+        'plan_group_f4' => 'Tüm ders materyalleri ve sonuç raporu',
+        'plan_vip_f1' => 'Birebir öğretmenle 24 saat canlı ders',
+        'plan_vip_f2' => 'Kişisel çalışma planı ve günlük takip',
+        'plan_vip_f3' => 'Bireysel deneme sınavları ve veli raporu',
+        'bundles_title' => 'İndirimli Özel Teklifler',
+        'bundles_sub' => 'Birkaç dersi birlikte alın ve daha fazla tasarruf edin.',
+        'bundle_offer' => 'ÖZEL TEKLİF',
+        'bundle_save' => 'Tasarruf',
+        'bundle_old' => 'Önce',
+        'bundle_choose' => 'Paketi seç',
+        'bundle_1_name' => '2 Ders Paketi',
+        'bundle_1_desc' => 'İstediğiniz 2 ders birlikte',
+        'bundle_1_f1' => 'İstediğiniz 2 derse tam erişim',
+        'bundle_1_f2' => 'Tüm canlı dersler ve materyaller',
+        'bundle_1_f3' => 'Deneme sınavlarına katılım',
+        'bundle_2_name' => '4 Ders Paketi',
+        'bundle_2_desc' => 'I–IV. gruplardan istediğiniz 4 ders',
+        'bundle_2_f1' => '4 derste tüm dersler',
+        'bundle_2_f2' => 'Tüm deneme sınavları ve sonuç raporu',
+        'bundle_2_f3' => 'Öğretmen desteği ve soru-cevap oturumları',
+        'bundle_2_f4' => 'Kabul stratejisi danışmanlığı',
+        'bundle_3_name' => '4 Ders + Birebir Mentör',
+        'bundle_3_desc' => '4 ders paketi + bireysel öğretmen desteği',
+        'bundle_3_f1' => '4 ders paketinin tüm imkanları',
+        'bundle_3_f2' => 'Birebir öğretmenle 24 saat canlı ders',
+        'bundle_3_f3' => 'Kişisel hazırlık planı ve haftalık rapor',
+        'bundle_3_f4' => 'Test stratejisi ve mülakat hazırlığı',
+        'bundle_note' => 'Birkart / Tamkart ile faizsiz taksit imkanı mevcuttur.',
+        'how_title' => 'Nasıl Çalışır?',
+        'how_sub' => '4 basit adımla üniversiteye hazırlığa başlayın.',
+        'step_1_t' => 'Kayıt',
+        'step_1_d' => 'Online formu doldurun veya WhatsApp\'tan yazın — sizi 15 dakika içinde arayalım.',
+        'step_2_t' => 'Seviye testi ve plan',
+        'step_2_d' => 'Bilgi seviyenizi belirleyip grubunuza uygun kişisel hazırlık planı hazırlıyoruz.',
+        'step_3_t' => 'Dersler ve deneme sınavları',
+        'step_3_d' => 'Canlı derslerle konuları öğrenin, haftalık deneme sınavlarında kendinizi test edin.',
+        'step_4_t' => 'Kabul başarısı',
+        'step_4_d' => 'Sonuçlarınızı takip edin, zayıf konuları kapatın ve üniversite kabulünüzü garantileyin.',
+        'services_title' => 'Hizmetlerimiz',
+        'services_sub' => 'Hazırlık süreci boyunca sizi destekleyen hizmetler.',
+        'svc_1_t' => 'Deneyimli öğretmenler',
+        'svc_1_d' => 'DİM programını derinlemesine bilen, sonuca odaklı öğretmenler.',
+        'svc_2_t' => 'DİM formatında deneme sınavları',
+        'svc_2_d' => 'Anında sonuç ve cevap açıklamalarıyla haftalık deneme sınavları.',
+        'svc_3_t' => 'Grup ve bireysel dersler',
+        'svc_3_d' => 'Kabul gruplarına uygun grup dersleri veya birebir format.',
+        'svc_4_t' => 'Veli raporları',
+        'svc_4_d' => 'Devam durumu, performans gelişimi ve öğretmen görüşleri.',
+        'board_title' => 'Başarılı Öğrenciler Panosu',
+        'board_sub' => 'Yüksek DİM puanı alan ve kabul edildikleri bölümlere yerleşen öğrencilerimiz.',
+        'board_score' => 'puan',
+        'board_rank' => 'sıra',
+        'board_q1' => '"Haftalık deneme sınavları sayesinde gerçek seviyemi gördüm ve puanımı 380\'in üzerine çıkardım."',
+        'board_q2' => '"Öğretmenlerin cevap açıklamaları zayıf konularımı hızla kapatmama yardımcı oldu."',
+        'board_q3' => '"Biyoloji ve kimya dersleri Tıp Üniversitesine kabulümde belirleyici oldu."',
+        'board_q4' => '"Deneme sınavlarında kendimi gerçek sınav koşullarında test etmek bana büyük güven verdi."',
+        'board_q5' => '"Matematikteki bireysel planım sayesinde IV. grupta yüksek puan aldım."',
+        'board_q6' => '"Tarih dersinde kronolojiyi sistemli tekrar etmek sonucumu önemli ölçüde artırdı."',
+        'board_1_uni' => 'ADA Üniversitesi',
+        'board_1_spec' => 'Bilgisayar Bilimleri · I. Grup',
+        'board_2_uni' => 'Azerbaycan Devlet Petrol ve Sanayi Üniversitesi',
+        'board_2_spec' => 'Petrol ve Gaz Mühendisliği · I. Grup',
+        'board_3_uni' => 'Azerbaycan Tıp Üniversitesi',
+        'board_3_spec' => 'Tıp · II. Grup',
+        'board_4_uni' => 'Bakü Devlet Üniversitesi',
+        'board_4_spec' => 'Hukuk · III. Grup',
+        'board_5_uni' => 'Azerbaycan Devlet İktisat Üniversitesi (UNEC)',
+        'board_5_spec' => 'Uluslararası Ekonomi · IV. Grup',
+        'board_6_uni' => 'Azerbaycan Devlet Pedagoji Üniversitesi',
+        'board_6_spec' => 'Tarih Öğretmenliği · III. Grup',
+        'exam_title' => 'Deneme Sınavları',
+        'exam_sub' => 'Kısa çevrimiçi deneme: 5 soru, 5 dakika. Puanınız, açıklamalar ve sıralamanız anında gösterilir.',
+        'exam_questions' => 'soru',
+        'exam_minutes' => 'dakika',
+        'exam_start' => 'Sınava katıl',
+        'exam_reg_title' => 'Sınav kaydı',
+        'exam_reg_sub' => 'Adınızı ve telefon numaranızı yazın, ardından sınava başlayın.',
+        'exam_name' => 'Adınız Soyadınız',
+        'exam_name_ph' => 'Örn: Reşad Aliyev',
+        'exam_phone' => 'Telefon numaranız',
+        'exam_phone_ph' => '+994 50 123 45 67',
+        'exam_selected' => 'Seçilen ders',
+        'exam_begin' => 'Sınava başla',
+        'exam_prev' => 'Önceki',
+        'exam_next' => 'Sonraki',
+        'exam_finish' => 'Sınavı bitir',
+        'exam_time_left' => 'Kalan süre',
+        'exam_progress' => 'Soru',
+        'exam_q_of' => '/',
+        'exam_submitting' => 'Kontrol ediliyor...',
+        'exam_result_title' => 'Sınav Sonucunuz',
+        'exam_correct' => 'Doğru',
+        'exam_wrong' => 'Yanlış',
+        'exam_percent' => 'Yüzde',
+        'exam_rank' => 'Genel sıralamanız',
+        'exam_subject_rank' => 'Ders sıralamanız',
+        'exam_review_title' => 'Cevap açıklamaları',
+        'exam_your_answer' => 'Sizin cevabınız',
+        'exam_correct_answer' => 'Doğru cevap',
+        'exam_unanswered' => 'Cevap verilmedi',
+        'exam_explain' => 'Açıklama',
+        'exam_retry' => 'Tekrar dene',
+        'exam_other' => 'Başka ders seç',
+        'exam_board_title' => 'Sıralama Tablosu',
+        'exam_board_sub' => 'En yüksek sonuçlar',
+        'exam_board_rank' => 'Sıra',
+        'exam_board_name' => 'Öğrenci',
+        'exam_board_subject' => 'Ders',
+        'exam_board_score' => 'Puan',
+        'exam_board_percent' => 'Yüzde',
+        'exam_board_empty' => 'Henüz sonuç yok.',
+        'exam_err_name' => 'Adınızı en az 2 harfle yazın.',
+        'exam_err_phone' => 'Geçerli bir telefon numarası yazın.',
+        'exam_err_submit' => 'Sonuç gönderilemedi. Lütfen tekrar deneyin.',
+        'exam_time_up' => 'Süre doldu! Sınav otomatik kontrol ediliyor...',
+        'exam_close' => 'Kapat',
+        'form_title' => 'Eğitim Danışmanımızla Görüşün',
+        'form_sub' => 'Hangi grup ve derslerin size uygun olduğunu bilmiyor musunuz? Bilgilerinizi yazın, ücretsiz yönlendirelim.',
+        'form_benefit_1' => 'İlk 20 kayıtlı öğrenciye %15 indirim',
+        'form_benefit_2' => 'Birkart / Tamkart ile faizsiz taksit imkanı',
+        'form_name' => 'Adınız Soyadınız',
+        'form_name_ph' => 'Örn: Reşad Aliyev',
+        'form_phone' => 'Telefon Numaranız',
+        'form_phone_ph' => '+994 50 234 56 78',
+        'form_course' => 'İlgilendiğiniz ders veya paket',
+        'form_submit' => 'Ücretsiz Danışmanlık Al',
+        'footer_desc' => 'Bu demo web sitesi üniversiteye hazırlık merkezleri ve eğitim platformları için Skyweb tarafından hazırlanmıştır.',
         'all_rights' => 'Tüm hakları saklıdır.',
     ],
     'ru' => [
         'banner_text' => 'Это демонстрационный сайт — Создан в Skyweb',
         'back_to_sky' => 'Назад в Skyweb',
         'brand_name' => 'Sky EDU',
-        'brand_tag' => 'Академия современных IT-профессий',
-        'nav_courses' => 'Курсы',
+        'brand_tag' => 'Академия подготовки к университету',
+        'nav_subjects' => 'Предметы',
+        'nav_groups' => 'Группы',
         'nav_mentors' => 'Преподаватели',
-        'nav_pricing' => 'Тарифы',
-        'nav_reviews' => 'Отзывы',
-        'nav_enroll' => 'Начать обучение',
-        'hero_badge' => 'САМЫЕ ВОСТРЕБОВАННЫЕ НАВЫКИ 2026 ГОДА',
-        'hero_title_1' => 'Освойте профессию',
-        'hero_title_2' => 'будущего уже сегодня',
-        'hero_desc' => 'Обучение на реальных проектах под руководством сеньор-разработчиков. Международный диплом и помощь в трудоустройстве.',
-        'hero_cta' => 'Выбрать программу',
-        'hero_trial' => 'Бесплатный урок',
-        'stat_students' => '4,500+ Выпускников',
-        'stat_rating' => '4.9/5 Оценка студентов',
-        'stat_hired' => '88% Трудоустроены',
-        'cat_all' => 'Все курсы',
-        'cat_dev' => 'Программирование',
-        'cat_design' => 'UI/UX Дизайн',
-        'cat_data' => 'ИИ и Data Science',
-        'cat_marketing' => 'Digital Маркетинг',
-        'courses_title' => 'Популярные образовательные программы',
-        'courses_sub' => 'От базовых основ до уверенного уровня Middle специалиста.',
-        'lessons_count' => 'Уроков',
-        'hours_count' => 'Часов практики',
-        'level_all' => 'С нуля до профи',
-        'btn_preview' => 'Превью курса',
-        'btn_enroll' => 'Записаться на курс',
-        'mentors_title' => 'Наши наставники',
-        'mentors_sub' => 'Практикующие эксперты из крупнейших международных IT-компаний.',
-        'pricing_title' => 'Тарифы на обучение',
-        'pricing_sub' => 'Выберите подходящий формат обучения под ваш график.',
-        'plan_standard' => 'Один курс',
-        'plan_bootcamp' => 'Карьерный Буткемп',
-        'plan_vip' => '1-на-1 с Ментором',
-        'plan_best' => 'ПОПУЛЯРНЫЙ',
-        'plan_choose' => 'Поступить на курс',
-        'reviews_title' => 'Истории успеха студентов',
-        'reviews_sub' => 'Где сегодня работают наши выпускники?',
-        'form_title' => 'Консультация с куратором',
-        'form_sub' => 'Не знаете, какое направление выбрать? Оставьте заявку, поможем определиться.',
-        'form_name' => 'Ваше имя',
+        'nav_pricing' => 'Цены',
+        'nav_exam' => 'Пробный экзамен',
+        'nav_board' => 'Доска успеха',
+        'nav_enroll' => 'Записаться',
+        'hero_badge' => 'ПОДГОТОВКА В ФОРМАТЕ DIM ДЛЯ ГРУПП I–IV',
+        'hero_title_1' => 'Обеспечьте поступление',
+        'hero_title_2' => 'в университет со Sky EDU',
+        'hero_desc' => 'Подготовка по 9 основным школьным предметам для групп I–IV: опытные преподаватели, еженедельные пробные экзамены и рост по результатам.',
+        'hero_cta' => 'Выбрать предметы',
+        'hero_trial' => 'Бесплатный пробный экзамен',
+        'stat_students' => '2 500+ студентов',
+        'stat_rating' => '4.9/5 Удовлетворённость',
+        'stat_admitted' => '87% Поступили',
+        'stat_lbl_students' => 'Студенты',
+        'stat_lbl_satisfaction' => 'Удовлетворённость',
+        'stat_lbl_admitted' => 'Поступление в вуз',
+        'hero_img_alt' => 'Студенты Sky EDU на занятии',
+        'subjects_title' => 'Предметы и группы поступления',
+        'subjects_sub' => '9 предметов по программе DIM, объединённые по группам I–IV.',
+        'groups_heading' => 'Группы поступления',
+        'group_1' => 'I группа',
+        'group_2' => 'II группа',
+        'group_3' => 'III группа',
+        'group_4' => 'IV группа',
+        'group_1_desc' => 'Технические и инженерные специальности',
+        'group_2_desc' => 'Медицина, биология и аграрные специальности',
+        'group_3_desc' => 'Гуманитарные, юридические и педагогические специальности',
+        'group_4_desc' => 'Экономика, управление и международные отношения',
+        'group_package' => 'Групповой пакет',
+        'group_choose' => 'Выбрать пакет',
+        'all_subjects_heading' => 'Все предметы',
+        'subject_price_note' => '1 предмет',
+        'subject_enroll' => 'Записаться',
+        'subject_exam' => 'Пробный экзамен',
+        'mentors_title' => 'Наши преподаватели',
+        'mentors_sub' => 'Опытные преподаватели, готовящие в формате DIM.',
+        'mentor_exp' => 'лет опыта',
+        'mentor_subjects' => 'Предметы',
+        'teacher_role_1' => 'Преподаватель математики и физики',
+        'teacher_role_2' => 'Преподаватель азербайджанского языка и литературы',
+        'teacher_role_3' => 'Преподаватель химии и биологии',
+        'teacher_role_4' => 'Преподаватель английского языка',
+        'teacher_role_5' => 'Преподаватель истории',
+        'teacher_role_6' => 'Преподаватель русского языка',
+        'pricing_title' => 'Пакеты подготовки',
+        'pricing_sub' => 'Выберите формат под вашу цель — один предмет, групповой пакет или 1-на-1.',
+        'plan_single' => 'Один предмет',
+        'plan_group' => 'Групповой пакет',
+        'plan_vip' => '1-на-1 индивидуально',
+        'plan_best' => 'САМЫЙ ПОПУЛЯРНЫЙ',
+        'plan_choose' => 'Оставить заявку',
+        'plan_single_f1' => 'Полная подготовка по любому 1 предмету',
+        'plan_single_f2' => 'Живые и записанные уроки, рабочие листы',
+        'plan_single_f3' => 'Доступ ко всем пробным экзаменам',
+        'plan_group_f1' => '3 предмета одной группы поступления',
+        'plan_group_f2' => 'Еженедельные пробные экзамены в формате DIM',
+        'plan_group_f3' => 'Объяснения преподавателей и поддержка наставника',
+        'plan_group_f4' => 'Все материалы и отчёт об успеваемости',
+        'plan_vip_f1' => '24 часа живых занятий с личным преподавателем',
+        'plan_vip_f2' => 'Личный учебный план и ежедневный контроль',
+        'plan_vip_f3' => 'Индивидуальные пробные экзамены и отчёты для родителей',
+        'bundles_title' => 'Специальные предложения со скидкой',
+        'bundles_sub' => 'Берите несколько предметов вместе и экономьте больше.',
+        'bundle_offer' => 'ОСОБОЕ ПРЕДЛОЖЕНИЕ',
+        'bundle_save' => 'Выгода',
+        'bundle_old' => 'Было',
+        'bundle_choose' => 'Выбрать пакет',
+        'bundle_1_name' => 'Пакет из 2 предметов',
+        'bundle_1_desc' => 'Любые 2 предмета вместе',
+        'bundle_1_f1' => 'Полный доступ к любым 2 предметам',
+        'bundle_1_f2' => 'Все живые уроки и материалы',
+        'bundle_1_f3' => 'Участие в пробных экзаменах',
+        'bundle_2_name' => 'Пакет из 4 предметов',
+        'bundle_2_desc' => 'Любые 4 предмета из групп I–IV',
+        'bundle_2_f1' => 'Все уроки по 4 предметам',
+        'bundle_2_f2' => 'Все пробные экзамены и отчёт об успеваемости',
+        'bundle_2_f3' => 'Поддержка преподавателей и сессии вопросов-ответов',
+        'bundle_2_f4' => 'Консультация по стратегии поступления',
+        'bundle_3_name' => '4 предмета + наставник 1-на-1',
+        'bundle_3_desc' => 'Пакет из 4 предметов + поддержка личного преподавателя',
+        'bundle_3_f1' => 'Всё из пакета 4 предметов',
+        'bundle_3_f2' => '24 часа живых уроков с личным преподавателем',
+        'bundle_3_f3' => 'Личный план подготовки и еженедельный отчёт',
+        'bundle_3_f4' => 'Стратегия тестов и подготовка к собеседованию',
+        'bundle_note' => 'Доступна беспроцентная рассрочка (Birkart / Tamkart).',
+        'how_title' => 'Как это работает?',
+        'how_sub' => 'Начните подготовку к университету за 4 простых шага.',
+        'step_1_t' => 'Регистрация',
+        'step_1_d' => 'Заполните онлайн-форму или напишите в WhatsApp — мы позвоним вам через 15 минут.',
+        'step_2_t' => 'Тест уровня и план',
+        'step_2_d' => 'Определяем ваш уровень и составляем индивидуальный план подготовки для вашей группы.',
+        'step_3_t' => 'Уроки и пробные экзамены',
+        'step_3_d' => 'Осваивайте темы на живых уроках и проверяйте себя на еженедельных пробных экзаменах.',
+        'step_4_t' => 'Поступление',
+        'step_4_d' => 'Отслеживайте результаты, закрывайте слабые темы и обеспечивайте поступление в вуз.',
+        'services_title' => 'Наши услуги',
+        'services_sub' => 'Сервисы поддержки на протяжении всей подготовки.',
+        'svc_1_t' => 'Опытные преподаватели',
+        'svc_1_d' => 'Преподаватели, глубоко знающие программу DIM и ориентированные на результат.',
+        'svc_2_t' => 'Пробные экзамены в формате DIM',
+        'svc_2_d' => 'Еженедельные пробные экзамены с мгновенным результатом и объяснениями.',
+        'svc_3_t' => 'Групповые и индивидуальные занятия',
+        'svc_3_d' => 'Групповые занятия по группам поступления или формат 1-на-1.',
+        'svc_4_t' => 'Отчёты для родителей',
+        'svc_4_d' => 'Посещаемость, динамика результатов и комментарии преподавателей.',
+        'board_title' => 'Доска успешных студентов',
+        'board_sub' => 'Наши студенты с высокими баллами DIM и специальности, на которые они поступили.',
+        'board_score' => 'балл',
+        'board_rank' => 'место',
+        'board_q1' => '"Благодаря еженедельным пробным экзаменам я увидел свой реальный уровень и поднял балл выше 380."',
+        'board_q2' => '"Объяснения ответов от преподавателей помогли мне быстро закрыть слабые темы."',
+        'board_q3' => '"Занятия по биологии и химии сыграли решающую роль при поступлении в Медицинский университет."',
+        'board_q4' => '"Проверка себя в реальных экзаменационных условиях придала мне большую уверенность."',
+        'board_q5' => '"Индивидуальный план по математике помог мне набрать высокий балл в IV группе."',
+        'board_q6' => '"Систематическое повторение хронологии по истории значительно улучшило мой результат."',
+        'board_1_uni' => 'Университет ADA',
+        'board_1_spec' => 'Компьютерные науки · I группа',
+        'board_2_uni' => 'Азербайджанский государственный университет нефти и промышленности',
+        'board_2_spec' => 'Нефтегазовая инженерия · I группа',
+        'board_3_uni' => 'Азербайджанский медицинский университет',
+        'board_3_spec' => 'Лечебное дело · II группа',
+        'board_4_uni' => 'Бакинский государственный университет',
+        'board_4_spec' => 'Юриспруденция · III группа',
+        'board_5_uni' => 'Азербайджанский государственный экономический университет (UNEC)',
+        'board_5_spec' => 'Международная экономика · IV группа',
+        'board_6_uni' => 'Азербайджанский государственный педагогический университет',
+        'board_6_spec' => 'Преподавание истории · III группа',
+        'exam_title' => 'Пробные экзамены',
+        'exam_sub' => 'Короткий онлайн-экзамен: 5 вопросов, 5 минут. Результат, объяснения и место в рейтинге сразу.',
+        'exam_questions' => 'вопросов',
+        'exam_minutes' => 'мин',
+        'exam_start' => 'Начать экзамен',
+        'exam_reg_title' => 'Регистрация на экзамен',
+        'exam_reg_sub' => 'Введите имя и номер телефона, затем начните экзамен.',
+        'exam_name' => 'Имя и фамилия',
+        'exam_name_ph' => 'Например: Рашад Алиев',
+        'exam_phone' => 'Номер телефона',
+        'exam_phone_ph' => '+994 50 123 45 67',
+        'exam_selected' => 'Выбранный предмет',
+        'exam_begin' => 'Начать экзамен',
+        'exam_prev' => 'Назад',
+        'exam_next' => 'Далее',
+        'exam_finish' => 'Завершить экзамен',
+        'exam_time_left' => 'Осталось времени',
+        'exam_progress' => 'Вопрос',
+        'exam_q_of' => '/',
+        'exam_submitting' => 'Проверяется...',
+        'exam_result_title' => 'Ваш результат',
+        'exam_correct' => 'Правильных',
+        'exam_wrong' => 'Ошибок',
+        'exam_percent' => 'Процент',
+        'exam_rank' => 'Место в общем рейтинге',
+        'exam_subject_rank' => 'Место по предмету',
+        'exam_review_title' => 'Объяснение ответов',
+        'exam_your_answer' => 'Ваш ответ',
+        'exam_correct_answer' => 'Правильный ответ',
+        'exam_unanswered' => 'Без ответа',
+        'exam_explain' => 'Объяснение',
+        'exam_retry' => 'Попробовать снова',
+        'exam_other' => 'Выбрать другой предмет',
+        'exam_board_title' => 'Таблица рейтинга',
+        'exam_board_sub' => 'Лучшие результаты',
+        'exam_board_rank' => 'Место',
+        'exam_board_name' => 'Студент',
+        'exam_board_subject' => 'Предмет',
+        'exam_board_score' => 'Балл',
+        'exam_board_percent' => 'Процент',
+        'exam_board_empty' => 'Результатов пока нет.',
+        'exam_err_name' => 'Введите имя (минимум 2 буквы).',
+        'exam_err_phone' => 'Введите корректный номер телефона.',
+        'exam_err_submit' => 'Не удалось отправить результат. Попробуйте снова.',
+        'exam_time_up' => 'Время вышло! Экзамен проверяется автоматически...',
+        'exam_close' => 'Закрыть',
+        'form_title' => 'Консультация с учебным куратором',
+        'form_sub' => 'Не знаете, какая группа и предметы вам подходят? Оставьте данные, и мы бесплатно поможем.',
+        'form_benefit_1' => 'Скидка 15% первым 20 записавшимся студентам',
+        'form_benefit_2' => 'Беспроцентная рассрочка (Birkart / Tamkart)',
+        'form_name' => 'Ваше имя и фамилия',
+        'form_name_ph' => 'Например: Рашад Алиев',
         'form_phone' => 'Номер телефона',
-        'form_course' => 'Желаемый курс',
+        'form_phone_ph' => '+994 50 234 56 78',
+        'form_course' => 'Интересующий предмет или пакет',
         'form_submit' => 'Получить консультацию',
-        'form_success' => 'Заявка принята! Куратор свяжется с вами в течение 15 минут.',
-        'modal_title' => 'Программа и видео-превью курса',
-        'modal_syllabus' => 'Краткая программа модулей:',
-        'modal_close' => 'Закрыть',
-        'modal_join' => 'Забронировать место',
-        'wa_consult' => 'Консультация в WhatsApp',
-        'plan_feat_mentor' => 'Живые менторские сессии и ревью кода',
-        'plan_feat_portfolio' => '4 реальных коммерческих проекта в портфолио',
-        'plan_feat_intern' => 'Гарантия стажировки в ведущих IT-компаниях',
-        'plan_feat_cv' => 'Оптимизация резюме и профиля в LinkedIn',
-        'plan_feat_vip_hours' => '24 часа индивидуальных занятий с ментором',
-        'plan_feat_vip_feedback' => 'Быстрое ревью кода и ежедневная обратная связь',
-        'plan_feat_vip_rec' => 'Прямое рекомендательное письмо в международные компании',
-        'rev_1_text' => '"После курса React и Node.js я за 3 месяца нашел свою первую работу junior разработчиком в банке. Поддержка менторов была невероятной!"',
-        'rev_2_text' => '"Курс UI/UX научил не просто инструментам дизайна, а бизнес-мышлению и психологии пользователей. Сейчас успешно работаю на Upwork."',
-        'rev_3_text' => '"Благодаря программе по Python и Data Science я с нуля научился строить модели машинного обучения. Работа с современными AI библиотеками — огромное преимущество."',
-        'stat_lbl_graduates' => 'Выпускников',
-        'stat_lbl_satisfaction' => 'Удовлетворенность',
-        'stat_lbl_employed' => 'Трудоустроено',
-        'footer_desc' => 'Данный демонстрационный сайт разработан Skyweb для онлайн-школ, учебных центров и академий.',
+        'footer_desc' => 'Этот демонстрационный сайт создан Skyweb для центров подготовки к университету и образовательных платформ.',
         'all_rights' => 'Все права защищены.',
     ],
 ];
-
 $lang = current_lang();
 $t = $demo_texts[$lang] ?? $demo_texts['az'];
 
-$edu_extra = [
+$subjectTexts = [
     'az' => [
-        'nav_subjects' => 'Fənlər', 'nav_exam' => 'İmtahan', 'nav_board' => 'Uğur Lövhəsi',
-        'subjects_title' => 'Tədris Olunan Fənlər', 'subjects_sub' => 'Hər fənn üzrə modullar, müddət və qiymət.',
-        'subj_topics' => 'Mövzular', 'subj_from' => 'Qiymət',
-        'instructors_title' => 'Müəllim və Müəllimələrimiz', 'instructors_sub' => 'Sahəsində təcrübəli, real layihələrdə çalışan təlimçilər.',
-        'mentor_exp' => 'il təcrübə', 'mentor_courses' => 'Tədris etdiyi fənnlər',
-        'bundles_title' => 'Endirimli Xüsusi Təkliflər', 'bundles_sub' => '4 fənn birlikdə daha sərfəli — məhdud müddətli paketlər.',
-        'bundle_offer' => 'XÜSUSİ TƏKLİF', 'bundle_save' => 'Qənaət', 'bundle_old' => 'Əvvəl', 'bundle_choose' => 'Paketi seç',
-        'bundle_1_name' => '2 Fənn Paketi', 'bundle_1_desc' => 'İstənilən 2 fənn birlikdə',
-        'bundle_1_f1' => 'İstənilən 2 fənn üzrə tam giriş', 'bundle_1_f2' => 'Bütün video dərslər və materiallar', 'bundle_1_f3' => 'Sınaq imtahanlarında iştirak',
-        'bundle_2_name' => '4 Fənn Paketi', 'bundle_2_desc' => 'Fullstack + UI/UX + AI/Data + Marketinq',
-        'bundle_2_f1' => '4 fənn üzrə bütün dərslər (ömürlük giriş)', 'bundle_2_f2' => 'Bütün sınaq imtahanları və sertifikat', 'bundle_2_f3' => 'Karyera dəstəyi və portfel layihələri', 'bundle_2_f4' => 'Mentorla həftəlik canlı sual-cavab',
-        'bundle_3_name' => '4 Fənn + 1-on-1 Mentor', 'bundle_3_desc' => '4 fənn paketi + fərdi mentor dəstəyi',
-        'bundle_3_f1' => '4 fənn paketinin bütün imkanları', 'bundle_3_f2' => 'Fərdi mentorla 24 saat canlı dərs', 'bundle_3_f3' => 'CV, LinkedIn və müsahibə hazırlığı', 'bundle_3_f4' => 'Xarici şirkətlərə tövsiyə məktubu',
-        'bundle_note' => 'Birkart / Tamkart ilə faizsiz hissə-hissə ödəniş mümkündür.',
-        'how_title' => 'Necə İşləyir?', 'how_sub' => '4 sadə addımla kursa qoşulun və nəticəyə çatın.',
-        'step_1_t' => 'Qeydiyyat', 'step_1_d' => 'Onlayn formanı doldurun və ya WhatsApp ilə yazın — sizi 15 dəqiqəyə çağıraq.',
-        'step_2_t' => 'Dərslər', 'step_2_d' => 'Canlı və ya yazılmış dərsləri izləyin, praktiki tapşırıqları yerinə yetirin.',
-        'step_3_t' => 'Sınaq İmtahanları', 'step_3_d' => 'Hər fənn üzrə test imtahanı verin, cavabları dərhal görün və reytinqdə yerinizi izləyin.',
-        'step_4_t' => 'Sertifikat və Karyera', 'step_4_d' => 'Kursu bitirin, sertifikat alın və karyera dəstəyi ilə işə başlayın.',
-        'services_title' => 'Xidmətlərimiz', 'services_sub' => 'Kurs boyunca sizi dəstəkləyən xidmətlər.',
-        'svc_1_t' => 'Canlı Mentor Dəstəyi', 'svc_1_d' => 'Suallarınıza cavab, kod yoxlanışı və fərdi rəy.',
-        'svc_2_t' => 'Real Layihələr', 'svc_2_d' => 'Portfolio üçün kommersiya səviyyəli layihələr.',
-        'svc_3_t' => 'Sertifikat', 'svc_3_d' => 'Beynəlxalq standartlara uyğun bitirmə sertifikatı.',
-        'svc_4_t' => 'Karyera Xidməti', 'svc_4_d' => 'CV, LinkedIn, müsahibə hazırlığı və iş təklifləri.',
-        'board_title' => 'Uğurlu Tələbələrin Lövhəsi', 'board_sub' => 'Ən yüksək bal toplayan tələbələrimiz və onların uğur hekayələri.',
-        'board_score' => 'Topladığı bal', 'board_rank' => 'Reytinq yeri',
-        'board_q4' => '"Sınaq imtahanları sayəsində öz səviyyəmi dəqiq gördüm və növbəti dərslərə daha həvəslə hazırlaşdım."',
-        'board_q5' => '"Mentorların dəstəyi ilə ilk layihəmi portfelimə əlavə etdim və sifarişlər almağa başladım."',
-        'board_q6' => '"Hər həftə imtahan verib reytinqdə yerimi izləmək məni inanılmaz motivasiya edirdi."',
-        'exam_title' => 'Sınaq İmtahanları',
-        'exam_sub' => 'Qeydiyyatdan keçin, imtahanı onlayn verin — nəticəniz, cavabların izahı və reytinqdə yeriniz dərhal açıqlanır.',
-        'exam_pick' => 'Fənn seçin', 'exam_questions' => 'sual', 'exam_minutes' => 'dəqiqə', 'exam_start' => 'İmtahana qoşul',
-        'exam_reg_title' => 'İmtahana qeydiyyat', 'exam_reg_sub' => 'Adınızı və telefon nömrənizi yazın, sonra imtahana başlayın.',
-        'exam_name' => 'Adınız və Soyadınız', 'exam_name_ph' => 'Məsələn: Rəşad Əliyev',
-        'exam_phone' => 'Telefon nömrəniz', 'exam_phone_ph' => '+994 50 123 45 67',
-        'exam_selected' => 'Seçilmiş fənn', 'exam_begin' => 'İmtahana başla',
-        'exam_prev' => 'Əvvəlki', 'exam_next' => 'Növbəti', 'exam_finish' => 'İmtahanı bitir',
-        'exam_time_left' => 'Qalan vaxt', 'exam_progress' => 'Sual', 'exam_q_of' => '/', 'exam_submitting' => 'Yoxlanılır...',
-        'exam_result_title' => 'İmtahan nəticəniz', 'exam_correct' => 'Doğru cavab', 'exam_wrong' => 'Səhv cavab',
-        'exam_percent' => 'Faiz', 'exam_rank' => 'Ümumi reytinqdə yeriniz', 'exam_subject_rank' => 'Fənn üzrə yeriniz',
-        'exam_review_title' => 'Cavabların izahı', 'exam_your_answer' => 'Sizin cavabınız', 'exam_correct_answer' => 'Düzgün cavab',
-        'exam_unanswered' => 'Cavab verilməyib', 'exam_explain' => 'İzah', 'exam_retry' => 'Yenidən cəhd et', 'exam_other' => 'Başqa fənn seç',
-        'exam_board_title' => 'Reytinq Cədvəli', 'exam_board_sub' => 'Ən yüksək nəticələr',
-        'exam_board_rank' => 'Yer', 'exam_board_name' => 'Tələbə', 'exam_board_subject' => 'Fənn', 'exam_board_score' => 'Bal', 'exam_board_percent' => 'Faiz',
-        'exam_board_empty' => 'Hələ nəticə yoxdur.',
-        'exam_err_name' => 'Adınızı ən azı 2 hərflə yazın.', 'exam_err_phone' => 'Düzgün telefon nömrəsi yazın.',
-        'exam_err_submit' => 'Nəticəni göndərmək alınmadı. Yenidən cəhd edin.',
-        'exam_time_up' => 'Vaxt bitdi! İmtahan avtomatik yoxlanılır...', 'exam_close' => 'Bağla',
-        'exam_subj_dev' => 'Fullstack JavaScript (React & Node.js)', 'exam_subj_design' => 'UI/UX & Məhsul Dizaynı',
-        'exam_subj_data' => 'Süni İntellekt & Data Science', 'exam_subj_marketing' => 'Rəqəmsal Marketinq & SMM',
+        'math' => ['name' => 'Riyaziyyat', 'desc' => 'Riyazi məntiq, tənliklər, funksiyalar, həndəsə və DİM test tapşırıqları.'],
+        'physics' => ['name' => 'Fizika', 'desc' => 'Mexanika, elektrik, optika və termodinamikadan DİM formatında mövzu və məsələ həlli.'],
+        'chemistry' => ['name' => 'Kimya', 'desc' => 'Ümumi və üzvi kimyanın əsasları, hesablama məsələləri və reaksiya tənlikləri.'],
+        'biology' => ['name' => 'Biologiya', 'desc' => 'Hüceyrə, genetika, insan fiziologiyası və ekologiya üzrə nəzəri və test hazırlığı.'],
+        'az_lang' => ['name' => 'Azərbaycan dili', 'desc' => 'Orfoqrafiya, qrammatika, mətn təhlili və DİM testlərində rast gəlinən tapşırıq növləri.'],
+        'literature' => ['name' => 'Ədəbiyyat', 'desc' => 'Azərbaycan və dünya ədəbiyyatı, əsər təhlili və yaradıcılıq xülasələri.'],
+        'history' => ['name' => 'Tarix', 'desc' => 'Azərbaycan və ümumi tarix, xronologiya, tarixi şəxsiyyətlər və səbəb-nəticə təhlili.'],
+        'english' => ['name' => 'İngilis dili', 'desc' => 'Qrammatika, oxu və mətn anlama, lüğət və DİM formatında testləşmə.'],
+        'russian' => ['name' => 'Rus dili', 'desc' => 'Qrammatika, oxu, lüğət və DİM testlərinə uyğun praktiki çalışmalar.'],
     ],
     'en' => [
-        'nav_subjects' => 'Subjects', 'nav_exam' => 'Exams', 'nav_board' => 'Success Board',
-        'subjects_title' => 'Subjects We Teach', 'subjects_sub' => 'Modules, duration and price for each subject.',
-        'subj_topics' => 'Topics', 'subj_from' => 'Price',
-        'instructors_title' => 'Our Teachers & Mentors', 'instructors_sub' => 'Experienced instructors working on real projects.',
-        'mentor_exp' => 'years of experience', 'mentor_courses' => 'Subjects taught',
-        'bundles_title' => 'Special Discount Offers', 'bundles_sub' => 'Learn 4 subjects together for less — limited-time packages.',
-        'bundle_offer' => 'SPECIAL OFFER', 'bundle_save' => 'You save', 'bundle_old' => 'Was', 'bundle_choose' => 'Choose package',
-        'bundle_1_name' => '2-Subject Bundle', 'bundle_1_desc' => 'Any 2 subjects together',
-        'bundle_1_f1' => 'Full access to any 2 subjects', 'bundle_1_f2' => 'All video lessons & materials', 'bundle_1_f3' => 'Participation in trial exams',
-        'bundle_2_name' => '4-Subject Bundle', 'bundle_2_desc' => 'Fullstack + UI/UX + AI/Data + Marketing',
-        'bundle_2_f1' => 'All lessons in 4 subjects (lifetime access)', 'bundle_2_f2' => 'All trial exams & certificate', 'bundle_2_f3' => 'Career support & portfolio projects', 'bundle_2_f4' => 'Weekly live Q&A with mentors',
-        'bundle_3_name' => '4 Subjects + 1-on-1 Mentor', 'bundle_3_desc' => '4-subject bundle + personal mentor support',
-        'bundle_3_f1' => 'Everything in the 4-subject bundle', 'bundle_3_f2' => '24 hours of live 1-on-1 lessons', 'bundle_3_f3' => 'CV, LinkedIn & interview prep', 'bundle_3_f4' => 'Recommendation letter to global firms',
-        'bundle_note' => 'Interest-free installments available (Birkart / Tamkart).',
-        'how_title' => 'How It Works', 'how_sub' => 'Join in 4 simple steps and reach your goal.',
-        'step_1_t' => 'Registration', 'step_1_d' => 'Fill in the online form or message us on WhatsApp — we will call you in 15 minutes.',
-        'step_2_t' => 'Lessons', 'step_2_d' => 'Watch live or recorded lessons and complete hands-on assignments.',
-        'step_3_t' => 'Trial Exams', 'step_3_d' => 'Take a test exam in each subject, see answers instantly and track your rank.',
-        'step_4_t' => 'Certificate & Career', 'step_4_d' => 'Finish the course, get your certificate and start your career with our support.',
-        'services_title' => 'Our Services', 'services_sub' => 'Support services throughout your course.',
-        'svc_1_t' => 'Live Mentor Support', 'svc_1_d' => 'Answers to your questions, code reviews and personal feedback.',
-        'svc_2_t' => 'Real Projects', 'svc_2_d' => 'Commercial-grade projects for your portfolio.',
-        'svc_3_t' => 'Certificate', 'svc_3_d' => 'Internationally aligned completion certificate.',
-        'svc_4_t' => 'Career Service', 'svc_4_d' => 'CV, LinkedIn, interview prep and job offers.',
-        'board_title' => 'Top Students Board', 'board_sub' => 'Our highest-scoring students and their success stories.',
-        'board_score' => 'Score', 'board_rank' => 'Rank',
-        'board_q4' => '"Trial exams helped me see my real level and motivated me to prepare harder."',
-        'board_q5' => '"With mentors\' support I added my first project to my portfolio and started getting clients."',
-        'board_q6' => '"Taking an exam every week and tracking my rank kept me incredibly motivated."',
-        'exam_title' => 'Trial Exams',
-        'exam_sub' => 'Register, take the exam online — your score, answer explanations and ranking are revealed immediately.',
-        'exam_pick' => 'Choose a subject', 'exam_questions' => 'questions', 'exam_minutes' => 'min', 'exam_start' => 'Join exam',
-        'exam_reg_title' => 'Exam registration', 'exam_reg_sub' => 'Enter your name and phone number, then start the exam.',
-        'exam_name' => 'Full Name', 'exam_name_ph' => 'e.g. John Smith',
-        'exam_phone' => 'Phone number', 'exam_phone_ph' => '+994 50 123 45 67',
-        'exam_selected' => 'Selected subject', 'exam_begin' => 'Start exam',
-        'exam_prev' => 'Previous', 'exam_next' => 'Next', 'exam_finish' => 'Finish exam',
-        'exam_time_left' => 'Time left', 'exam_progress' => 'Question', 'exam_q_of' => '/', 'exam_submitting' => 'Checking...',
-        'exam_result_title' => 'Your Result', 'exam_correct' => 'Correct', 'exam_wrong' => 'Wrong',
-        'exam_percent' => 'Percent', 'exam_rank' => 'Overall rank', 'exam_subject_rank' => 'Subject rank',
-        'exam_review_title' => 'Answer explanations', 'exam_your_answer' => 'Your answer', 'exam_correct_answer' => 'Correct answer',
-        'exam_unanswered' => 'Not answered', 'exam_explain' => 'Explanation', 'exam_retry' => 'Try again', 'exam_other' => 'Choose another subject',
-        'exam_board_title' => 'Leaderboard', 'exam_board_sub' => 'Top results',
-        'exam_board_rank' => 'Rank', 'exam_board_name' => 'Student', 'exam_board_subject' => 'Subject', 'exam_board_score' => 'Score', 'exam_board_percent' => 'Percent',
-        'exam_board_empty' => 'No results yet.',
-        'exam_err_name' => 'Enter your name (at least 2 characters).', 'exam_err_phone' => 'Enter a valid phone number.',
-        'exam_err_submit' => 'Could not submit the result. Please try again.',
-        'exam_time_up' => 'Time is up! Submitting automatically...', 'exam_close' => 'Close',
-        'exam_subj_dev' => 'Fullstack JavaScript (React & Node.js)', 'exam_subj_design' => 'UI/UX & Product Design',
-        'exam_subj_data' => 'Artificial Intelligence & Data Science', 'exam_subj_marketing' => 'Digital Marketing & SMM',
+        'math' => ['name' => 'Mathematics', 'desc' => 'Mathematical logic, equations, functions, geometry and DIM-style test tasks.'],
+        'physics' => ['name' => 'Physics', 'desc' => 'Mechanics, electricity, optics and thermodynamics with DIM-style problem solving.'],
+        'chemistry' => ['name' => 'Chemistry', 'desc' => 'Fundamentals of general and organic chemistry, calculations and reaction equations.'],
+        'biology' => ['name' => 'Biology', 'desc' => 'Theory and test practice in cell biology, genetics, human physiology and ecology.'],
+        'az_lang' => ['name' => 'Azerbaijani Language', 'desc' => 'Orthography, grammar, text analysis and task types found in DIM tests.'],
+        'literature' => ['name' => 'Literature', 'desc' => 'Azerbaijani and world literature, work analysis and author summaries.'],
+        'history' => ['name' => 'History', 'desc' => 'Azerbaijani and world history, chronology, historical figures and cause-effect analysis.'],
+        'english' => ['name' => 'English', 'desc' => 'Grammar, reading comprehension, vocabulary and DIM-style practice tests.'],
+        'russian' => ['name' => 'Russian', 'desc' => 'Grammar, reading, vocabulary and practical exercises aligned with DIM tests.'],
     ],
     'tr' => [
-        'nav_subjects' => 'Dersler', 'nav_exam' => 'Sınav', 'nav_board' => 'Başarı Panosu',
-        'subjects_title' => 'Eğitim Verilen Dersler', 'subjects_sub' => 'Her ders için modüller, süre ve fiyat.',
-        'subj_topics' => 'Konular', 'subj_from' => 'Fiyat',
-        'instructors_title' => 'Eğitmenlerimiz', 'instructors_sub' => 'Alanında deneyimli, gerçek projelerde çalışan eğitmenler.',
-        'mentor_exp' => 'yıl deneyim', 'mentor_courses' => 'Verdiği dersler',
-        'bundles_title' => 'İndirimli Özel Teklifler', 'bundles_sub' => '4 dersi birlikte daha uygun fiyata öğrenin — sınırlı süreli paketler.',
-        'bundle_offer' => 'ÖZEL TEKLİF', 'bundle_save' => 'Tasarruf', 'bundle_old' => 'Önce', 'bundle_choose' => 'Paketi seç',
-        'bundle_1_name' => '2 Ders Paketi', 'bundle_1_desc' => 'İstediğiniz 2 ders birlikte',
-        'bundle_1_f1' => 'İstediğiniz 2 derse tam erişim', 'bundle_1_f2' => 'Tüm video dersler ve materyaller', 'bundle_1_f3' => 'Deneme sınavlarına katılım',
-        'bundle_2_name' => '4 Ders Paketi', 'bundle_2_desc' => 'Fullstack + UI/UX + AI/Data + Pazarlama',
-        'bundle_2_f1' => '4 derste tüm dersler (ömür boyu erişim)', 'bundle_2_f2' => 'Tüm deneme sınavları ve sertifika', 'bundle_2_f3' => 'Kariyer desteği ve portföy projeleri', 'bundle_2_f4' => 'Mentörle haftalık canlı soru-cevap',
-        'bundle_3_name' => '4 Ders + Birebir Mentör', 'bundle_3_desc' => '4 ders paketi + bireysel mentör desteği',
-        'bundle_3_f1' => '4 ders paketinin tüm imkanları', 'bundle_3_f2' => 'Birebir mentörle 24 saat canlı ders', 'bundle_3_f3' => 'CV, LinkedIn ve mülakat hazırlığı', 'bundle_3_f4' => 'Yurt dışı şirketlere referans mektubu',
-        'bundle_note' => 'Birkart / Tamkart ile faizsiz taksit imkanı mevcuttur.',
-        'how_title' => 'Nasıl Çalışır?', 'how_sub' => '4 basit adımla katılın ve hedefinize ulaşın.',
-        'step_1_t' => 'Kayıt', 'step_1_d' => 'Online formu doldurun veya WhatsApp\'tan yazın — sizi 15 dakika içinde arayalım.',
-        'step_2_t' => 'Dersler', 'step_2_d' => 'Canlı veya kayıtlı dersleri izleyin, uygulamalı ödevleri tamamlayın.',
-        'step_3_t' => 'Deneme Sınavları', 'step_3_d' => 'Her dersten test sınavına girin, cevapları anında görün ve sıralamanızı takip edin.',
-        'step_4_t' => 'Sertifika ve Kariyer', 'step_4_d' => 'Kursu bitirin, sertifikanızı alın ve kariyer desteğiyle işe başlayın.',
-        'services_title' => 'Hizmetlerimiz', 'services_sub' => 'Kurs boyunca sizi destekleyen hizmetler.',
-        'svc_1_t' => 'Canlı Mentör Desteği', 'svc_1_d' => 'Sorularınıza cevap, kod incelemesi ve kişisel geri bildirim.',
-        'svc_2_t' => 'Gerçek Projeler', 'svc_2_d' => 'Portföyünüz için ticari seviyede projeler.',
-        'svc_3_t' => 'Sertifika', 'svc_3_d' => 'Uluslararası standartlara uygun bitirme sertifikası.',
-        'svc_4_t' => 'Kariyer Hizmeti', 'svc_4_d' => 'CV, LinkedIn, mülakat hazırlığı ve iş teklifleri.',
-        'board_title' => 'Başarılı Öğrenciler Panosu', 'board_sub' => 'En yüksek puanı toplayan öğrencilerimiz ve başarı hikayeleri.',
-        'board_score' => 'Topladığı puan', 'board_rank' => 'Sıralama',
-        'board_q4' => '"Deneme sınavları sayesinde seviyemi tam gördüm ve derslere daha hevesle hazırlandım."',
-        'board_q5' => '"Mentörlerin desteğiyle ilk projemi portföyüme ekledim ve sipariş almaya başladım."',
-        'board_q6' => '"Her hafta sınava girip sıralamamı takip etmek beni inanılmaz motive etti."',
-        'exam_title' => 'Deneme Sınavları',
-        'exam_sub' => 'Kayıt olun, sınavı online verin — puanınız, cevap açıklamaları ve sıralamanız anında açıklanır.',
-        'exam_pick' => 'Ders seçin', 'exam_questions' => 'soru', 'exam_minutes' => 'dakika', 'exam_start' => 'Sınava katıl',
-        'exam_reg_title' => 'Sınav kaydı', 'exam_reg_sub' => 'Adınızı ve telefon numaranızı yazın, sonra sınava başlayın.',
-        'exam_name' => 'Adınız Soyadınız', 'exam_name_ph' => 'Örn: Rəşad Əliyev',
-        'exam_phone' => 'Telefon numaranız', 'exam_phone_ph' => '+994 50 123 45 67',
-        'exam_selected' => 'Seçilen ders', 'exam_begin' => 'Sınava başla',
-        'exam_prev' => 'Önceki', 'exam_next' => 'Sonraki', 'exam_finish' => 'Sınavı bitir',
-        'exam_time_left' => 'Kalan süre', 'exam_progress' => 'Soru', 'exam_q_of' => '/', 'exam_submitting' => 'Kontrol ediliyor...',
-        'exam_result_title' => 'Sınav Sonucunuz', 'exam_correct' => 'Doğru', 'exam_wrong' => 'Yanlış',
-        'exam_percent' => 'Yüzde', 'exam_rank' => 'Genel sıralamanız', 'exam_subject_rank' => 'Ders sıralamanız',
-        'exam_review_title' => 'Cevap açıklamaları', 'exam_your_answer' => 'Sizin cevabınız', 'exam_correct_answer' => 'Doğru cevap',
-        'exam_unanswered' => 'Cevap verilmedi', 'exam_explain' => 'Açıklama', 'exam_retry' => 'Tekrar dene', 'exam_other' => 'Başka ders seç',
-        'exam_board_title' => 'Sıralama Tablosu', 'exam_board_sub' => 'En yüksek sonuçlar',
-        'exam_board_rank' => 'Sıra', 'exam_board_name' => 'Öğrenci', 'exam_board_subject' => 'Ders', 'exam_board_score' => 'Puan', 'exam_board_percent' => 'Yüzde',
-        'exam_board_empty' => 'Henüz sonuç yok.',
-        'exam_err_name' => 'Adınızı en az 2 harfle yazın.', 'exam_err_phone' => 'Geçerli bir telefon numarası yazın.',
-        'exam_err_submit' => 'Sonuç gönderilemedi. Lütfen tekrar deneyin.',
-        'exam_time_up' => 'Süre doldu! Sınav otomatik kontrol ediliyor...', 'exam_close' => 'Kapat',
-        'exam_subj_dev' => 'Fullstack JavaScript (React & Node.js)', 'exam_subj_design' => 'UI/UX & Ürün Tasarımı',
-        'exam_subj_data' => 'Yapay Zeka & Veri Bilimi', 'exam_subj_marketing' => 'Dijital Pazarlama & SMM',
+        'math' => ['name' => 'Matematik', 'desc' => 'Matematik mantık, denklemler, fonksiyonlar, geometri ve DİM formatında test soruları.'],
+        'physics' => ['name' => 'Fizik', 'desc' => 'Mekanik, elektrik, optik ve termodinamik konularında DİM formatında soru çözümü.'],
+        'chemistry' => ['name' => 'Kimya', 'desc' => 'Genel ve organik kimyanın temelleri, hesaplama soruları ve tepkime denklemleri.'],
+        'biology' => ['name' => 'Biyoloji', 'desc' => 'Hücre, genetik, insan fizyolojisi ve ekoloji üzerine teori ve test hazırlığı.'],
+        'az_lang' => ['name' => 'Azerbaycan Dili', 'desc' => 'Dil bilgisi, yazım, metin analizi ve DİM testlerinde çıkan soru tipleri.'],
+        'literature' => ['name' => 'Edebiyat', 'desc' => 'Azerbaycan ve dünya edebiyatı, eser analizi ve yazar özetleri.'],
+        'history' => ['name' => 'Tarih', 'desc' => 'Azerbaycan ve genel tarih, kronoloji, tarihi kişilikler ve neden-sonuç analizi.'],
+        'english' => ['name' => 'İngilizce', 'desc' => 'Dil bilgisi, okuma-anlama, kelime bilgisi ve DİM formatında test çalışmaları.'],
+        'russian' => ['name' => 'Rusça', 'desc' => 'Dil bilgisi, okuma, kelime bilgisi ve DİM testlerine uygun pratik çalışmalar.'],
     ],
     'ru' => [
-        'nav_subjects' => 'Предметы', 'nav_exam' => 'Экзамен', 'nav_board' => 'Доска успеха',
-        'subjects_title' => 'Предметы обучения', 'subjects_sub' => 'Модули, длительность и стоимость по каждому предмету.',
-        'subj_topics' => 'Темы', 'subj_from' => 'Цена',
-        'instructors_title' => 'Наши преподаватели', 'instructors_sub' => 'Опытные преподаватели, работающие над реальными проектами.',
-        'mentor_exp' => 'лет опыта', 'mentor_courses' => 'Преподаваемые предметы',
-        'bundles_title' => 'Специальные предложения со скидкой', 'bundles_sub' => 'Учите 4 предмета вместе дешевле — пакеты на ограниченное время.',
-        'bundle_offer' => 'ОСОБОЕ ПРЕДЛОЖЕНИЕ', 'bundle_save' => 'Выгода', 'bundle_old' => 'Было', 'bundle_choose' => 'Выбрать пакет',
-        'bundle_1_name' => 'Пакет из 2 предметов', 'bundle_1_desc' => 'Любые 2 предмета вместе',
-        'bundle_1_f1' => 'Полный доступ к любым 2 предметам', 'bundle_1_f2' => 'Все видеоуроки и материалы', 'bundle_1_f3' => 'Участие в пробных экзаменах',
-        'bundle_2_name' => 'Пакет из 4 предметов', 'bundle_2_desc' => 'Fullstack + UI/UX + AI/Data + Маркетинг',
-        'bundle_2_f1' => 'Все уроки по 4 предметам (пожизненный доступ)', 'bundle_2_f2' => 'Все пробные экзамены и сертификат', 'bundle_2_f3' => 'Карьерная поддержка и проекты в портфолио', 'bundle_2_f4' => 'Еженедельные живые сессии вопросов и ответов с ментором',
-        'bundle_3_name' => '4 предмета + ментор 1-на-1', 'bundle_3_desc' => 'Пакет из 4 предметов + личный ментор',
-        'bundle_3_f1' => 'Всё из пакета 4 предметов', 'bundle_3_f2' => '24 часа индивидуальных живых уроков', 'bundle_3_f3' => 'CV, LinkedIn и подготовка к собеседованиям', 'bundle_3_f4' => 'Рекомендательное письмо в зарубежные компании',
-        'bundle_note' => 'Доступна беспроцентная рассрочка (Birkart / Tamkart).',
-        'how_title' => 'Как это работает?', 'how_sub' => 'Присоединяйтесь за 4 простых шага и достигайте цели.',
-        'step_1_t' => 'Регистрация', 'step_1_d' => 'Заполните онлайн-форму или напишите в WhatsApp — мы позвоним вам через 15 минут.',
-        'step_2_t' => 'Уроки', 'step_2_d' => 'Смотрите живые или записанные уроки и выполняйте практические задания.',
-        'step_3_t' => 'Пробные экзамены', 'step_3_d' => 'Сдайте тестовый экзамен по предмету, сразу увидьте ответы и отслеживайте свой рейтинг.',
-        'step_4_t' => 'Сертификат и карьера', 'step_4_d' => 'Завершите курс, получите сертификат и начните карьеру при нашей поддержке.',
-        'services_title' => 'Наши услуги', 'services_sub' => 'Сервисы поддержки на протяжении всего курса.',
-        'svc_1_t' => 'Поддержка ментора', 'svc_1_d' => 'Ответы на вопросы, проверка кода и личная обратная связь.',
-        'svc_2_t' => 'Реальные проекты', 'svc_2_d' => 'Коммерческие проекты для вашего портфолио.',
-        'svc_3_t' => 'Сертификат', 'svc_3_d' => 'Сертификат об окончании международного образца.',
-        'svc_4_t' => 'Карьерный сервис', 'svc_4_d' => 'CV, LinkedIn, подготовка к интервью и предложения о работе.',
-        'board_title' => 'Доска успешных студентов', 'board_sub' => 'Студенты с самым высоким баллом и их истории успеха.',
-        'board_score' => 'Набранный балл', 'board_rank' => 'Место в рейтинге',
-        'board_q4' => '"Пробные экзамены помогли точно оценить свой уровень и с большим желанием готовиться к урокам."',
-        'board_q5' => '"С поддержкой менторов я добавил первый проект в портфолио и начал получать заказы."',
-        'board_q6' => '"Еженедельные экзамены и отслеживание места в рейтинге невероятно меня мотивировали."',
-        'exam_title' => 'Пробные экзамены',
-        'exam_sub' => 'Зарегистрируйтесь, сдайте экзамен онлайн — результат, объяснения ответов и место в рейтинге сразу откроются.',
-        'exam_pick' => 'Выберите предмет', 'exam_questions' => 'вопросов', 'exam_minutes' => 'мин', 'exam_start' => 'Начать экзамен',
-        'exam_reg_title' => 'Регистрация на экзамен', 'exam_reg_sub' => 'Введите имя и номер телефона, затем начните экзамен.',
-        'exam_name' => 'Имя и фамилия', 'exam_name_ph' => 'Например: Рашад Алиев',
-        'exam_phone' => 'Номер телефона', 'exam_phone_ph' => '+994 50 123 45 67',
-        'exam_selected' => 'Выбранный предмет', 'exam_begin' => 'Начать экзамен',
-        'exam_prev' => 'Назад', 'exam_next' => 'Далее', 'exam_finish' => 'Завершить экзамен',
-        'exam_time_left' => 'Осталось времени', 'exam_progress' => 'Вопрос', 'exam_q_of' => '/', 'exam_submitting' => 'Проверяется...',
-        'exam_result_title' => 'Ваш результат', 'exam_correct' => 'Правильных', 'exam_wrong' => 'Ошибок',
-        'exam_percent' => 'Процент', 'exam_rank' => 'Место в общем рейтинге', 'exam_subject_rank' => 'Место по предмету',
-        'exam_review_title' => 'Объяснение ответов', 'exam_your_answer' => 'Ваш ответ', 'exam_correct_answer' => 'Правильный ответ',
-        'exam_unanswered' => 'Без ответа', 'exam_explain' => 'Объяснение', 'exam_retry' => 'Попробовать снова', 'exam_other' => 'Выбрать другой предмет',
-        'exam_board_title' => 'Таблица рейтинга', 'exam_board_sub' => 'Лучшие результаты',
-        'exam_board_rank' => 'Место', 'exam_board_name' => 'Студент', 'exam_board_subject' => 'Предмет', 'exam_board_score' => 'Балл', 'exam_board_percent' => 'Процент',
-        'exam_board_empty' => 'Результатов пока нет.',
-        'exam_err_name' => 'Введите имя (минимум 2 буквы).', 'exam_err_phone' => 'Введите корректный номер телефона.',
-        'exam_err_submit' => 'Не удалось отправить результат. Попробуйте снова.',
-        'exam_time_up' => 'Время вышло! Экзамен проверяется автоматически...', 'exam_close' => 'Закрыть',
-        'exam_subj_dev' => 'Fullstack JavaScript (React & Node.js)', 'exam_subj_design' => 'UI/UX и продуктовый дизайн',
-        'exam_subj_data' => 'Искусственный интеллект и Data Science', 'exam_subj_marketing' => 'Digital-маркетинг и SMM',
+        'math' => ['name' => 'Математика', 'desc' => 'Математическая логика, уравнения, функции, геометрия и тестовые задания в формате DIM.'],
+        'physics' => ['name' => 'Физика', 'desc' => 'Механика, электричество, оптика и термодинамика с решением задач в формате DIM.'],
+        'chemistry' => ['name' => 'Химия', 'desc' => 'Основы общей и органической химии, расчётные задачи и уравнения реакций.'],
+        'biology' => ['name' => 'Биология', 'desc' => 'Теория и практика тестов по цитологии, генетике, физиологии человека и экологии.'],
+        'az_lang' => ['name' => 'Азербайджанский язык', 'desc' => 'Орфография, грамматика, анализ текста и типовые задания тестов DIM.'],
+        'literature' => ['name' => 'Литература', 'desc' => 'Азербайджанская и мировая литература, анализ произведений и обзоры авторов.'],
+        'history' => ['name' => 'История', 'desc' => 'История Азербайджана и всемирная история, хронология, личности и причинно-следственный анализ.'],
+        'english' => ['name' => 'Английский язык', 'desc' => 'Грамматика, чтение и понимание текста, лексика и тесты в формате DIM.'],
+        'russian' => ['name' => 'Русский язык', 'desc' => 'Грамматика, чтение, лексика и практические упражнения по формату тестов DIM.'],
     ],
 ];
-$t = array_merge($t, $edu_extra[$lang] ?? $edu_extra['az']);
+$sTexts = $subjectTexts[$lang] ?? $subjectTexts['az'];
+foreach ($sTexts as $sk => $sv) {
+    $t['exam_subj_' . $sk] = $sv['name'];
+}
 
-$courses = [
-    [
-        'id' => 1,
-        'cat' => 'dev',
-        'title' => [
-            'az' => 'Fullstack JavaScript & React/Node.js',
-            'en' => 'Fullstack JavaScript: React & Node.js',
-            'tr' => 'Fullstack JavaScript & Node.js Kampı',
-            'ru' => 'Fullstack JavaScript: React и Node.js'
-        ],
-        'desc' => 'HTML, CSS, Modern JS, React 19, TypeScript, Node.js, Express, PostgreSQL & Docker.',
-        'lessons' => 64,
-        'hours' => 120,
-        'price' => 380,
-        'rating' => '4.95',
-        'mentor' => 'Elmir Həsənov (Senior Lead)',
-        'img' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80',
-        'video' => '../../assets/videos/demo2.mp4',
-        'syllabus' => ['Modern JavaScript & ESNext', 'React & State Management (Zustand)', 'Backend APIs with Node & Express', 'Full Cloud Deployment & CI/CD']
-    ],
-    [
-        'id' => 2,
-        'cat' => 'design',
-        'title' => [
-            'az' => 'UI/UX & Məhsul Dizaynı (Figma to Web)',
-            'en' => 'UI/UX & Digital Product Design',
-            'tr' => 'UI/UX & Ürün Tasarımı (Figma)',
-            'ru' => 'UI/UX и продуктовый дизайн в Figma'
-        ],
-        'desc' => 'İstifadəçi araşdırması, wireframing, prototipləmə, Figma Design System və mobil tətbiq dizaynı.',
-        'lessons' => 48,
-        'hours' => 90,
-        'price' => 320,
-        'rating' => '4.92',
-        'mentor' => 'Nigar Qasımova (Product Designer)',
-        'img' => 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=600&q=80',
-        'video' => '../../assets/videos/demo1.mp4',
-        'syllabus' => ['Design Thinking & User Research', 'Figma Mastery & Component Architecture', 'Interactive Prototyping & Micro-interactions', 'Design Systems for Scale']
-    ],
-    [
-        'id' => 3,
-        'cat' => 'data',
-        'title' => [
-            'az' => 'Süni İntellekt & Python Data Science',
-            'en' => 'AI Engineering & Python Data Science',
-            'tr' => 'Yapay Zeka & Python Veri Bilimi',
-            'ru' => 'Инженерия ИИ и Data Science на Python'
-        ],
-        'desc' => 'Python, Pandas, Machine Learning, Deep Learning, LLM inteqrasiyaları və OpenAI API.',
-        'lessons' => 56,
-        'hours' => 110,
-        'price' => 420,
-        'rating' => '4.98',
-        'mentor' => 'Fərid Rüstəmov (AI Researcher)',
-        'img' => 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80',
-        'video' => '../../assets/videos/demo3.mp4',
-        'syllabus' => ['Python Data Foundations', 'Statistical Modeling & Scikit-Learn', 'Neural Networks & PyTorch', 'Building LLM Apps with LangChain']
-    ],
-    [
-        'id' => 4,
-        'cat' => 'dev',
-        'title' => [
-            'az' => 'Mobil Tətbiq Hazırlanması (Flutter & Dart)',
-            'en' => 'Mobile App Development with Flutter',
-            'tr' => 'Flutter & Dart ile Mobil Uygulama',
-            'ru' => 'Разработка мобильных приложений на Flutter'
-        ],
-        'desc' => 'iOS və Android üçün eyni kod bazası ilə müasir, yüksək performanslı mobil tətbiqlər yaradın.',
-        'lessons' => 52,
-        'hours' => 95,
-        'price' => 350,
-        'rating' => '4.89',
-        'mentor' => 'Rəşad Nəsirov (Mobile Architect)',
-        'img' => 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80',
-        'video' => '../../assets/videos/demo2.mp4',
-        'syllabus' => ['Dart Programming & Flutter Widgets', 'State Management (Bloc & Riverpod)', 'Firebase Backend & Push Notifications', 'App Store & Google Play Publishing']
-    ],
-    [
-        'id' => 5,
-        'cat' => 'marketing',
-        'title' => [
-            'az' => 'Praktiki Rəqəmsal Marketinq & SMM Pro',
-            'en' => 'Growth & Performance Marketing Pro',
-            'tr' => 'Dijital Pazarlama & Performans Reklamcılığı',
-            'ru' => 'Digital-маркетинг и Таргетированная реклама'
-        ],
-        'desc' => 'Meta Ads, Google Ads, TikTok Business, SEO optimizasiyası və qabaqcıl analitika sistemləri.',
-        'lessons' => 40,
-        'hours' => 75,
-        'price' => 260,
-        'rating' => '4.88',
-        'mentor' => 'Günel İbrahimova (CMO)',
-        'img' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80',
-        'video' => '../../assets/videos/demo3.mp4',
-        'syllabus' => ['Meta Ads Architectures', 'Google Search & YouTube Campaigns', 'Conversion Rate Optimization (CRO)', 'Advanced Google Analytics 4']
-    ],
-    [
-        'id' => 6,
-        'cat' => 'data',
-        'title' => [
-            'az' => 'Kibertəhlükəsizlik & Ethical Hacking',
-            'en' => 'Cybersecurity & Ethical Hacking',
-            'tr' => 'Siber Güvenlik & Beyaz Şapkalı Hacker',
-            'ru' => 'Кибербезопасность и этичный хакинг'
-        ],
-        'desc' => 'Şəbəkə təhlükəsizliyi, zəifliklərin aşkarlanması, penetrasiya testləri və təhlükəsizlik auditi.',
-        'lessons' => 50,
-        'hours' => 100,
-        'price' => 390,
-        'rating' => '4.94',
-        'mentor' => 'Tural Vəliyev (Security Engineer)',
-        'img' => 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80',
-        'video' => '../../assets/videos/demo4.mp4',
-        'syllabus' => ['Linux & Network Fundamentals', 'Web Vulnerability Assessment (OWASP)', 'Penetration Testing with Kali Linux', 'Incident Response & Hardening']
-    ],
+$subjectGroups = [
+    '1' => ['math', 'physics', 'chemistry'],
+    '2' => ['math', 'biology', 'chemistry'],
+    '3' => ['az_lang', 'literature', 'history'],
+    '4' => ['math', 'az_lang', 'english', 'russian'],
+];
+$subjectOrder = ['math', 'physics', 'chemistry', 'biology', 'az_lang', 'literature', 'history', 'english', 'russian'];
+$subjectMeta = [];
+foreach ($subjectOrder as $key) {
+    $groups = [];
+    foreach ($subjectGroups as $gk => $gSubs) {
+        if (in_array($key, $gSubs, true)) $groups[] = $gk;
+    }
+    $subjectMeta[$key] = ['groups' => $groups, 'name' => $sTexts[$key]['name'], 'desc' => $sTexts[$key]['desc']];
+}
+
+$boardStudents = [
+    ['rank' => 1, 'name' => 'Aynur Məmmədova', 'score' => '384 / 400', 'photo' => '../../assets/img/edu/students/student-5.jpg', 'quote' => 'board_q1'],
+    ['rank' => 2, 'name' => 'Tural Rzayev', 'score' => '378 / 400', 'photo' => '../../assets/img/edu/students/student-6.jpg', 'quote' => 'board_q2'],
+    ['rank' => 3, 'name' => 'Leyla Məmmədli', 'score' => '374 / 400', 'photo' => '../../assets/img/edu/students/student-3.jpg', 'quote' => 'board_q3'],
+    ['rank' => 4, 'name' => 'Murad Kazımzadə', 'score' => '369 / 400', 'photo' => '../../assets/img/edu/students/student-2.jpg', 'quote' => 'board_q4'],
+    ['rank' => 5, 'name' => 'Zeynəb Qasımova', 'score' => '365 / 400', 'photo' => '../../assets/img/edu/students/student-1.jpg', 'quote' => 'board_q5'],
+    ['rank' => 6, 'name' => 'Rəvan Əliyev', 'score' => '361 / 400', 'photo' => '../../assets/img/edu/students/student-4.jpg', 'quote' => 'board_q6'],
 ];
 
 $instructors = [
-    ['name' => 'Elmir Həsənov', 'role' => 'Senior Fullstack Engineer', 'exp' => 9, 'photo' => 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80', 'tags' => 'JavaScript, React, Node.js, PostgreSQL'],
-    ['name' => 'Nigar Qasımova', 'role' => 'Lead Product Designer', 'exp' => 7, 'photo' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80', 'tags' => 'UI/UX, Figma, Design Systems'],
-    ['name' => 'Fərid Rüstəmov', 'role' => 'AI Researcher', 'exp' => 8, 'photo' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80', 'tags' => 'Python, ML, Deep Learning, LLM'],
-    ['name' => 'Rəşad Nəsirov', 'role' => 'Mobile Architect', 'exp' => 8, 'photo' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80', 'tags' => 'Flutter, Dart, Firebase'],
-    ['name' => 'Günel İbrahimova', 'role' => 'Marketing Director (CMO)', 'exp' => 10, 'photo' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80', 'tags' => 'Meta Ads, Google Ads, SEO, Analytics'],
-    ['name' => 'Tural Vəliyev', 'role' => 'Security Engineer', 'exp' => 9, 'photo' => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80', 'tags' => 'Cybersecurity, OWASP, Kali Linux'],
+    ['name' => 'Rəşad Əliyev', 'role' => 'teacher_role_1', 'exp' => 18, 'photo' => '../../assets/img/edu/teachers/teacher-1.jpg', 'subjects' => ['math', 'physics']],
+    ['name' => 'Lalə Əhmədova', 'role' => 'teacher_role_2', 'exp' => 12, 'photo' => '../../assets/img/edu/teachers/teacher-2.jpg', 'subjects' => ['az_lang', 'literature']],
+    ['name' => 'Orxan Məmmədov', 'role' => 'teacher_role_3', 'exp' => 11, 'photo' => '../../assets/img/edu/teachers/teacher-3.jpg', 'subjects' => ['chemistry', 'biology']],
+    ['name' => 'Aysel Quliyeva', 'role' => 'teacher_role_4', 'exp' => 10, 'photo' => '../../assets/img/edu/teachers/teacher-4.jpg', 'subjects' => ['english']],
+    ['name' => 'Elçin Hüseynov', 'role' => 'teacher_role_5', 'exp' => 14, 'photo' => '../../assets/img/edu/teachers/teacher-5.jpg', 'subjects' => ['history']],
+    ['name' => 'Nərgiz İsmayılova', 'role' => 'teacher_role_6', 'exp' => 8, 'photo' => '../../assets/img/edu/teachers/teacher-6.jpg', 'subjects' => ['russian']],
 ];
 
 $bundles = [
-    ['key' => 'bundle_1', 'featured' => false, 'old' => 700, 'new' => 540, 'save' => 160, 'features' => ['bundle_1_f1', 'bundle_1_f2', 'bundle_1_f3']],
-    ['key' => 'bundle_2', 'featured' => true, 'old' => 1380, 'new' => 890, 'save' => 490, 'features' => ['bundle_2_f1', 'bundle_2_f2', 'bundle_2_f3', 'bundle_2_f4']],
-    ['key' => 'bundle_3', 'featured' => false, 'old' => 2580, 'new' => 1490, 'save' => 1090, 'features' => ['bundle_3_f1', 'bundle_3_f2', 'bundle_3_f3', 'bundle_3_f4']],
+    ['key' => 'bundle_1', 'featured' => false, 'old' => 580, 'new' => 540, 'save' => 40, 'features' => ['bundle_1_f1', 'bundle_1_f2', 'bundle_1_f3']],
+    ['key' => 'bundle_2', 'featured' => true, 'old' => 1160, 'new' => 890, 'save' => 270, 'features' => ['bundle_2_f1', 'bundle_2_f2', 'bundle_2_f3', 'bundle_2_f4']],
+    ['key' => 'bundle_3', 'featured' => false, 'old' => 2360, 'new' => 1490, 'save' => 870, 'features' => ['bundle_3_f1', 'bundle_3_f2', 'bundle_3_f3', 'bundle_3_f4']],
 ];
-
-$boardStudents = [
-    ['rank' => 1, 'name' => 'Aynur Məmmədova', 'course' => 'Fullstack JavaScript', 'score' => '296 / 300', 'role' => 'Frontend Engineer @ PASHA Bank', 'photo' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80', 'quote' => 'rev_1_text'],
-    ['rank' => 2, 'name' => 'Tural Rzayev', 'course' => 'Süni İntellekt & Data Science', 'score' => '294 / 300', 'role' => 'Data Analyst @ Azercell', 'photo' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80', 'quote' => 'rev_3_text'],
-    ['rank' => 3, 'name' => 'Leyla Məmmədli', 'course' => 'UI/UX & Məhsul Dizaynı', 'score' => '291 / 300', 'role' => 'Product Designer @ Freelance', 'photo' => 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80', 'quote' => 'board_q4'],
-    ['rank' => 4, 'name' => 'Murad Kazımzadə', 'course' => 'UI/UX & Məhsul Dizaynı', 'score' => '289 / 300', 'role' => 'Product Designer @ Freelance Pro', 'photo' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80', 'quote' => 'rev_2_text'],
-    ['rank' => 5, 'name' => 'Rəvan Əliyev', 'course' => 'Kibertəhlükəsizlik & Ethical Hacking', 'score' => '287 / 300', 'role' => 'Junior Security Analyst', 'photo' => 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&q=80', 'quote' => 'board_q5'],
-    ['rank' => 6, 'name' => 'Zeynəb Qasımova', 'course' => 'Rəqəmsal Marketinq & SMM Pro', 'score' => '285 / 300', 'role' => 'SMM Specialist @ Agency', 'photo' => 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80', 'quote' => 'board_q6'],
-];
-
-$subjectCats = [
-    'dev' => ['courses' => [], 'topics' => []],
-    'design' => ['courses' => [], 'topics' => []],
-    'data' => ['courses' => [], 'topics' => []],
-    'marketing' => ['courses' => [], 'topics' => []],
-];
-foreach ($courses as $c) {
-    if (isset($subjectCats[$c['cat']])) {
-        $subjectCats[$c['cat']]['courses'][] = $c;
-    }
-}
 
 $examSubjects = sky_edu_exam_subjects();
 $examBoard = sky_edu_exam_leaderboard();
@@ -704,7 +925,7 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--sky-bg);
-      background-image: 
+      background-image:
         radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 85% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 45%);
       color: var(--text-main);
@@ -714,8 +935,6 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; }
-
-    /* Top Skyweb Demo Bar */
     .sky-demo-bar {
       background: linear-gradient(90deg, #001010 0%, #002828 50%, #001010 100%);
       border-bottom: 1px solid var(--border-glass);
@@ -738,59 +957,42 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       font-weight: 800;
       font-size: 11px;
     }
-    .demo-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--neon-cyan);
-      font-weight: 600;
-    }
+    .demo-back-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--neon-cyan); font-weight: 600; }
     .demo-back-btn:hover { text-shadow: 0 0 10px var(--neon-cyan); }
-
-    /* Navbar */
     .navbar {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 24px;
+      padding: 18px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 18px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-heading);
-      font-weight: 800;
-      font-size: 26px;
-      color: #fff;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 800; font-size: 25px; color: #fff; }
     .brand svg { color: var(--neon-cyan); filter: drop-shadow(0 0 8px var(--neon-cyan)); }
-    .nav-menu { display: flex; gap: 20px; list-style: none; font-size: 14px; font-weight: 600; }
+    .nav-menu { display: flex; gap: 18px; list-style: none; font-size: 14px; font-weight: 600; }
     .nav-menu a { color: var(--text-muted); transition: color 0.2s; }
     .nav-menu a:hover { color: var(--neon-cyan); }
     .btn-nav-enroll {
       background: var(--neon-cyan);
       color: #000;
       font-weight: 800;
-      padding: 10px 24px;
+      padding: 10px 22px;
       border-radius: 999px;
       box-shadow: 0 0 20px var(--neon-glow);
       transition: all 0.2s;
+      white-space: nowrap;
     }
     .btn-nav-enroll:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--neon-cyan); }
-
     .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-
-    /* Hero */
     .hero {
-      margin: 20px auto 60px;
+      margin: 16px auto 56px;
       background: linear-gradient(135deg, rgba(0, 36, 36, 0.85) 0%, rgba(0, 18, 18, 0.95) 100%);
       border: 1px solid var(--border-glass);
       border-radius: 28px;
-      padding: 60px 48px;
+      padding: 52px 46px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 40px;
       align-items: center;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -807,28 +1009,18 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .hero h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.15;
-      font-weight: 900;
-      margin-bottom: 16px;
-    }
-    .hero h1 span {
-      background: linear-gradient(90deg, #fff 0%, var(--neon-cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: var(--text-muted); font-size: 16px; margin-bottom: 32px; max-width: 520px; }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+    .hero h1 { font-family: var(--font-heading); font-size: clamp(32px, 4.7vw, 52px); line-height: 1.15; font-weight: 900; margin-bottom: 14px; }
+    .hero h1 span { background: linear-gradient(90deg, #fff 0%, var(--neon-cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--text-muted); font-size: 16px; margin-bottom: 28px; max-width: 540px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
     .btn-hero-primary {
       background: linear-gradient(135deg, var(--neon-cyan), #00e5ff);
       color: #000;
       font-weight: 800;
       font-size: 15px;
-      padding: 14px 32px;
+      padding: 13px 30px;
       border-radius: 999px;
       box-shadow: 0 0 25px var(--neon-glow);
       display: inline-flex;
@@ -842,573 +1034,294 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       border: 1px solid var(--border-glass);
       color: #fff;
       font-weight: 700;
-      padding: 14px 28px;
+      padding: 13px 26px;
       border-radius: 999px;
       transition: all 0.3s;
     }
     .btn-hero-outline:hover { background: rgba(0,255,255,0.15); border-color: var(--neon-cyan); }
+    .hero-stats { display: flex; gap: 26px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+    .hero-stat-num { font-size: 21px; font-weight: 800; color: var(--neon-cyan); font-family: var(--font-heading); }
+    .hero-stat-label { font-size: 12px; color: var(--text-muted); }
+    .hero-media { border-radius: 20px; overflow: hidden; border: 1px solid var(--border-glass); box-shadow: 0 15px 35px rgba(0,0,0,0.6); }
+    .hero-media img { width: 100%; height: 320px; object-fit: cover; display: block; filter: brightness(0.9); }
 
-    .hero-stats {
-      display: flex;
-      gap: 28px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .hero-stat-num { font-size: 22px; font-weight: 800; color: var(--neon-cyan); font-family: var(--font-heading); }
-    .hero-stat-label { font-size: 13px; color: var(--text-muted); }
-
-    .hero-video-card {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border-glass);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-      cursor: pointer;
-    }
-    .hero-video-card img { width: 100%; height: 320px; object-fit: cover; display: block; filter: brightness(0.85); transition: transform 0.4s; }
-    .hero-video-card:hover img { transform: scale(1.05); }
-    .play-btn-circle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
-      background: rgba(0, 255, 255, 0.9);
-      color: #000;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 30px var(--neon-cyan);
-      transition: all 0.3s;
-    }
-    .hero-video-card:hover .play-btn-circle { transform: translate(-50%, -50%) scale(1.15); }
-
-    /* Section Head */
-    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head { text-align: center; margin-bottom: 32px; }
     .section-head h2 { font-family: var(--font-heading); font-size: 32px; font-weight: 800; color: #fff; }
     .section-head p { color: var(--text-muted); font-size: 15px; margin-top: 4px; }
+    .sub-heading { font-family: var(--font-heading); font-size: 22px; font-weight: 800; margin: 6px 0 18px; display: flex; align-items: center; gap: 10px; }
+    .sub-heading::before { content: ''; width: 5px; height: 22px; background: var(--neon-cyan); border-radius: 99px; display: inline-block; }
 
-    /* Category Filter Tabs */
-    .filter-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 36px;
-    }
-    .tab-pill {
-      background: var(--sky-card);
-      border: 1px solid var(--border-glass);
-      color: var(--text-muted);
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .tab-pill.active, .tab-pill:hover {
-      background: var(--neon-cyan);
-      color: #000;
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 15px var(--neon-glow);
-    }
+    /* Admission groups */
+    .groups-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 42px; }
+    .group-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; transition: all .25s; }
+    .group-card:hover { border-color: var(--neon-cyan); transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,255,255,.12); }
+    .group-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .group-badge { width: 40px; height: 40px; border-radius: 12px; background: rgba(0,255,255,.12); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-family: var(--font-heading); font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .group-card h3 { font-family: var(--font-heading); font-size: 19px; font-weight: 800; }
+    .group-desc { color: var(--text-muted); font-size: 13px; margin-bottom: 14px; }
+    .group-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; flex: 1; align-content: flex-start; }
+    .group-chip { font-size: 11px; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); padding: 4px 9px; border-radius: 999px; }
+    .group-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255,255,255,.06); padding-top: 14px; }
+    .group-price { font-family: var(--font-heading); font-weight: 900; font-size: 21px; color: #fff; }
+    .group-price small { display: block; font-family: var(--font-body); color: var(--text-muted); font-size: 11px; font-weight: 500; }
+    .btn-group { background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-weight: 700; padding: 8px 12px; border-radius: 10px; font-size: 12px; transition: all .2s; }
+    .btn-group:hover { background: var(--neon-cyan); color: #000; }
 
-    /* Course Cards Grid */
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 28px;
-      margin-bottom: 80px;
-    }
-    .course-card {
-      background: var(--sky-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.3s;
-    }
-    .course-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 15px 35px rgba(0, 255, 255, 0.15);
-    }
-    .course-thumb {
-      height: 190px;
-      position: relative;
-      overflow: hidden;
-    }
-    .course-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s;
-    }
-    .course-card:hover .course-thumb img { transform: scale(1.08); }
-    .course-rating {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(0, 20, 20, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-glass);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .course-rating svg { color: var(--amber); }
-
-    .course-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-    .course-meta {
-      display: flex;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--neon-cyan);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .course-title {
-      font-family: var(--font-heading);
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.35;
-      margin-bottom: 10px;
-    }
-    .course-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
-    .course-mentor {
-      font-size: 13px;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .course-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .course-price { font-size: 22px; font-weight: 800; color: #fff; font-family: var(--font-heading); }
-    .course-btns { display: flex; gap: 8px; }
-    .btn-preview-sm {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border-glass);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 10px;
-      transition: all 0.2s;
-    }
-    .btn-preview-sm:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
-    .btn-enroll-sm {
-      background: var(--neon-cyan);
-      color: #000;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 8px 16px;
-      border-radius: 10px;
-      box-shadow: 0 0 15px var(--neon-glow);
-      transition: all 0.2s;
-    }
-    .btn-enroll-sm:hover { transform: translateY(-2px); box-shadow: 0 0 25px var(--neon-cyan); }
-
-    /* Pricing Plans */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-bottom: 80px;
-    }
-    .pricing-card {
-      background: var(--sky-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 22px;
-      padding: 36px 28px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: all 0.3s;
-    }
-    .pricing-card.featured {
-      background: linear-gradient(180deg, #003636 0%, #002222 100%);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 15px 40px rgba(0, 255, 255, 0.18);
-    }
-    .pricing-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--neon-cyan);
-      color: #000;
-      font-weight: 900;
-      font-size: 11px;
-      padding: 3px 12px;
-      border-radius: 999px;
-    }
-    .pricing-card h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px; }
-    .price-num { font-size: 42px; font-weight: 900; color: #fff; font-family: var(--font-heading); margin-bottom: 24px; }
-    .price-features { list-style: none; margin-bottom: 32px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
-    .price-features li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cbd5e1; }
-    .price-features svg { color: var(--emerald); flex-shrink: 0; }
-    .btn-plan {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid var(--border-glass);
-      color: #fff;
-      font-weight: 800;
-      padding: 12px;
-      border-radius: 12px;
-      text-align: center;
-      transition: all 0.2s;
-    }
-    .pricing-card.featured .btn-plan, .btn-plan:hover {
-      background: var(--neon-cyan);
-      color: #000;
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 15px var(--neon-glow);
-    }
-
-    /* Reviews Section */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 80px;
-    }
-    .review-card {
-      background: var(--sky-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 28px;
-    }
-    .review-stars { color: var(--amber); margin-bottom: 12px; font-size: 14px; }
-    .review-text { font-size: 14px; color: #cbd5e1; margin-bottom: 20px; font-style: italic; }
-    .review-user { display: flex; align-items: center; gap: 12px; }
-    .review-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    .review-name { font-weight: 700; color: #fff; font-size: 14px; }
-    .review-role { font-size: 12px; color: var(--neon-cyan); }
-
-    /* Form Section */
-    .enroll-section {
-      background: linear-gradient(135deg, #002d2d 0%, #001919 100%);
-      border: 1px solid var(--border-glass);
-      border-radius: 24px;
-      padding: 48px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-      margin-bottom: 80px;
-    }
-    .enroll-form { display: flex; flex-direction: column; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 13px; font-weight: 700; color: #cbd5e1; }
-    .form-group input, .form-group select {
-      background: rgba(0, 18, 18, 0.7);
-      border: 1px solid var(--border-glass);
-      padding: 12px 16px;
-      border-radius: 10px;
-      color: #fff;
-      font-family: inherit;
-      outline: none;
-    }
-    .form-group input:focus, .form-group select:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 15px rgba(0, 255, 255, 0.25);
-    }
-    .btn-submit-enroll {
-      background: var(--neon-cyan);
-      color: #000;
-      font-weight: 900;
-      padding: 14px;
-      border-radius: 12px;
-      margin-top: 10px;
-      box-shadow: 0 0 20px var(--neon-glow);
-      transition: all 0.2s;
-    }
-    .btn-submit-enroll:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--neon-cyan); }
-
-    /* Video Preview Modal */
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.8);
-      backdrop-filter: blur(6px);
-      z-index: 2000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.active { display: flex; }
-    .modal-box {
-      background: #002424;
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      max-width: 650px;
-      width: 100%;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-      position: relative;
-    }
-    .modal-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border-glass);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-close { background: none; color: #fff; font-size: 24px; }
-    .modal-player-mockup {
-      height: 260px;
-      background: #001212;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-player-mockup img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
-    .modal-body { padding: 24px; }
-    .modal-syllabus-list { margin: 12px 0 20px 18px; color: #cbd5e1; font-size: 14px; }
-    .modal-syllabus-list li { margin-bottom: 6px; }
-
-    /* Floating WhatsApp Button */
-    .float-wa {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #25d366;
-      color: #fff;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-      z-index: 999;
-      transition: all 0.3s;
-    }
-    .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.7); }
-
-    /* Footer */
-    footer {
-      background: #001111;
-      border-top: 1px solid var(--border-glass);
-      padding: 40px 24px 24px;
-      text-align: center;
-    }
-    footer p { color: var(--text-muted); font-size: 13px; margin-bottom: 6px; }
-
-    /* Subjects */
-    .subjects-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 80px; }
-    .subject-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; transition: all .3s; }
+    /* Subject cards */
+    .subjects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 72px; }
+    .subject-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; transition: all .25s; }
     .subject-card:hover { border-color: var(--neon-cyan); transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,255,255,.12); }
-    .subject-card h3 { font-family: var(--font-heading); font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .subject-card .subject-price { color: var(--neon-cyan); font-weight: 800; font-size: 14px; margin-bottom: 14px; }
-    .subject-topics { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; flex: 1; }
-    .subject-topics li { font-size: 13px; color: #cbd5e1; display: flex; gap: 8px; align-items: flex-start; }
-    .subject-topics li::before { content: '✓'; color: var(--emerald); font-weight: 800; flex-shrink: 0; }
-    .subject-courses { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
-    .btn-subject { background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-weight: 700; padding: 9px 14px; border-radius: 10px; text-align: center; font-size: 13px; }
-    .btn-subject:hover { background: var(--neon-cyan); color: #000; }
+    .subject-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .subject-icon { width: 44px; height: 44px; border-radius: 13px; background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .subject-icon svg { width: 23px; height: 23px; }
+    .subject-card h3 { font-family: var(--font-heading); font-size: 18px; font-weight: 800; }
+    .subject-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+    .subject-badge { font-size: 10px; font-weight: 800; color: var(--neon-cyan); border: 1px solid rgba(0,255,255,.25); background: rgba(0,255,255,.07); padding: 1px 7px; border-radius: 999px; }
+    .subject-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+    .subject-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.06); }
+    .subject-price { font-family: var(--font-heading); font-weight: 900; font-size: 21px; color: #fff; line-height: 1.1; }
+    .subject-price small { display: block; font-family: var(--font-body); color: var(--text-muted); font-size: 10px; font-weight: 500; }
+    .subject-links { display: flex; align-items: center; gap: 8px; }
+    .btn-subject-exam { color: var(--neon-cyan); font-size: 12px; font-weight: 700; padding: 7px 4px; background: transparent; }
+    .btn-subject-exam:hover { text-decoration: underline; }
+    .btn-subject { background: var(--neon-cyan); color: #001a1a; font-weight: 800; padding: 8px 13px; border-radius: 9px; font-size: 12px; box-shadow: 0 0 12px var(--neon-glow); }
+    .btn-subject:hover { transform: translateY(-1px); }
 
-    /* Instructors */
-    .instructors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-bottom: 80px; }
+    /* Teachers */
+    .instructors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 72px; }
     .instructor-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 20px; overflow: hidden; transition: all .3s; display: flex; flex-direction: column; }
     .instructor-card:hover { border-color: var(--neon-cyan); transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,255,255,.12); }
-    .instructor-photo { width: 100%; height: 210px; object-fit: cover; display: block; }
-    .instructor-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .instructor-photo { width: 100%; height: 230px; object-fit: cover; object-position: center 22%; display: block; }
+    .instructor-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .instructor-name { font-family: var(--font-heading); font-size: 18px; font-weight: 800; }
     .instructor-role { color: var(--neon-cyan); font-size: 13px; font-weight: 700; }
-    .instructor-exp { color: var(--text-muted); font-size: 13px; }
-    .mentor-tags { margin-top: 8px; font-size: 12px; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,.06); padding-top: 10px; line-height: 1.6; }
+    .instructor-exp { color: var(--text-muted); font-size: 12px; }
+    .mentor-tags { margin-top: 8px; font-size: 12px; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,.06); padding-top: 9px; line-height: 1.6; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 72px; }
+    .pricing-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 22px; padding: 32px 26px; display: flex; flex-direction: column; position: relative; transition: all 0.3s; }
+    .pricing-card.featured { background: linear-gradient(180deg, #003636 0%, #002222 100%); border-color: var(--neon-cyan); box-shadow: 0 15px 40px rgba(0, 255, 255, 0.18); }
+    .pricing-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--neon-cyan); color: #000; font-weight: 900; font-size: 11px; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+    .pricing-card h3 { font-family: var(--font-heading); font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .price-num { font-size: 40px; font-weight: 900; color: #fff; font-family: var(--font-heading); margin-bottom: 22px; }
+    .price-features { list-style: none; margin-bottom: 28px; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+    .price-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #cbd5e1; }
+    .price-features svg { color: var(--emerald); flex-shrink: 0; margin-top: 3px; }
+    .btn-plan { background: rgba(255,255,255,0.08); border: 1px solid var(--border-glass); color: #fff; font-weight: 800; padding: 11px; border-radius: 12px; text-align: center; transition: all 0.2s; display: block; width: 100%; }
+    .pricing-card.featured .btn-plan, .btn-plan:hover { background: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); box-shadow: 0 0 15px var(--neon-glow); }
 
     /* Bundles */
-    .bundles-wrap { margin-bottom: 80px; }
-    .bundles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .bundles-wrap { margin-bottom: 72px; }
+    .bundles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
     .bundle-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 22px; padding: 30px 24px; display: flex; flex-direction: column; position: relative; transition: all .3s; }
     .bundle-card.featured { background: linear-gradient(180deg, #003636 0%, #002222 100%); border-color: var(--neon-cyan); box-shadow: 0 15px 40px rgba(0,255,255,.18); }
     .bundle-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--amber), #fbbf24); color: #001a1a; font-weight: 900; font-size: 11px; padding: 4px 14px; border-radius: 999px; white-space: nowrap; letter-spacing: .5px; }
-    .bundle-card h3 { font-family: var(--font-heading); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
-    .bundle-desc { color: var(--neon-cyan); font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .bundle-card h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .bundle-desc { color: var(--neon-cyan); font-size: 13px; font-weight: 700; margin-bottom: 14px; }
     .bundle-prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-    .bundle-new { font-family: var(--font-heading); font-size: 38px; font-weight: 900; color: #fff; }
-    .bundle-old { color: var(--text-muted); text-decoration: line-through; font-size: 15px; }
-    .bundle-save { display: inline-block; align-self: flex-start; background: rgba(16,185,129,.15); color: #34d399; border: 1px solid rgba(16,185,129,.35); font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 18px; }
-    .bundle-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 26px; flex: 1; }
-    .bundle-features li { display: flex; gap: 8px; font-size: 14px; color: #cbd5e1; align-items: flex-start; }
+    .bundle-new { font-family: var(--font-heading); font-size: 36px; font-weight: 900; color: #fff; }
+    .bundle-old { color: var(--text-muted); text-decoration: line-through; font-size: 14px; }
+    .bundle-save { display: inline-block; align-self: flex-start; background: rgba(16,185,129,.15); color: #34d399; border: 1px solid rgba(16,185,129,.35); font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 16px; }
+    .bundle-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex: 1; }
+    .bundle-features li { display: flex; gap: 8px; font-size: 13px; color: #cbd5e1; align-items: flex-start; }
     .bundle-features li::before { content: '✓'; color: var(--emerald); font-weight: 800; flex-shrink: 0; }
     .bundle-note { text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 18px; }
 
-    /* How it works + services */
-    .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
-    .how-step { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 20px; padding: 24px; position: relative; }
-    .step-num { width: 38px; height: 38px; border-radius: 50%; background: var(--neon-cyan); color: #001a1a; font-family: var(--font-heading); font-weight: 900; font-size: 17px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: 0 0 16px var(--neon-glow); }
-    .how-step h3 { font-family: var(--font-heading); font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    /* How + services */
+    .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
+    .how-step { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 20px; padding: 22px; position: relative; }
+    .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--neon-cyan); color: #001a1a; font-family: var(--font-heading); font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 0 16px var(--neon-glow); }
+    .how-step h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 800; margin-bottom: 6px; }
     .how-step p { color: var(--text-muted); font-size: 13px; }
-    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 80px; }
-    .service-card { background: linear-gradient(135deg, rgba(0,255,255,.07), rgba(0,39,39,.8)); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; }
-    .service-icon { font-size: 24px; margin-bottom: 10px; }
-    .service-card h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 72px; }
+    .service-card { background: linear-gradient(135deg, rgba(0,255,255,.07), rgba(0,39,39,.8)); border: 1px solid var(--border-glass); border-radius: 18px; padding: 20px; }
+    .service-icon { width: 40px; height: 40px; border-radius: 11px; background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .service-icon svg { width: 21px; height: 21px; }
+    .service-card h3 { font-family: var(--font-heading); font-size: 15px; font-weight: 800; margin-bottom: 5px; }
     .service-card p { color: var(--text-muted); font-size: 13px; }
 
-    /* Students board */
-    .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 80px; }
+    /* Student board */
+    .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 72px; }
     .student-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: all .3s; }
     .student-card:hover { border-color: var(--neon-cyan); transform: translateY(-4px); }
-    .student-photo-wrap { position: relative; height: 210px; overflow: hidden; }
-    .student-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .student-rank { position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #001a1a; font-weight: 900; font-size: 13px; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
-    .student-score-badge { position: absolute; bottom: 12px; right: 12px; background: rgba(0,20,20,.88); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 10px; backdrop-filter: blur(6px); }
-    .student-body { padding: 20px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .student-photo-wrap { position: relative; height: 220px; overflow: hidden; }
+    .student-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    .student-rank { position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #001a1a; font-weight: 900; font-size: 12px; padding: 4px 11px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+    .student-score-badge { position: absolute; bottom: 12px; right: 12px; background: rgba(0,20,20,.88); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 10px; backdrop-filter: blur(6px); }
+    .student-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
     .student-name { font-family: var(--font-heading); font-size: 18px; font-weight: 800; }
-    .student-course { color: var(--neon-cyan); font-size: 12px; font-weight: 700; }
+    .student-uni { color: var(--neon-cyan); font-size: 12px; font-weight: 700; }
     .student-role { color: var(--text-muted); font-size: 12px; }
-    .student-quote { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.06); color: #cbd5e1; font-size: 13px; font-style: italic; }
+    .student-quote { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.06); color: #cbd5e1; font-size: 13px; font-style: italic; }
 
-    /* Exam section */
-    .exam-wrap { background: linear-gradient(135deg, #002d2d 0%, #001919 100%); border: 1px solid var(--border-glass); border-radius: 26px; padding: 40px; margin-bottom: 80px; }
-    .exam-subjects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 26px; }
-    .exam-subject-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 20px; text-align: left; color: #fff; transition: all .2s; display: flex; flex-direction: column; gap: 8px; }
-    .exam-subject-card:hover, .exam-subject-card.active { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0,255,255,.15); }
-    .exam-subject-card.active { background: rgba(0,255,255,.08); }
-    .exam-subject-icon { font-size: 24px; }
-    .exam-subject-title { font-family: var(--font-heading); font-weight: 800; font-size: 15px; line-height: 1.35; }
-    .exam-subject-meta { font-size: 12px; color: var(--text-muted); }
+    /* Trial exam (compact) */
+    .exam-wrap { background: linear-gradient(135deg, #002d2d 0%, #001919 100%); border: 1px solid var(--border-glass); border-radius: 26px; padding: 32px; margin-bottom: 72px; }
+    .exam-wrap .section-head { margin-bottom: 22px; }
+    .exam-subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 20px; }
+    .exam-subject-card { background: var(--sky-card); border: 1px solid var(--border-glass); border-radius: 14px; padding: 12px 14px; text-align: left; color: #fff; transition: all .2s; display: flex; align-items: center; gap: 11px; }
+    .exam-subject-card:hover, .exam-subject-card.active { border-color: var(--neon-cyan); box-shadow: 0 0 18px rgba(0,255,255,.16); }
+    .exam-subject-card.active { background: rgba(0,255,255,.09); }
+    .exam-subject-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(0,255,255,.1); border: 1px solid rgba(0,255,255,.2); color: var(--neon-cyan); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .exam-subject-icon svg { width: 20px; height: 20px; }
+    .exam-subject-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .exam-subject-title { font-family: var(--font-heading); font-weight: 800; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .exam-subject-meta { font-size: 11px; color: var(--text-muted); }
     .exam-hidden { display: none !important; }
-    .exam-reg { background: rgba(0,18,18,.65); border: 1px solid var(--border-glass); border-radius: 20px; padding: 26px; }
-    .exam-reg h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .exam-reg p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
-    .exam-reg-selected { display: inline-block; background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
-    .exam-reg-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
-    .exam-field { display: flex; flex-direction: column; gap: 6px; }
-    .exam-field label { font-size: 13px; font-weight: 700; color: #cbd5e1; }
-    .exam-field input { background: rgba(0,18,18,.7); border: 1px solid var(--border-glass); padding: 12px 14px; border-radius: 10px; color: #fff; font-family: inherit; outline: none; min-width: 0; }
+    .exam-reg, .exam-runner { background: rgba(0,18,18,.65); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; }
+    .exam-reg h3 { font-family: var(--font-heading); font-size: 18px; font-weight: 800; margin-bottom: 3px; }
+    .exam-reg p { color: var(--text-muted); font-size: 13px; margin-bottom: 13px; }
+    .exam-reg-selected { display: inline-block; background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; margin-bottom: 13px; }
+    .exam-reg-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+    .exam-field { display: flex; flex-direction: column; gap: 5px; }
+    .exam-field label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+    .exam-field input { background: rgba(0,18,18,.7); border: 1px solid var(--border-glass); padding: 10px 13px; border-radius: 10px; color: #fff; font-family: inherit; outline: none; min-width: 0; font-size: 14px; }
     .exam-field input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0,255,255,.25); }
-    .exam-err { color: #fca5a5; font-size: 13px; margin-top: 10px; min-height: 18px; }
-    .exam-runner { background: rgba(0,18,18,.7); border: 1px solid var(--border-glass); border-radius: 20px; padding: 26px; }
-    .exam-runner-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-    .exam-run-subject { font-family: var(--font-heading); font-weight: 800; font-size: 18px; }
-    .exam-run-info { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .exam-pill { background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-weight: 800; font-size: 13px; padding: 7px 13px; border-radius: 999px; }
-    .exam-pill.timer { color: #fff; min-width: 86px; text-align: center; }
+    .exam-err { color: #fca5a5; font-size: 13px; margin-top: 9px; min-height: 16px; }
+    .exam-runner-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .exam-run-subject { font-family: var(--font-heading); font-weight: 800; font-size: 17px; }
+    .exam-run-info { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .exam-pill { background: rgba(0,255,255,.1); border: 1px solid var(--border-glass); color: var(--neon-cyan); font-weight: 800; font-size: 12px; padding: 6px 11px; border-radius: 999px; }
+    .exam-pill.timer { color: #fff; min-width: 82px; text-align: center; }
     .exam-pill.timer.low { color: #fca5a5; border-color: #ef4444; }
-    .exam-progress-bar { height: 7px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+    .exam-progress-bar { height: 6px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
     .exam-progress-fill { height: 100%; background: linear-gradient(90deg, var(--neon-cyan), #818cf8); border-radius: 999px; transition: width .25s; }
-    .exam-question { font-family: var(--font-heading); font-size: 20px; font-weight: 800; line-height: 1.4; margin-bottom: 18px; }
-    .exam-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-    .exam-option { display: flex; align-items: center; gap: 10px; background: rgba(0,39,39,.7); border: 1px solid var(--border-glass); border-radius: 12px; padding: 13px 15px; color: #e2e8f0; font-size: 14px; cursor: pointer; transition: all .18s; text-align: left; }
+    .exam-question { font-family: var(--font-heading); font-size: 17px; font-weight: 800; line-height: 1.4; margin-bottom: 14px; }
+    .exam-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+    .exam-option { display: flex; align-items: center; gap: 9px; background: rgba(0,39,39,.7); border: 1px solid var(--border-glass); border-radius: 11px; padding: 10px 12px; color: #e2e8f0; font-size: 13px; cursor: pointer; transition: all .18s; text-align: left; }
     .exam-option:hover { border-color: var(--neon-cyan); }
     .exam-option.selected { border-color: var(--neon-cyan); background: rgba(0,255,255,.12); color: #fff; box-shadow: 0 0 14px rgba(0,255,255,.15); }
-    .exam-option-letter { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border-glass); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+    .exam-option-letter { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-glass); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
     .exam-option.selected .exam-option-letter { background: var(--neon-cyan); color: #001a1a; border-color: var(--neon-cyan); }
     .exam-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .exam-btn { border-radius: 12px; padding: 11px 22px; font-weight: 800; font-size: 14px; transition: all .2s; }
+    .exam-btn { border-radius: 11px; padding: 10px 20px; font-weight: 800; font-size: 13px; transition: all .2s; }
     .exam-btn-primary { background: var(--neon-cyan); color: #001a1a; box-shadow: 0 0 18px var(--neon-glow); }
     .exam-btn-primary:hover { transform: translateY(-2px); }
     .exam-btn-ghost { background: rgba(255,255,255,.06); border: 1px solid var(--border-glass); color: #fff; }
     .exam-btn-ghost:hover { border-color: var(--neon-cyan); }
     .exam-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-    .result-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-    .result-head h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 900; }
-    .result-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-    .result-stat { background: rgba(0,39,39,.75); border: 1px solid var(--border-glass); border-radius: 16px; padding: 18px; text-align: center; }
-    .result-stat-num { font-family: var(--font-heading); font-size: 30px; font-weight: 900; color: var(--neon-cyan); line-height: 1.1; }
-    .result-stat-lbl { color: var(--text-muted); font-size: 12px; margin-top: 4px; }
-    .review-title { font-family: var(--font-heading); font-size: 18px; font-weight: 800; margin-bottom: 14px; }
-    .review-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
-    .review-item { background: rgba(0,39,39,.6); border: 1px solid var(--border-glass); border-left: 4px solid var(--emerald); border-radius: 12px; padding: 16px; }
+    .result-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .result-head h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 900; }
+    .result-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .result-stat { background: rgba(0,39,39,.75); border: 1px solid var(--border-glass); border-radius: 15px; padding: 15px; text-align: center; }
+    .result-stat-num { font-family: var(--font-heading); font-size: 27px; font-weight: 900; color: var(--neon-cyan); line-height: 1.1; }
+    .result-stat-lbl { color: var(--text-muted); font-size: 11px; margin-top: 4px; }
+    .review-title { font-family: var(--font-heading); font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+    .review-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .review-item { background: rgba(0,39,39,.6); border: 1px solid var(--border-glass); border-left: 4px solid var(--emerald); border-radius: 11px; padding: 13px; }
     .review-item.wrong { border-left-color: #ef4444; }
-    .review-q { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
-    .review-line { font-size: 13px; color: #cbd5e1; margin-bottom: 3px; }
+    .review-q { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .review-line { font-size: 12px; color: #cbd5e1; margin-bottom: 3px; }
     .review-line b { color: #fff; }
     .review-line.ok b { color: #34d399; }
     .review-line.bad b { color: #fca5a5; }
-    .review-explain { margin-top: 8px; font-size: 13px; color: var(--text-muted); border-top: 1px dashed rgba(255,255,255,.1); padding-top: 8px; }
-    .exam-board { background: rgba(0,18,18,.65); border: 1px solid var(--border-glass); border-radius: 20px; padding: 26px; margin-top: 26px; }
-    .exam-board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .exam-board-head h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 800; }
-    .exam-board-head span { color: var(--text-muted); font-size: 13px; }
+    .review-explain { margin-top: 7px; font-size: 12px; color: var(--text-muted); border-top: 1px dashed rgba(255,255,255,.1); padding-top: 7px; }
+    .exam-board { background: rgba(0,18,18,.65); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; margin-top: 20px; }
+    .exam-board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .exam-board-head h3 { font-family: var(--font-heading); font-size: 18px; font-weight: 800; }
+    .exam-board-head span { color: var(--text-muted); font-size: 12px; }
     .lb-scroll { overflow-x: auto; }
-    .leaderboard-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
-    .leaderboard-table th { text-align: left; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; padding: 10px 12px; border-bottom: 1px solid var(--border-glass); }
-    .leaderboard-table td { padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,.05); color: #e2e8f0; }
+    .leaderboard-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 500px; }
+    .leaderboard-table th { text-align: left; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; padding: 9px 11px; border-bottom: 1px solid var(--border-glass); }
+    .leaderboard-table td { padding: 10px 11px; border-bottom: 1px solid rgba(255,255,255,.05); color: #e2e8f0; }
     .leaderboard-table tr.me td { background: rgba(0,255,255,.08); color: #fff; font-weight: 700; }
-    .lb-rank { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(255,255,255,.08); font-weight: 800; font-size: 12px; }
+    .lb-rank { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(255,255,255,.08); font-weight: 800; font-size: 11px; }
     .lb-rank.top1 { background: linear-gradient(135deg,#fbbf24,#f59e0b); color: #001a1a; }
     .lb-rank.top2 { background: #cbd5e1; color: #001a1a; }
     .lb-rank.top3 { background: #d97706; color: #fff; }
-    .lb-empty { color: var(--text-muted); font-size: 14px; padding: 16px 0; }
+    .lb-empty { color: var(--text-muted); font-size: 13px; padding: 14px 0; }
 
-    @media (max-width: 1050px) {
-      .subjects-grid, .services-grid, .exam-subjects { grid-template-columns: repeat(2, 1fr); }
-      .how-grid { grid-template-columns: repeat(2, 1fr); }
-      .bundles-grid { grid-template-columns: 1fr; }
+    /* Enrollment */
+    .enroll-section { background: linear-gradient(135deg, #002d2d 0%, #001919 100%); border: 1px solid var(--border-glass); border-radius: 24px; padding: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; margin-bottom: 72px; }
+    .enroll-section h2 { font-family: var(--font-heading); font-size: 30px; font-weight: 900; margin-bottom: 10px; }
+    .enroll-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+    .enroll-benefits { display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #cbd5e1; }
+    .enroll-benefits div { display: flex; align-items: center; gap: 8px; }
+    .enroll-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+    .form-group input, .form-group select { background: rgba(0, 18, 18, 0.7); border: 1px solid var(--border-glass); padding: 11px 14px; border-radius: 10px; color: #fff; font-family: inherit; outline: none; font-size: 14px; }
+    .form-group select option { background: #002424; color: #fff; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 255, 255, 0.25); }
+    .btn-submit-enroll { background: var(--neon-cyan); color: #000; font-weight: 900; padding: 13px; border-radius: 12px; margin-top: 6px; box-shadow: 0 0 20px var(--neon-glow); transition: all 0.2s; }
+    .btn-submit-enroll:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--neon-cyan); }
+
+    .float-wa { position: fixed; bottom: 24px; right: 24px; background: #25d366; color: #fff; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); z-index: 999; transition: all 0.3s; }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.7); }
+    footer { background: #001111; border-top: 1px solid var(--border-glass); padding: 36px 24px 22px; text-align: center; }
+    footer p { color: var(--text-muted); font-size: 13px; margin-bottom: 6px; }
+
+    @media (max-width: 1080px) {
+      .groups-grid { grid-template-columns: repeat(2, 1fr); }
+      .subjects-grid, .instructors-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid, .how-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 900px) {
       .nav-menu { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 32px 20px; }
-      .hero-video-card { display: none; }
-      .pricing-grid, .reviews-grid, .board-grid { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; padding: 32px 22px; }
+      .hero-media { display: none; }
+      .pricing-grid, .bundles-grid, .board-grid { grid-template-columns: 1fr; }
       .enroll-section { grid-template-columns: 1fr; padding: 28px 20px; }
-      .exam-wrap { padding: 22px 16px; }
+      .exam-wrap { padding: 24px 16px; }
       .exam-reg-form { grid-template-columns: 1fr; }
       .exam-options { grid-template-columns: 1fr; }
       .result-stats { grid-template-columns: repeat(2, 1fr); }
       .section-head h2 { font-size: 26px; }
     }
-    @media (max-width: 600px) {
-      .subjects-grid, .services-grid, .how-grid { grid-template-columns: 1fr; }
-      .exam-subjects { grid-template-columns: 1fr 1fr; }
-      .courses-grid { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .navbar { padding: 14px 16px; }
+      .brand { font-size: 21px; }
+      .btn-nav-enroll { padding: 8px 16px; font-size: 13px; }
       .container { padding: 0 16px; }
-      .exam-runner, .exam-reg, .exam-board { padding: 18px; }
-      .exam-question { font-size: 17px; }
-      .result-stat-num { font-size: 24px; }
+      .groups-grid, .subjects-grid, .instructors-grid, .services-grid, .how-grid { grid-template-columns: 1fr; }
+      .exam-subjects { grid-template-columns: 1fr 1fr; }
+      .exam-runner, .exam-reg, .exam-board { padding: 16px; }
+      .exam-question { font-size: 15px; }
+      .result-stat-num { font-size: 22px; }
+      .hero-stats { gap: 18px; }
+      .hero p { font-size: 14px; }
+      .hero h1 { font-size: 30px; }
+      .float-wa { width: 50px; height: 50px; bottom: 16px; right: 16px; }
+    }
+    @media (max-width: 400px) {
+      .exam-subjects { grid-template-columns: 1fr; }
     }
   </style>
   <link rel="stylesheet" href="assets/demo-kit.css">
   <?= render_i18n_script() ?>
   <script src="../../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
-  <!-- Favicon (inline SVG) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
 </head>
-<body data-dk-demo="education" data-dk-accent="#818cf8" data-dk-phone="994503936998" data-dk-sticky data-dk-action="submitEnroll" data-dk-sticky-label="Qeydiyyat">
+<body data-dk-demo="education" data-dk-accent="#818cf8" data-dk-phone="994503936998" data-dk-sticky data-dk-action="submitEnroll" data-dk-sticky-label="<?= e($t['nav_enroll']) ?>">
   <script src="assets/demo-kit.js"></script>
 
+<?php
+$subjectIcons = [
+    'math' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01"/></svg>',
+    'physics' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/></svg>',
+    'chemistry' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg>',
+    'biology' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20c0-8 5-13 12-15-1 7-5 13-12 15Z"/><path d="M7 20c3-5 6-8 10-11"/></svg>',
+    'az_lang' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1Z"/><path d="M12 6v14"/></svg>',
+    'literature' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 1-11 5-14 11l-2 5 5-2c6-3 10-8 11-14Z"/><path d="M4 20 14 10"/></svg>',
+    'history' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    'english' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+    'russian' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.5-4.5A8 8 0 1 1 21 12Z"/><path d="M8 11h8M8 15h5"/></svg>',
+];
+$romanGroups = ['1' => 'I', '2' => 'II', '3' => 'III', '4' => 'IV'];
+$checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+?>
 
-  <!-- Skyweb Demo Top Bar -->
   <div class="sky-demo-bar">
     <div style="display: flex; align-items: center; gap: 8px;">
       <span class="demo-pill">DEMO</span>
       <span><?= e($t['banner_text']) ?></span>
     </div>
-    <div style="display: flex; align-items: center; gap: 16px;">
-      <a href="../../index.php?lang=<?= e($lang) ?>" class="demo-back-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <?= e($t['back_to_sky']) ?>
-      </a>
-    </div>
+    <a href="../../index.php?lang=<?= e($lang) ?>" class="demo-back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      <?= e($t['back_to_sky']) ?>
+    </a>
   </div>
 
-  <!-- Navbar -->
   <header class="navbar">
     <a href="#" class="brand">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1417,19 +1330,18 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       </svg>
       <?= e($t['brand_name']) ?>
     </a>
-    <ul class="nav-menu">
-      <li><a href="#courses"><?= e($t['nav_courses']) ?></a></li>
-      <li><a href="#subjects"><?= e($t['nav_subjects']) ?></a></li>
-      <li><a href="#mentors"><?= e($t['nav_mentors']) ?></a></li>
-      <li><a href="#pricing"><?= e($t['nav_pricing']) ?></a></li>
-      <li><a href="#exam"><?= e($t['nav_exam']) ?></a></li>
-      <li><a href="#reviews"><?= e($t['nav_board']) ?></a></li>
-    </ul>
+    <nav class="nav-menu">
+      <a href="#subjects"><?= e($t['nav_subjects']) ?></a>
+      <a href="#groups"><?= e($t['nav_groups']) ?></a>
+      <a href="#mentors"><?= e($t['nav_mentors']) ?></a>
+      <a href="#pricing"><?= e($t['nav_pricing']) ?></a>
+      <a href="#exam"><?= e($t['nav_exam']) ?></a>
+      <a href="#reviews"><?= e($t['nav_board']) ?></a>
+    </nav>
     <a href="#enroll" class="btn-nav-enroll"><?= e($t['nav_enroll']) ?></a>
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
     <section class="hero">
       <div>
         <span class="hero-tag">
@@ -1438,131 +1350,94 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
         </span>
         <h1><?= e($t['hero_title_1']) ?><br><span><?= e($t['hero_title_2']) ?></span></h1>
         <p><?= e($t['hero_desc']) ?></p>
-
         <div class="hero-actions">
-          <a href="#courses" class="btn-hero-primary">
+          <a href="#subjects" class="btn-hero-primary">
             <?= e($t['hero_cta']) ?>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
-          <a href="#enroll" class="btn-hero-outline"><?= e($t['hero_trial']) ?></a>
+          <a href="#exam" class="btn-hero-outline"><?= e($t['hero_trial']) ?></a>
         </div>
-
         <div class="hero-stats">
           <div>
             <div class="hero-stat-num"><?= e($t['stat_students']) ?></div>
-            <div class="hero-stat-label"><?= e($t['stat_lbl_graduates']) ?></div>
+            <div class="hero-stat-label"><?= e($t['stat_lbl_students']) ?></div>
           </div>
           <div>
             <div class="hero-stat-num"><?= e($t['stat_rating']) ?></div>
             <div class="hero-stat-label"><?= e($t['stat_lbl_satisfaction']) ?></div>
           </div>
           <div>
-            <div class="hero-stat-num"><?= e($t['stat_hired']) ?></div>
-            <div class="hero-stat-label"><?= e($t['stat_lbl_employed']) ?></div>
+            <div class="hero-stat-num"><?= e($t['stat_admitted']) ?></div>
+            <div class="hero-stat-label"><?= e($t['stat_lbl_admitted']) ?></div>
           </div>
         </div>
       </div>
-
-      <div class="hero-video-card" onclick="openPreviewModal(1)">
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Online Learning">
-        <div class="play-btn-circle">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </div>
+      <div class="hero-media">
+        <img src="../../assets/img/edu/hero.jpg" alt="<?= e($t['hero_img_alt']) ?>" loading="eager">
       </div>
     </section>
 
-    <!-- Course Catalog -->
-    <section id="courses">
-      <div class="section-head">
-        <h2><?= e($t['courses_title']) ?></h2>
-        <p><?= e($t['courses_sub']) ?></p>
-      </div>
-
-      <!-- Filter Tabs -->
-      <div class="filter-tabs">
-        <button class="tab-pill active" data-filter="all"><?= e($t['cat_all']) ?></button>
-        <button class="tab-pill" data-filter="dev"><?= e($t['cat_dev']) ?></button>
-        <button class="tab-pill" data-filter="design"><?= e($t['cat_design']) ?></button>
-        <button class="tab-pill" data-filter="data"><?= e($t['cat_data']) ?></button>
-        <button class="tab-pill" data-filter="marketing"><?= e($t['cat_marketing']) ?></button>
-      </div>
-
-      <!-- Course Cards -->
-      <div class="courses-grid" id="coursesGrid">
-        <?php foreach ($courses as $c): ?>
-          <?php $ctitle = $c['title'][$lang] ?? $c['title']['az']; ?>
-          <div class="course-card" data-cat="<?= e($c['cat']) ?>">
-            <div class="course-thumb">
-              <img src="<?= e($c['img']) ?>" alt="<?= e($ctitle) ?>" loading="lazy">
-              <div class="course-rating">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <span><?= e($c['rating']) ?></span>
-              </div>
-            </div>
-            <div class="course-body">
-              <div class="course-meta">
-                <span>📚 <?= e($c['lessons']) ?> <?= e($t['lessons_count']) ?></span>
-                <span>⏱ <?= e($c['hours']) ?> <?= e($t['hours_count']) ?></span>
-              </div>
-              <h3 class="course-title"><?= e($ctitle) ?></h3>
-              <p class="course-desc"><?= e($c['desc']) ?></p>
-              <div class="course-mentor">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <span><?= e($c['mentor']) ?></span>
-              </div>
-              <div class="course-footer">
-                <div class="course-price"><?= e($c['price']) ?> ₼</div>
-                <div class="course-btns">
-                  <button class="btn-preview-sm" onclick="openPreviewModal(<?= $c['id'] ?>)"><?= e($t['btn_preview']) ?></button>
-                  <a href="#enroll" class="btn-enroll-sm"><?= e($t['btn_enroll']) ?></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </section>
-
-    <!-- Subjects Section -->
     <section id="subjects">
       <div class="section-head">
         <h2><?= e($t['subjects_title']) ?></h2>
         <p><?= e($t['subjects_sub']) ?></p>
       </div>
-      <div class="subjects-grid">
-        <?php foreach ($subjectCats as $catKey => $catData): ?>
-          <?php if (!$catData['courses']) continue; ?>
-          <?php
-            $catTitle = $t['cat_' . $catKey] ?? $catKey;
-            $firstCourse = $catData['courses'][0];
-            $catCourseNames = [];
-            $catPrices = [];
-            foreach ($catData['courses'] as $cc) {
-                $catCourseNames[] = $cc['title'][$lang] ?? $cc['title']['az'];
-                $catPrices[] = (int) $cc['price'];
-            }
-            $minPrice = min($catPrices);
-          ?>
-          <div class="subject-card">
-            <h3><?= e($catTitle) ?></h3>
-            <div class="subject-price"><?= e($t['subj_from']) ?>: <?= e($minPrice) ?> ₼</div>
-            <div class="subject-courses"><?= e(implode(' · ', $catCourseNames)) ?></div>
-            <ul class="subject-topics">
-              <?php foreach ($firstCourse['syllabus'] as $topic): ?>
-                <li><?= e($topic) ?></li>
+
+      <h3 class="sub-heading" id="groups"><?= e($t['groups_heading']) ?></h3>
+      <div class="groups-grid">
+        <?php foreach ($subjectGroups as $gk => $gSubs): ?>
+          <div class="group-card">
+            <div class="group-top">
+              <span class="group-badge"><?= e($romanGroups[$gk]) ?></span>
+              <h3><?= e($t['group_' . $gk]) ?></h3>
+            </div>
+            <p class="group-desc"><?= e($t['group_' . $gk . '_desc']) ?></p>
+            <div class="group-subjects">
+              <?php foreach ($gSubs as $sk): ?>
+                <span class="group-chip"><?= e($subjectMeta[$sk]['name']) ?></span>
               <?php endforeach; ?>
-            </ul>
-            <a href="#exam" class="btn-subject" onclick="pickExamSubject('<?= e($catKey) ?>')"><?= e($t['exam_start']) ?></a>
+            </div>
+            <div class="group-foot">
+              <div class="group-price">690 ₼<small><?= e($t['group_package']) ?></small></div>
+              <button type="button" class="btn-group" onclick="submitBundle('<?= e($t['group_' . $gk]) ?> — 690 ₼')"><?= e($t['group_choose']) ?></button>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+      <h3 class="sub-heading"><?= e($t['all_subjects_heading']) ?></h3>
+      <div class="subjects-grid">
+        <?php foreach ($subjectOrder as $sk): ?>
+          <?php $sm = $subjectMeta[$sk]; ?>
+          <div class="subject-card">
+            <div class="subject-head">
+              <span class="subject-icon"><?= $subjectIcons[$sk] ?></span>
+              <div>
+                <h3><?= e($sm['name']) ?></h3>
+                <div class="subject-badges">
+                  <?php foreach ($sm['groups'] as $g): ?>
+                    <span class="subject-badge"><?= e($t['group_' . $g]) ?></span>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            </div>
+            <p class="subject-desc"><?= e($sm['desc']) ?></p>
+            <div class="subject-foot">
+              <div class="subject-price">290 ₼<small><?= e($t['subject_price_note']) ?></small></div>
+              <div class="subject-links">
+                <button type="button" class="btn-subject-exam" onclick="pickExamSubject('<?= e($sk) ?>')"><?= e($t['subject_exam']) ?></button>
+                <a href="#enroll" class="btn-subject"><?= e($t['subject_enroll']) ?></a>
+              </div>
+            </div>
           </div>
         <?php endforeach; ?>
       </div>
     </section>
 
-    <!-- Instructors Section -->
     <section id="mentors">
       <div class="section-head">
-        <h2><?= e($t['instructors_title']) ?></h2>
-        <p><?= e($t['instructors_sub']) ?></p>
+        <h2><?= e($t['mentors_title']) ?></h2>
+        <p><?= e($t['mentors_sub']) ?></p>
       </div>
       <div class="instructors-grid">
         <?php foreach ($instructors as $ins): ?>
@@ -1570,64 +1445,60 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
             <img class="instructor-photo" src="<?= e($ins['photo']) ?>" alt="<?= e($ins['name']) ?>" loading="lazy">
             <div class="instructor-body">
               <div class="instructor-name"><?= e($ins['name']) ?></div>
-              <div class="instructor-role"><?= e($ins['role']) ?></div>
+              <div class="instructor-role"><?= e($t[$ins['role']]) ?></div>
               <div class="instructor-exp"><?= e($ins['exp']) ?> <?= e($t['mentor_exp']) ?></div>
-              <div class="mentor-tags"><strong><?= e($t['mentor_courses']) ?>:</strong> <?= e($ins['tags']) ?></div>
+              <div class="mentor-tags"><strong><?= e($t['mentor_subjects']) ?>:</strong> <?php
+                $insSubs = [];
+                foreach ($ins['subjects'] as $isk) { $insSubs[] = $subjectMeta[$isk]['name']; }
+                echo e(implode(' · ', $insSubs));
+              ?></div>
             </div>
           </div>
         <?php endforeach; ?>
       </div>
     </section>
 
-    <!-- Pricing Section -->
     <section id="pricing">
       <div class="section-head">
         <h2><?= e($t['pricing_title']) ?></h2>
         <p><?= e($t['pricing_sub']) ?></p>
       </div>
-
       <div class="pricing-grid">
-        <!-- Single Course -->
         <div class="pricing-card">
-          <h3><?= e($t['plan_standard']) ?></h3>
+          <h3><?= e($t['plan_single']) ?></h3>
           <div class="price-num">290 ₼</div>
           <ul class="price-features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Seçilmiş 1 kursa ömürlük giriş</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Bütün video dərslər və kod nümunələri</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Bitirmə sertifikatı</li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_single_f1']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_single_f2']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_single_f3']) ?></span></li>
           </ul>
           <a href="#enroll" class="btn-plan"><?= e($t['plan_choose']) ?></a>
         </div>
-
-        <!-- Career Bootcamp (Featured) -->
         <div class="pricing-card featured">
           <span class="pricing-badge"><?= e($t['plan_best']) ?></span>
-          <h3><?= e($t['plan_bootcamp']) ?></h3>
+          <h3><?= e($t['plan_group']) ?></h3>
           <div class="price-num" style="color:var(--neon-cyan);">690 ₼</div>
           <ul class="price-features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_mentor']) ?></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_portfolio']) ?></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_intern']) ?></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_cv']) ?></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_group_f1']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_group_f2']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_group_f3']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_group_f4']) ?></span></li>
           </ul>
           <a href="#enroll" class="btn-plan"><?= e($t['plan_choose']) ?></a>
         </div>
-
-        <!-- VIP 1-on-1 -->
         <div class="pricing-card">
           <h3><?= e($t['plan_vip']) ?></h3>
           <div class="price-num">1,200 ₼</div>
           <ul class="price-features">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_vip_hours']) ?></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_vip_feedback']) ?></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><?= e($t['plan_feat_vip_rec']) ?></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_vip_f1']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_vip_f2']) ?></span></li>
+            <li><?= $checkSvg ?><span><?= e($t['plan_vip_f3']) ?></span></li>
           </ul>
           <a href="#enroll" class="btn-plan"><?= e($t['plan_choose']) ?></a>
         </div>
       </div>
     </section>
 
-    <!-- Discount Bundles -->
     <section id="bundles" class="bundles-wrap">
       <div class="section-head">
         <h2><?= e($t['bundles_title']) ?></h2>
@@ -1653,14 +1524,13 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
                 <li><?= e($t[$fk]) ?></li>
               <?php endforeach; ?>
             </ul>
-            <button type="button" class="btn-plan" onclick="submitBundle('<?= e($bName) ?>')"><?= e($t['bundle_choose']) ?></button>
+            <button type="button" class="btn-plan" onclick="submitBundle('<?= e($bName) ?> — <?= e($b['new']) ?> ₼')"><?= e($t['bundle_choose']) ?></button>
           </div>
         <?php endforeach; ?>
       </div>
       <p class="bundle-note"><?= e($t['bundle_note']) ?></p>
     </section>
 
-    <!-- How it works + Services -->
     <section id="how">
       <div class="section-head">
         <h2><?= e($t['how_title']) ?></h2>
@@ -1672,36 +1542,49 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
         <div class="how-step"><div class="step-num">3</div><h3><?= e($t['step_3_t']) ?></h3><p><?= e($t['step_3_d']) ?></p></div>
         <div class="how-step"><div class="step-num">4</div><h3><?= e($t['step_4_t']) ?></h3><p><?= e($t['step_4_d']) ?></p></div>
       </div>
-      <div class="section-head" style="margin-top:10px;">
+      <div class="section-head" style="margin-top:34px;">
         <h2><?= e($t['services_title']) ?></h2>
         <p><?= e($t['services_sub']) ?></p>
       </div>
       <div class="services-grid">
-        <div class="service-card"><div class="service-icon">🧑‍🏫</div><h3><?= e($t['svc_1_t']) ?></h3><p><?= e($t['svc_1_d']) ?></p></div>
-        <div class="service-card"><div class="service-icon">💻</div><h3><?= e($t['svc_2_t']) ?></h3><p><?= e($t['svc_2_d']) ?></p></div>
-        <div class="service-card"><div class="service-icon">📜</div><h3><?= e($t['svc_3_t']) ?></h3><p><?= e($t['svc_3_d']) ?></p></div>
-        <div class="service-card"><div class="service-icon">🚀</div><h3><?= e($t['svc_4_t']) ?></h3><p><?= e($t['svc_4_d']) ?></p></div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3><?= e($t['svc_1_t']) ?></h3><p><?= e($t['svc_1_d']) ?></p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div>
+          <h3><?= e($t['svc_2_t']) ?></h3><p><?= e($t['svc_2_d']) ?></p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3><?= e($t['svc_3_t']) ?></h3><p><?= e($t['svc_3_d']) ?></p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <h3><?= e($t['svc_4_t']) ?></h3><p><?= e($t['svc_4_d']) ?></p>
+        </div>
       </div>
     </section>
 
-    <!-- Successful Students Board -->
     <section id="reviews">
       <div class="section-head">
         <h2><?= e($t['board_title']) ?></h2>
         <p><?= e($t['board_sub']) ?></p>
       </div>
       <div class="board-grid">
-        <?php foreach ($boardStudents as $st): ?>
+        <?php foreach ($boardStudents as $bi => $st): ?>
           <div class="student-card">
             <div class="student-photo-wrap">
               <img class="student-photo" src="<?= e($st['photo']) ?>" alt="<?= e($st['name']) ?>" loading="lazy">
               <span class="student-rank">#<?= e($st['rank']) ?> <?= e($t['board_rank']) ?></span>
-              <span class="student-score-badge">🏆 <?= e($st['score']) ?> <?= e($t['board_score']) ?></span>
+              <span class="student-score-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-2px;margin-right:3px"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><?= e($st['score']) ?> <?= e($t['board_score']) ?>
+              </span>
             </div>
             <div class="student-body">
               <div class="student-name"><?= e($st['name']) ?></div>
-              <div class="student-course"><?= e($st['course']) ?></div>
-              <div class="student-role"><?= e($st['role']) ?></div>
+              <div class="student-uni"><?= e($t['board_' . ($bi + 1) . '_uni']) ?></div>
+              <div class="student-role"><?= e($t['board_' . ($bi + 1) . '_spec']) ?></div>
               <p class="student-quote"><?= e($t[$st['quote']]) ?></p>
             </div>
           </div>
@@ -1709,7 +1592,6 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       </div>
     </section>
 
-    <!-- Trial Exams -->
     <section id="exam">
       <div class="exam-wrap">
         <div class="section-head">
@@ -1718,15 +1600,14 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
         </div>
 
         <div class="exam-subjects" id="examSubjects">
-          <?php
-            $examIcons = ['dev' => '💻', 'design' => '🎨', 'data' => '🤖', 'marketing' => '📈'];
-            foreach ($examSubjects as $key => $subj):
-              $qCount = count($subj['questions']);
-          ?>
+          <?php foreach ($examSubjects as $key => $subj): ?>
+            <?php $qCount = count($subj['questions']); ?>
             <button type="button" class="exam-subject-card" data-subject="<?= e($key) ?>" onclick="pickExamSubject('<?= e($key) ?>')">
-              <span class="exam-subject-icon" aria-hidden="true"><?= e($examIcons[$key] ?? '📘') ?></span>
-              <span class="exam-subject-title"><?= e($t['exam_subj_' . $key]) ?></span>
-              <span class="exam-subject-meta"><?= e($qCount) ?> <?= e($t['exam_questions']) ?> · <?= e($subj['minutes']) ?> <?= e($t['exam_minutes']) ?></span>
+              <span class="exam-subject-icon" aria-hidden="true"><?= $subjectIcons[$key] ?? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' ?></span>
+              <span class="exam-subject-info">
+                <span class="exam-subject-title"><?= e($t['exam_subj_' . $key]) ?></span>
+                <span class="exam-subject-meta"><?= e($qCount) ?> <?= e($t['exam_questions']) ?> · <?= e($subj['minutes']) ?> <?= e($t['exam_minutes']) ?></span>
+              </span>
             </button>
           <?php endforeach; ?>
         </div>
@@ -1774,41 +1655,42 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       </div>
     </section>
 
-    <!-- Enrollment Consultation Form -->
     <section id="enroll" class="enroll-section">
       <div>
-        <h2 style="font-family:var(--font-heading); font-size:32px; font-weight:900; margin-bottom:12px;"><?= e($t['form_title']) ?></h2>
-        <p style="color:var(--text-muted); font-size:15px; margin-bottom:24px;"><?= e($t['form_sub']) ?></p>
-        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px; color:#cbd5e1;">
-          <div style="display:flex; align-items:center; gap:8px;">
+        <h2><?= e($t['form_title']) ?></h2>
+        <p class="enroll-sub"><?= e($t['form_sub']) ?></p>
+        <div class="enroll-benefits">
+          <div>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Qeydiyyatdan keçən ilk 20 tələbəyə 15% endirim</span>
+            <span><?= e($t['form_benefit_1']) ?></span>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Dərsləri hissə-hissə faizsiz ödəmə imkanı (Birkart / Tamkart)</span>
+            <span><?= e($t['form_benefit_2']) ?></span>
           </div>
         </div>
       </div>
 
-      <form class="enroll-form" onsubmit="event.preventDefault(); submitEnroll();">
+      <form class="enroll-form" id="enrollForm" onsubmit="event.preventDefault(); submitEnroll();">
         <div class="form-group">
           <label><?= e($t['form_name']) ?></label>
-          <input type="text" required placeholder="Məsələn: Rəşad Əliyev">
+          <input type="text" placeholder="<?= e($t['form_name_ph']) ?>" required>
         </div>
         <div class="form-group">
           <label><?= e($t['form_phone']) ?></label>
-          <input type="tel" required placeholder="+994 50 234 56 78">
+          <input type="tel" placeholder="<?= e($t['form_phone_ph']) ?>" required>
         </div>
         <div class="form-group">
           <label><?= e($t['form_course']) ?></label>
           <select>
-            <option>Fullstack JavaScript (React & Node.js)</option>
-            <option>UI/UX & Product Design (Figma)</option>
-            <option>Python AI & Data Science</option>
-            <option>Flutter Mobile App Development</option>
-            <option>Digital Marketing & SMM Pro</option>
-            <option>Cybersecurity & Ethical Hacking</option>
+            <?php foreach ($subjectOrder as $sk): ?>
+              <option><?= e($subjectMeta[$sk]['name']) ?> — 290 ₼</option>
+            <?php endforeach; ?>
+            <option><?= e($t['plan_group']) ?> — 690 ₼</option>
+            <option><?= e($t['plan_vip']) ?> — 1,200 ₼</option>
+            <?php foreach ($bundles as $b): ?>
+              <option><?= e($t[$b['key'] . '_name']) ?> — <?= e($b['new']) ?> ₼</option>
+            <?php endforeach; ?>
           </select>
         </div>
         <button type="submit" class="btn-submit-enroll"><?= e($t['form_submit']) ?></button>
@@ -1816,95 +1698,26 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
     </section>
   </main>
 
-  <!-- Video Preview Modal -->
-  <div class="modal-overlay" id="previewModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="font-family:var(--font-heading); font-size:18px;" id="modalCourseTitle"><?= e($t['modal_title']) ?></h3>
-        <button class="modal-close" onclick="closePreviewModal()">&times;</button>
-      </div>
-      <div class="modal-player-mockup" style="position:relative; width:100%; height:260px; background:#000; border-radius:12px; overflow:hidden;">
-        <video id="modalVideo" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:cover; display:block;">
-          <source src="" type="video/mp4">
-          Brauzeriniz video dəstəkləmir.
-        </video>
-      </div>
-      <div class="modal-body">
-        <h4 style="font-size:15px; color:var(--neon-cyan);"><?= e($t['modal_syllabus']) ?></h4>
-        <ul class="modal-syllabus-list" id="modalSyllabusList">
-          <li>Modul 1: Giriş və baza prinsipləri</li>
-          <li>Modul 2: Praktiki nümunələr və alətlər</li>
-          <li>Modul 3: Layihənin kodlaşdırılması</li>
-          <li>Modul 4: Test və istehsalata buraxılış</li>
-        </ul>
-        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
-          <button class="btn-hero-outline" style="padding:10px 20px; font-size:14px;" onclick="closePreviewModal()"><?= e($t['modal_close']) ?></button>
-          <a href="#enroll" class="btn-hero-primary" style="padding:10px 24px; font-size:14px;" onclick="closePreviewModal()"><?= e($t['modal_join']) ?></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- WhatsApp Float Button -->
-  <a href="https://wa.me/994503936998?text=Salam,%20Sky EDU%20kursları%20haqqında%20məlumat%20almaq%20istəyirəm" target="_blank" class="float-wa" title="<?= e($t['wa_consult']) ?>">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+  <a href="https://wa.me/994503936998?text=Salam%2C%20Sky%20EDU%20kurslari%20haqqinda%20melumat%20almaq%20isteyirem" target="_blank" class="float-wa" title="WhatsApp" aria-label="WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.46 17.5 2 12.04 2M12.05 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.69 12.05 3.69C14.25 3.69 16.32 4.55 17.88 6.11C19.44 7.67 20.3 9.74 20.3 11.92C20.28 16.46 16.59 20.15 12.05 20.15Z"/>
     </svg>
   </a>
 
-  <!-- Footer -->
   <footer>
     <p><?= e($t['footer_desc']) ?></p>
     <p>&copy; <?= date('Y') ?> <?= e($t['brand_name']) ?> &bull; Powered by <span style="color:var(--neon-cyan); font-weight:700;">Skyweb.az</span> &bull; <?= e($t['all_rights']) ?></p>
   </footer>
 
   <script>
-    // Tab filtering
-    document.querySelectorAll('.tab-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('.course-card').forEach(card => {
-          if (filter === 'all' || card.dataset.cat === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    const coursesData = <?= json_encode($courses, JSON_UNESCAPED_UNICODE) ?>;
-    const currentLang = '<?= e($lang) ?>';
-
-    function openPreviewModal(courseId) {
-      const course = coursesData.find(c => c.id === courseId) || coursesData[0];
-      const title = course.title[currentLang] || course.title['az'];
-      document.getElementById('modalCourseTitle').textContent = title + " — Video Dərs";
-      const vid = document.getElementById('modalVideo');
-      vid.src = course.video || '../../assets/videos/demo2.mp4';
-      vid.poster = course.img;
-      const list = document.getElementById('modalSyllabusList');
-      list.innerHTML = (course.syllabus || []).map(s => `<li>${s}</li>`).join('');
-      document.getElementById('previewModal').classList.add('active');
-      vid.play().catch(e => {});
-    }
-
-    function closePreviewModal() {
-      const vid = document.getElementById('modalVideo');
-      if (vid) vid.pause();
-      document.getElementById('previewModal').classList.remove('active');
-    }
-
     function submitEnroll() {
-      const courseOpts = (coursesData || []).map(function (c) {
-        const t = c.title[currentLang] || c.title.az;
-        return { value: t, label: t + ' — ' + c.price + ' AZN' };
-      });
+      const selectEl = document.querySelector('#enrollForm select');
+      const courseOpts = selectEl
+        ? Array.from(selectEl.options).map(function (o) { const v = o.textContent.trim(); return { value: v, label: v }; })
+        : [];
       DK.sheet({
         eyebrow: DK.pick('QEYDİYYAT', 'ENROLLMENT', 'ЗАПИСЬ НА КУРС', 'KAYIT'),
-        title: DK.pick('Kursa qeydiyyat', 'Enroll in a course', 'Записаться на курс', 'Kursa kaydol'),
+        title: DK.pick('Qeydiyyat', 'Enrollment', 'Записаться на курс', 'Kaydol'),
         sub: DK.pick('Yerinizi ayırın — menecer 1 iş günü ərzində sizinlə əlaqə saxlayacaq.',
                     'Reserve your seat — a manager will contact you within 1 business day.',
                     'Забронируйте место — менеджер свяжется с вами в течение 1 рабочего дня.',
@@ -1912,26 +1725,53 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
         submitText: DK.pick('Qeydiyyatı tamamla', 'Complete enrollment', 'Завершить запись', 'Kaydı tamamla'),
         submitIcon: '💬',
         fields: [
-          { name: 'course', label: DK.pick('Kurs', 'Course', 'Курс', 'Kurs'), type: 'select', required: true, options: courseOpts },
-          { name: 'plan', label: DK.pick('Format', 'Format', 'Формат', 'Format'), type: 'select', required: true,
-            options: [DK.pick('Canlı onlayn', 'Live online', 'Онлайн вживую', 'Canlı online'),
-                      DK.pick('Ofisdə (Bakı)', 'On-campus (Baku)', 'В офисе (Баку)', 'Ofiste (Bakü)'),
-                      DK.pick('Hibrid', 'Hybrid', 'Гибрид', 'Hibrit')] },
+          { name: 'course', label: DK.pick('Fənn və ya paket', 'Subject or package', 'Предмет или пакет', 'Ders veya paket'), type: 'select', required: true, options: courseOpts },
+          { name: 'format', label: DK.pick('Format', 'Format', 'Формат', 'Format'), type: 'select', required: true,
+            options: [DK.pick('Qrup dərsləri (ofisdə)', 'Group lessons (on-campus)', 'Групповые занятия (в офисе)', 'Grup dersleri (ofiste)'),
+                      DK.pick('Onlayn canlı', 'Live online', 'Онлайн вживую', 'Canlı online'),
+                      DK.pick('1-on-1 fərdi', '1-on-1 private', '1-на-1 индивидуально', 'Birebir özel')] },
           { name: 'name', label: DK.t.name, placeholder: DK.t.namePh, required: true },
           { name: 'phone', label: DK.t.phone, type: 'tel', placeholder: DK.t.phonePh, required: true },
           { name: 'note', label: DK.t.note, type: 'textarea', rows: 2, placeholder: DK.t.notePh }
         ]
       }).then(function (d) {
         if (!d) return;
-        DK.toast(DK.pick('Qeydiyyat qəbul edildi!', 'Enrollment received!',
-          'Заявка принята!', 'Kayıt alındı!'));
-        DK.wa('Salam! Sky EDU kursa qeydiyyat:\nKurs: ' + d.course +
-          '\nFormat: ' + d.plan + '\nAd: ' + d.name + '\nTel: +994 ' + DK.fmtPhone(d.phone) +
+        DK.toast(DK.pick('Qeydiyyat qəbul edildi!', 'Enrollment received!', 'Заявка принята!', 'Kayıt alındı!'));
+        DK.wa('Salam! Sky EDU qeydiyyat:\nFənn/paket: ' + d.course +
+          '\nFormat: ' + d.format + '\nAd: ' + d.name + '\nTel: +994 ' + DK.fmtPhone(d.phone) +
           (d.note ? '\nQeyd: ' + d.note : ''));
       });
     }
 
-    /* ===================== Sky EDU — Bundle + Trial Exam + Leaderboard ===================== */
+    function submitBundle(bundleName) {
+      if (typeof DK === 'undefined' || !DK.sheet) {
+        location.hash = '#enroll';
+        return;
+      }
+      DK.sheet({
+        eyebrow: DK.pick('QEYDİYYAT', 'ENROLLMENT', 'ЗАПИСЬ', 'KAYIT'),
+        title: bundleName,
+        sub: DK.pick('Paketi seçdiniz — menecer 15 dəqiqə ərzində sizinlə əlaqə saxlayacaq.',
+          'You selected an offer — our manager will contact you within 15 minutes.',
+          'Вы выбрали предложение — менеджер свяжется с вами в течение 15 минут.',
+          'Teklifi seçtiniz — yönetici 15 dakika içinde sizinle iletişime geçecek.'),
+        submitText: DK.pick('Sifarişi göndər', 'Send request', 'Отправить заявку', 'Talebi gönder'),
+        submitIcon: '💬',
+        fields: [
+          { name: 'name', label: DK.t.name, placeholder: DK.t.namePh, required: true },
+          { name: 'phone', label: DK.t.phone, type: 'tel', placeholder: DK.t.phonePh, required: true },
+          { name: 'note', label: DK.t.note, type: 'textarea', rows: 2, placeholder: DK.t.notePh }
+        ]
+      }).then(function (d) {
+        if (!d) return;
+        DK.toast(DK.pick('Müraciətiniz qəbul edildi!', 'Request received!', 'Заявка принята!', 'Talebiniz alındı!'));
+        DK.wa('Salam! Sky EDU paket müraciəti:\nPaket: ' + bundleName +
+          '\nAd: ' + d.name + '\nTel: +994 ' + DK.fmtPhone(d.phone) +
+          (d.note ? '\nQeyd: ' + d.note : ''));
+      });
+    }
+
+    /* ===================== Sky EDU — Trial Exam + Leaderboard ===================== */
     const EDU_T = <?= json_encode($t, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     const EDU_SUBJECTS = <?= json_encode($examClient, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     const EDU_BOARD = <?= json_encode($examBoardPublic, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
@@ -1939,7 +1779,7 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
     const EXAM_CSRF = '<?= e(csrf_token()) ?>';
 
     const examState = {
-      subject: 'dev',
+      subject: 'math',
       current: 0,
       answers: [],
       timeLeft: 0,
@@ -2183,7 +2023,7 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       stopExamTimer();
       const runner = document.getElementById('examRunner');
       if (runner) {
-        runner.innerHTML = '<div style="text-align:center;padding:34px 10px;">' +
+        runner.innerHTML = '<div style="text-align:center;padding:30px 10px;">' +
           '<div class="exam-question" style="margin-bottom:6px;">' +
           escHtml(auto ? EDU_T.exam_time_up : EDU_T.exam_submitting) + '</div></div>';
       }
@@ -2224,38 +2064,9 @@ foreach (array_slice($examBoard, 0, 20) as $br) {
       });
     }
 
-    function submitBundle(bundleName) {
-      if (typeof DK === 'undefined' || !DK.sheet) {
-        location.hash = '#enroll';
-        return;
-      }
-      DK.sheet({
-        eyebrow: DK.pick('ENDİRİMLİ PAKET', 'DISCOUNT BUNDLE', 'ПАКЕТ СО СКИДКОЙ', 'İNDİRİMLİ PAKET'),
-        title: bundleName,
-        sub: DK.pick('Paketi seçdiniz — menecer 15 dəqiqə ərzində sizinlə əlaqə saxlayacaq.',
-          'You selected a bundle — our manager will contact you within 15 minutes.',
-          'Вы выбрали пакет — менеджер свяжется с вами в течение 15 минут.',
-          'Paketi seçtiniz — yönetici 15 dakika içinde sizinle iletişime geçecek.'),
-        submitText: DK.pick('Paketi sifariş et', 'Order bundle', 'Заказать пакет', 'Paketi sipariş et'),
-        submitIcon: '💬',
-        fields: [
-          { name: 'name', label: DK.t.name, placeholder: DK.t.namePh, required: true },
-          { name: 'phone', label: DK.t.phone, type: 'tel', placeholder: DK.t.phonePh, required: true },
-          { name: 'note', label: DK.t.note, type: 'textarea', rows: 2, placeholder: DK.t.notePh }
-        ]
-      }).then(function (d) {
-        if (!d) return;
-        DK.toast(DK.pick('Paket sifarişiniz qəbul edildi!', 'Bundle order received!',
-          'Заказ пакета принят!', 'Paket siparişiniz alındı!'));
-        DK.wa('Salam! Sky EDU endirimli paket:\nPaket: ' + bundleName +
-          '\nAd: ' + d.name + '\nTel: +994 ' + DK.fmtPhone(d.phone) +
-          (d.note ? '\nQeyd: ' + d.note : ''));
-      });
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
       renderBoard(EDU_BOARD);
-      setExamSubject('dev', false);
+      setExamSubject('math', false);
     });
   </script>
 </body>

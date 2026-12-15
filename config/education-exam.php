@@ -10,64 +10,94 @@ if (!function_exists('sky_edu_exam_subjects')) {
     function sky_edu_exam_subjects(): array
     {
         return [
-            'dev' => [
-                'minutes' => 10,
+            'math' => [
+                'minutes' => 5,
                 'questions' => [
-                    ['q' => 'JavaScript-də hansı açar sözlə elan olunmuş dəyişənin dəyərini sonradan dəyişmək olmaz?', 'options' => ['var', 'let', 'const', 'function'], 'answer' => 2, 'explain' => 'const ilə elan olunan dəyişənə yeni dəyər mənimsətmək mümkün deyil.'],
-                    ['q' => 'JavaScript-də typeof null ifadəsi nə qaytarır?', 'options' => ['null', '"null"', '"object"', '"undefined"'], 'answer' => 2, 'explain' => 'Bu JavaScript-in məşhur xüsusiyyətidir — typeof null "object" qaytarır.'],
-                    ['q' => 'React-də komponentin state-ni yeniləmək üçün hansı hook istifadə olunur?', 'options' => ['useEffect', 'useState', 'useRef', 'useMemo'], 'answer' => 1, 'explain' => 'useState cari state dəyərini və onu yeniləyən funksiyanı qaytarır.'],
-                    ['q' => 'JavaScript-də === operatoru nə edir?', 'options' => ['Yalnız dəyəri müqayisə edir', 'Dəyəri və tipi birlikdə müqayisə edir', 'Mənimsətmə edir', 'Tipi dəyişdirir'], 'answer' => 1, 'explain' => '=== strict bərabərlikdir: həm dəyər, həm də tip eyni olmalıdır.'],
-                    ['q' => 'Promise nəticəsini emal etmək üçün hansı metod istifadə olunur?', 'options' => ['then()', 'push()', 'map()', 'bind()'], 'answer' => 0, 'explain' => 'then() Promise uğurla tamamlandıqda callback işlədir.'],
-                    ['q' => 'Node.js layihələrində paketləri quraşdırmaq və idarə etmək üçün nə istifadə olunur?', 'options' => ['npm', 'git', 'docker', 'curl'], 'answer' => 0, 'explain' => 'npm Node.js-in standart paket meneceridir.'],
-                    ['q' => 'JavaScript massivinin sonuna element əlavə etmək üçün hansı metod istifadə olunur?', 'options' => ['shift()', 'unshift()', 'push()', 'pop()'], 'answer' => 2, 'explain' => 'push() massivin sonuna bir və ya bir neçə element əlavə edir.'],
-                    ['q' => 'React-də yan təsirləri (məsələn, məlumat yükləməni) yerinə yetirmək üçün hansı hook istifadə olunur?', 'options' => ['useState', 'useEffect', 'useContext', 'useCallback'], 'answer' => 1, 'explain' => 'useEffect render-dən sonra yan təsirləri icra edir.'],
-                    ['q' => 'HTTP status kodu 404 nə deməkdir?', 'options' => ['Server xətası', 'Uğurlu cavab', 'Resurs tapılmadı', 'İcazə verilmir'], 'answer' => 2, 'explain' => '404 Not Found — tələb olunan resurs serverdə tapılmadı.'],
-                    ['q' => 'REST API-də yeni resurs yaratmaq üçün hansı HTTP metodu istifadə olunur?', 'options' => ['GET', 'POST', 'DELETE', 'HEAD'], 'answer' => 1, 'explain' => 'POST metodu serverə yeni resurs yaratmaq üçün məlumat göndərir.'],
+                    ['q' => 'x² − 5x + 6 = 0 tənliyinin köklərini tapın.', 'options' => ['1 və 6', '2 və 3', '−2 və −3', '5 və 1'], 'answer' => 1, 'explain' => 'Tənliyi (x − 2)(x − 3) = 0 şəklində ayrılıqda yazmaq olar, buna görə köklər 2 və 3-dür.'],
+                    ['q' => '2x + 7 = 19 tənliyindən x-in qiymətini tapın.', 'options' => ['5', '6', '7', '8'], 'answer' => 1, 'explain' => '2x = 19 − 7 = 12, deməli x = 12 : 2 = 6.'],
+                    ['q' => 'Uzunluğu 10 sm, eni 6 sm olan düzbucaqlının sahəsi nə qədərdir?', 'options' => ['16 sm²', '32 sm²', '60 sm²', '30 sm²'], 'answer' => 2, 'explain' => 'Düzbucaqlının sahəsi S = a · b = 10 · 6 = 60 sm².'],
+                    ['q' => '80 ədədinin 25%-i neçədir?', 'options' => ['15', '20', '25', '40'], 'answer' => 1, 'explain' => '80-in 25%-i 80 · 25 : 100 = 20-dir.'],
+                    ['q' => '4, 7, 10, 13, ... ədədi silsiləsinin növbəti həddi hansıdır?', 'options' => ['14', '15', '16', '17'], 'answer' => 2, 'explain' => 'Hər hədd əvvəlkindən 3 vahid böyükdür, ona görə 13 + 3 = 16.'],
                 ],
             ],
-            'design' => [
-                'minutes' => 10,
+            'physics' => [
+                'minutes' => 5,
                 'questions' => [
-                    ['q' => 'Figma-da təkrar istifadə olunan UI elementləri üçün hansı funksiyadan istifadə edilir?', 'options' => ['Frame', 'Component', 'Slice', 'Pen'], 'answer' => 1, 'explain' => 'Component yaradılıb dəfələrlə istifadə oluna və mərkəzi şəkildə yenilənə bilər.'],
-                    ['q' => 'İstifadəçi müsahibələrinin əsas məqsədi nədir?', 'options' => ['Dizaynı bəyəndirmək', 'İstifadəçi ehtiyac və problemlərini anlamaq', 'Rəqibləri kopyalamaq', 'Rəng seçmək'], 'answer' => 1, 'explain' => 'Müsahibələr istifadəçinin real ehtiyac, motivasiya və problemlərini üzə çıxarır.'],
-                    ['q' => 'Wireframe nədir?', 'options' => ['Yüksək dəqiqəlikli vizual dizayn', 'Səhifənin aşağı dəqiqəlikli struktur eskizi', 'Animasiya prototipi', 'Brend kitabçası'], 'answer' => 1, 'explain' => 'Wireframe məzmun və funksionallığın sadə struktur sxemidir.'],
-                    ['q' => 'Prototipləmə nə üçün istifadə olunur?', 'options' => ['İstifadəçi axınını və qarşılıqlı təsiri yoxlamaq', 'Faylları sıxmaq', 'Kodu avtomatik yazmaq', 'Reklam büdcəsini hesablamaq'], 'answer' => 0, 'explain' => 'Prototip real istifadədən əvvəl axını və qarşılıqlı təsiri test etməyə imkan verir.'],
-                    ['q' => 'Design System nəyi birləşdirir?', 'options' => ['Yalnız rəng palitrasını', 'Komponentləri, stilləri və istifadə qaydalarını', 'Yalnız şriftləri', 'Yalnız ikonları'], 'answer' => 1, 'explain' => 'Design System təkrar istifadə olunan komponentlər, tokenlər və qaydalar toplusudur.'],
-                    ['q' => 'Mətn və fon arasında kifayət qədər kontrastın olması hansı prinsipə aiddir?', 'options' => ['Əlçatanlıq (Accessibility)', 'SEO', 'Proqramlaşdırma', 'Marketinq'], 'answer' => 0, 'explain' => 'Kontrast əlçatanlıq standartlarının (WCAG) əsas tələblərindən biridir.'],
-                    ['q' => 'User flow nədir?', 'options' => ['İstifadəçinin məqsədə çatmaq üçün keçdiyi addımlar ardıcıllığı', 'Səhifənin rəng sxemi', 'Şrift ölçüləri cədvəli', 'Server arxitekturası'], 'answer' => 0, 'explain' => 'User flow istifadəçinin bir məqsədə çatmaq üçün izlədiyi yolu təsvir edir.'],
-                    ['q' => 'Mobil dizaynda toxunma hədəfinin (tap target) tövsiyə olunan minimum ölçüsü nədir?', 'options' => ['16×16 px', '24×24 px', '44×44 px', '100×100 px'], 'answer' => 2, 'explain' => 'Əksər qaydalar rahat toxunma üçün ən azı 44×44 px ölçüsünü tövsiyə edir.'],
-                    ['q' => 'UX dizaynında persona nədir?', 'options' => ['Hədəf istifadəçi qrupunu təmsil edən uydurma profil', 'Marketinq sloganı', 'İkon seti', 'Rəng kodlaşdırması'], 'answer' => 0, 'explain' => 'Persona hədəf auditoriyanın tipik xüsusiyyətlərini təsvir edən uydurma istifadəçi profilidir.'],
-                    ['q' => 'A/B testi nəyi müqayisə edir?', 'options' => ['İki fərqli dizayn variantının effektivliyini', 'İki fərqli şrift faylını', 'İki serverin sürətini', 'İki komandanın büdcəsini'], 'answer' => 0, 'explain' => 'A/B testi iki variantı real auditoriyada sınaqdan keçirib daha effektivini müəyyən edir.'],
+                    ['q' => 'Beynəlxalq vahidlər sistemində (SI) qüvvənin vahidi hansıdır?', 'options' => ['Coul', 'Nyuton', 'Vatt', 'Paskal'], 'answer' => 1, 'explain' => 'Qüvvə nyutonla (N) ölçülür: 1 N = 1 kq·m/s².'],
+                    ['q' => 'Bərabər sürətli hərəkətdə sürətin düsturu hansıdır?', 'options' => ['v = s · t', 'v = s / t', 'v = t / s', 'v = m · g'], 'answer' => 1, 'explain' => 'Sürət getdiyi yolu hərəkət vaxtına bölməklə tapılır: v = s / t.'],
+                    ['q' => 'İşığın vakuumda yayılma sürəti təxminən nə qədərdir?', 'options' => ['3·10⁸ m/s', '3·10⁶ m/s', '340 m/s', '1·10⁸ m/s'], 'answer' => 0, 'explain' => 'İşığın vakuumdakı sürəti təxminən 300 000 km/s, yəni 3·10⁸ m/s-dir.'],
+                    ['q' => 'Elektrik dövrəsində cərəyan şiddətini hansı cihaz ölçür?', 'options' => ['Voltmetr', 'Ampermetr', 'Ommetr', 'Manometr'], 'answer' => 1, 'explain' => 'Ampermetr dövrəyə ardıcıl qoşulur və cərəyan şiddətini amperlə ölçür.'],
+                    ['q' => 'Müqaviməti 10 Ω olan naqildən 2 A cərəyan keçirsə, onun uclarındakı gərginlik neçə voltdur?', 'options' => ['5 V', '12 V', '20 V', '100 V'], 'answer' => 2, 'explain' => 'Om qanununa görə U = I · R = 2 · 10 = 20 V.'],
                 ],
             ],
-            'data' => [
-                'minutes' => 10,
+            'chemistry' => [
+                'minutes' => 5,
                 'questions' => [
-                    ['q' => 'Python-da sıralı dəyişən kolleksiya hansıdır?', 'options' => ['list', 'dict', 'set', 'int'], 'answer' => 0, 'explain' => 'list elementlərin sırasını saxlayır və dəyişdirilə biləndir.'],
-                    ['q' => 'Pandas kitabxanasında cədvəl məlumatlarını təmsil edən əsas struktur hansıdır?', 'options' => ['Series', 'DataFrame', 'ndarray', 'Matrix'], 'answer' => 1, 'explain' => 'DataFrame sətir və sütunlardan ibarət ikiölçülü cədvəl strukturu qaytarır.'],
-                    ['q' => 'Supervised learning (nəzarətli öyrənmə) modeli öyrətmək üçün data necə olmalıdır?', 'options' => ['Etiketli (labeled)', 'Etiketsiz', 'Yalnız mətn', 'Yalnız şəkil'], 'answer' => 0, 'explain' => 'Nəzarətli öyrənmədə girişlərlə yanaşı düzgün çıxış etiketləri də verilir.'],
-                    ['q' => 'Overfitting (həddindən artıq uyğunlaşma) nə deməkdir?', 'options' => ['Model train datasını yaxşı yadda saxlayır, yeni datada pis nəticə verir', 'Model heç öyrənmir', 'Data çatışmır', 'Model çox sürətlidir'], 'answer' => 0, 'explain' => 'Overfitting zamanı model təlim datasındakı səs-küyü də öyrənir və ümumiləşdirmə qabiliyyəti azalır.'],
-                    ['q' => 'Neyron şəbəkəsində aktivasiya funksiyasının rolu nədir?', 'options' => ['Şəbəkəyə qeyri-xəttilik əlavə etmək', 'Faylı yaddaşa yazmaq', 'Databazanı birləşdirmək', 'Şəkilləri sıxmaq'], 'answer' => 0, 'explain' => 'Aktivasiya funksiyaları modelə mürəkkəb qeyri-xətti əlaqələri öyrənməyə imkan verir.'],
-                    ['q' => 'LLM abbreviaturası nəyi bildirir?', 'options' => ['Large Language Model', 'Low Level Machine', 'Linear Learning Method', 'Local Logic Module'], 'answer' => 0, 'explain' => 'LLM — böyük həcmli mətn datası üzərində öyrədilmiş Large Language Model deməkdir.'],
-                    ['q' => 'NumPy kitabxanasının əsas çoxölçülü massiv obyekti hansıdır?', 'options' => ['ndarray', 'DataFrame', 'TensorFlow', 'Series'], 'answer' => 0, 'explain' => 'ndarray NumPy-un sürətli, tipləşdirilmiş çoxölçülü massiv sinfidir.'],
-                    ['q' => 'Precision göstəricisi nəyi ölçür?', 'options' => ['Müsbət proqnozların nə qədərinin həqiqətən müsbət olduğunu', 'Modelin yaddaş istifadəsini', 'Öyrənmə sürətini', 'Datasının ölçüsünü'], 'answer' => 0, 'explain' => 'Precision = TP / (TP + FP), yəni müsbət deyilənlərin düzgünlük payıdır.'],
-                    ['q' => 'Gradient descent alqoritmi nə etməyə çalışır?', 'options' => ['İtki (loss) funksiyasını minimuma endirmək', 'Databazanı genişləndirmək', 'Şəbəkəni söndürmək', 'Məlumatı təmizləmək'], 'answer' => 0, 'explain' => 'Gradient descent parametrləri iterativ olaraq dəyişərək loss dəyərini azaldır.'],
-                    ['q' => 'Train/test split niyə edilir?', 'options' => ['Modeli görmədiyi datada qiymətləndirmək üçün', 'Databazanı silmək üçün', 'Şəbəkəni sürətləndirmək üçün', 'Faylları sıxmaq üçün'], 'answer' => 0, 'explain' => 'Ayrılmış test datası modelin real ümumiləşdirmə qabiliyyətini ölçür.'],
+                    ['q' => 'Suyun kimyəvi formulu hansıdır?', 'options' => ['H₂O', 'CO₂', 'H₂O₂', 'O₂'], 'answer' => 0, 'explain' => 'Su molekulu iki hidrogen və bir oksigen atomundan ibarətdir: H₂O.'],
+                    ['q' => 'Dövri cədvəlin birinci elementinin adı nədir?', 'options' => ['Helium', 'Hidrogen', 'Litium', 'Karbon'], 'answer' => 1, 'explain' => 'Atom nömrəsi 1 olan element hidrogendir (H).'],
+                    ['q' => 'H₂SO₄-də kükürdün oksidləşmə dərəcəsi neçədir?', 'options' => ['+2', '+4', '+6', '−2'], 'answer' => 2, 'explain' => '2·(+1) + x + 4·(−2) = 0, buradan x = +6 alınır.'],
+                    ['q' => 'CO₂-nin molyar kütləsi nə qədərdir? (C = 12, O = 16)', 'options' => ['28 q/mol', '32 q/mol', '44 q/mol', '56 q/mol'], 'answer' => 2, 'explain' => 'M(CO₂) = 12 + 2·16 = 44 q/mol.'],
+                    ['q' => 'Turşu məhlulunun pH göstəricisi hansı aralıqda olur?', 'options' => ['pH = 7', 'pH > 7', 'pH < 7', 'pH = 0'], 'answer' => 2, 'explain' => 'Neytral məhlulda pH = 7, turşu məhlulunda isə pH 7-dən kiçikdir.'],
                 ],
             ],
-            'marketing' => [
-                'minutes' => 10,
+            'biology' => [
+                'minutes' => 5,
                 'questions' => [
-                    ['q' => 'SEO nə ilə məşğul olur?', 'options' => ['Axtarış sistemlərində saytın görünürlüyünü artırmaqla', 'Vebsaytın kodunu yazmaqla', 'Video montajı ilə', 'Hüquqi müqavilələrlə'], 'answer' => 0, 'explain' => 'SEO — Search Engine Optimization, orqanik axtarış nəticələrində görünürlüyü yaxşılaşdırır.'],
-                    ['q' => 'CTR göstəricisi nədir?', 'options' => ['Kliklərin göstərilmələrə nisbəti', 'Reklamın ümumi büdcəsi', 'Saytın yüklənmə sürəti', 'İstifadəçi sayı'], 'answer' => 0, 'explain' => 'CTR (Click-Through Rate) = kliklər / göstərilmələr × 100%.'],
-                    ['q' => 'Meta Ads reklamları hansı platformalarda yerləşdirilir?', 'options' => ['Facebook və Instagram', 'Yalnız Google Axtarış', 'Yalnız LinkedIn', 'Yalnız TikTok'], 'answer' => 0, 'explain' => 'Meta Ads Facebook, Instagram, Messenger və Audience Network platformalarını əhatə edir.'],
-                    ['q' => 'Konversiya (conversion) nədir?', 'options' => ['İstifadəçinin hədəf hərəkəti tamamlaması', 'Saytın dizaynının dəyişdirilməsi', 'Reklamın dayandırılması', 'Şirkətin loqosunun yenilənməsi'], 'answer' => 0, 'explain' => 'Konversiya udma, qeydiyyat, sifariş və s. hədəf hərəkətin tamamlanmasıdır.'],
-                    ['q' => 'UTM parametrləri nə üçün istifadə olunur?', 'options' => ['Trafik mənbəyini və kampaniyanı izləmək üçün', 'Saytın sürətini artırmaq üçün', 'Şəkilləri optimallaşdırmaq üçün', 'Şifrəni dəyişmək üçün'], 'answer' => 0, 'explain' => 'UTM parametrləri analitikada kampaniya, mənbə və kanalı ayırd etməyə kömək edir.'],
-                    ['q' => 'Kontent marketinqinin əsas məqsədi nədir?', 'options' => ['Faydalı kontentlə hədəf auditoriyanı cəlb etmək və etimad qazanmaq', 'Yalnız satış zəngləri etmək', 'Saytı bağlamaq', 'Rəqibləri şikayət etmək'], 'answer' => 0, 'explain' => 'Kontent marketinqi dəyərli materiallar vasitəsilə auditoriya ilə uzunmüddətli əlaqə qurur.'],
-                    ['q' => 'Google Ads-də CPC nəyi göstərir?', 'options' => ['Bir klik üçün orta ödənişi', 'Göstərilmə sayını', 'Konversiya faizini', 'Ümumi büdcəni'], 'answer' => 0, 'explain' => 'CPC (Cost Per Click) hər klik üçün ödənilən orta məbləğdir.'],
-                    ['q' => 'Hədəf auditoriya (target audience) nədir?', 'options' => ['Reklamın yönəldildiyi istifadəçi qrupu', 'Saytın bütün ziyarətçiləri', 'Rəqib şirkətlər', 'Reklam platformasının işçiləri'], 'answer' => 0, 'explain' => 'Hədəf auditoriya yaş, maraq, davranış və s. üzrə seçilmiş potensial müştəri qrupudur.'],
-                    ['q' => 'Landing page (eniş səhifəsi) nədir?', 'options' => ['Tək məqsədə yönəlmiş xüsusi kampaniya səhifəsi', 'Şirkətin əsas bloqu', 'Onlayn mağazanın kataloqu', 'Admin paneli'], 'answer' => 0, 'explain' => 'Landing page ziyarətçini bir konkret hərəkətə (qeydiyyat, sifariş) yönəltmək üçün qurulur.'],
-                    ['q' => 'Retargeting (remarketing) nədir?', 'options' => ['Saytı əvvəl ziyarət etmiş istifadəçilərə yenidən reklam göstərmək', 'Yeni sayt yaratmaq', 'Müştəriləri silmək', 'SEO xidmətləri satmaq'], 'answer' => 0, 'explain' => 'Retargeting artıq maraq göstərmiş istifadəçiləri yenidən cəlb etməyə kömək edir.'],
+                    ['q' => 'Hüceyrənin əsas enerji "valyutası" hesab olunan maddə hansıdır?', 'options' => ['ATF', 'DNT', 'RNT', 'Qlükoza'], 'answer' => 0, 'explain' => 'ATF (adenozintrifosfat) hüceyrədə enerjinin saxlanması və ötürülməsində əsas rol oynayır.'],
+                    ['q' => 'İnsan orqanizmində qanı ürəyə qaytaran damarlar necə adlanır?', 'options' => ['Arteriyalar', 'Venalar', 'Kapilyarlar', 'Aorta'], 'answer' => 1, 'explain' => 'Venalar qanı orqanlardan ürəyə daşıyır, arteriyalar isə ürəkdən orqanlara.'],
+                    ['q' => 'Fotosintez zamanı bitkilər havadan hansı qazı udur?', 'options' => ['Oksigen', 'Azot', 'Karbon qazı', 'Hidrogen'], 'answer' => 2, 'explain' => 'Fotosintezdə bitkilər CO₂ (karbon qazı) və suyu işıq enerjisi ilə üzvi maddələrə çevirir.'],
+                    ['q' => 'DNT-də adeninlə cütləşən azot əsası hansıdır?', 'options' => ['Quanin', 'Sitozin', 'Timin', 'Urasil'], 'answer' => 2, 'explain' => 'DNT-də adenin (A) timinlə (T), quanin (G) isə sitozinlə (C) cütləşir.'],
+                    ['q' => 'İnsanın somatik hüceyrəsində xromosom sayı neçədir?', 'options' => ['23', '46', '44', '48'], 'answer' => 1, 'explain' => 'İnsan somatik hüceyrələrində 46 xromosom (23 cüt) olur.'],
+                ],
+            ],
+            'az_lang' => [
+                'minutes' => 5,
+                'questions' => [
+                    ['q' => '"Kitablar" sözünün kökünü müəyyən edin.', 'options' => ['kitab', 'kitablar', 'kitabla', 'lar'], 'answer' => 0, 'explain' => '"-lar" cəm şəkilçisidir, sözün kökü "kitab"dır.'],
+                    ['q' => 'Hansı söz isimdir?', 'options' => ['yazmaq', 'kitab', 'gözəl', 'tez'], 'answer' => 1, 'explain' => '"Kitab" predmet adını bildirir, buna görə isimdir.'],
+                    ['q' => '"Müəllim uşaqlara tapşırıq verdi." cümləsində mübtəda hansı sözdür?', 'options' => ['Müəllim', 'uşaqlara', 'tapşırıq', 'verdi'], 'answer' => 0, 'explain' => 'Mübtəda cümlədə icraçını bildirir və "kim?" sualına cavab verir: Müəllim.'],
+                    ['q' => 'Hansı söz düzgün yazılıb?', 'options' => ['proqam', 'proqram', 'probram', 'proqrem'], 'answer' => 1, 'explain' => 'Bu söz "proqram" şəklində yazılır.'],
+                    ['q' => '"Yaxşı" sözünün antonimi (əks mənalısı) hansıdır?', 'options' => ['gözəl', 'pis', 'böyük', 'sürətli'], 'answer' => 1, 'explain' => 'Antonim əks məna bildirir: yaxşı — pis.'],
+                ],
+            ],
+            'literature' => [
+                'minutes' => 5,
+                'questions' => [
+                    ['q' => 'Nizami Gəncəvinin "Xəmsə"sinə daxil olan əsər hansıdır?', 'options' => ['Xosrov və Şirin', 'Ölülər', 'Vaqif', 'Sevil'], 'answer' => 0, 'explain' => '"Xosrov və Şirin" Nizami Gəncəvinin "Xəmsə"sinə daxil olan məsnəvidir.'],
+                    ['q' => '"Ölülər" əsərinin müəllifi kimdir?', 'options' => ['Mirzə Fətəli Axundov', 'Cəlil Məmmədquluzadə', 'Cəfər Cabbarlı', 'Səməd Vurğun'], 'answer' => 1, 'explain' => '"Ölülər" satirik komediyasının müəllifi Cəlil Məmmədquluzadədir.'],
+                    ['q' => '"Hacı Qara" komediyasının müəllifi kimdir?', 'options' => ['Mirzə Fətəli Axundov', 'Nizami Gəncəvi', 'Məhəmməd Füzuli', 'Hüseyn Cavid'], 'answer' => 0, 'explain' => '"Hacı Qara" Mirzə Fətəli Axundovun məşhur komediyasıdır.'],
+                    ['q' => '"Kitabi-Dədə Qorqud" əsəri hansı janra aiddir?', 'options' => ['Roman', 'Dram', 'Dastan', 'Povest'], 'answer' => 2, 'explain' => '"Kitabi-Dədə Qorqud" qədim türk xalqlarının igidlik dastanıdır.'],
+                    ['q' => 'Səməd Vurğunun əsəri hansıdır?', 'options' => ['Vaqif', 'Sevil', 'Ölülər', 'Molla Nəsrəddin'], 'answer' => 0, 'explain' => '"Vaqif" dramı Səməd Vurğunun məşhur əsəridir.'],
+                ],
+            ],
+            'history' => [
+                'minutes' => 5,
+                'questions' => [
+                    ['q' => 'Azərbaycan Xalq Cümhuriyyəti nə vaxt elan olunmuşdur?', 'options' => ['28 may 1918', '18 oktyabr 1991', '26 fevral 1992', '27 sentyabr 2020'], 'answer' => 0, 'explain' => 'Azərbaycan Xalq Cümhuriyyəti 1918-ci il mayın 28-də Tiflisdə elan olunmuşdur.'],
+                    ['q' => 'Azərbaycan Respublikası müstəqilliyini nə vaxt bərpa etmişdir?', 'options' => ['28 may 1918', '18 oktyabr 1991', '20 yanvar 1990', '8 noyabr 2020'], 'answer' => 1, 'explain' => 'Ali Sovetin 18 oktyabr 1991-ci il tarixli qərarı ilə Azərbaycan müstəqilliyini bərpa etmişdir.'],
+                    ['q' => 'Xocalı soyqırımı hansı tarixdə baş vermişdir?', 'options' => ['26 fevral 1992', '20 yanvar 1990', '27 sentyabr 2020', '8 noyabr 2020'], 'answer' => 0, 'explain' => 'Xocalı soyqırımı 1992-ci il fevralın 26-da Ermənistan silahlı qüvvələri tərəfindən törədilmişdir.'],
+                    ['q' => 'Azərbaycan Xalq Cümhuriyyətinin ilk paytaxtı hansı şəhər olmuşdur?', 'options' => ['Bakı', 'Gəncə', 'Şamaxı', 'Naxçıvan'], 'answer' => 1, 'explain' => 'Cümhuriyyətin ilk paytaxtı Gəncə olmuş, sonradan Bakıya köçürülmüşdür.'],
+                    ['q' => '44 günlük Vətən müharibəsi hansı tarixdə başlamışdır?', 'options' => ['27 sentyabr 2020', '8 noyabr 2020', '26 fevral 1992', '12 may 1994'], 'answer' => 0, 'explain' => 'Vətən müharibəsi 2020-ci il sentyabrın 27-də başlamış və 44 gün davam etmişdir.'],
+                ],
+            ],
+            'english' => [
+                'minutes' => 5,
+                'questions' => [
+                    ['q' => 'Choose the correct form: She ___ to school every day.', 'options' => ['go', 'goes', 'going', 'gone'], 'answer' => 1, 'explain' => 'In Present Simple with he/she/it we add -es to the verb: she goes.'],
+                    ['q' => 'What is the past tense of "write"?', 'options' => ['writed', 'wrote', 'written', 'writing'], 'answer' => 1, 'explain' => '"Write" is an irregular verb; its past simple form is "wrote".'],
+                    ['q' => 'Choose the synonym of "happy".', 'options' => ['sad', 'glad', 'angry', 'tired'], 'answer' => 1, 'explain' => '"Glad" means happy, so it is the synonym.'],
+                    ['q' => 'There ___ two books on the table.', 'options' => ['is', 'are', 'be', 'was'], 'answer' => 1, 'explain' => 'The subject "two books" is plural, so we use "are".'],
+                    ['q' => 'I have lived here ___ 2015.', 'options' => ['for', 'since', 'from', 'in'], 'answer' => 1, 'explain' => 'We use "since" with a point in time (since 2015), and "for" with a period.'],
+                ],
+            ],
+            'russian' => [
+                'minutes' => 5,
+                'questions' => [
+                    ['q' => 'Как по-русски «kitab»?', 'options' => ['книга', 'тетрадь', 'ручка', 'стол'], 'answer' => 0, 'explain' => '«Kitab» на русском языке — «книга».'],
+                    ['q' => 'Выберите правильную форму: Я ___ в школе.', 'options' => ['учиться', 'учусь', 'учимся', 'учишься'], 'answer' => 1, 'explain' => 'С местоимением «я» глагол «учиться» имеет форму «учусь».'],
+                    ['q' => 'Антоним слова «большой» — это...', 'options' => ['высокий', 'маленький', 'длинный', 'новый'], 'answer' => 1, 'explain' => '«Большой» (böyük) и «маленький» (kiçik) — антонимы.'],
+                    ['q' => 'Сколько букв в русском алфавите?', 'options' => ['30', '31', '33', '36'], 'answer' => 2, 'explain' => 'В русском алфавите 33 буквы.'],
+                    ['q' => 'Выберите вежливый ответ на «Спасибо».', 'options' => ['Пожалуйста', 'Привет', 'Пока', 'Хорошо'], 'answer' => 0, 'explain' => 'На «Спасибо» вежливо отвечают «Пожалуйста».'],
                 ],
             ],
         ];
@@ -103,16 +133,16 @@ if (!function_exists('sky_edu_exam_seed')) {
     function sky_edu_exam_seed(): array
     {
         return [
-            ['name' => 'Aynur Məmmədova', 'subject' => 'dev', 'score' => 10, 'total' => 10, 'at' => '2026-11-04T10:00:00+04:00'],
-            ['name' => 'Nərmin Əliyeva', 'subject' => 'design', 'score' => 10, 'total' => 10, 'at' => '2026-11-06T14:20:00+04:00'],
-            ['name' => 'Tural Rzayev', 'subject' => 'data', 'score' => 10, 'total' => 10, 'at' => '2026-11-08T09:30:00+04:00'],
-            ['name' => 'Aysel Rəhimova', 'subject' => 'marketing', 'score' => 10, 'total' => 10, 'at' => '2026-11-10T16:45:00+04:00'],
-            ['name' => 'Murad Kazımzadə', 'subject' => 'design', 'score' => 9, 'total' => 10, 'at' => '2026-11-03T11:10:00+04:00'],
-            ['name' => 'Orxan Səfərov', 'subject' => 'dev', 'score' => 9, 'total' => 10, 'at' => '2026-11-05T18:00:00+04:00'],
-            ['name' => 'Kamran Hüseynov', 'subject' => 'data', 'score' => 9, 'total' => 10, 'at' => '2026-11-07T12:40:00+04:00'],
-            ['name' => 'Lalə Quliyeva', 'subject' => 'marketing', 'score' => 9, 'total' => 10, 'at' => '2026-11-09T15:15:00+04:00'],
-            ['name' => 'Elvin Cəfərov', 'subject' => 'dev', 'score' => 8, 'total' => 10, 'at' => '2026-11-11T10:05:00+04:00'],
-            ['name' => 'Səbinə Nuriyeva', 'subject' => 'data', 'score' => 8, 'total' => 10, 'at' => '2026-11-12T13:35:00+04:00'],
+            ['name' => 'Aynur Məmmədova', 'subject' => 'math', 'score' => 5, 'total' => 5, 'at' => '2026-11-04T10:00:00+04:00'],
+            ['name' => 'Tural Rzayev', 'subject' => 'physics', 'score' => 5, 'total' => 5, 'at' => '2026-11-06T14:20:00+04:00'],
+            ['name' => 'Leyla Əliyeva', 'subject' => 'english', 'score' => 5, 'total' => 5, 'at' => '2026-11-08T09:30:00+04:00'],
+            ['name' => 'Zeynəb Qasımova', 'subject' => 'biology', 'score' => 5, 'total' => 5, 'at' => '2026-11-10T16:45:00+04:00'],
+            ['name' => 'Murad Hüseynov', 'subject' => 'az_lang', 'score' => 4, 'total' => 5, 'at' => '2026-11-03T11:10:00+04:00'],
+            ['name' => 'Nərmin Əliyeva', 'subject' => 'russian', 'score' => 4, 'total' => 5, 'at' => '2026-11-05T18:00:00+04:00'],
+            ['name' => 'Kamran Hüseynov', 'subject' => 'history', 'score' => 4, 'total' => 5, 'at' => '2026-11-07T12:40:00+04:00'],
+            ['name' => 'Lalə Quliyeva', 'subject' => 'chemistry', 'score' => 4, 'total' => 5, 'at' => '2026-11-09T15:15:00+04:00'],
+            ['name' => 'Elvin Cəfərov', 'subject' => 'literature', 'score' => 4, 'total' => 5, 'at' => '2026-11-11T10:05:00+04:00'],
+            ['name' => 'Səbinə Nuriyeva', 'subject' => 'math', 'score' => 4, 'total' => 5, 'at' => '2026-11-12T13:35:00+04:00'],
         ];
     }
 }
@@ -162,11 +192,11 @@ if (!function_exists('sky_edu_exam_leaderboard')) {
         }
         foreach (sky_edu_exam_all() as $r) {
             if (!is_array($r)) continue;
-            $total = max(1, (int) ($r['total'] ?? 10));
+            $total = max(1, (int) ($r['total'] ?? 5));
             $rows[] = [
                 'id' => (string) ($r['id'] ?? ''),
                 'name' => sky_edu_exam_clean_name($r['name'] ?? ''),
-                'subject' => (string) ($r['subject'] ?? 'dev'),
+                'subject' => (string) ($r['subject'] ?? 'math'),
                 'score' => (int) ($r['score'] ?? 0),
                 'total' => $total,
                 'percent' => (int) round(((int) ($r['score'] ?? 0) / $total) * 100),
