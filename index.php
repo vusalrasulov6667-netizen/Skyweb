@@ -4105,6 +4105,11 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
           <li><a href="faq.php"><?= e(__('nav_faq', 'FAQ')) ?></a></li>
           <li><a href="blog.php"><?= e(__('nav_blog', 'Blog')) ?></a></li>
         </ul>
+        <ul class="footer-col-links footer-contact-links" aria-label="<?= e(__('nav_contact', 'Əlaqə')) ?>">
+          <li><a href="tel:<?= e(SITE_PHONE_TEL) ?>"><span aria-hidden="true">📞</span> <?= e(SITE_PHONE) ?></a></li>
+          <li><a href="https://wa.me/<?= e(SITE_WHATSAPP_DIGITS) ?>" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span> <?= e(SITE_WHATSAPP) ?></a></li>
+          <li><a href="mailto:<?= e(SITE_EMAIL) ?>"><span aria-hidden="true">✉️</span> <?= e(SITE_EMAIL) ?></a></li>
+        </ul>
       </div>
 
     </div>
@@ -4188,9 +4193,6 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <!-- Contact Info -->
         <div>
           <h3 class="contact-info-title" id="modal-title"><?= e(__('contact_modal_title', 'Sizi dinləməyə hazırıq')) ?> <span class="waving-hand">👋</span></h3>
-          <p class="contact-info-desc">
-            <?= e(__('contact_modal_desc', 'İstənilən sualınızı, ideya və təklifinizi mesaj bölməsindən ünvanlaya bilərsiniz. Müraciətiniz 24 saat ərzində cavablandırılacaq.')) ?>
-          </p>
           <div class="contact-item">
             <div class="contact-item-icon" aria-hidden="true">
               <svg class="modern-contact-icon email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
