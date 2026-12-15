@@ -4180,11 +4180,11 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
 <!-- Registration / Contact Modal -->
 <div id="register-modal" class="sky-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
   <div class="sky-modal-overlay" tabindex="-1"></div>
-  <div class="sky-modal-container">
+  <div class="sky-modal-container" style="max-width:560px;">
     <div class="sky-modal-content glass-card">
       <button class="sky-modal-close" id="btn-modal-close" aria-label="<?= e(__('btn_close', 'Bağla')) ?>">&times;</button>
       
-      <div class="contact-grid" style="margin-top: 1rem;">
+      <div class="contact-grid" style="margin-top: 1rem; grid-template-columns: 1fr;">
         <!-- Contact Info -->
         <div>
           <h3 class="contact-info-title" id="modal-title"><?= e(__('contact_modal_title', 'Sizi dinləməyə hazırıq')) ?> <span class="waving-hand">👋</span></h3>
@@ -4234,62 +4234,6 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
             </div>
             <span class="contact-link" style="cursor: default;"><?= e(__('contact_hours', 'B.e – C: 09:00 – 20:00')) ?></span>
           </div>
-        </div>
-
-        <!-- Contact/Registration Form -->
-        <div>
-          <form id="contact-form" class="sky-form" novalidate>
-            <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="contact-name"><?= e(__('contact_name', 'Ad Soyad *')) ?></label>
-                <input type="text" id="contact-name" name="name" class="form-input"
-                       placeholder="<?= e(__('contact_name_ph', 'Əli Həsənov')) ?>" required minlength="2">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="contact-phone"><?= e(__('contact_phone', 'Telefon *')) ?></label>
-                <input type="tel" id="contact-phone" name="phone" class="form-input"
-                       placeholder="<?= e(SITE_PHONE) ?>" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="contact-email"><?= e(__('auth_email', 'E-poçt ünvanı')) ?></label>
-              <input type="email" id="contact-email" name="email" class="form-input"
-                     placeholder="ali@example.com">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" style="margin-bottom: 0.5rem;"><?= e(__('contact_service', 'Hansı xidmətlərimizdən yararlanmaq istəyirsiniz?')) ?></label>
-              <div class="custom-select-wrapper" id="custom-service-wrapper">
-                <div class="custom-select-trigger" id="custom-service-trigger" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="custom-service-options">
-                  <span class="custom-select-selected-icon"></span>
-                  <span class="custom-select-trigger-text">— <span data-i18n="contact_service_select" data-sky-no-translate><?= e(__('contact_service_select', 'Seçin')) ?></span> —</span>
-                  <svg class="custom-select-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </div>
-                <div class="custom-options-container" id="custom-service-options" role="listbox">
-                  <div class="custom-option" data-value="" role="option" aria-selected="false">
-                    <span class="custom-option-text">— <?= e(__('contact_service_select', 'Seçin')) ?> —</span>
-                  </div>
-
-                </div>
-              </div>
-              <input type="hidden" name="service" id="contact-service" value="">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="contact-message"><?= e(__('contact_message', 'Mesajınız')) ?></label>
-              <textarea id="contact-message" name="message" class="form-textarea"
-                        placeholder="<?= e(__('contact_message_ph', 'Layihəniz haqqında qısaca məlumat verin...')) ?>"></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary" id="btn-contact-submit" style="width:100%;justify-content:center;">
-              <span><?= e(__('contact_btn_submit', 'Müraciəti Göndər')) ?></span>
-            </button>
-          </form>
         </div>
       </div>
 
