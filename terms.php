@@ -218,11 +218,6 @@ require_once __DIR__ . '/config/config.php';
           <li><a href="faq.php" data-i18n="nav_faq"><?= __('nav_faq', 'FAQ') ?></a></li>
           <li><a href="blog.php" data-i18n="nav_blog"><?= __('nav_blog', 'Blog') ?></a></li>
         </ul>
-        <ul class="footer-col-links footer-contact-links" aria-label="<?= e(__('nav_contact', 'Əlaqə')) ?>">
-          <li><a href="tel:<?= e(SITE_PHONE_TEL) ?>"><span aria-hidden="true">📞</span> <?= e(SITE_PHONE) ?></a></li>
-          <li><a href="https://wa.me/<?= e(SITE_WHATSAPP_DIGITS) ?>" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span> <?= e(SITE_WHATSAPP) ?></a></li>
-          <li><a href="mailto:<?= e(SITE_EMAIL) ?>"><span aria-hidden="true">✉️</span> <?= e(SITE_EMAIL) ?></a></li>
-        </ul>
       </div>
     </div>
     <div class="footer-bottom">

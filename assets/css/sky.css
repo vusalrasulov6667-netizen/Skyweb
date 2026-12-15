@@ -1213,23 +1213,6 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
 
 .footer-col-links a:hover { color: var(--neon-cyan); }
 
-.footer-contact-links {
-  margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--sky-border);
-}
-
-.footer-contact-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--text-secondary);
-  font-weight: 600;
-  word-break: break-word;
-}
-
-.footer-contact-links a:hover { color: var(--neon-cyan); }
-
 /* ── Footer: partner brendlər ─────────────────────────────── */
 .footer-partners { min-width: 0; scroll-margin-top: 96px; }
 
