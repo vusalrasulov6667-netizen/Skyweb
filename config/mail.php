@@ -33,7 +33,7 @@ if (!function_exists('sky_mail_config')) {
             'pass' => $pass,
             'from' => $from,
             'from_name' => defined('SITE_NAME') ? SITE_NAME : 'Skyweb.az',
-            'enabled' => ($host !== '' && $user !== ''),
+            'enabled' => ($host !== '' && $user !== '' && $pass !== ''),
         ];
     }
 }
@@ -218,9 +218,9 @@ if (!function_exists('sky_mail_send')) {
             }
         }
 
-        // 2) PHP mail()
+        // 2) PHP mail() — hostinqin öz poçt sistemi (real mövcud ünvandan göndərir)
         $eol = "\r\n";
-        $from = $cfg['from'];
+        $from = (defined('SITE_EMAIL') && filter_var(SITE_EMAIL, FILTER_VALIDATE_EMAIL)) ? SITE_EMAIL : $cfg['from'];
         $headers = 'From: ' . $cfg['from_name'] . ' <' . $from . '>' . $eol
             . 'Reply-To: ' . $from . $eol
             . 'MIME-Version: 1.0' . $eol

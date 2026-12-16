@@ -29,10 +29,11 @@ if (!defined('SKY_SECRET_CV_SALT'))              define('SKY_SECRET_CV_SALT',   
 if (!defined('SKY_SECRET_PHP_CANDIDATES')) define('SKY_SECRET_PHP_CANDIDATES', []);
 if (!defined('SKY_SECRET_FFMPEG_CANDIDATES')) define('SKY_SECRET_FFMPEG_CANDIDATES', []);
 
-// Mail / external services (unused by default; reserved for future use)
-if (!defined('SKY_SECRET_SMTP_HOST')) define('SKY_SECRET_SMTP_HOST', '');
-if (!defined('SKY_SECRET_SMTP_PORT')) define('SKY_SECRET_SMTP_PORT', '');
-if (!defined('SKY_SECRET_SMTP_USER')) define('SKY_SECRET_SMTP_USER', '');
-if (!defined('SKY_SECRET_SMTP_PASS')) define('SKY_SECRET_SMTP_PASS', '');
-if (!defined('SKY_SECRET_SMTP_FROM')) define('SKY_SECRET_SMTP_FROM', 'info@your-domain.example');
+// Mail / external services — cPanel SMTP (parolu dolduranda SMTP aktivləşir,
+// boş qalarsa avtomatik PHP mail() fallback işləyir)
+if (!defined('SKY_SECRET_SMTP_HOST')) define('SKY_SECRET_SMTP_HOST', 'mail.skyweb.az');
+if (!defined('SKY_SECRET_SMTP_PORT')) define('SKY_SECRET_SMTP_PORT', '465');
+if (!defined('SKY_SECRET_SMTP_USER')) define('SKY_SECRET_SMTP_USER', 'noreply@skyweb.az');
+if (!defined('SKY_SECRET_SMTP_PASS')) define('SKY_SECRET_SMTP_PASS', 'YOUR_EMAIL_PASSWORD');
+if (!defined('SKY_SECRET_SMTP_FROM')) define('SKY_SECRET_SMTP_FROM', 'noreply@skyweb.az');
 if (!defined('SKY_SECRET_API_KEY'))   define('SKY_SECRET_API_KEY',   '');
