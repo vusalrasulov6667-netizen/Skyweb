@@ -94,14 +94,17 @@ try {
     // Default preset avatar
     $avatar_preset = 'preset:avatar1';
     
+    // 6 rəqəmli təsdiq kodu (20 dəqiqə) üçün sxemi əvvəlcədən hazırla —
+    // cədvəl ilk dəfə yaranırsa köhnə istifadəçilər təsdiqlənmiş sayılır.
+    sky_ev_ensure_schema($pdo);
+
     // Verilənlər bazasına yazmaq — hesab təsdiq koduna qədər aktiv deyil
     $stmt = $pdo->prepare("INSERT INTO users (fullname, email, phone, password_hash, role, avatar_url, is_verified) VALUES (?, ?, ?, ?, ?, ?, 0)");
     $stmt->execute([$fullname, $email, $phone_cleaned, $password_hash, $role, $avatar_preset]);
     
     $userId = $pdo->lastInsertId();
 
-    // 6 rəqəmli təsdiq kodu yaradılır (20 dəqiqə) və Gmail ünvanına göndərilir.
-    sky_ev_ensure_schema($pdo);
+    // Kod yaradılır və Gmail ünvanına göndərilir.
     $send = sky_ev_send_code($pdo, $email, 'register');
     if (empty($send['ok'])) {
         error_log('[auth/register] verification mail failed: ' . ($send['error'] ?? 'unknown'));

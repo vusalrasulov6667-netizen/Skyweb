@@ -50,6 +50,21 @@ if (!function_exists('sky_ev_ensure_schema')) {
         }
         $sqlite = sky_ev_is_sqlite($pdo);
 
+        // Cədvəl ilk dəfə yaradılırsa, bu yeni qaydadan əvvəlki istifadəçilər
+        // avtomatik təsdiqlənmiş sayılır (onların Gmail-i olmaya bilər).
+        $tableExisted = true;
+        try {
+            if ($sqlite) {
+                $q = $pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name='email_verification_codes'");
+                $tableExisted = (bool) ($q && $q->fetch());
+            } else {
+                $q = $pdo->query("SHOW TABLES LIKE 'email_verification_codes'");
+                $tableExisted = (bool) ($q && $q->fetch());
+            }
+        } catch (Throwable $e) {
+            $tableExisted = true; // bilinmirsə, köhnə istifadəçilərə toxunmuruq
+        }
+
         try {
             if ($sqlite) {
                 $pdo->exec("CREATE TABLE IF NOT EXISTS email_verification_codes (
@@ -92,6 +107,16 @@ if (!function_exists('sky_ev_ensure_schema')) {
                 $hasIsVerified = $pdo->query("SHOW COLUMNS FROM users LIKE 'is_verified'")->fetch();
                 if (!$hasIsVerified) {
                     $pdo->exec("ALTER TABLE users ADD COLUMN is_verified TINYINT(1) UNSIGNED NOT NULL DEFAULT 0");
+                }
+            }
+
+            if (!$tableExisted) {
+                $now = date('Y-m-d H:i:s');
+                try {
+                    $stmt = $pdo->prepare("UPDATE users SET is_verified = 1, email_verified_at = COALESCE(email_verified_at, created_at, ?) WHERE is_verified = 0 AND email <> ''");
+                    $stmt->execute([$now]);
+                } catch (Throwable $e2) {
+                    $pdo->prepare("UPDATE users SET is_verified = 1 WHERE is_verified = 0 AND email <> ''")->execute();
                 }
             }
         } catch (Throwable $e) {
