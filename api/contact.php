@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/mail.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -54,6 +55,16 @@ try {
         ':service' => in_array($service, ['skywork','business','smm','game','cv','other']) ? $service : 'other',
         ':message' => $message ?: null,
     ]);
+
+    // Admin paneldəki info@skyweb.az poçt qutusuna da bildiriş göndər.
+    try {
+        $mailBody = "Saytın əlaqə formundan yeni müraciət\n"
+            . "Ad: {$name}\nTelefon: {$phone}\nE-poçt: " . ($email !== '' ? $email : '-') . "\n"
+            . "Xidmət: {$service}\n\n{$message}\n";
+        sky_mail_send((defined('SITE_EMAIL') ? SITE_EMAIL : 'info@skyweb.az'), '[Skyweb.az] Yeni əlaqə müraciəti: ' . $name, $mailBody);
+    } catch (Throwable $e) {
+        error_log('[Contact API] mail: ' . $e->getMessage());
+    }
 
     echo json_encode(['success' => true, 'message' => __('contact_success', 'Müraciətiniz uğurla göndərildi!')]);
 

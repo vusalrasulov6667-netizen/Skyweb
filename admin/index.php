@@ -16,6 +16,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/admin.php';
 require_once __DIR__ . '/../config/partners.php';
+require_once __DIR__ . '/../config/imap.php';
 
 header('X-Robots-Tag: noindex, nofollow', true);
 header('Referrer-Policy: same-origin', true);
@@ -32,11 +33,17 @@ function sky_admin_take_flash(): array {
     return is_array($flash) ? $flash : [];
 }
 
-/** Aktiv tab (dashboard / brands / form / security) */
+/** Aktiv tab (dashboard / mailbox / brands / form / security) */
 function sky_admin_current_tab(): string {
     $tab = (string) ($_POST['tab'] ?? $_GET['tab'] ?? 'dashboard');
-    $valid = ['dashboard', 'brands', 'form', 'security'];
+    $valid = ['dashboard', 'mailbox', 'brands', 'form', 'security'];
     return in_array($tab, $valid, true) ? $tab : 'dashboard';
+}
+
+/** IMAP tarixini qısa formata salır (d.m.Y H:i). */
+function sky_admin_mail_date(string $raw): string {
+    $ts = strtotime($raw);
+    return $ts === false ? $raw : date('d.m.Y H:i', $ts);
 }
 
 /**
@@ -510,6 +517,87 @@ if (sky_admin_is_post()) {
             sky_admin_redirect();
             break;
 
+        /* ── Poçt qutusu: göndərmə ───────────────────────── */
+        case 'mail_send':
+            $to      = trim((string) ($_POST['to'] ?? ''));
+            $subject = trim((string) ($_POST['subject'] ?? ''));
+            $body    = trim((string) ($_POST['message'] ?? ''));
+            if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+                sky_admin_flash('error', __('admin_mail_err_to', 'Alıcının e-poçt ünvanı düzgün deyil.'));
+                sky_admin_redirect('index.php?tab=mailbox&compose=new');
+            }
+            if ($subject === '' || $body === '') {
+                sky_admin_flash('error', __('admin_mail_err_fields', 'Mövzu və mətn boş ola bilməz.'));
+                sky_admin_redirect('index.php?tab=mailbox&compose=new');
+            }
+            $mailErr = null;
+            if (sky_imap_send_mail($to, $subject, $body, $mailErr)) {
+                sky_admin_flash('success', __('admin_mail_sent', 'Məktub göndərildi.'));
+                $_SESSION['sky_admin_mail_unseen'] = ['t' => 0, 'n' => 0];
+                sky_admin_redirect('index.php?tab=mailbox&folder=sent');
+            }
+            sky_admin_flash('error', (string) $mailErr);
+            sky_admin_redirect('index.php?tab=mailbox&compose=new');
+            break;
+
+        /* ── Poçt qutusu: arxiv / zibil / sil / oxundu ───── */
+        case 'mail_archive':
+        case 'mail_trash':
+        case 'mail_delete':
+        case 'mail_unread':
+        case 'mail_seen':
+            $uid       = (int) ($_POST['uid'] ?? 0);
+            $folderKey = (string) ($_POST['folder'] ?? 'inbox');
+            $mailFoldersCfg = sky_imap_config()['folders'];
+            if (!isset($mailFoldersCfg[$folderKey])) {
+                $folderKey = 'inbox';
+            }
+            $folderName = $mailFoldersCfg[$folderKey];
+            if ($uid <= 0) {
+                sky_admin_flash('warning', __('admin_mail_no_message', 'Mesaj seçilmədi.'));
+                sky_admin_redirect('index.php?tab=mailbox&folder=' . rawurlencode($folderKey));
+            }
+            $imapErr = null;
+            $st = sky_imap_open($imapErr);
+            if (!$st) {
+                sky_admin_flash('error', (string) $imapErr);
+                sky_admin_redirect('index.php?tab=mailbox&folder=' . rawurlencode($folderKey));
+            }
+            $err2 = null;
+            $ok = false;
+            $okMsg = '';
+            $errMsg = '';
+            if ($action === 'mail_archive') {
+                $ok = sky_imap_move($st, $folderName, $uid, $mailFoldersCfg['archive'], $err2);
+                $okMsg = __('admin_mail_archived', 'Məktub arxivə köçürüldü.');
+                $errMsg = __('admin_mail_err_archive', 'Arxivə köçürmək alınmadı.');
+            } elseif ($action === 'mail_trash') {
+                $ok = sky_imap_move($st, $folderName, $uid, $mailFoldersCfg['trash'], $err2);
+                $okMsg = __('admin_mail_trashed', 'Məktub zibil qutusuna atıldı.');
+                $errMsg = __('admin_mail_err_trash', 'Zibil qutusuna atmaq alınmadı.');
+            } elseif ($action === 'mail_delete') {
+                $ok = sky_imap_delete($st, $folderName, $uid, $err2);
+                $okMsg = __('admin_mail_deleted', 'Məktub həmişəlik silindi.');
+                $errMsg = __('admin_mail_err_delete', 'Məktubu silmək alınmadı.');
+            } elseif ($action === 'mail_unread') {
+                $ok = sky_imap_flag($st, $folderName, $uid, false, $err2);
+                $okMsg = __('admin_mail_marked_unread', 'Məktub oxunmadı kimi işarələndi.');
+                $errMsg = __('admin_mail_err_flag', 'İşarələmək alınmadı.');
+            } else {
+                $ok = sky_imap_flag($st, $folderName, $uid, true, $err2);
+                $okMsg = __('admin_mail_marked_seen', 'Məktub oxundu kimi işarələndi.');
+                $errMsg = __('admin_mail_err_flag', 'İşarələmək alınmadı.');
+            }
+            sky_imap_close($st);
+            $_SESSION['sky_admin_mail_unseen'] = ['t' => 0, 'n' => 0];
+            if ($ok) {
+                sky_admin_flash('success', $okMsg);
+            } else {
+                sky_admin_flash('error', $errMsg . ($err2 ? ' (' . $err2 . ')' : ''));
+            }
+            sky_admin_redirect('index.php?tab=mailbox&folder=' . rawurlencode($folderKey));
+            break;
+
         default:
             sky_admin_flash('error', sky_partner_msg('partner_flash_unknown', 'Naməlum əməliyyat.'));
             sky_admin_redirect();
@@ -570,6 +658,110 @@ if ($editId !== '') {
     }
 }
 $updatedAt = $store['updated_at'];
+
+/* ── Poçt qutusu (info@skyweb.az, IMAP) vəziyyəti ────── */
+$mailCfg    = sky_imap_config();
+$mailUnseen = 0;
+$mailbox    = [
+    'enabled'    => $mailCfg['enabled'],
+    'error'      => null,
+    'folderKey'  => 'inbox',
+    'folderName' => $mailCfg['folders']['inbox'],
+    'items'      => [],
+    'total'      => 0,
+    'page'       => 1,
+    'perPage'    => 20,
+    'message'    => null,
+    'compose'    => null,
+];
+
+if ($loggedIn && $mailCfg['enabled']) {
+    $unseenCache = $_SESSION['sky_admin_mail_unseen'] ?? null;
+    if (is_array($unseenCache) && ($unseenCache['t'] ?? 0) > time() - 30) {
+        $mailUnseen = (int) ($unseenCache['n'] ?? 0);
+    } else {
+        $unseenErr = null;
+        $st = sky_imap_open($unseenErr);
+        if ($st) {
+            $n = sky_imap_unseen($st, $mailCfg['folders']['inbox']);
+            sky_imap_close($st);
+            if ($n !== null) {
+                $mailUnseen = $n;
+                $_SESSION['sky_admin_mail_unseen'] = ['t' => time(), 'n' => $n];
+            }
+        }
+    }
+}
+
+if ($loggedIn && $activeTab === 'mailbox') {
+    $folderKey = (string) ($_GET['folder'] ?? 'inbox');
+    if (!isset($mailCfg['folders'][$folderKey]) || $folderKey === 'drafts' || $folderKey === 'junk') {
+        $folderKey = 'inbox';
+    }
+    $mailbox['folderKey']  = $folderKey;
+    $mailbox['folderName'] = $mailCfg['folders'][$folderKey];
+    $mailbox['page']       = max(1, (int) ($_GET['page'] ?? 1));
+    $uid     = (int) ($_GET['uid'] ?? 0);
+    $compose = (string) ($_GET['compose'] ?? '');
+
+    if (!$mailCfg['enabled']) {
+        $mailbox['error'] = __('admin_mail_not_configured', 'IMAP konfiqurasiya olunmayıb (config/secrets.php).');
+    } else {
+        $imapErr = null;
+        $st = sky_imap_open($imapErr);
+        if (!$st) {
+            $mailbox['error'] = $imapErr;
+        } else {
+            try {
+                if ($uid > 0) {
+                    $msg = sky_imap_fetch_message($st, $mailbox['folderName'], $uid, true, $imapErr);
+                    if ($msg) {
+                        $mailbox['message'] = $msg;
+                        if (empty($msg['was_seen']) && $mailUnseen > 0) {
+                            $mailUnseen--;
+                        }
+                        $_SESSION['sky_admin_mail_unseen'] = ['t' => time(), 'n' => max(0, $mailUnseen)];
+                    } else {
+                        $mailbox['error'] = $imapErr ?: __('admin_mail_not_found', 'Məktub tapılmadı.');
+                    }
+                } elseif ($compose !== '') {
+                    $reply = ['to' => '', 'subject' => '', 'body' => ''];
+                    if ($compose === 'reply') {
+                        $replyUid = (int) ($_GET['reply_uid'] ?? 0);
+                        if ($replyUid > 0) {
+                            $orig = sky_imap_fetch_message($st, $mailbox['folderName'], $replyUid, false, $imapErr);
+                            if ($orig) {
+                                $reply['to'] = (string) ($orig['from_email'] ?? '');
+                                $subj = (string) ($orig['subject'] ?? '');
+                                $reply['subject'] = preg_match('/^re:/i', $subj) ? $subj : ('Re: ' . $subj);
+                                $reply['body'] = "\n\n--- " . __('admin_mail_original_message', 'Orijinal məktub') . " ---\n"
+                                    . ($orig['from'] ?? '') . "\n" . ($orig['date'] ?? '') . "\n\n" . ($orig['text'] ?? '');
+                            }
+                        }
+                    }
+                    $mailbox['compose'] = $reply;
+                } else {
+                    $allUids = sky_imap_uids($st, $mailbox['folderName'], $imapErr);
+                    if ($imapErr) {
+                        $mailbox['error'] = $imapErr;
+                    }
+                    $mailbox['total'] = count($allUids);
+                    $desc  = array_reverse($allUids);
+                    $slice = array_slice($desc, ($mailbox['page'] - 1) * $mailbox['perPage'], $mailbox['perPage']);
+                    foreach ($slice as $u) {
+                        $sum = sky_imap_fetch_summary($st, $u, $imapErr);
+                        if ($sum) {
+                            $mailbox['items'][] = $sum;
+                        }
+                    }
+                }
+            } catch (Throwable $e) {
+                $mailbox['error'] = $e->getMessage();
+            }
+            sky_imap_close($st);
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= current_lang() ?>" class="scroll-smooth">
@@ -944,6 +1136,37 @@ $updatedAt = $store['updated_at'];
     .row{grid-template-columns:auto auto minmax(0,1fr);align-items:start}
     .row-actions{grid-column:1/-1;justify-content:flex-start;margin-top:.6rem}
   }
+  /* ═════════ Mailbox ═════════ */
+  .mail-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+  .mail-tab{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .78rem;border-radius:10px;border:1px solid transparent;color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:700}
+  .mail-tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .mail-tab.is-active{color:var(--text);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.1)}
+  .mail-unseen{display:inline-flex;min-width:18px;height:18px;padding:0 5px;align-items:center;justify-content:center;border-radius:999px;background:var(--cyan);color:#04121f;font-size:.64rem;font-weight:900}
+  .mail-list{display:flex;flex-direction:column;gap:.35rem}
+  .mail-item{display:grid;grid-template-columns:10px minmax(120px,190px) minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.62rem .7rem;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--text);text-decoration:none;transition:all .15s ease}
+  .mail-item:hover{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.07);color:var(--text)}
+  .mail-item.is-unseen{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.28)}
+  .mail-dot{width:8px;height:8px;border-radius:50%;background:transparent}
+  .mail-item.is-unseen .mail-dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .mail-from{font-weight:800;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mail-subj{font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mail-item.is-unseen .mail-subj{color:var(--text);font-weight:700}
+  .mail-date{font-size:.68rem;color:var(--muted);white-space:nowrap}
+  .mail-view-head h3{font-size:1.05rem;font-weight:800;margin-bottom:.6rem;overflow-wrap:anywhere}
+  .mail-meta{display:flex;flex-direction:column;gap:.18rem;font-size:.78rem;color:var(--muted);margin-bottom:1rem}
+  .mail-meta b{color:var(--text);font-weight:700}
+  .mail-body{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:.86rem;line-height:1.6;padding:1rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);margin-bottom:1rem;max-height:520px;overflow:auto}
+  .mail-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+  .mail-form{display:flex;flex-direction:column;gap:.85rem;max-width:720px}
+  .field textarea{width:100%;padding:.65rem .8rem;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);font:inherit;font-size:.86rem;resize:vertical;min-height:180px}
+  .field textarea:focus{outline:none;border-color:rgba(34,211,238,.65);box-shadow:0 0 0 3px rgba(34,211,238,.13)}
+  .mail-pager{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:1rem}
+  @media (max-width:700px){
+    .mail-item{grid-template-columns:10px minmax(0,1fr) auto}
+    .mail-from{grid-column:2}
+    .mail-subj{grid-column:2/-1}
+    .mail-date{grid-column:3;grid-row:1}
+  }
   .side-overlay{display:none}
   @media (max-width:860px){
     .side-overlay{display:block;position:fixed;inset:0;background:rgba(2,5,12,.6);backdrop-filter:blur(3px);z-index:45;opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -1031,6 +1254,13 @@ $updatedAt = $store['updated_at'];
       <button type="button" class="nav-item is-active" data-tab="dashboard">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
         <span data-i18n="admin_nav_dashboard"><?= e(__('admin_nav_dashboard', 'İcmal')) ?></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="mailbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <span data-i18n="admin_nav_mailbox"><?= e(__('admin_nav_mailbox', 'Poçt qutusu')) ?></span>
+        <?php if ($mailUnseen > 0): ?>
+          <span class="nav-count" style="background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.45);color:#8be9ff"><?= (int) $mailUnseen ?></span>
+        <?php endif; ?>
       </button>
       <button type="button" class="nav-item" data-tab="brands">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -1474,6 +1704,171 @@ $updatedAt = $store['updated_at'];
       </div>
     </section>
 
+    <!-- ══════════ POÇT QUTUSU (info@skyweb.az) ══════════ -->
+    <?php
+    $mailFolders = [
+        'inbox'   => __('admin_mail_folder_inbox', 'Gələnlər'),
+        'archive' => __('admin_mail_folder_archive', 'Arxiv'),
+        'sent'    => __('admin_mail_folder_sent', 'Göndərilənlər'),
+        'trash'   => __('admin_mail_folder_trash', 'Zibil'),
+    ];
+    $mailBase = 'index.php?tab=mailbox';
+    $mfKey    = (string) $mailbox['folderKey'];
+    $inCompose = $mailbox['compose'] !== null;
+    $inMessage = $mailbox['message'] !== null;
+    ?>
+    <section class="tab-panel" data-panel="mailbox">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title"><span data-i18n="admin_mail_title"><?= e(__('admin_mail_title', 'Skyweb Poçt qutusu')) ?></span></div>
+            <div class="card-sub">
+              <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>
+              · <span data-i18n="admin_mail_sub"><?= e(__('admin_mail_sub', 'Saytdan gələn və xarici məktublar bir yerdə: oxunmamış, arxiv, göndərilənlər.')) ?></span>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-sm" href="<?= e($mailBase . '&folder=' . rawurlencode($mfKey) . '&compose=new') ?>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="admin_mail_compose"><?= e(__('admin_mail_compose', 'Yeni məktub yaz')) ?></span>
+          </a>
+        </div>
+
+        <div class="mail-tabs">
+          <?php foreach ($mailFolders as $fk => $flabel): ?>
+            <a class="mail-tab<?= ($mfKey === $fk && !$inCompose && !$inMessage) ? ' is-active' : '' ?>" href="<?= e($mailBase . '&folder=' . rawurlencode($fk)) ?>">
+              <?= e($flabel) ?>
+              <?php if ($fk === 'inbox' && $mailUnseen > 0): ?><span class="mail-unseen"><?= (int) $mailUnseen ?></span><?php endif; ?>
+            </a>
+          <?php endforeach; ?>
+        </div>
+
+        <?php if (!empty($mailbox['error'])): ?>
+          <div class="flash error" style="margin-bottom:1rem"><span><?= e((string) $mailbox['error']) ?></span></div>
+        <?php endif; ?>
+
+        <?php if ($inCompose): ?>
+          <?php $cmp = $mailbox['compose']; ?>
+          <form method="post" action="index.php" class="mail-form">
+            <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+            <input type="hidden" name="action" value="mail_send">
+            <input type="hidden" name="tab" value="mailbox">
+            <div class="field">
+              <label for="mail-to" data-i18n="admin_mail_to"><?= e(__('admin_mail_to', 'Kimə (e-poçt)')) ?></label>
+              <input type="email" id="mail-to" name="to" required value="<?= e((string) $cmp['to']) ?>" placeholder="ad@gmail.com">
+            </div>
+            <div class="field">
+              <label for="mail-subject" data-i18n="admin_mail_subject"><?= e(__('admin_mail_subject', 'Mövzu')) ?></label>
+              <input type="text" id="mail-subject" name="subject" required maxlength="200" value="<?= e((string) $cmp['subject']) ?>">
+            </div>
+            <div class="field">
+              <label for="mail-message" data-i18n="admin_mail_message"><?= e(__('admin_mail_message', 'Mətn')) ?></label>
+              <textarea id="mail-message" name="message" rows="10" required><?= e((string) $cmp['body']) ?></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="admin_mail_send_btn"><?= e(__('admin_mail_send_btn', 'Göndər')) ?></button>
+              <a class="btn" href="<?= e($mailBase . '&folder=' . rawurlencode($mfKey)) ?>" data-i18n="admin_cancel"><?= e(__('admin_cancel', 'Ləğv et')) ?></a>
+            </div>
+          </form>
+
+        <?php elseif ($inMessage): ?>
+          <?php $msg = $mailbox['message']; ?>
+          <div class="mail-view">
+            <div class="mail-view-head">
+              <h3><?= e(($msg['subject'] ?? '') !== '' ? (string) $msg['subject'] : __('admin_mail_no_subject', '(Mövzu yoxdur)')) ?></h3>
+              <div class="mail-meta">
+                <div><b><?= e(__('admin_mail_from', 'Kimdən')) ?>:</b> <?= e((string) ($msg['from'] ?? '')) ?></div>
+                <div><b><?= e(__('admin_mail_to_label', 'Kimə')) ?>:</b> <?= e((string) ($msg['to'] ?? '')) ?></div>
+                <div><b><?= e(__('admin_mail_date', 'Tarix')) ?>:</b> <?= e(sky_admin_mail_date((string) ($msg['date'] ?? ''))) ?></div>
+                <div><b><?= e(__('admin_mail_folder', 'Qovluq')) ?>:</b> <?= e($mailFolders[$mfKey] ?? $mfKey) ?></div>
+              </div>
+            </div>
+            <pre class="mail-body"><?= e((string) ($msg['text'] ?? '')) ?></pre>
+            <div class="mail-actions">
+              <a class="btn btn-primary btn-sm" href="<?= e($mailBase . '&folder=' . rawurlencode($mfKey) . '&compose=reply&reply_uid=' . (int) $msg['uid']) ?>">
+                <?= e(__('admin_mail_reply', 'Cavabla')) ?>
+              </a>
+              <?php if ($mfKey !== 'archive'): ?>
+                <form method="post" style="display:inline">
+                  <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                  <input type="hidden" name="action" value="mail_archive">
+                  <input type="hidden" name="tab" value="mailbox">
+                  <input type="hidden" name="folder" value="<?= e($mfKey) ?>">
+                  <input type="hidden" name="uid" value="<?= (int) $msg['uid'] ?>">
+                  <button type="submit" class="btn btn-sm"><?= e(__('admin_mail_archive_btn', 'Arxivə at')) ?></button>
+                </form>
+              <?php endif; ?>
+              <?php if ($mfKey !== 'trash'): ?>
+                <form method="post" style="display:inline">
+                  <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                  <input type="hidden" name="action" value="mail_trash">
+                  <input type="hidden" name="tab" value="mailbox">
+                  <input type="hidden" name="folder" value="<?= e($mfKey) ?>">
+                  <input type="hidden" name="uid" value="<?= (int) $msg['uid'] ?>">
+                  <button type="submit" class="btn btn-sm btn-danger"><?= e(__('admin_mail_trash_btn', 'Zibilə at')) ?></button>
+                </form>
+              <?php else: ?>
+                <form method="post" style="display:inline" data-confirm-text="<?= e(__('admin_mail_confirm_delete', 'Mesaj həmişəlik silinsin?')) ?>">
+                  <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                  <input type="hidden" name="action" value="mail_delete">
+                  <input type="hidden" name="tab" value="mailbox">
+                  <input type="hidden" name="folder" value="<?= e($mfKey) ?>">
+                  <input type="hidden" name="uid" value="<?= (int) $msg['uid'] ?>">
+                  <button type="submit" class="btn btn-sm btn-danger"><?= e(__('admin_mail_delete_btn', 'Həmişəlik sil')) ?></button>
+                </form>
+              <?php endif; ?>
+              <?php if (!empty($msg['seen'])): ?>
+                <form method="post" style="display:inline">
+                  <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                  <input type="hidden" name="action" value="mail_unread">
+                  <input type="hidden" name="tab" value="mailbox">
+                  <input type="hidden" name="folder" value="<?= e($mfKey) ?>">
+                  <input type="hidden" name="uid" value="<?= (int) $msg['uid'] ?>">
+                  <button type="submit" class="btn btn-sm"><?= e(__('admin_mail_mark_unread_btn', 'Oxunmadı et')) ?></button>
+                </form>
+              <?php endif; ?>
+              <a class="btn btn-sm" href="<?= e($mailBase . '&folder=' . rawurlencode($mfKey)) ?>">← <?= e(__('admin_mail_back', 'Geri')) ?></a>
+            </div>
+          </div>
+
+        <?php else: ?>
+          <?php if (!$mailbox['items']): ?>
+            <div class="empty">
+              <b data-i18n="admin_mail_empty"><?= e(__('admin_mail_empty', 'Bu qovluqda məktub yoxdur.')) ?></b>
+              <span data-i18n="admin_mail_empty_hint"><?= e(__('admin_mail_empty_hint', 'Saytdaki əlaqə formundan və ya info@skyweb.az ünvanına gələn yeni məktublar burada görünəcək.')) ?></span>
+            </div>
+          <?php else: ?>
+            <div class="mail-list">
+              <?php foreach ($mailbox['items'] as $m): ?>
+                <?php
+                $sender = ($m['from_name'] ?? '') !== '' ? (string) $m['from_name'] : (string) ($m['from_email'] ?? '');
+                if ($sender === '') {
+                    $sender = (string) ($m['from'] ?? '');
+                }
+                $subj = ($m['subject'] ?? '') !== '' ? (string) $m['subject'] : __('admin_mail_no_subject', '(Mövzu yoxdur)');
+                ?>
+                <a class="mail-item<?= !empty($m['seen']) ? '' : ' is-unseen' ?>" href="<?= e($mailBase . '&folder=' . rawurlencode($mfKey) . '&uid=' . (int) $m['uid']) ?>">
+                  <span class="mail-dot" aria-hidden="true"></span>
+                  <span class="mail-from" title="<?= e((string) ($m['from'] ?? '')) ?>"><?= e($sender) ?></span>
+                  <span class="mail-subj"><?= e($subj) ?></span>
+                  <span class="mail-date"><?= e(sky_admin_mail_date((string) ($m['date'] ?? ''))) ?></span>
+                </a>
+              <?php endforeach; ?>
+            </div>
+            <?php
+            $totalPages = (int) ceil($mailbox['total'] / max(1, (int) $mailbox['perPage']));
+            if ($totalPages > 1):
+            ?>
+              <div class="mail-pager">
+                <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+                  <a class="btn btn-sm<?= $p === (int) $mailbox['page'] ? ' btn-primary' : '' ?>" href="<?= e($mailBase . '&folder=' . rawurlencode($mfKey) . '&page=' . $p) ?>"><?= $p ?></a>
+                <?php endfor; ?>
+              </div>
+            <?php endif; ?>
+          <?php endif; ?>
+        <?php endif; ?>
+      </div>
+    </section>
+
     <!-- ══════════ TƏHLÜKƏSİZLİK ══════════ -->
     <section class="tab-panel" data-panel="security">
       <div class="card">
@@ -1539,6 +1934,7 @@ $updatedAt = $store['updated_at'];
   var navItems = document.querySelectorAll('.nav-item');
   var titles = {
     dashboard: <?= json_encode(__('admin_nav_dashboard', 'İcmal')) ?>,
+    mailbox: <?= json_encode(__('admin_nav_mailbox', 'Poçt qutusu')) ?>,
     brands: <?= json_encode(__('admin_nav_brands', 'Brendlər')) ?>,
     form: <?= json_encode($editItem !== null ? __('admin_edit_brand', 'Brendi redaktə et') : __('admin_nav_new', 'Yeni brend')) ?>,
     security: <?= json_encode(__('admin_nav_security', 'Təhlükəsizlik')) ?>

@@ -387,6 +387,76 @@
     });
   }
 
+  /* ── 8.2. MAIL MODAL (info@skyweb.az) ───────────────────── */
+  const mailModal = document.getElementById('mail-modal');
+  const mailClose = document.getElementById('btn-mail-modal-close');
+  const mailForm = document.getElementById('mail-form');
+
+  function closeMailModal() {
+    if (!mailModal) return;
+    mailModal.classList.remove('open');
+    mailModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function openMailModal(e) {
+    if (e) e.preventDefault();
+    if (typeof closeModal === 'function') closeModal();
+    if (!mailModal) {
+      window.location.href = 'mailto:info@skyweb.az';
+      return;
+    }
+    mailModal.classList.add('open');
+    mailModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = mailModal.querySelector('.form-input');
+    if (first) first.focus();
+  }
+  window.openMailModal = openMailModal;
+  window.closeMailModal = closeMailModal;
+
+  if (mailModal) {
+    const mailOverlay = mailModal.querySelector('.sky-modal-overlay');
+    if (mailClose) mailClose.addEventListener('click', closeMailModal);
+    if (mailOverlay) mailOverlay.addEventListener('click', closeMailModal);
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && mailModal.classList.contains('open')) closeMailModal();
+    });
+  }
+
+  if (mailForm) {
+    mailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('mail-submit');
+      const original = btn ? btn.innerHTML : '';
+      const data = Object.fromEntries(new FormData(mailForm));
+      if (!data.name || !data.email || !data.subject || !data.message) {
+        skyToast('Bütün xanaları doldurun.', '⚠️');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span>Göndərilir...</span>'; }
+      try {
+        const res = await fetch('api/message.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (json.success) {
+          skyToast(json.message || 'Məktubunuz göndərildi!', '✅');
+          mailForm.reset();
+          setTimeout(closeMailModal, 1400);
+        } else {
+          skyToast(json.message || 'Xəta baş verdi.', '❌');
+        }
+      } catch (err) {
+        skyToast('Şəbəkə xətası. Yenidən cəhd edin.', '❌');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = original; }
+      }
+    });
+  }
+
   /* ── 8.5. PREMIUM CUSTOM SELECT DROPDOWN ─────────────────── */
   const selectWrapper = document.getElementById('custom-service-wrapper');
   const selectTrigger = document.getElementById('custom-service-trigger');

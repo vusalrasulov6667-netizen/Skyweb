@@ -4169,6 +4169,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> <?= SITE_NAME ?>. <?= e(__('footer_rights', 'Bütün hüquqlar qorunur.')) ?></span>
       <div class="footer-bottom-links">
+        <a href="mailto:<?= SITE_EMAIL ?>" onclick="if(typeof openMailModal==='function'){openMailModal(event);return false;}"><?= SITE_EMAIL ?></a>
         <a href="privacy.php"><?= e(__('footer_privacy', 'Gizlilik')) ?></a>
         <a href="terms.php"><?= e(__('footer_terms', 'Şərtlər')) ?></a>
         <a href="#contact"><?= e(__('nav_contact', 'Əlaqə')) ?></a>
@@ -4195,7 +4196,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
             </div>
-            <a href="mailto:<?= SITE_EMAIL ?>" class="contact-link"><?= SITE_EMAIL ?></a>
+            <a href="mailto:<?= SITE_EMAIL ?>" class="contact-link" onclick="if(typeof openMailModal==='function'){openMailModal(event);return false;}"><?= SITE_EMAIL ?></a>
           </div>
           <div class="contact-item">
             <div class="contact-item-icon" aria-hidden="true">
@@ -4234,6 +4235,47 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         </div>
       </div>
 
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     MAIL MODAL — info@skyweb.az ünvanına birbaşa mesaj
+════════════════════════════════════════════════════════════ -->
+<div id="mail-modal" class="sky-modal" aria-hidden="true" role="dialog" aria-labelledby="mail-modal-title">
+  <div class="sky-modal-overlay" tabindex="-1"></div>
+  <div class="sky-modal-container" style="max-width:540px;">
+    <div class="sky-modal-content glass-card" style="padding:1.75rem;">
+      <button class="sky-modal-close" id="btn-mail-modal-close" aria-label="<?= e(__('btn_close', 'Bağla')) ?>">&times;</button>
+      <h3 class="contact-info-title" id="mail-modal-title" style="margin-bottom:.35rem">
+        <span data-i18n="mail_modal_title"><?= e(__('mail_modal_title', 'info@skyweb.az ünvanına yaz')) ?></span>
+      </h3>
+      <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:1rem" data-i18n="mail_modal_sub">
+        <?= e(__('mail_modal_sub', 'Mesajınız birbaşa info@skyweb.az poçt qutusuna gedəcək. Tezliklə cavablandıracağıq.')) ?>
+      </p>
+      <form id="mail-form" novalidate>
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+        <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+        <div class="form-group" style="margin-bottom:.75rem">
+          <label class="form-label" for="mail-name" data-i18n="mail_name"><?= e(__('mail_name', 'Adınız')) ?></label>
+          <input class="form-input" id="mail-name" name="name" type="text" required maxlength="120" data-i18n-placeholder="mail_name" placeholder="<?= e(__('mail_name', 'Adınız')) ?>">
+        </div>
+        <div class="form-group" style="margin-bottom:.75rem">
+          <label class="form-label" for="mail-email" data-i18n="mail_email"><?= e(__('mail_email', 'E-poçt ünvanınız')) ?></label>
+          <input class="form-input" id="mail-email" name="email" type="email" required maxlength="180" placeholder="ad@gmail.com">
+        </div>
+        <div class="form-group" style="margin-bottom:.75rem">
+          <label class="form-label" for="mail-subject" data-i18n="mail_subject"><?= e(__('mail_subject', 'Mövzu')) ?></label>
+          <input class="form-input" id="mail-subject" name="subject" type="text" required maxlength="200" data-i18n-placeholder="mail_subject" placeholder="<?= e(__('mail_subject', 'Mövzu')) ?>">
+        </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label class="form-label" for="mail-message" data-i18n="mail_message"><?= e(__('mail_message', 'Mesajınız')) ?></label>
+          <textarea class="form-input form-textarea" id="mail-message" name="message" rows="5" required maxlength="5000" data-i18n-placeholder="mail_message" placeholder="<?= e(__('mail_message', 'Mesajınız')) ?>"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="mail-submit" style="width:100%;padding:.8rem 1.2rem;border-radius:12px">
+          <span data-i18n="mail_send_btn"><?= e(__('mail_send_btn', 'Məktubu göndər')) ?></span>
+        </button>
+      </form>
     </div>
   </div>
 </div>

@@ -1,0 +1,100 @@
+<?php
+/**
+ * SKYWEB.AZ — Saytdan birbaşa info@skyweb.az ünvanına mesaj
+ * POST /api/message.php
+ *
+ * Body (JSON): csrf, name, email, subject, message
+ *  1) Məktubu SMTP ilə info@skyweb.az ünvanına göndərir
+ *  2) Müraciəti business_orders cədvəlinə də yazır (itməsin)
+ */
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/mail.php';
+
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    die(json_encode(['success' => false, 'message' => sky_literal_translate('Method Not Allowed')]));
+}
+
+$raw  = file_get_contents('php://input');
+$data = json_decode($raw, true);
+if (!is_array($data)) {
+    http_response_code(400);
+    die(json_encode(['success' => false, 'message' => __('mail_required', 'Bütün xanaları doldurun.')]));
+}
+
+if (!csrf_verify((string) ($data['csrf'] ?? ''))) {
+    http_response_code(403);
+    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')]));
+}
+
+$name    = trim(strip_tags((string) ($data['name'] ?? '')));
+$email   = trim((string) ($data['email'] ?? ''));
+$subject = trim(strip_tags((string) ($data['subject'] ?? '')));
+$message = trim(strip_tags((string) ($data['message'] ?? '')));
+$honeypot = trim((string) ($data['website'] ?? ''));
+
+if ($honeypot !== '') {
+    // Bot — sükutla uğurlu cavab qaytarırıq.
+    echo json_encode(['success' => true, 'message' => __('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.')]);
+    exit;
+}
+
+if ($name === '' || $subject === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(422);
+    die(json_encode(['success' => false, 'message' => __('mail_required', 'Bütün xanaları doldurun və e-poçt ünvanını düzgün yazın.')]));
+}
+
+if (mb_strlen($name, 'UTF-8') > 120 || mb_strlen($subject, 'UTF-8') > 200 || mb_strlen($message, 'UTF-8') > 5000) {
+    http_response_code(422);
+    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')]));
+}
+
+$to = defined('SITE_EMAIL') ? SITE_EMAIL : 'info@skyweb.az';
+$mailSubject = '[Skyweb.az] ' . $subject;
+$mailBody = "Saytdan yeni mesaj\n"
+    . "----------------------------------------\n"
+    . "Ad: " . $name . "\n"
+    . "E-poçt: " . $email . "\n"
+    . "Mövzu: " . $subject . "\n"
+    . "Tarix: " . date('Y-m-d H:i:s') . "\n"
+    . "----------------------------------------\n\n"
+    . $message . "\n";
+
+// 1) E-poçtla göndər (SMTP / mail() fallback)
+$result = sky_mail_send($to, $mailSubject, $mailBody);
+$mailSent = !empty($result['ok']) && (($result['via'] ?? '') !== 'log');
+
+// 2) Bazaya da yaz (admin paneldə itməsin)
+$stored = false;
+try {
+    $pdo = db();
+    $stmt = $pdo->prepare("
+        INSERT INTO business_orders
+          (contact_name, contact_phone, contact_email, service_type, requirements, status)
+        VALUES (:name, :phone, :email, :service, :req, 'new')
+    ");
+    $stmt->execute([
+        ':name'    => $name,
+        ':phone'   => '',
+        ':email'   => $email,
+        ':service' => 'custom',
+        ':req'     => $subject . "\n\n" . $message,
+    ]);
+    $stored = true;
+} catch (Throwable $e) {
+    error_log('[Message API] DB: ' . $e->getMessage());
+}
+
+if (!$mailSent && !$stored) {
+    http_response_code(500);
+    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')]));
+}
+
+echo json_encode([
+    'success' => true,
+    'message' => __('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.'),
+]);
