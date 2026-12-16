@@ -28,6 +28,7 @@ sent_emails.txt
 /cache/
 /tmp/
 /sessions/
+/logs/
 *.tmp
 *.cache
 

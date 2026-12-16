@@ -313,6 +313,11 @@ if (isLoggedIn()) redirect('');
             setTimeout(() => {
               window.location.href = result.redirect;
             }, 1500);
+          } else if (result.needs_verification && result.redirect) {
+            window.skyToast(result.message, 'ℹ️');
+            setTimeout(() => {
+              window.location.href = result.redirect;
+            }, 1200);
           } else {
             window.skyToast(result.message || window.skyLang.login_failed, '❌');
             btn.disabled = false;

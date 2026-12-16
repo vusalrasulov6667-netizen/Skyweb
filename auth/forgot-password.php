@@ -6,6 +6,135 @@
 require_once __DIR__ . '/../config/config.php';
 if (isLoggedIn()) redirect('');
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
+
+/* Səhifənin öz mətnləri — 4 dil */
+$FP = [
+    'az' => [
+        't_title' => 'Şifrəni bərpa et',
+        't_sub' => 'Qeydiyyatdan keçdiyiniz e-poçt (Gmail) ünvanınızı daxil edin. Sizə bərpa kodu göndərəcəyik.',
+        'email_lbl' => 'Bərpa E-poçtu',
+        'send' => 'Kod göndər',
+        'back_login' => '← Giriş səhifəsinə qayıt',
+        'code_title' => 'Təsdiq kodu',
+        'code_sub' => 'Bərpa kodu e-poçt ünvanınıza göndərildi. 6 rəqəmli kodu daxil edin.',
+        'code_lbl' => 'Təsdiq Kodu',
+        'verify' => 'Kodu təsdiqlə',
+        'no_code' => 'Kodu almadınız?',
+        'resend' => 'Yenidən göndər',
+        'resend_in' => 'Yenidən göndər',
+        'change_email' => '← E-poçtu dəyişdir',
+        'new_title' => 'Yeni şifrə',
+        'new_sub' => 'Hesabınız üçün yeni etibarlı şifrə daxil edin.',
+        'new_lbl' => 'Yeni Şifrə',
+        'confirm_lbl' => 'Şifrənin Təkrarı',
+        'reset' => 'Şifrəni yenilə',
+        'sending' => 'Göndərilir...',
+        'sent_to' => 'Təsdiq kodu <strong>{email}</strong> ünvanına göndərildi. Zəhmət olmasa yoxlayın.',
+        'code_new' => 'Yeni kod göndərildi.',
+        'enter_6' => 'Zəhmət olmasa 6 rəqəmli kodu tam daxil edin.',
+        'verifying' => 'Yoxlanılır...',
+        'wrong_code' => 'Yanlış təsdiq kodu.',
+        'net_err' => 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.',
+        'pwd_min' => 'Şifrə minimum 6 simvoldan ibarət olmalıdır.',
+        'pwd_same' => 'Şifrələr eyni deyil.',
+        'updating' => 'Yenilənir...',
+        'error' => 'Xəta baş verdi.',
+    ],
+    'en' => [
+        't_title' => 'Reset your password',
+        't_sub' => 'Enter the email address you registered with. We will send you a recovery code.',
+        'email_lbl' => 'Recovery email',
+        'send' => 'Send code',
+        'back_login' => '← Back to sign in',
+        'code_title' => 'Verification code',
+        'code_sub' => 'A recovery code was sent to your email. Enter the 6-digit code.',
+        'code_lbl' => 'Verification code',
+        'verify' => 'Verify code',
+        'no_code' => 'Didn’t get the code?',
+        'resend' => 'Resend',
+        'resend_in' => 'Resend',
+        'change_email' => '← Change email',
+        'new_title' => 'New password',
+        'new_sub' => 'Enter a new secure password for your account.',
+        'new_lbl' => 'New password',
+        'confirm_lbl' => 'Confirm password',
+        'reset' => 'Update password',
+        'sending' => 'Sending...',
+        'sent_to' => 'A verification code was sent to <strong>{email}</strong>. Please check it.',
+        'code_new' => 'A new code was sent.',
+        'enter_6' => 'Please enter the full 6-digit code.',
+        'verifying' => 'Checking...',
+        'wrong_code' => 'Wrong verification code.',
+        'net_err' => 'A network error occurred. Please try again.',
+        'pwd_min' => 'The password must be at least 6 characters.',
+        'pwd_same' => 'Passwords do not match.',
+        'updating' => 'Updating...',
+        'error' => 'Something went wrong.',
+    ],
+    'ru' => [
+        't_title' => 'Восстановление пароля',
+        't_sub' => 'Введите email, указанный при регистрации. Мы отправим вам код восстановления.',
+        'email_lbl' => 'Email для восстановления',
+        'send' => 'Отправить код',
+        'back_login' => '← Вернуться ко входу',
+        'code_title' => 'Код подтверждения',
+        'code_sub' => 'Код восстановления отправлен на вашу почту. Введите 6-значный код.',
+        'code_lbl' => 'Код подтверждения',
+        'verify' => 'Подтвердить код',
+        'no_code' => 'Не получили код?',
+        'resend' => 'Отправить снова',
+        'resend_in' => 'Отправить снова',
+        'change_email' => '← Изменить email',
+        'new_title' => 'Новый пароль',
+        'new_sub' => 'Введите новый надёжный пароль для вашего аккаунта.',
+        'new_lbl' => 'Новый пароль',
+        'confirm_lbl' => 'Повторите пароль',
+        'reset' => 'Обновить пароль',
+        'sending' => 'Отправка...',
+        'sent_to' => 'Код подтверждения отправлен на <strong>{email}</strong>. Пожалуйста, проверьте.',
+        'code_new' => 'Новый код отправлен.',
+        'enter_6' => 'Пожалуйста, введите полный 6-значный код.',
+        'verifying' => 'Проверка...',
+        'wrong_code' => 'Неверный код подтверждения.',
+        'net_err' => 'Произошла ошибка сети. Попробуйте снова.',
+        'pwd_min' => 'Пароль должен содержать минимум 6 символов.',
+        'pwd_same' => 'Пароли не совпадают.',
+        'updating' => 'Обновление...',
+        'error' => 'Произошла ошибка.',
+    ],
+    'tr' => [
+        't_title' => 'Şifreni sıfırla',
+        't_sub' => 'Kayıt olduğunuz e-posta adresini girin. Size bir kurtarma kodu göndereceğiz.',
+        'email_lbl' => 'Kurtarma e-postası',
+        'send' => 'Kod gönder',
+        'back_login' => '← Giriş sayfasına dön',
+        'code_title' => 'Doğrulama kodu',
+        'code_sub' => 'Kurtarma kodu e-posta adresinize gönderildi. 6 haneli kodu girin.',
+        'code_lbl' => 'Doğrulama kodu',
+        'verify' => 'Kodu doğrula',
+        'no_code' => 'Kodu almadınız mı?',
+        'resend' => 'Yeniden gönder',
+        'resend_in' => 'Yeniden gönder',
+        'change_email' => '← E-postayı değiştir',
+        'new_title' => 'Yeni şifre',
+        'new_sub' => 'Hesabınız için yeni ve güvenli bir şifre girin.',
+        'new_lbl' => 'Yeni şifre',
+        'confirm_lbl' => 'Şifreyi doğrula',
+        'reset' => 'Şifreyi güncelle',
+        'sending' => 'Gönderiliyor...',
+        'sent_to' => 'Doğrulama kodu <strong>{email}</strong> adresine gönderildi. Lütfen kontrol edin.',
+        'code_new' => 'Yeni kod gönderildi.',
+        'enter_6' => 'Lütfen 6 haneli kodu tamamen girin.',
+        'verifying' => 'Kontrol ediliyor...',
+        'wrong_code' => 'Doğrulama kodu yanlış.',
+        'net_err' => 'Ağ hatası oluştu. Lütfen tekrar deneyin.',
+        'pwd_min' => 'Şifre en az 6 karakter olmalıdır.',
+        'pwd_same' => 'Şifreler aynı değil.',
+        'updating' => 'Güncelleniyor...',
+        'error' => 'Bir hata oluştu.',
+    ],
+];
+$fpt = $FP[current_lang()] ?? $FP['az'];
 ?>
 <!DOCTYPE html>
 <html lang="<?= current_lang() ?>">
@@ -300,32 +429,32 @@ ob_start(static function (string $html): string { return sky_translate_document_
 
     <!-- ── STEP 1: ENTER EMAIL ── -->
     <div id="step-1" class="step-content active">
-      <h1 class="auth-title">Şifrəni bərpa et</h1>
-      <p class="auth-sub">Qeydiyyatdan keçdiyiniz e-poçt (Gmail) ünvanınızı daxil edin. Sizə bərpa kodu göndərəcəyik.</p>
+      <h1 class="auth-title"><?= e($fpt['t_title']) ?></h1>
+      <p class="auth-sub"><?= e($fpt['t_sub']) ?></p>
       
       <form id="form-send-code" onsubmit="handleSendCode(event)">
         <div class="form-group">
-          <label class="form-label" for="recovery-email">Bərpa E-poçtu</label>
+          <label class="form-label" for="recovery-email"><?= e($fpt['email_lbl']) ?></label>
           <input type="email" id="recovery-email" class="form-input" placeholder="nümunə@gmail.com" required autocomplete="email" inputmode="email">
         </div>
         <button type="submit" class="btn-submit" id="btn-send-code">
-          <span>Kod göndər</span>
+          <span><?= e($fpt['send']) ?></span>
         </button>
       </form>
       
       <div class="auth-footer">
-        <a href="login.php">← Giriş səhifəsinə qayıt</a>
+        <a href="login.php"><?= e($fpt['back_login']) ?></a>
       </div>
     </div>
 
     <!-- ── STEP 2: VERIFY CODE ── -->
     <div id="step-2" class="step-content">
-      <h1 class="auth-title">Təsdiq kodu</h1>
-      <p class="auth-sub" id="verify-sub-text">Bərpa kodu e-poçt ünvanınıza göndərildi. 6 rəqəmli kodu daxil edin.</p>
+      <h1 class="auth-title"><?= e($fpt['code_title']) ?></h1>
+      <p class="auth-sub" id="verify-sub-text"><?= e($fpt['code_sub']) ?></p>
       
       <form id="form-verify-code" onsubmit="handleVerifyCode(event)">
         <div class="form-group">
-          <label class="form-label">Təsdiq Kodu</label>
+          <label class="form-label"><?= e($fpt['code_lbl']) ?></label>
           
           <div class="code-inputs-container" id="code-container">
             <input type="text" maxlength="1" class="code-digit-input" inputmode="numeric" pattern="[0-9]*" required>
@@ -338,41 +467,41 @@ ob_start(static function (string $html): string { return sky_translate_document_
         </div>
         
         <button type="submit" class="btn-submit" id="btn-verify-code">
-          <span>Kodu təsdiqlə</span>
+          <span><?= e($fpt['verify']) ?></span>
         </button>
       </form>
 
       <div class="resend-box">
-        Kodu almadınız? <button type="button" class="btn-resend" id="btn-resend-trigger" onclick="resendCode()" disabled>Yenidən göndər (<span id="timer-sec">60</span>s)</button>
+        <?= e($fpt['no_code']) ?> <button type="button" class="btn-resend" id="btn-resend-trigger" onclick="resendCode()" disabled><?= e($fpt['resend']) ?> (<span id="timer-sec">60</span>s)</button>
       </div>
       
       <div class="auth-footer">
-        <a href="#" onclick="goToStep(1)">← E-poçtu dəyişdir</a>
+        <a href="#" onclick="goToStep(1)"><?= e($fpt['change_email']) ?></a>
       </div>
     </div>
 
     <!-- ── STEP 3: RESET PASSWORD ── -->
     <div id="step-3" class="step-content">
-      <h1 class="auth-title">Yeni şifrə</h1>
-      <p class="auth-sub">Hesabınız üçün yeni etibarlı şifrə daxil edin.</p>
+      <h1 class="auth-title"><?= e($fpt['new_title']) ?></h1>
+      <p class="auth-sub"><?= e($fpt['new_sub']) ?></p>
       
       <form id="form-reset-password" onsubmit="handleResetPassword(event)">
         <div class="form-group" style="margin-bottom: 1rem;">
-          <label class="form-label" for="new-pass">Yeni Şifrə</label>
+          <label class="form-label" for="new-pass"><?= e($fpt['new_lbl']) ?></label>
           <div class="input-wrapper">
             <input type="password" id="new-pass" class="form-input form-input-pass" placeholder="••••••••" required autocomplete="new-password">
             <button type="button" class="password-toggle" onclick="togglePasswordVisibility('new-pass')">👁️</button>
           </div>
         </div>
         <div class="form-group" style="margin-bottom: 1rem;">
-          <label class="form-label" for="new-pass-confirm">Şifrənin Təkrarı</label>
+          <label class="form-label" for="new-pass-confirm"><?= e($fpt['confirm_lbl']) ?></label>
           <div class="input-wrapper">
             <input type="password" id="new-pass-confirm" class="form-input form-input-pass" placeholder="••••••••" required autocomplete="new-password">
             <button type="button" class="password-toggle" onclick="togglePasswordVisibility('new-pass-confirm')">👁️</button>
           </div>
         </div>
         <button type="submit" class="btn-submit" id="btn-reset-password">
-          <span>Şifrəni yenilə</span>
+          <span><?= e($fpt['reset']) ?></span>
         </button>
       </form>
     </div>
@@ -384,6 +513,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
 <script src="../assets/js/main.js" defer></script>
 <script>
 <?php require __DIR__ . '/../config/auth-ajax-inline.php'; ?>
+  const FT = <?= json_encode($fpt, JSON_UNESCAPED_UNICODE) ?>;
   let recoveryEmail = '';
   let resendTimer = null;
   let secondsRemaining = 0;
@@ -459,7 +589,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
       if (secondsRemaining <= 0) {
         clearInterval(resendTimer);
         btn.disabled = false;
-        btn.innerHTML = 'Yenidən göndər';
+        btn.innerHTML = FT.resend;
       }
     }, 1000);
   }
@@ -473,7 +603,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
     const btn = document.getElementById('btn-send-code');
     const originalContent = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span>Göndərilir...</span>';
+    btn.innerHTML = '<span>' + FT.sending + '</span>';
     
     const csrf = document.getElementById('csrf-token').value;
     
@@ -487,14 +617,14 @@ ob_start(static function (string $html): string { return sky_translate_document_
       
       if (result.success) {
         window.skyToast(result.message, '✅');
-        document.getElementById('verify-sub-text').innerHTML = `Təsdiq kodu <strong>${escapeHtml(recoveryEmail)}</strong> ünvanına göndərildi. Zəhmət olmasa yoxlayın.`;
+        document.getElementById('verify-sub-text').innerHTML = FT.sent_to.replace('{email}', '<strong>' + escapeHtml(recoveryEmail) + '</strong>');
         goToStep(2);
         startResendTimer();
       } else {
-        window.skyToast(result.message || 'Xəta baş verdi.', '❌');
+        window.skyToast(result.message || FT.error, '❌');
       }
     } catch (err) {
-      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
+      window.skyToast(window.skyAuthError(err, FT.net_err), '❌');
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalContent;
@@ -505,7 +635,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
   async function resendCode() {
     const btn = document.getElementById('btn-resend-trigger');
     btn.disabled = true;
-    btn.innerHTML = 'Göndərilir...';
+    btn.innerHTML = FT.sending;
     
     const csrf = document.getElementById('csrf-token').value;
     
@@ -518,17 +648,17 @@ ob_start(static function (string $html): string { return sky_translate_document_
       const result = await window.skyAuthPost(skyAuthEndpoint, formData);
       
       if (result.success) {
-        window.skyToast('Yeni kod göndərildi.', '✅');
+        window.skyToast(FT.code_new, '✅');
         startResendTimer();
       } else {
-        window.skyToast(result.message || 'Xəta baş verdi.', '❌');
+        window.skyToast(result.message || FT.error, '❌');
         btn.disabled = false;
-        btn.innerHTML = 'Yenidən göndər';
+        btn.innerHTML = FT.resend;
       }
     } catch (err) {
-      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
+      window.skyToast(window.skyAuthError(err, FT.net_err), '❌');
       btn.disabled = false;
-      btn.innerHTML = 'Yenidən göndər';
+      btn.innerHTML = FT.resend;
     }
   }
 
@@ -540,14 +670,14 @@ ob_start(static function (string $html): string { return sky_translate_document_
     inputs.forEach(inp => code += inp.value);
     
     if (code.length !== 6) {
-      window.skyToast('Zəhmət olmasa 6 rəqəmli kodu tam daxil edin.', '❌');
+      window.skyToast(FT.enter_6, '❌');
       return;
     }
     
     const btn = document.getElementById('btn-verify-code');
     const originalContent = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span>Yoxlanılır...</span>';
+    btn.innerHTML = '<span>' + FT.verifying + '</span>';
     
     const csrf = document.getElementById('csrf-token').value;
     
@@ -564,7 +694,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         window.skyToast(result.message, '✅');
         goToStep(3);
       } else {
-        window.skyToast(result.message || 'Yanlış təsdiq kodu.', '❌');
+        window.skyToast(result.message || FT.wrong_code, '❌');
         // Flash inputs red on error
         inputs.forEach(inp => {
           inp.style.borderColor = '#ef4444';
@@ -576,7 +706,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
         inputs[0].focus();
       }
     } catch (err) {
-      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
+      window.skyToast(window.skyAuthError(err, FT.net_err), '❌');
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalContent;
@@ -590,19 +720,19 @@ ob_start(static function (string $html): string { return sky_translate_document_
     const confirm = document.getElementById('new-pass-confirm').value;
     
     if (pass.length < 6) {
-      window.skyToast('Şifrə minimum 6 simvoldan ibarət olmalıdır.', '❌');
+      window.skyToast(FT.pwd_min, '❌');
       return;
     }
     
     if (pass !== confirm) {
-      window.skyToast('Şifrələr eyni deyil.', '❌');
+      window.skyToast(FT.pwd_same, '❌');
       return;
     }
     
     const btn = document.getElementById('btn-reset-password');
     const originalContent = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span>Yenilənir...</span>';
+    btn.innerHTML = '<span>' + FT.updating + '</span>';
     
     const csrf = document.getElementById('csrf-token').value;
     
@@ -622,10 +752,10 @@ ob_start(static function (string $html): string { return sky_translate_document_
           window.location.href = result.redirect;
         }, 2000);
       } else {
-        window.skyToast(result.message || 'Xəta baş verdi.', '❌');
+        window.skyToast(result.message || FT.error, '❌');
       }
     } catch (err) {
-      window.skyToast(window.skyAuthError(err, 'Şəbəkə xətası baş verdi. Yenidən cəhd edin.'), '❌');
+      window.skyToast(window.skyAuthError(err, FT.net_err), '❌');
     } finally {
       btn.disabled = false;
       btn.innerHTML = originalContent;

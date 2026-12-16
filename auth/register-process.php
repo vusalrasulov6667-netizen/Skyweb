@@ -7,6 +7,7 @@ ob_start(); // JSON endpoint: include-time warnings must never corrupt the body.
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/phone.php';
+require_once __DIR__ . '/../config/email-verification.php';
 
 // Discard anything printed while loading config/lang and keep JSON clean.
 while (ob_get_level() > $_sky_json_buffer_level) { ob_end_clean(); }
@@ -42,6 +43,12 @@ if (empty($fullname) || empty($email) || empty($phone) || empty($password) || em
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode(['success' => false, 'message' => sky_literal_translate('Düzgün e-poçt ünvanı daxil edin.')]);
+    exit;
+}
+
+// Qeydiyyat yalnız Gmail ünvanı ilə mümkündür — bərpa kodu həmin ünvana gedəcək.
+if (!sky_ev_gmail_ok($email)) {
+    echo json_encode(['success' => false, 'message' => __('auth_gmail_required', 'Qeydiyyat üçün yalnız Gmail ünvanı qəbul olunur (məs. ad@gmail.com).')]);
     exit;
 }
 
@@ -87,29 +94,28 @@ try {
     // Default preset avatar
     $avatar_preset = 'preset:avatar1';
     
-    // Verilənlər bazasına yazmaq
-    $stmt = $pdo->prepare("INSERT INTO users (fullname, email, phone, password_hash, role, avatar_url) VALUES (?, ?, ?, ?, ?, ?)");
+    // Verilənlər bazasına yazmaq — hesab təsdiq koduna qədər aktiv deyil
+    $stmt = $pdo->prepare("INSERT INTO users (fullname, email, phone, password_hash, role, avatar_url, is_verified) VALUES (?, ?, ?, ?, ?, ?, 0)");
     $stmt->execute([$fullname, $email, $phone_cleaned, $password_hash, $role, $avatar_preset]);
     
     $userId = $pdo->lastInsertId();
-    
-    // Avtomatik login
-    $user_data = [
-        'id' => $userId,
-        'fullname' => $fullname,
-        'email' => $email,
-        'phone' => $phone_cleaned,
-        'role' => $role,
-        'avatar_url' => $avatar_preset
-    ];
-    
-    $_SESSION['user_id'] = $userId;
-    $_SESSION['user'] = $user_data;
-    
+
+    // 6 rəqəmli təsdiq kodu yaradılır (20 dəqiqə) və Gmail ünvanına göndərilir.
+    sky_ev_ensure_schema($pdo);
+    $send = sky_ev_send_code($pdo, $email, 'register');
+    if (empty($send['ok'])) {
+        error_log('[auth/register] verification mail failed: ' . ($send['error'] ?? 'unknown'));
+    }
+
+    $_SESSION['pending_verify_email'] = $email;
+    unset($_SESSION['user_id'], $_SESSION['user']);
+
     echo json_encode([
         'success' => true,
-        'message' => sky_literal_translate('Qeydiyyat uğurla tamamlandı! Yönləndirilirsiniz...'),
-        'redirect' => SITE_URL . '/index.php'
+        'require_verification' => true,
+        'email' => $email,
+        'message' => __('auth_verify_code_sent', 'Təsdiq kodu Gmail ünvanınıza göndərildi. Kodu daxil edərək qeydiyyatı tamamlayın.'),
+        'redirect' => SITE_URL . '/auth/verify-email.php?email=' . rawurlencode($email)
     ]);
     
 } catch (Throwable $e) {

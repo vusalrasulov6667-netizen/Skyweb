@@ -32,7 +32,33 @@ function sky_admin_take_flash(): array {
     return is_array($flash) ? $flash : [];
 }
 
-function sky_admin_redirect(string $to = 'index.php'): void {
+/** Aktiv tab (dashboard / brands / form / security) */
+function sky_admin_current_tab(): string {
+    $tab = (string) ($_POST['tab'] ?? $_GET['tab'] ?? 'dashboard');
+    $valid = ['dashboard', 'brands', 'form', 'security'];
+    return in_array($tab, $valid, true) ? $tab : 'dashboard';
+}
+
+/**
+ * Brend sahibliyi yoxlaması.
+ * Boş sahib = hamıya aid (köhnə qeydlər).
+ * «vusal» köhnə sahib adıdır — indiki admin adı ilə eyni hesab olunur.
+ */
+function sky_admin_owner_matches(string $owner, string $current): bool {
+    if ($owner === '') {
+        return true;
+    }
+    if ($owner === $current) {
+        return true;
+    }
+    $legacy = ['vusal', SKY_ADMIN_USER];
+    return in_array($owner, $legacy, true) && in_array($current, $legacy, true);
+}
+
+function sky_admin_redirect(string $to = ''): void {
+    if ($to === '') {
+        $to = 'index.php?tab=' . sky_admin_current_tab();
+    }
     header('Location: ' . $to);
     exit;
 }
@@ -52,13 +78,40 @@ function sky_admin_lang_links(): string {
     return $out . '</span>';
 }
 
+/** Admin panel üçün Skyweb loqosu (saytın əsas loqosu ilə eyni) */
+function sky_admin_logo_svg(): string {
+    return '<svg class="admin-logo-svg" viewBox="0 0 142 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+        . '<defs>'
+        . '<linearGradient id="skyAdminGrad" x1="0%" y1="0%" x2="100%" y2="100%">'
+        . '<stop offset="0%" stop-color="#38bdf8"/>'
+        . '<stop offset="100%" stop-color="#0284c7"/>'
+        . '</linearGradient>'
+        . '<filter id="skyAdminGlow" x="-20%" y="-20%" width="140%" height="140%">'
+        . '<feGaussianBlur stdDeviation="3" result="blur"/>'
+        . '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
+        . '</filter>'
+        . '</defs>'
+        . '<path d="M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z" fill="url(#skyAdminGrad)"/>'
+        . '<g filter="url(#skyAdminGlow)">'
+        . '<path d="M48,20 Q64,13 80,13 L110,13" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>'
+        . '<circle cx="110" cy="13" r="2.2" fill="var(--neon-cyan)"/>'
+        . '<path d="M54,32 Q70,30 84,30 L110,30" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>'
+        . '<circle cx="110" cy="30" r="2.2" fill="var(--neon-cyan)"/>'
+        . '<path d="M60,48 L110,48" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>'
+        . '<circle cx="110" cy="48" r="2.2" fill="var(--neon-cyan)"/>'
+        . '<path d="M54,64 Q70,66 84,66 L110,66" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>'
+        . '<circle cx="110" cy="66" r="2.2" fill="var(--neon-cyan)"/>'
+        . '</g>'
+        . '</svg>';
+}
+
 /* Loqo upload / silmə və URL təmizləmə funksiyaları `config/partners.php`-dədir
    (footer-daxili idarəetmə ilə ortaq istifadə üçün). */
 
 /* ───────────────────────── POST əməliyyatları ───────────────────────── */
 
 $editId = trim((string) ($_GET['edit'] ?? ''));
-$currentAdmin = $_SESSION['user']['fullname'] ?? 'vusal';
+$currentAdmin = $_SESSION['user']['fullname'] ?? SKY_ADMIN_USER;
 
 if (sky_admin_is_post()) {
     if (!csrf_verify((string) ($_POST['csrf'] ?? ''))) {
@@ -155,7 +208,7 @@ if (sky_admin_is_post()) {
             $newLogo = sky_partners_upload_logo($_FILES['logo'] ?? null, $uploadError);
             if ($uploadError !== null) {
                 sky_admin_flash('error', $uploadError);
-                sky_admin_redirect($index !== null ? 'index.php?edit=' . rawurlencode($id) : 'index.php');
+                sky_admin_redirect($index !== null ? 'index.php?tab=form&edit=' . rawurlencode($id) : 'index.php?tab=form');
             }
 
             $logo = $currentLogo;
@@ -172,25 +225,25 @@ if (sky_admin_is_post()) {
 
             if ($name === '' && $logo === '') {
                 sky_admin_flash('error', sky_partner_msg('partner_flash_name_logo', 'Brend adı və ya loqo tələb olunur.'));
-                sky_admin_redirect($index !== null ? 'index.php?edit=' . rawurlencode($id) : 'index.php');
+                sky_admin_redirect($index !== null ? 'index.php?tab=form&edit=' . rawurlencode($id) : 'index.php?tab=form');
             }
 
             $url = sky_partners_clean_url($urlInput);
             if ($url === null) {
                 sky_admin_flash('error', sky_partner_msg('partner_flash_url', 'Vebsayt ünvanı düzgün deyil. Nümunə: https://brend.az'));
-                sky_admin_redirect($index !== null ? 'index.php?edit=' . rawurlencode($id) : 'index.php');
+                sky_admin_redirect($index !== null ? 'index.php?tab=form&edit=' . rawurlencode($id) : 'index.php?tab=form');
             }
 
             if ($index !== null) {
                 // Ownership yoxlaması: yalnız sahibi redaktə edə bilər
-                if (!empty($data['items'][$index]['owner']) && $data['items'][$index]['owner'] !== $currentAdmin) {
+                if (!sky_admin_owner_matches((string) ($data['items'][$index]['owner'] ?? ''), $currentAdmin)) {
                     sky_admin_flash('error', sky_partner_msg('admin_flash_no_edit_right', 'Bu brendni redaktə etmək hüququnuz yoxdur.'));
                     sky_admin_redirect();
                 }
                 $data['items'][$index]['name']    = $name;
                 $data['items'][$index]['logo']    = $logo;
                 $data['items'][$index]['url']     = $url;
-                $data['items'][$index]['owner']   = $_SESSION['user']['fullname'] ?? 'vusal';
+                $data['items'][$index]['owner']   = $currentAdmin;
                 $data['items'][$index]['visible'] = $itemVisible;
                 $message = sky_partner_msg('admin_flash_updated', 'Brend yeniləndi.');
             } else {
@@ -199,7 +252,7 @@ if (sky_admin_is_post()) {
                     'name'    => $name,
                     'logo'    => $logo,
                     'url'     => $url,
-                    'owner'   => $_SESSION['user']['fullname'] ?? 'vusal',
+                    'owner'   => $currentAdmin,
                     'visible' => $itemVisible,
                 ];
                 $message = sky_partner_msg('admin_flash_added', 'Yeni brend əlavə olundu.');
@@ -230,7 +283,7 @@ if (sky_admin_is_post()) {
                     break;
                 }
             }
-            if ($itemToDelete && !empty($itemToDelete['owner']) && $itemToDelete['owner'] !== $currentAdmin) {
+            if ($itemToDelete && !sky_admin_owner_matches((string) ($itemToDelete['owner'] ?? ''), $currentAdmin)) {
                 sky_admin_flash('error', sky_partner_msg('admin_flash_no_delete_right', 'Bu brendni silmək hüququnuz yoxdur.'));
                 sky_admin_redirect();
             }
@@ -262,7 +315,7 @@ if (sky_admin_is_post()) {
             foreach ($data['items'] as $i => $item) {
                 if ($item['id'] === $id && $id !== '') {
                     // Ownership yoxlaması
-                    if (!empty($item['owner']) && $item['owner'] !== $currentAdmin) {
+                    if (!sky_admin_owner_matches((string) ($item['owner'] ?? ''), $currentAdmin)) {
                         sky_admin_flash('error', sky_partner_msg('admin_flash_no_toggle_right', 'Bu brendin görünürlüyünü dəyişmək hüququnuz yoxdur.'));
                         sky_admin_redirect();
                     }
@@ -303,7 +356,7 @@ if (sky_admin_is_post()) {
             }
 
             // Ownership yoxlaması
-            if (!empty($itemOwner) && $itemOwner !== $currentAdmin) {
+            if ($pos !== null && !sky_admin_owner_matches($itemOwner, $currentAdmin)) {
                 sky_admin_flash('error', sky_partner_msg('admin_flash_no_move_right', 'Bu brendin sırasını dəyişmək hüququnuz yoxdur.'));
                 sky_admin_redirect();
             }
@@ -342,6 +395,121 @@ if (sky_admin_is_post()) {
             sky_admin_redirect();
             break;
 
+        /* ── Toplu əməliyyatlar ──────────────────────────── */
+        case 'bulk_partners':
+            $mode = (string) ($_POST['mode'] ?? '');
+            $ids  = array_map('strval', (array) ($_POST['ids'] ?? []));
+            $ids  = array_values(array_filter($ids, static function ($v) {
+                return $v !== '';
+            }));
+
+            if (!$ids || !in_array($mode, ['show', 'hide', 'delete'], true)) {
+                sky_admin_flash('warning', sky_partner_msg('admin_flash_bulk_none', 'Heç bir brend seçilmədi.'));
+                sky_admin_redirect();
+            }
+
+            $data = sky_partners_load();
+            $done = 0;
+            $kept = [];
+            foreach ($data['items'] as $item) {
+                $itemId = (string) $item['id'];
+                if (!in_array($itemId, $ids, true)) {
+                    $kept[] = $item;
+                    continue;
+                }
+                // Ownership yoxlaması — başqasının brendinə toxunmaq olmaz
+                if (!sky_admin_owner_matches((string) ($item['owner'] ?? ''), $currentAdmin)) {
+                    $kept[] = $item;
+                    continue;
+                }
+                if ($mode === 'delete') {
+                    sky_partners_delete_logo_file((string) $item['logo']);
+                    $done++;
+                    continue;
+                }
+                $item['visible'] = ($mode === 'show');
+                $kept[] = $item;
+                $done++;
+            }
+
+            $data['items'] = $kept;
+            if ($mode === 'show') {
+                sky_partners_auto_publish($data);
+            }
+            sky_partners_save($data);
+
+            $bulkMsg = $done
+                ? ($mode === 'delete'
+                    ? sky_partner_msg('admin_flash_bulk_deleted', '{count} brend silindi.', ['count' => (int) $done])
+                    : ($mode === 'show'
+                        ? sky_partner_msg('admin_flash_bulk_shown', '{count} brend saytda göstərilir.', ['count' => (int) $done])
+                        : sky_partner_msg('admin_flash_bulk_hidden', '{count} brend gizlədildi.', ['count' => (int) $done])))
+                : sky_partner_msg('admin_flash_bulk_skipped', 'Uyğun brend tapılmadı.');
+            sky_admin_flash($done ? 'success' : 'warning', $bulkMsg);
+            sky_admin_redirect();
+            break;
+
+        /* ── Ən üstə köçür ───────────────────────────────── */
+        case 'move_top':
+            $id   = trim((string) ($_POST['id'] ?? ''));
+            $data = sky_partners_load();
+            $pos  = null;
+            foreach ($data['items'] as $i => $item) {
+                if ($item['id'] === $id && $id !== '') {
+                    if (!sky_admin_owner_matches((string) ($item['owner'] ?? ''), $currentAdmin)) {
+                        sky_admin_flash('error', sky_partner_msg('admin_flash_no_move_right', 'Bu brendin sırasını dəyişmək hüququnuz yoxdur.'));
+                        sky_admin_redirect();
+                    }
+                    $pos = $i;
+                    break;
+                }
+            }
+            if ($pos === null) {
+                sky_admin_flash('warning', sky_partner_msg('partner_flash_not_found', 'Brend tapılmadı.'));
+            } elseif ($pos === 0) {
+                sky_admin_flash('warning', sky_partner_msg('admin_flash_already_top', 'Brend artıq ən üstdədir.'));
+            } else {
+                $item = $data['items'][$pos];
+                array_splice($data['items'], $pos, 1);
+                array_unshift($data['items'], $item);
+                sky_partners_save($data);
+                sky_admin_flash('success', sky_partner_msg('admin_flash_moved_top', 'Brend ən üstə köçürüldü.'));
+            }
+            sky_admin_redirect();
+            break;
+
+        /* ── Dublikat yarat ──────────────────────────────── */
+        case 'duplicate_partner':
+            $id   = trim((string) ($_POST['id'] ?? ''));
+            $data = sky_partners_load();
+            $found = null;
+            foreach ($data['items'] as $item) {
+                if ($item['id'] === $id && $id !== '') {
+                    $found = $item;
+                    break;
+                }
+            }
+            if ($found === null) {
+                sky_admin_flash('warning', sky_partner_msg('partner_flash_not_found', 'Brend tapılmadı.'));
+            } elseif (!sky_admin_owner_matches((string) ($found['owner'] ?? ''), $currentAdmin)) {
+                sky_admin_flash('error', sky_partner_msg('admin_flash_no_edit_right', 'Bu brendni redaktə etmək hüququnuz yoxdur.'));
+            } elseif (count($data['items']) >= 60) {
+                sky_admin_flash('error', sky_partner_msg('partner_flash_max', 'Maksimum 60 brendə çatdınız. Yeni əlavə etmək üçün birini silin.'));
+            } else {
+                $copy = $found;
+                $copy['id'] = sky_partner_new_id();
+                $copy['name'] = trim((string) $found['name']) !== ''
+                    ? (string) $found['name'] . ' (kopya)'
+                    : (string) $found['name'];
+                $copy['visible'] = false;
+                $copy['owner'] = $currentAdmin;
+                $data['items'][] = $copy;
+                sky_partners_save($data);
+                sky_admin_flash('success', sky_partner_msg('admin_flash_duplicated', 'Brendin kopyası yaradıldı (gizli).'));
+            }
+            sky_admin_redirect();
+            break;
+
         default:
             sky_admin_flash('error', sky_partner_msg('partner_flash_unknown', 'Naməlum əməliyyat.'));
             sky_admin_redirect();
@@ -353,16 +521,36 @@ if (sky_admin_is_post()) {
 $flash    = sky_admin_take_flash();
 $loggedIn = sky_admin_is_logged_in();
 
+/* ── JSON ixrac (yalnız öz brendləri) ───────────────── */
+if ($loggedIn && ((string) ($_GET['export'] ?? '')) === 'json') {
+    $allStore = sky_partners_load();
+    $myItems  = array_values(array_filter($allStore['items'], static function ($it) use ($currentAdmin) {
+        return sky_admin_owner_matches((string) ($it['owner'] ?? ''), $currentAdmin);
+    }));
+    $payload  = [
+        'exported_at'     => date('c'),
+        'site'            => SITE_NAME,
+        'section_visible' => !empty($allStore['visible']),
+        'items'           => $myItems,
+    ];
+    header('Content-Type: application/json; charset=utf-8');
+    header('Content-Disposition: attachment; filename="skyweb-brendler-' . date('Y-m-d') . '.json"');
+    echo json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+$activeTab = sky_admin_current_tab();
+
 if ($loggedIn) {
     sky_admin_touch();
 }
 
 $store        = $loggedIn ? sky_partners_load() : sky_partners_defaults();
-$currentAdmin = $_SESSION['user']['fullname'] ?? 'vusal';
+$currentAdmin = $_SESSION['user']['fullname'] ?? SKY_ADMIN_USER;
 $allItems     = $store['items'];
 // Admin yalnız özünə aid brendləri görə / idarə edə bilər (owner filtresi)
 $items = array_values(array_filter($allItems, function ($item) use ($currentAdmin) {
-    return empty($item['owner']) || $item['owner'] === $currentAdmin;
+    return sky_admin_owner_matches((string) ($item['owner'] ?? ''), $currentAdmin);
 }));
 $sectionOn    = !empty($store['visible']);
 $activeCount  = 0;
@@ -392,518 +580,1188 @@ $updatedAt = $store['updated_at'];
 <title><?= e(__('admin_page_title', 'Admin Panel')) ?> — <?= e(SITE_NAME) ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <?= render_i18n_script() ?>
 <script src="../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
 <style>
   :root{
-    --admin-bg:#0b1020;
-    --admin-panel:rgba(20,26,48,.82);
-    --admin-border:rgba(148,163,184,.16);
-    --admin-border-hover:rgba(34,211,238,.35);
-    --admin-text:#eef2ff;
-    --admin-muted:#98a2b8;
-    --admin-neon-cyan:#22d3ee;
-    --admin-neon-amber:#f59e0b;
-    --admin-radius:20px;
-    --font-main:'Outfit',system-ui,sans-serif;
+    --bg:#070b16;
+    --bg-2:#0b1121;
+    --panel:rgba(19,26,47,.72);
+    --panel-solid:#111830;
+    --line:rgba(148,163,184,.14);
+    --line-2:rgba(148,163,184,.26);
+    --text:#eef2ff;
+    --muted:#8e9ab4;
+    --cyan:#22d3ee;
+    --neon-cyan:#22d3ee;
+    --violet:#8b5cf6;
+    --green:#10b981;
+    --amber:#f59e0b;
+    --red:#ef4444;
+    --r-lg:22px;
+    --r-md:14px;
+    --r-sm:10px;
+    --font:'Outfit',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --shadow:0 18px 50px -20px rgba(0,0,0,.8);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
   body{
-    font-family:var(--font-main);
-    color:var(--admin-text);
-    min-height:100vh;
-    line-height:1.55;
+    font-family:var(--font);color:var(--text);line-height:1.55;
     background:
-      radial-gradient(900px 520px at 12% -8%,rgba(34,211,238,.10),transparent 60%),
-      radial-gradient(760px 500px at 92% 8%,rgba(139,92,246,.12),transparent 60%),
-      linear-gradient(160deg,#0b1020 0%,#121a2e 45%,#17213a 100%);
+      radial-gradient(1100px 600px at 8% -10%,rgba(34,211,238,.13),transparent 62%),
+      radial-gradient(900px 620px at 100% 0%,rgba(139,92,246,.16),transparent 60%),
+      radial-gradient(800px 500px at 50% 120%,rgba(34,211,238,.07),transparent 65%),
+      linear-gradient(160deg,var(--bg) 0%,var(--bg-2) 55%,#131c33 100%);
     background-attachment:fixed;
-    padding:1.25rem 1rem 3rem;
+    -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--admin-neon-cyan);text-decoration:none}
+  a{color:var(--cyan);text-decoration:none}
   a:hover{color:#67e8f9}
   img{max-width:100%;display:block}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 1rem}
+  button{font:inherit}
+  ::selection{background:rgba(34,211,238,.3)}
 
-  /* ── Topbar ── */
-  .admin-topbar{
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-    margin-bottom:2rem;
+  /* ═════════ Login ═════════ */
+  .login-body{display:grid;place-items:center;min-height:100vh;padding:2rem 1rem}
+  .login-card{
+    width:100%;max-width:430px;position:relative;
+    background:linear-gradient(180deg,rgba(23,31,55,.92),rgba(15,21,39,.96));
+    border:1px solid var(--line);border-radius:26px;padding:2.2rem 2rem;
+    box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.02) inset;
+    animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both;
   }
-  .admin-brand{
-    display:flex;align-items:center;gap:.75rem;
+  .login-card::before{
+    content:'';position:absolute;inset:-1px;border-radius:26px;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(34,211,238,.5),transparent 40%,rgba(139,92,246,.45));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:.65;
   }
-  .admin-brand-mark{
-    width:44px;height:44px;border-radius:14px;flex:0 0 auto;
-    background:linear-gradient(135deg,var(--admin-neon-cyan),#8b5cf6);
-    display:grid;place-items:center;color:#00231f;font-weight:900;font-size:1.1rem;
-    box-shadow:0 0 20px rgba(34,211,238,.4);
+  .login-logo{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem}
+  .logo-mark{
+    height:44px;width:auto;display:flex;align-items:center;justify-content:center;flex:0 0 auto
   }
-  .admin-brand-txt b{display:block;font-size:1.05rem;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .admin-brand-txt span{display:block;font-size:.72rem;color:var(--admin-muted);text-transform:uppercase;letter-spacing:1.4px}
-  .admin-topbar-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-  .admin-lang-switch{display:inline-flex;gap:.2rem;border:1px solid var(--admin-border);border-radius:10px;padding:.15rem;background:rgba(0,0,0,.2)}
-  .admin-lang-link{padding:.25rem .45rem;border-radius:7px;font-size:.7rem;font-weight:800;color:var(--admin-muted);text-decoration:none;letter-spacing:.4px}
-  .admin-lang-link:hover{color:var(--admin-text);background:rgba(34,211,238,.10)}
-  .admin-lang-link.is-active{color:#00231f;background:var(--admin-neon-cyan)}
+  .logo-mark .admin-logo-svg{
+    height:100%;width:auto;filter:drop-shadow(0 6px 16px rgba(34,211,238,.35));
+    transition:transform .25s ease,filter .25s ease
+  }
+  .logo-mark:hover .admin-logo-svg{transform:scale(1.05);filter:drop-shadow(0 8px 20px rgba(34,211,238,.55))}
+  .logo-txt b{display:block;font-size:1.1rem;font-weight:800;letter-spacing:.2px}
+  .logo-txt span{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+  .login-card h1{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+  .login-card .sub{color:var(--muted);font-size:.86rem;margin:.3rem 0 1.5rem}
+  .login-note{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);line-height:1.75}
 
-  /* ── Buttons ── */
-  .admin-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
-    padding:.6rem 1.1rem;border-radius:12px;border:1px solid var(--admin-border);
-    background:rgba(255,255,255,.04);color:var(--admin-text);font:inherit;font-size:.85rem;font-weight:700;
-    cursor:pointer;transition:all .25s ease;text-decoration:none;white-space:nowrap
+  /* ═════════ App layout ═════════ */
+  .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+  .sidebar{
+    position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:1rem;
+    padding:1.35rem 1rem;border-right:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(13,19,36,.94),rgba(9,13,26,.9));
+    backdrop-filter:blur(18px);
   }
-  .admin-btn:hover{border-color:var(--admin-border-hover);background:rgba(34,211,238,.08);transform:translateY(-2px)}
-  .admin-btn-primary{
-    background:linear-gradient(135deg,var(--admin-neon-cyan),#8b5cf6);color:#00231f;border-color:transparent
+  .side-brand{display:flex;align-items:center;gap:.7rem;padding:.2rem .35rem 1rem}
+  .side-nav{display:flex;flex-direction:column;gap:.3rem}
+  .nav-item{
+    display:flex;align-items:center;gap:.7rem;width:100%;padding:.62rem .8rem;border-radius:12px;
+    border:1px solid transparent;background:transparent;color:var(--muted);font-size:.88rem;font-weight:600;
+    cursor:pointer;text-align:left;transition:all .18s ease
   }
-  .admin-btn-primary:hover{filter:brightness(1.05);color:#00231f;transform:translateY(-2px)}
-  .admin-btn-danger{color:#ffb4b4;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.08)}
-  .admin-btn-danger:hover{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.55);transform:translateY(-2px)}
-  .admin-btn-sm{padding:.35rem .7rem;font-size:.78rem;border-radius:8px}
-  .admin-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .nav-item svg{width:18px;height:18px;flex:0 0 auto;opacity:.85}
+  .nav-item:hover{color:var(--text);background:rgba(255,255,255,.045)}
+  .nav-item.is-active{
+    color:#eafcff;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.16));
+    border-color:rgba(34,211,238,.35);box-shadow:0 10px 24px -14px rgba(34,211,238,.9)
+  }
+  .nav-count{
+    margin-left:auto;font-size:.68rem;font-weight:800;padding:.05rem .45rem;border-radius:999px;
+    background:rgba(34,211,238,.16);color:#a5f3fc;border:1px solid rgba(34,211,238,.28)
+  }
+  .side-sep{height:1px;background:var(--line);margin:.35rem 0}
+  .side-links{display:flex;flex-direction:column;gap:.15rem}
+  .side-link{
+    display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;border-radius:10px;
+    color:var(--muted);font-size:.82rem;font-weight:600;border:0;background:transparent;cursor:pointer;text-align:left
+  }
+  .side-link:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .side-link svg{width:16px;height:16px;opacity:.8}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:.6rem}
+  .user-chip{
+    display:flex;align-items:center;gap:.55rem;padding:.55rem .7rem;border-radius:12px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03)
+  }
+  .user-avatar{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(135deg,rgba(34,211,238,.3),rgba(139,92,246,.35));
+    color:#d8fbff;font-size:.72rem;font-weight:900;border:1px solid rgba(34,211,238,.3)
+  }
+  .user-chip b{font-size:.78rem;display:block;line-height:1.2}
+  .user-chip span{font-size:.66rem;color:var(--muted)}
+  .lang-switch{display:inline-flex;gap:.15rem;border:1px solid var(--line);border-radius:10px;padding:.15rem;background:rgba(0,0,0,.25)}
+  .lang-link{padding:.2rem .42rem;border-radius:7px;font-size:.66rem;font-weight:800;color:var(--muted);letter-spacing:.4px}
+  .lang-link:hover{color:var(--text);background:rgba(34,211,238,.12)}
+  .lang-link.is-active{color:#04202b;background:var(--cyan)}
+  /* köhnə class adları (sky_admin_lang_links) */
+  .admin-lang-switch{display:inline-flex;gap:.2rem;border:1px solid var(--line);border-radius:10px;padding:.15rem;background:rgba(0,0,0,.25);align-self:flex-start}
+  .admin-lang-link{padding:.2rem .42rem;border-radius:7px;font-size:.66rem;font-weight:800;color:var(--muted);letter-spacing:.4px;text-decoration:none}
+  .admin-lang-link:hover{color:var(--text);background:rgba(34,211,238,.12)}
+  .admin-lang-link.is-active{color:#04202b;background:var(--cyan)}
 
-  /* ── Cards ── */
-  .admin-card{
-    background:var(--admin-panel);
-    border:1px solid var(--admin-border);
-    border-radius:var(--admin-radius);
-    padding:1.5rem;
-    margin-bottom:1.5rem;
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-    transition:all .3s ease
-  }
-  .admin-card:hover{border-color:var(--admin-border-hover)}
-  .admin-card-head{
-    display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
-    margin-bottom:1rem
-  }
-  .admin-card-title{font-size:1rem;font-weight:800;letter-spacing:.2px}
-  .admin-card-sub{font-size:.8rem;color:var(--admin-muted);margin-top:.15rem}
-  .admin-muted{color:var(--admin-muted);font-size:.8rem}
-  .admin-hr{height:1px;background:var(--admin-border);margin:1rem 0;border:0}
+  .main{padding:1.6rem clamp(1rem,3vw,2.2rem) 3rem;min-width:0}
+  .topbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+  .topbar h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .topbar p{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+  .topbar-actions{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .menu-btn{display:none}
 
-  /* ── Flash ── */
-  .admin-flash{
-    border-radius:12px;padding:.85rem 1rem;font-size:.85rem;margin-bottom:.8rem;
-    border:1px solid var(--admin-border);background:rgba(255,255,255,.03);
-    display:flex;gap:.6rem;align-items:flex-start
+  /* ═════════ Buttons ═════════ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+    padding:.6rem 1rem;border-radius:11px;border:1px solid var(--line-2);
+    background:rgba(255,255,255,.04);color:var(--text);font-size:.83rem;font-weight:700;
+    cursor:pointer;transition:all .18s ease;white-space:nowrap;text-decoration:none
   }
-  .admin-flash b{font-weight:800}
-  .admin-flash.success{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.10)}
-  .admin-flash.warning{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.10)}
-  .admin-flash.error{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.10)}
+  .btn svg{width:16px;height:16px}
+  .btn:hover{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1);transform:translateY(-1px);color:var(--text)}
+  .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04202b;border-color:transparent;box-shadow:0 10px 26px -14px rgba(34,211,238,.95)}
+  .btn-primary:hover{color:#04202b;filter:brightness(1.06)}
+  .btn-ghost{background:transparent}
+  .btn-danger{color:#ffb4b4;border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.1)}
+  .btn-danger:hover{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.65)}
+  .btn-sm{padding:.4rem .65rem;font-size:.76rem;border-radius:9px}
+  .btn-icon{padding:.45rem;width:34px;height:34px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
 
-  /* ── Visibility banner ── */
-  .admin-status{
-    display:flex;align-items:center;gap:.75rem
+  /* ═════════ Cards / stats ═════════ */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:1.35rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    margin-bottom:1.2rem;box-shadow:0 24px 60px -40px rgba(0,0,0,.9);
+    animation:fadeUp .4s ease both
   }
-  .admin-dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.04)}
-  .admin-dot.on{background:#10b981;box-shadow:0 0 14px rgba(16,185,129,.8)}
-  .admin-dot.off{background:#ef4444;box-shadow:0 0 14px rgba(239,68,68,.7)}
-  .admin-status-title{font-size:.95rem;font-weight:800}
-  .admin-status-desc{font-size:.78rem;color:var(--admin-muted);margin-top:.2rem}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+  .card-title{font-size:1rem;font-weight:800}
+  .card-sub{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-bottom:1.2rem}
+  .stat{
+    position:relative;overflow:hidden;padding:1.05rem 1.15rem;border-radius:18px;
+    border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    animation:fadeUp .45s ease both
+  }
+  .stat::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;right:-40px;top:-50px;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 70%)}
+  .stat-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:.55rem;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.24);color:#a5f3fc}
+  .stat-ico svg{width:17px;height:17px}
+  .stat-value{font-size:1.65rem;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+  .stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem;font-weight:700}
+  .stat.green .stat-ico{background:rgba(16,185,129,.13);border-color:rgba(16,185,129,.3);color:#8ff0c8}
+  .stat.green::after{background:radial-gradient(circle,rgba(16,185,129,.2),transparent 70%)}
+  .stat.amber .stat-ico{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.3);color:#fcd34d}
+  .stat.amber::after{background:radial-gradient(circle,rgba(245,158,11,.18),transparent 70%)}
+  .stat.violet .stat-ico{background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.3);color:#d8c9ff}
+  .stat.violet::after{background:radial-gradient(circle,rgba(139,92,246,.24),transparent 70%)}
 
-  /* ── Forms ── */
-  .admin-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .admin-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
-  .admin-field label{font-size:.8rem;font-weight:700;color:var(--admin-muted)}
-  .admin-field input[type=text],
-  .admin-field input[type=url],
-  .admin-field input[type=password],
-  .admin-field input[type=file]{
-    width:100%;padding:.7rem .85rem;border-radius:10px;border:1px solid var(--admin-border);
-    background:rgba(0,0,0,.3);color:var(--admin-text);font:inherit;font-size:.9rem;min-width:0
+  .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}
+  .quick{
+    display:flex;align-items:center;gap:.7rem;padding:.85rem .95rem;border-radius:14px;
+    border:1px solid var(--line);background:rgba(255,255,255,.028);color:var(--text);
+    font-size:.84rem;font-weight:700;cursor:pointer;transition:all .18s ease;text-align:left
   }
-  .admin-field input:focus-visible{outline:2px solid var(--admin-neon-cyan);outline-offset:1px;border-color:var(--admin-neon-cyan)}
-  .admin-check{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--admin-muted)}
-  .admin-check input{width:17px;height:17px;accent-color:var(--admin-neon-cyan)}
-  .admin-form-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
-  .admin-hint{font-size:.75rem;color:var(--admin-muted)}
+  .quick:hover{border-color:rgba(34,211,238,.42);background:rgba(34,211,238,.08);transform:translateY(-1px)}
+  .quick-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.12);color:#a5f3fc;flex:0 0 auto}
+  .quick-ico svg{width:16px;height:16px}
 
-  /* ── List ── */
-  .admin-list{display:flex;flex-direction:column;gap:.7rem}
-  .admin-row{
-    display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
-    padding:.85rem 1rem;border:1px solid var(--admin-border);border-radius:14px;
-    background:rgba(255,255,255,.02);min-width:0;transition:all .25s ease
+  /* ═════════ Visibility banner ═════════ */
+  .vis-banner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .vis-state{display:flex;align-items:center;gap:.7rem}
+  .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+  .dot.on{background:var(--green);box-shadow:0 0 14px rgba(16,185,129,.9)}
+  .dot.off{background:var(--red);box-shadow:0 0 14px rgba(239,68,68,.8)}
+  .vis-title{font-weight:800;font-size:.95rem}
+  .vis-desc{font-size:.76rem;color:var(--muted)}
+  .switch{display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;user-select:none;margin-left:auto}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch-track{
+    width:46px;height:26px;border-radius:999px;background:rgba(239,68,68,.25);
+    border:1px solid rgba(239,68,68,.45);position:relative;transition:all .22s ease
   }
-  .admin-row:hover{border-color:var(--admin-border-hover);background:rgba(34,211,238,.04)}
-  .admin-row.is-off{opacity:.6}
-  .admin-thumb{
-    width:52px;height:40px;border-radius:10px;display:grid;place-items:center;
-    flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--admin-border);overflow:hidden
+  .switch-track::after{
+    content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+    background:#ffd9d9;transition:all .22s cubic-bezier(.3,1.4,.6,1)
   }
-  .admin-thumb img{max-width:100%;max-height:100%;object-fit:contain;padding:3px}
-  .admin-initials{font-family:var(--font-main);font-weight:900;font-size:.9rem;color:var(--admin-neon-cyan)}
-  .admin-row-main{min-width:0}
-  .admin-row-name{font-weight:800;font-size:.9rem;overflow-wrap:anywhere}
-  .admin-row-meta{font-size:.75rem;color:var(--admin-muted);overflow-wrap:anywhere}
-  .admin-row-actions{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
-  .admin-badge{
-    display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:800;
-    padding:.12rem .5rem;border-radius:999px;border:1px solid var(--admin-border);color:var(--admin-muted);
-    text-transform:uppercase;letter-spacing:.6px
-  }
-  .admin-badge.on{border-color:rgba(16,185,129,.45);color:#8ff0c8;background:rgba(16,185,129,.10)}
-  .admin-badge.off{border-color:rgba(239,68,68,.35);color:#ffb4b4;background:rgba(239,68,68,.08)}
-  .admin-empty{
-    border:1px dashed var(--admin-border);border-radius:14px;padding:2rem 1rem;
-    text-align:center;color:var(--admin-muted);font-size:.9rem
-  }
+  .switch input:checked + .switch-track{background:rgba(16,185,129,.3);border-color:rgba(16,185,129,.6)}
+  .switch input:checked + .switch-track::after{left:22px;background:#b9ffe4}
+  .switch-label{font-size:.78rem;font-weight:700;color:var(--muted)}
 
-  /* ── Login ── */
-  .admin-login-wrap{max-width:460px;margin:10vh auto 0}
-  .admin-login-title{font-size:1.5rem;font-weight:800;margin-bottom:.25rem}
-  .admin-login-sub{font-size:.85rem;color:var(--admin-muted);margin-bottom:1.5rem}
-  .admin-login-note{margin-top:1rem;font-size:.78rem;color:var(--admin-muted);
-    border-top:1px solid var(--admin-border);padding-top:1rem;line-height:1.7}
-  .admin-login-note code{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--admin-muted);
-    background:rgba(0,0,0,.3);padding:.1rem .4rem;border-radius:6px}
-
-  /* ── Responsive ── */
-  @media (max-width:768px){
-    .admin-grid-2{grid-template-columns:1fr}
-    .admin-row{grid-template-columns:auto 1fr;align-items:start}
-    .admin-row-actions{grid-column:1/-1;justify-content:flex-start;margin-top:.75rem}
-    .admin-card{padding:1.1rem}
-    .admin-topbar{gap:.6rem}
+  /* ═════════ Forms ═════════ */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+  .field label{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+  .input, .field input[type=text], .field input[type=url], .field input[type=password], .field input[type=search]{
+    width:100%;padding:.68rem .85rem;border-radius:11px;border:1px solid var(--line-2);
+    background:rgba(3,7,16,.55);color:var(--text);font:inherit;font-size:.88rem;min-width:0;transition:all .15s ease
   }
-
-  /* ── Page transition ── */
-  @keyframes adminFadeIn{
-    from{opacity:0;transform:translateY(10px)}
-    to{opacity:1;transform:translateY(0)}
+  .field input::placeholder{color:#5f6b85}
+  .field input:focus, .input:focus{outline:none;border-color:rgba(34,211,238,.65);box-shadow:0 0 0 3px rgba(34,211,238,.13)}
+  .hint{font-size:.73rem;color:var(--muted)}
+  .form-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
+  .check{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);cursor:pointer}
+  .field .check, .field .check span{text-transform:none;letter-spacing:0;font-weight:600;font-size:.82rem}
+  .dropzone b, .dropzone span{text-transform:none;letter-spacing:0}
+  .check input{width:17px;height:17px;accent-color:var(--cyan)}
+  .dropzone{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+    padding:1.1rem;border-radius:13px;border:1.5px dashed var(--line-2);background:rgba(3,7,16,.35);
+    cursor:pointer;text-align:center;transition:all .18s ease;position:relative;overflow:hidden
   }
-  .admin-card{animation:adminFadeIn .45s ease both}
+  .dropzone:hover,.dropzone.is-drag{border-color:rgba(34,211,238,.65);background:rgba(34,211,238,.07)}
+  .dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  .dropzone svg{width:22px;height:22px;color:#a5f3fc}
+  .dropzone b{font-size:.82rem}
+  .dropzone span{font-size:.72rem;color:var(--muted)}
+  .logo-preview{display:flex;align-items:center;gap:.7rem;margin-top:.6rem;flex-wrap:wrap}
+  .logo-preview img{height:44px;width:auto;max-width:140px;object-fit:contain;border-radius:9px;background:rgba(255,255,255,.06);padding:4px;border:1px solid var(--line)}
+  .strength{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.4rem}
+  .strength i{display:block;height:100%;width:0;border-radius:99px;transition:all .25s ease;background:var(--red)}
+  .strength-txt{font-size:.72rem;color:var(--muted);margin-top:.25rem}
+
+  /* ═════════ Brand list ═════════ */
+  .toolbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  .search-wrap{position:relative;flex:1 1 220px;min-width:180px}
+  .search-wrap svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+  .search-input{width:100%;padding:.6rem .8rem .6rem 2.2rem;border-radius:11px;border:1px solid var(--line-2);background:rgba(3,7,16,.55);color:var(--text);font:inherit;font-size:.85rem}
+  .search-input:focus{outline:none;border-color:rgba(34,211,238,.6);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+  .chips{display:flex;gap:.35rem;flex-wrap:wrap}
+  .chip{
+    padding:.42rem .7rem;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+    color:var(--muted);font-size:.76rem;font-weight:700;cursor:pointer;transition:all .16s ease;display:inline-flex;align-items:center;gap:.35rem
+  }
+  .chip b{font-size:.68rem;opacity:.8}
+  .chip:hover{color:var(--text);border-color:rgba(34,211,238,.4)}
+  .chip.is-active{color:#04202b;background:var(--cyan);border-color:transparent}
+  .bulk-bar{
+    display:none;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.6rem .8rem;border-radius:12px;
+    border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.09);margin-bottom:.9rem;font-size:.8rem;font-weight:700
+  }
+  .bulk-bar.is-on{display:flex}
+  .bulk-bar .spacer{margin-left:auto}
+
+  .list{display:flex;flex-direction:column;gap:.55rem}
+  .row{
+    display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:.85rem;align-items:center;
+    padding:.75rem .9rem;border:1px solid var(--line);border-radius:15px;
+    background:linear-gradient(90deg,rgba(255,255,255,.032),rgba(255,255,255,.012));
+    transition:all .18s ease
+  }
+  .row:hover{border-color:rgba(34,211,238,.4);background:linear-gradient(90deg,rgba(34,211,238,.075),rgba(255,255,255,.02))}
+  .row.is-off{opacity:.62}
+  .row.is-selected{border-color:rgba(139,92,246,.6);box-shadow:0 0 0 1px rgba(139,92,246,.35) inset}
+  .row-check{width:17px;height:17px;accent-color:var(--violet);cursor:pointer;flex:0 0 auto}
+  .thumb{
+    width:54px;height:42px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);overflow:hidden
+  }
+  .thumb img{max-width:100%;max-height:100%;object-fit:contain;padding:3px}
+  .thumb-initials{font-weight:900;font-size:.86rem;color:var(--cyan)}
+  .row-main{min-width:0}
+  .row-name{font-weight:800;font-size:.9rem;overflow-wrap:anywhere}
+  .row-meta{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere;margin-top:.05rem}
+  .row-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
+  .badge{
+    display:inline-flex;align-items:center;gap:.28rem;font-size:.62rem;font-weight:800;letter-spacing:.5px;
+    padding:.1rem .45rem;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);text-transform:uppercase
+  }
+  .badge.on{border-color:rgba(16,185,129,.45);color:#8ff0c8;background:rgba(16,185,129,.12)}
+  .badge.off{border-color:rgba(239,68,68,.4);color:#ffb4b4;background:rgba(239,68,68,.1)}
+  .badge.owner{border-color:rgba(139,92,246,.45);color:#d8c9ff;background:rgba(139,92,246,.12);text-transform:none;letter-spacing:0}
+  .row-actions{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+  .icon-btn{
+    width:32px;height:32px;border-radius:9px;display:grid;place-items:center;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);transition:all .16s ease;padding:0
+  }
+  .icon-btn svg{width:15px;height:15px}
+  .icon-btn:hover{color:var(--text);border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.1)}
+  .icon-btn.danger:hover{color:#ffb4b4;border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.14)}
+  .icon-btn[disabled]{opacity:.3;cursor:not-allowed}
+  .empty{
+    border:1.5px dashed var(--line-2);border-radius:16px;padding:2.4rem 1.2rem;text-align:center;color:var(--muted);font-size:.88rem
+  }
+  .empty b{display:block;color:var(--text);font-size:.95rem;margin-bottom:.25rem}
+  .mini-list{display:flex;flex-direction:column;gap:.4rem}
+  .mini-row{display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .mini-row .thumb{width:40px;height:32px;border-radius:8px}
+  .mini-name{font-size:.82rem;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ═════════ Flash / toast ═════════ */
+  .flash-stack{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+  .flash{
+    display:flex;align-items:flex-start;gap:.6rem;padding:.8rem 1rem;border-radius:13px;font-size:.83rem;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    animation:fadeUp .3s ease both
+  }
+  .flash.success{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12)}
+  .flash.warning{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12)}
+  .flash.error{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
+  .flash .x{margin-left:auto;background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font-size:1rem;line-height:1;padding:.1rem .2rem}
+  .flash .x:hover{opacity:1}
+
+  /* ═════════ Modal ═════════ */
+  .modal{position:fixed;inset:0;display:none;place-items:center;padding:1rem;z-index:60}
+  .modal.is-open{display:grid}
+  .modal-bg{position:absolute;inset:0;background:rgba(3,6,14,.72);backdrop-filter:blur(6px)}
+  .modal-card{
+    position:relative;width:100%;max-width:400px;border-radius:20px;padding:1.5rem;
+    background:linear-gradient(180deg,#161e36,#101627);border:1px solid var(--line-2);box-shadow:var(--shadow);
+    animation:pop .25s ease both
+  }
+  .modal-card h3{font-size:1.05rem;font-weight:800;margin-bottom:.35rem}
+  .modal-card p{font-size:.84rem;color:var(--muted);margin-bottom:1.2rem}
+  .modal-actions{display:flex;gap:.5rem;justify-content:flex-end}
+
+  /* ═════════ Tabs ═════════ */
+  .tab-panel{display:none}
+  .tab-panel.is-active{display:block;animation:fadeUp .28s ease both}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+
+  @media (max-width:980px){
+    .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .app{display:block}
+    .sidebar{
+      position:fixed;inset:0 auto 0 0;width:272px;z-index:50;transform:translateX(-104%);
+      transition:transform .26s cubic-bezier(.3,.9,.4,1);box-shadow:0 0 60px rgba(0,0,0,.6)
+    }
+    .sidebar.is-open{transform:none}
+    .menu-btn{display:grid}
+    .main{padding-top:1.1rem}
+    .topbar h1{font-size:1.25rem}
+    .grid-2{grid-template-columns:1fr}
+    .row{grid-template-columns:auto auto minmax(0,1fr);align-items:start}
+    .row-actions{grid-column:1/-1;justify-content:flex-start;margin-top:.6rem}
+  }
+  .side-overlay{display:none}
+  @media (max-width:860px){
+    .side-overlay{display:block;position:fixed;inset:0;background:rgba(2,5,12,.6);backdrop-filter:blur(3px);z-index:45;opacity:0;pointer-events:none;transition:opacity .22s ease}
+    .side-overlay.is-on{opacity:1;pointer-events:auto}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
 <?php if (!$loggedIn): ?>
-
-  <!-- ══════════ GİRİŞ ══════════ -->
-  <div class="admin-login-wrap">
-    <div class="admin-topbar">
-      <div class="admin-brand">
-        <div class="admin-brand-mark">SA</div>
-        <div class="admin-brand-txt">
-          <b><?= e(SITE_NAME) ?></b>
-          <span data-i18n="admin_page_title"><?= e(__('admin_page_title', 'Admin Panel')) ?></span>
-        </div>
-      </div>
-      <div class="admin-topbar-actions">
-        <?= sky_admin_lang_links() ?>
-        <a class="admin-btn admin-btn-sm" href="../index.php" data-i18n="admin_back_site"><?= e(__('admin_back_site', '← Sayta qayıt')) ?></a>
+<!-- ══════════ GİRİŞ ══════════ -->
+<div class="login-body">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-mark"><?= sky_admin_logo_svg() ?></div>
+      <div class="logo-txt">
+        <b><?= e(SITE_NAME) ?></b>
+        <span><?= e(__('admin_page_title', 'Admin Panel')) ?></span>
       </div>
     </div>
 
+    <h1 data-i18n="admin_login_title"><?= e(__('admin_login_title', 'Panelə giriş')) ?></h1>
+    <p class="sub" data-i18n="admin_login_sub"><?= e(__('admin_login_sub', 'Bu bölmə yalnız administrator üçündür.')) ?></p>
+
     <?php foreach ($flash as $f): ?>
-      <div class="admin-flash admin-flash-<?= e((string) $f['type']) ?>"><?= e((string) $f['message']) ?></div>
+      <div class="flash <?= e((string) $f['type']) ?>" style="margin-bottom:.8rem">
+        <span><?= e((string) $f['message']) ?></span>
+      </div>
     <?php endforeach; ?>
 
     <?php if (sky_admin_is_locked()): ?>
-      <div class="admin-flash admin-flash-warning"><?= e(sky_partner_msg('admin_locked_notice', 'Çox sayda uğursuz cəhd. {minutes} dəqiqə sonra yenidən cəhd edin.', ['minutes' => (int) ceil(sky_admin_lock_seconds_left() / 60)])) ?></div>
+      <div class="flash warning" style="margin-bottom:.8rem"><?= e(sky_partner_msg('admin_locked_notice', 'Çox sayda uğursuz cəhd. {minutes} dəqiqə sonra yenidən cəhd edin.', ['minutes' => (int) ceil(sky_admin_lock_seconds_left() / 60)])) ?></div>
     <?php endif; ?>
 
-    <div class="admin-card">
-      <div class="admin-login-title" data-i18n="admin_login_title"><?= e(__('admin_login_title', 'Panelə giriş')) ?></div>
-      <div class="admin-login-sub" data-i18n="admin_login_sub"><?= e(__('admin_login_sub', 'Bu bölmə yalnız administrator üçündür.')) ?></div>
+    <form method="post" autocomplete="off">
+      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+      <input type="hidden" name="action" value="login">
 
-      <form method="post" autocomplete="off">
-        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="action" value="login">
-
-        <div class="admin-field" style="margin-bottom:.8rem">
-          <label for="admin-username" data-i18n="admin_username"><?= e(__('admin_username', 'İstifadəçi adı')) ?></label>
-          <input type="text" id="admin-username" name="username" required maxlength="60" autocapitalize="none" autocomplete="username">
-        </div>
-
-        <div class="admin-field" style="margin-bottom:1rem">
-          <label for="admin-password" data-i18n="admin_password"><?= e(__('admin_password', 'Şifrə')) ?></label>
-          <input type="password" id="admin-password" name="password" required autocomplete="current-password">
-        </div>
-
-        <button type="submit" class="admin-btn admin-btn-primary" style="width:100%"
-            <?= sky_admin_is_locked() ? 'disabled' : '' ?>>
-          <?= e(__('admin_login_btn', 'Daxil ol')) ?>
-        </button>
-      </form>
-
-      <div class="admin-login-note">
-        <span data-i18n="admin_login_note1"><?= e(__('admin_login_note1', 'İlk girişdən sonra «Şifrəni dəyiş» bölməsindən dərhal yeni şifrə təyin edin.')) ?></span><br>
-        <span data-i18n="admin_login_note2"><?= e(__('admin_login_note2', 'Giriş məlumatları layihə sənədində göstərilib.')) ?></span>
+      <div class="field" style="margin-bottom:.75rem">
+        <label for="admin-username" data-i18n="admin_username"><?= e(__('admin_username', 'İstifadəçi adı')) ?></label>
+        <input type="text" id="admin-username" name="username" required maxlength="60" autocapitalize="none" autocomplete="username" placeholder="SkyAdmin">
       </div>
+
+      <div class="field" style="margin-bottom:1rem">
+        <label for="admin-password" data-i18n="admin_password"><?= e(__('admin_password', 'Şifrə')) ?></label>
+        <div style="position:relative">
+          <input type="password" id="admin-password" name="password" required autocomplete="current-password" style="padding-right:2.6rem">
+          <button type="button" class="icon-btn" id="pwToggle" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;width:30px;height:30px" aria-label="show">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:.75rem" <?= sky_admin_is_locked() ? 'disabled' : '' ?>>
+        <span data-i18n="admin_login_btn"><?= e(__('admin_login_btn', 'Daxil ol')) ?></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <div class="login-note">
+      <span data-i18n="admin_login_note1"><?= e(__('admin_login_note1', 'İlk girişdən sonra «Şifrəni dəyiş» bölməsindən dərhal yeni şifrə təyin edin.')) ?></span>
+    </div>
+    <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <?= sky_admin_lang_links() ?>
+      <a href="../index.php" class="btn btn-ghost btn-sm" data-i18n="admin_back_site"><?= e(__('admin_back_site', '← Sayta qayıt')) ?></a>
     </div>
   </div>
+</div>
 
 <?php else: ?>
+<!-- ══════════ PANEL ══════════ -->
+<div class="side-overlay" id="sideOverlay"></div>
+<div class="app" id="app">
 
-  <!-- ══════════ PANEL ══════════ -->
-  <div class="admin-topbar">
-    <div class="admin-brand">
-      <div class="admin-brand-mark">SA</div>
-      <div class="admin-brand-txt">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="logo-mark"><?= sky_admin_logo_svg() ?></div>
+      <div class="logo-txt">
         <b><?= e(SITE_NAME) ?></b>
-        <span data-i18n="admin_page_title"><?= e(__('admin_page_title', 'Admin Panel')) ?></span>
+        <span>Admin Panel</span>
       </div>
     </div>
-    <div class="admin-topbar-actions">
-      <a class="admin-btn admin-btn-sm" href="../index.php#partners" target="_blank" rel="noopener" data-i18n="admin_view_section"><?= e(__('admin_view_section', 'Saytda bölmə ↗')) ?></a>
-      <a class="admin-btn admin-btn-sm" href="../index.php" data-i18n="admin_go_site"><?= e(__('admin_go_site', 'Sayta keç')) ?></a>
-      <?= sky_admin_lang_links() ?>
-      <form method="post" style="display:inline">
+
+    <nav class="side-nav" aria-label="Admin">
+      <button type="button" class="nav-item is-active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        <span data-i18n="admin_nav_dashboard"><?= e(__('admin_nav_dashboard', 'İcmal')) ?></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="brands">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span data-i18n="admin_nav_brands"><?= e(__('admin_nav_brands', 'Brendlər')) ?></span>
+        <span class="nav-count"><?= count($items) ?></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span data-i18n="admin_nav_new"><?= e(__('admin_nav_new', 'Yeni brend')) ?></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="security">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+        <span data-i18n="admin_nav_security"><?= e(__('admin_nav_security', 'Təhlükəsizlik')) ?></span>
+      </button>
+    </nav>
+
+    <div class="side-sep"></div>
+
+    <div class="side-links">
+      <a class="side-link" href="../index.php#partners" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+        <span data-i18n="admin_view_section"><?= e(__('admin_view_section', 'Saytda bölmə')) ?></span>
+      </a>
+      <a class="side-link" href="../index.php">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span data-i18n="admin_go_site"><?= e(__('admin_go_site', 'Sayta keç')) ?></span>
+      </a>
+      <form method="post" action="index.php">
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
         <input type="hidden" name="action" value="logout">
-        <button type="submit" class="admin-btn admin-btn-sm admin-btn-danger" data-i18n="admin_logout"><?= e(__('admin_logout', 'Çıxış')) ?></button>
+        <button type="submit" class="side-link" style="width:100%">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+          <span data-i18n="admin_logout"><?= e(__('admin_logout', 'Çıxış')) ?></span>
+        </button>
       </form>
     </div>
-  </div>
 
-  <?php foreach ($flash as $f): ?>
-    <div class="admin-flash admin-flash-<?= e((string) $f['type']) ?>"><?= e((string) $f['message']) ?></div>
-  <?php endforeach; ?>
-
-  <?php if (sky_admin_password_hash() === defined('SKY_ADMIN_DEFAULT_HASH') ? SKY_ADMIN_DEFAULT_HASH : ''): ?>
-    <div class="admin-flash admin-flash-warning">
-      <span>⚠</span><span data-i18n="admin_default_pw_warning"><?= e(__('admin_default_pw_warning', '⚠ Default admin şifrəsi hələ də aktivdir. Təhlükəsizlik üçün «Şifrəni dəyiş» bölməsindən dərhal dəyişin.')) ?></span>
-    </div>
-  <?php endif; ?>
-
-  <!-- ── Görünürlük ── -->
-  <div class="admin-card">
-    <div class="admin-card-head">
-      <div>
-        <div class="admin-card-title" data-i18n="admin_section_title"><?= e(__('admin_section_title', '«Əməkdaşlıq Etdiyimiz Brendlər» bölməsi')) ?></div>
-        <div class="admin-card-sub"><?= e($sectionOn ? __('admin_visible', 'GÖRÜNÜR') : __('admin_hidden', 'GİZLİ')) ?> · <?= (int) $activeCount ?> <?= e(__('admin_brands_word', 'brend')) ?> · <span data-i18n="admin_last_change"><?= e(__('admin_last_change', 'Son dəyişiklik:')) ?></span> <?= e(date('d.m.Y H:i', strtotime($updatedAt) ?: time())) ?></div>
-      </div>
-      <div class="admin-status">
-        <span class="admin-dot <?= $sectionOn ? 'on' : 'off' ?>" aria-hidden="true"></span>
+    <div class="side-foot">
+      <?= sky_admin_lang_links() ?>
+      <div class="user-chip">
+        <div class="user-avatar"><?= e(strtoupper(mb_substr($currentAdmin, 0, 2, 'UTF-8'))) ?></div>
         <div style="min-width:0">
-          <div class="admin-status-title" data-i18n="<?= $sectionOn ? 'admin_on_site_visible' : 'admin_on_site_hidden' ?>"><?= e($sectionOn ? __('admin_on_site_visible', 'Saytda görünür') : __('admin_on_site_hidden', 'Saytda gizli')) ?></div>
-          <div class="admin-status-desc">
-            <?php if (!$sectionOn): ?>
-              <span data-i18n="admin_section_not_public"><?= e(__('admin_section_not_public', 'Bölmə publik saytda görünmür.')) ?></span>
-            <?php elseif ($activeCount === 0): ?>
-              <span data-i18n="admin_no_active_brands"><?= e(__('admin_no_active_brands', 'Aktiv brend yoxdur — saytda heç nə görünmür.')) ?></span>
-            <?php else: ?>
-              <span><?= e(sky_partner_msg('admin_brands_on_site', 'Saytda {count} brend göstərilir.', ['count' => (int) $activeCount])) ?></span>
-            <?php endif; ?>
+          <b><?= e($currentAdmin) ?></b>
+          <span data-i18n="admin_logged_as"><?= e(__('admin_logged_as', 'Administrator')) ?></span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div>
+        <h1 id="pageTitle"><?= e(__('admin_nav_dashboard', 'İcmal')) ?></h1>
+        <p id="pageSub"><?= e(SITE_NAME) ?> <?= e(__('admin_page_title', 'Admin Panel')) ?></p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="?export=json">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span data-i18n="admin_export"><?= e(__('admin_export', 'JSON ixrac')) ?></span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" data-goto="form">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="admin_nav_new"><?= e(__('admin_nav_new', 'Yeni brend')) ?></span>
+        </button>
+      </div>
+    </header>
+
+    <?php if ($flash): ?>
+    <div class="flash-stack" id="flashStack">
+      <?php foreach ($flash as $f): ?>
+        <div class="flash <?= e((string) $f['type']) ?>">
+          <span><?= e((string) $f['message']) ?></span>
+          <button type="button" class="x" aria-label="close">&times;</button>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+
+    <?php if (!is_file(SKY_ADMIN_AUTH_FILE)): ?>
+      <div class="flash warning" style="margin-bottom:1rem">
+        <span>⚠</span>
+        <span data-i18n="admin_default_pw_warning"><?= e(__('admin_default_pw_warning', '⚠ Default admin şifrəsi hələ də aktivdir. Təhlükəsizlik üçün «Şifrəni dəyiş» bölməsindən dərhal dəyişin.')) ?></span>
+      </div>
+    <?php endif; ?>
+
+    <!-- ══════════ İCMAL ══════════ -->
+    <section class="tab-panel is-active" data-panel="dashboard">
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+          <div class="stat-value"><?= count($items) ?></div>
+          <div class="stat-label" data-i18n="admin_stat_total"><?= e(__('admin_stat_total', 'Ümumi brend')) ?></div>
+        </div>
+        <div class="stat green">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="stat-value"><?= (int) $activeCount ?></div>
+          <div class="stat-label" data-i18n="admin_stat_visible"><?= e(__('admin_stat_visible', 'Saytda görünən')) ?></div>
+        </div>
+        <div class="stat amber">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M1 1l22 22"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/></svg></div>
+          <div class="stat-value"><?= count($items) - (int) $activeCount ?></div>
+          <div class="stat-label" data-i18n="admin_stat_hidden"><?= e(__('admin_stat_hidden', 'Gizli brend')) ?></div>
+        </div>
+        <div class="stat violet">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1.08-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6h.09A1.65 1.65 0 0010 3.09V3a2 2 0 114 0v.09A1.65 1.65 0 0015 4.6a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9v.09c.2.62.78 1.04 1.51 1.04H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+          <div class="stat-value" style="font-size:1.05rem;padding-top:.5rem"><?= $sectionOn ? e(__('admin_visible', 'GÖRÜNÜR')) : e(__('admin_hidden', 'GİZLİ')) ?></div>
+          <div class="stat-label" data-i18n="admin_stat_section"><?= e(__('admin_stat_section', 'Bölmə vəziyyəti')) ?></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="admin_section_title"><?= e(__('admin_section_title', '«Əməkdaşlıq Etdiyimiz Brendlər» bölməsi')) ?></div>
+            <div class="card-sub">
+              <span data-i18n="admin_last_change"><?= e(__('admin_last_change', 'Son dəyişiklik:')) ?></span>
+              <?= e(date('d.m.Y H:i', strtotime($updatedAt) ?: time())) ?>
+            </div>
+          </div>
+          <form method="post" style="display:inline">
+            <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+            <input type="hidden" name="action" value="toggle_section">
+            <input type="hidden" name="visible" value="<?= $sectionOn ? '0' : '1' ?>">
+            <input type="hidden" name="tab" value="dashboard">
+            <button type="submit" class="btn <?= $sectionOn ? 'btn-danger' : 'btn-primary' ?> btn-sm" data-i18n="<?= $sectionOn ? 'partner_admin_hide' : 'partner_admin_show' ?>">
+              <?= e($sectionOn ? __('partner_admin_hide', 'Saytda gizlət') : __('partner_admin_show', 'Saytda göstər')) ?>
+            </button>
+          </form>
+        </div>
+        <div class="vis-banner">
+          <div class="vis-state">
+            <span class="dot <?= $sectionOn ? 'on' : 'off' ?>"></span>
+            <div>
+              <div class="vis-title"><?= e($sectionOn ? __('admin_on_site_visible', 'Saytda görünür') : __('admin_on_site_hidden', 'Saytda gizli')) ?></div>
+              <div class="vis-desc">
+                <?php if (!$sectionOn): ?>
+                  <span data-i18n="admin_section_not_public"><?= e(__('admin_section_not_public', 'Bölmə publik saytda görünmür.')) ?></span>
+                <?php elseif ($activeCount === 0): ?>
+                  <span data-i18n="admin_no_active_brands"><?= e(__('admin_no_active_brands', 'Aktiv brend yoxdur — saytda heç nə görünmür.')) ?></span>
+                <?php else: ?>
+                  <span><?= e(sky_partner_msg('admin_brands_on_site', 'Saytda {count} brend göstərilir.', ['count' => (int) $activeCount])) ?></span>
+                <?php endif; ?>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="admin-hr"></div>
-    <div class="admin-form-actions">
-      <form method="post" style="display:inline">
-        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="action" value="toggle_section">
-        <input type="hidden" name="visible" value="<?= $sectionOn ? '0' : '1' ?>">
-        <button type="submit" class="admin-btn <?= $sectionOn ? '' : 'admin-btn-primary' ?>" data-i18n="<?= $sectionOn ? 'partner_admin_hide' : 'partner_admin_show' ?>">
-          <?= e($sectionOn ? __('partner_admin_hide', 'Saytda gizlət') : __('partner_admin_show', 'Saytda göstər')) ?>
-        </button>
-      </form>
-    </div>
-  </div>
 
-  <!-- ── Brend əlavə / redaktə ── -->
-  <div class="admin-card">
-    <div class="admin-card-head">
-      <div>
-        <div class="admin-card-title" data-i18n="<?= $editItem !== null ? 'admin_edit_brand' : 'admin_add_new_brand' ?>"><?= e($editItem !== null ? __('admin_edit_brand', 'Brendi redaktə et') : __('admin_add_new_brand', 'Yeni brend əlavə et')) ?></div>
-        <div class="admin-card-sub" data-i18n="admin_brand_form_sub"><?= e(__('admin_brand_form_sub', 'Ad, loqo (PNG/JPG/WEBP/GIF, maks. 3 MB) və istəyə bağlı vebsayt linki.')) ?></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" data-i18n="admin_quick_actions"><?= e(__('admin_quick_actions', 'Sürətli əməliyyatlar')) ?></div>
+        </div>
+        <div class="quick-grid">
+          <button type="button" class="quick" data-goto="form">
+            <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span data-i18n="admin_nav_new"><?= e(__('admin_nav_new', 'Yeni brend')) ?></span>
+          </button>
+          <button type="button" class="quick" data-goto="brands">
+            <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+            <span data-i18n="admin_nav_brands"><?= e(__('admin_nav_brands', 'Brendlər')) ?></span>
+          </button>
+          <a class="quick" href="?export=json">
+            <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>
+            <span data-i18n="admin_export"><?= e(__('admin_export', 'JSON ixrac')) ?></span>
+          </a>
+          <a class="quick" href="../index.php#partners" target="_blank" rel="noopener">
+            <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+            <span data-i18n="admin_view_section"><?= e(__('admin_view_section', 'Saytda bölmə')) ?></span>
+          </a>
+        </div>
       </div>
-      <?php if ($editItem !== null): ?>
-        <a class="admin-btn admin-btn-sm" href="index.php" data-i18n="admin_new_brand_link"><?= e(__('admin_new_brand_link', 'Yeni brend')) ?></a>
-      <?php endif; ?>
-    </div>
 
-    <?php if ($editItem === null && count($items) >= 60): ?>
-      <div class="admin-flash admin-flash-warning" data-i18n="partner_flash_max"><?= e(__('partner_flash_max', 'Maksimum 60 brendə çatdınız. Yeni əlavə etmək üçün birini silin.')) ?></div>
-    <? else: ?>
-    <form method="post" enctype="multipart/form-data">
-      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-      <input type="hidden" name="action" value="save_partner">
-      <input type="hidden" name="id" value="<?= e((string) ($editItem['id'] ?? '')) ?>">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" data-i18n="admin_recent"><?= e(__('admin_recent', 'Son brendlər')) ?></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-goto="brands" data-i18n="admin_view_all"><?= e(__('admin_view_all', 'Hamısına bax')) ?></button>
+        </div>
+        <?php if (!$items): ?>
+          <div class="empty">
+            <b data-i18n="admin_empty_brands"><?= e(__('admin_empty_brands', 'Hələ brend yoxdur. Yuxarıdakı forma ilə ilk brendi əlavə edin.')) ?></b>
+            <span data-i18n="admin_empty_hint"><?= e(__('admin_empty_hint', 'Bölmə saytda yalnız o zaman görünəcək ki, görünürlük aktiv olsun və ən azı 1 aktiv brend olsun.')) ?></span>
+          </div>
+        <?php else: ?>
+          <div class="mini-list">
+            <?php foreach (array_slice($items, -5) as $item): ?>
+              <div class="mini-row">
+                <div class="thumb">
+                  <?php if (!empty($item['logo'])): ?>
+                    <img src="../<?= e(sky_partner_logo_url((string) $item['logo'])) ?>" alt="">
+                  <?php else: ?>
+                    <span class="thumb-initials"><?= e(sky_partner_initials((string) $item['name'])) ?></span>
+                  <?php endif; ?>
+                </div>
+                <div class="mini-name"><?= e((string) $item['name']) ?></div>
+                <span class="badge <?= !empty($item['visible']) ? 'on' : 'off' ?>">
+                  <?= e(!empty($item['visible']) ? __('admin_active', 'aktiv') : __('partner_admin_hidden_badge', 'gizli')) ?>
+                </span>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+    </section>
 
-      <div class="admin-grid-2">
-        <div class="admin-field">
-          <label for="admin-name" data-i18n="partner_admin_name"><?= e(__('partner_admin_name', 'Brend adı')) ?></label>
-          <input type="text" id="admin-name" name="name" maxlength="120"
-                 value="<?= e((string) ($editItem['name'] ?? '')) ?>"
-                 placeholder="<?= e(__('partner_admin_name_ph', 'Məs: Bravo Supermarket')) ?>" data-i18n-placeholder="partner_admin_name_ph">
+    <!-- ══════════ BRENDLƏR ══════════ -->
+    <section class="tab-panel" data-panel="brands">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title"><span data-i18n="admin_brands_title"><?= e(__('admin_brands_title', 'Brendlər')) ?></span> (<?= count($items) ?>)</div>
+            <div class="card-sub"><span data-i18n="admin_public_count"><?= e(__('admin_public_count', 'Saytda görünən:')) ?></span> <?= (int) $publicCount ?></div>
+          </div>
+          <div class="mono admin-muted" style="font-size:.7rem;color:var(--muted)">data/partners.json</div>
         </div>
 
-        <div class="admin-field">
-          <label for="admin-url" data-i18n="partner_admin_site"><?= e(__('partner_admin_site', 'Vebsayt (istəyə bağlı)')) ?></label>
-          <input type="url" id="admin-url" name="url" maxlength="300"
-                 value="<?= e((string) ($editItem['url'] ?? '')) ?>"
-                 placeholder="https://brend.az">
+        <form method="post" id="bulkForm">
+          <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+          <input type="hidden" name="action" value="bulk_partners">
+          <input type="hidden" name="tab" value="brands">
+          <input type="hidden" name="mode" value="show" id="bulkMode">
+        </form>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" class="search-input" id="brandSearch" placeholder="<?= e(__('admin_search_ph', 'Brend axtar…')) ?>" autocomplete="off">
+          </div>
+          <div class="chips" id="filterChips">
+            <button type="button" class="chip is-active" data-filter="all"><span data-i18n="admin_filter_all"><?= e(__('admin_filter_all', 'Hamısı')) ?></span> <b><?= count($items) ?></b></button>
+            <button type="button" class="chip" data-filter="on"><span data-i18n="admin_filter_visible"><?= e(__('admin_filter_visible', 'Görünən')) ?></span> <b><?= (int) $activeCount ?></b></button>
+            <button type="button" class="chip" data-filter="off"><span data-i18n="admin_filter_hidden"><?= e(__('admin_filter_hidden', 'Gizli')) ?></span> <b><?= count($items) - (int) $activeCount ?></b></button>
+          </div>
         </div>
 
-        <div class="admin-field">
-          <label for="admin-logo" data-i18n="admin_upload_logo"><?= e(__('admin_upload_logo', 'Loqo yüklə')) ?></label>
-          <input type="file" id="admin-logo" name="logo" accept="image/png,image/jpeg,image/webp,image/gif">
-          <span class="admin-hint" data-i18n="admin_logo_hint"><?= e(__('admin_logo_hint', 'Kvadrat və ya enli loqo daha yaxşı görünür.')) ?></span>
+        <div class="bulk-bar" id="bulkBar">
+          <span><b id="selCount">0</b> <span data-i18n="admin_bulk_selected"><?= e(__('admin_bulk_selected', 'seçildi')) ?></span></span>
+          <span class="spacer"></span>
+          <button type="submit" form="bulkForm" class="btn btn-sm" data-bulk="show" data-i18n="admin_bulk_show"><?= e(__('admin_bulk_show', 'Göstər')) ?></button>
+          <button type="submit" form="bulkForm" class="btn btn-sm" data-bulk="hide" data-i18n="admin_bulk_hide"><?= e(__('admin_bulk_hide', 'Gizlət')) ?></button>
+          <button type="submit" form="bulkForm" class="btn btn-sm btn-danger" data-bulk="delete" data-confirm-text="<?= e(__('admin_confirm_bulk', 'Seçilmiş brendlər silinsin?')) ?>">
+            <span data-i18n="admin_bulk_delete"><?= e(__('admin_bulk_delete', 'Sil')) ?></span>
+          </button>
+        </div>
 
-          <?php if (!empty($editItem['logo'])): ?>
-            <div style="margin-top:.6rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-              <img src="../<?= e(sky_partner_logo_url((string) $editItem['logo'])) ?>" alt="" style="height:36px;width:auto;border-radius:8px;background:rgba(255,255,255,.06);padding:3px">
-              <label class="admin-check">
-                <input type="checkbox" name="remove_logo" value="1">
-                <span data-i18n="admin_remove_logo"><?= e(__('admin_remove_logo', 'Loqonu sil')) ?></span>
-              </label>
-            </div>
+        <?php if (!$items): ?>
+          <div class="empty">
+            <b data-i18n="admin_empty_brands"><?= e(__('admin_empty_brands', 'Hələ brend yoxdur. Yuxarıdakı forma ilə ilk brendi əlavə edin.')) ?></b>
+            <span data-i18n="admin_empty_hint"><?= e(__('admin_empty_hint', 'Bölmə saytda yalnız o zaman görünəcək ki, görünürlük aktiv olsun və ən azı 1 aktiv brend olsun.')) ?></span>
+          </div>
+        <?php else: ?>
+          <div class="list" id="brandList">
+            <?php foreach ($items as $i => $item): ?>
+              <div class="row <?= empty($item['visible']) ? 'is-off' : '' ?>"
+                   data-name="<?= e(mb_strtolower((string) $item['name'], 'UTF-8')) ?>"
+                   data-visible="<?= !empty($item['visible']) ? '1' : '0' ?>">
+                <input type="checkbox" class="row-check" form="bulkForm" name="ids[]" value="<?= e((string) $item['id']) ?>" aria-label="select">
+
+                <div class="thumb">
+                  <?php if (!empty($item['logo'])): ?>
+                    <img src="../<?= e(sky_partner_logo_url((string) $item['logo'])) ?>" alt="" loading="lazy">
+                  <?php else: ?>
+                    <span class="thumb-initials"><?= e(sky_partner_initials((string) $item['name'])) ?></span>
+                  <?php endif; ?>
+                </div>
+
+                <div class="row-main">
+                  <div class="row-name"><?= e((string) $item['name']) ?></div>
+                  <div class="row-meta">
+                    <?php if (!empty($item['url'])): ?>
+                      <?= e((string) $item['url']) ?>
+                    <?php else: ?>
+                      <span data-i18n="admin_no_link"><?= e(__('admin_no_link', 'link yoxdur')) ?></span>
+                    <?php endif; ?>
+                  </div>
+                  <div class="row-tags">
+                    <span class="badge <?= !empty($item['visible']) ? 'on' : 'off' ?>">
+                      <?= e(!empty($item['visible']) ? __('admin_active', 'aktiv') : __('partner_admin_hidden_badge', 'gizli')) ?>
+                    </span>
+                    <?php if (!empty($item['owner']) && !sky_admin_owner_matches((string) $item['owner'], $currentAdmin)): ?>
+                      <span class="badge owner"><?= e(__('admin_owner', 'Sahib:') . ' ' . $item['owner']) ?></span>
+                    <?php endif; ?>
+                  </div>
+                </div>
+
+                <div class="row-actions">
+                  <form method="post" style="display:inline">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <input type="hidden" name="action" value="move_top">
+                    <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
+                    <input type="hidden" name="tab" value="brands">
+                    <button type="submit" class="icon-btn" title="<?= e(__('admin_top', 'Ən üstə')) ?>" <?= $i === 0 ? 'disabled' : '' ?>>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                    </button>
+                  </form>
+                  <form method="post" style="display:inline">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <input type="hidden" name="action" value="move_partner">
+                    <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
+                    <input type="hidden" name="dir" value="up">
+                    <input type="hidden" name="tab" value="brands">
+                    <button type="submit" class="icon-btn" title="<?= e(__('admin_move_up', 'Yuxarı')) ?>" <?= $i === 0 ? 'disabled' : '' ?>>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+                    </button>
+                  </form>
+                  <form method="post" style="display:inline">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <input type="hidden" name="action" value="move_partner">
+                    <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
+                    <input type="hidden" name="dir" value="down">
+                    <input type="hidden" name="tab" value="brands">
+                    <button type="submit" class="icon-btn" title="<?= e(__('admin_move_down', 'Aşağı')) ?>" <?= $i === count($items) - 1 ? 'disabled' : '' ?>>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                  </form>
+                  <a class="icon-btn" href="index.php?tab=form&edit=<?= e(urlencode((string) $item['id'])) ?>" title="<?= e(__('admin_edit', 'Redaktə')) ?>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                  </a>
+                  <form method="post" style="display:inline">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <input type="hidden" name="action" value="toggle_partner">
+                    <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
+                    <input type="hidden" name="tab" value="brands">
+                    <button type="submit" class="icon-btn" title="<?= e(!empty($item['visible']) ? __('partner_admin_hide_short', 'Gizlət') : __('partner_admin_show_short', 'Göstər')) ?>">
+                      <?php if (!empty($item['visible'])): ?>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-10-8-10-8a18.45 18.45 0 015.06-5.94"/><path d="M1 1l22 22"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19"/></svg>
+                      <?php else: ?>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                      <?php endif; ?>
+                    </button>
+                  </form>
+                  <form method="post" style="display:inline">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <input type="hidden" name="action" value="duplicate_partner">
+                    <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
+                    <input type="hidden" name="tab" value="brands">
+                    <button type="submit" class="icon-btn" title="<?= e(__('admin_duplicate', 'Kopyasını yarat')) ?>">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+                    </button>
+                  </form>
+                  <form method="post" style="display:inline" data-confirm-text="<?= e(__('admin_delete_confirm', 'Bu brend silinsin?')) ?>">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <input type="hidden" name="action" value="delete_partner">
+                    <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
+                    <input type="hidden" name="tab" value="brands">
+                    <button type="submit" class="icon-btn danger" title="<?= e(__('partner_admin_delete', 'Sil')) ?>">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M6 6l1 14a2 2 0 002 2h6a2 2 0 002-2l1-14"/></svg>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <div class="empty" id="noResults" style="display:none">
+            <b data-i18n="admin_no_results"><?= e(__('admin_no_results', 'Uyğun brend tapılmadı')) ?></b>
+          </div>
+        <?php endif; ?>
+      </div>
+    </section>
+
+    <!-- ══════════ YENİ / REDAKTƏ ══════════ -->
+    <section class="tab-panel" data-panel="form">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="<?= $editItem !== null ? 'admin_edit_brand' : 'admin_add_new_brand' ?>"><?= e($editItem !== null ? __('admin_edit_brand', 'Brendi redaktə et') : __('admin_add_new_brand', 'Yeni brend əlavə et')) ?></div>
+            <div class="card-sub" data-i18n="admin_brand_form_sub"><?= e(__('admin_brand_form_sub', 'Ad, loqo (PNG/JPG/WEBP/GIF, maks. 3 MB) və istəyə bağlı vebsayt linki.')) ?></div>
+          </div>
+          <?php if ($editItem !== null): ?>
+            <a class="btn btn-sm" href="index.php?tab=form" data-i18n="admin_new_brand_link"><?= e(__('admin_new_brand_link', 'Yeni brend')) ?></a>
           <?php endif; ?>
         </div>
 
-        <div class="admin-field" style="justify-content:flex-end">
-          <label class="admin-check" style="margin-bottom:.4rem">
-            <input type="checkbox" name="item_visible" value="1"
-              <?= ($editItem === null || !empty($editItem['visible'])) ? 'checked' : '' ?>>
-            <span data-i18n="admin_brand_visible_check"><?= e(__('admin_brand_visible_check', 'Bu brend saytda görünsün')) ?></span>
-          </label>
-          <span class="admin-hint" data-i18n="admin_auto_open_hint"><?= e(__('admin_auto_open_hint', 'Görünən edildikdə bölmə də avtomatik açılır.')) ?></span>
-        </div>
-      </div>
+        <?php if ($editItem === null && count($items) >= 60): ?>
+          <div class="flash warning" data-i18n="partner_flash_max"><?= e(__('partner_flash_max', 'Maksimum 60 brendə çatdınız. Yeni əlavə etmək üçün birini silin.')) ?></div>
+        <?php else: ?>
+        <form method="post" enctype="multipart/form-data">
+          <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+          <input type="hidden" name="action" value="save_partner">
+          <input type="hidden" name="tab" value="form">
+          <input type="hidden" name="id" value="<?= e((string) ($editItem['id'] ?? '')) ?>">
 
-      <div class="admin-form-actions">
-        <button type="submit" class="admin-btn admin-btn-primary">
-          <?= e($editItem !== null ? __('admin_save_changes', 'Dəyişiklikləri saxla') : __('partner_admin_add_btn', 'Brendi əlavə et')) ?>
-        </button>
-        <?php if ($editItem !== null): ?>
-          <a class="admin-btn" href="index.php" data-i18n="admin_cancel"><?= e(__('admin_cancel', 'Ləğv et')) ?></a>
+          <div class="grid-2">
+            <div class="field">
+              <label for="admin-name" data-i18n="partner_admin_name"><?= e(__('partner_admin_name', 'Brend adı')) ?></label>
+              <input type="text" id="admin-name" name="name" maxlength="120"
+                     value="<?= e((string) ($editItem['name'] ?? '')) ?>"
+                     placeholder="<?= e(__('partner_admin_name_ph', 'Məs: Bravo Supermarket')) ?>">
+            </div>
+
+            <div class="field">
+              <label for="admin-url" data-i18n="partner_admin_site"><?= e(__('partner_admin_site', 'Vebsayt (istəyə bağlı)')) ?></label>
+              <input type="url" id="admin-url" name="url" maxlength="300"
+                     value="<?= e((string) ($editItem['url'] ?? '')) ?>"
+                     placeholder="https://brend.az">
+            </div>
+
+            <div class="field">
+              <label data-i18n="admin_upload_logo"><?= e(__('admin_upload_logo', 'Loqo yüklə')) ?></label>
+              <label class="dropzone" id="dropzone">
+                <input type="file" id="admin-logo" name="logo" accept="image/png,image/jpeg,image/webp,image/gif">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>
+                <b data-i18n="admin_drop_logo"><?= e(__('admin_drop_logo', 'Loqonu buraya sürüşdürün və ya seçin')) ?></b>
+                <span data-i18n="admin_logo_hint"><?= e(__('admin_logo_hint', 'PNG, JPG, WEBP və ya GIF · maks. 3 MB')) ?></span>
+              </label>
+
+              <div class="logo-preview" id="logoPreview" style="<?= empty($editItem['logo']) ? 'display:none' : '' ?>">
+                <img id="logoPreviewImg" src="<?= !empty($editItem['logo']) ? '../' . e(sky_partner_logo_url((string) $editItem['logo'])) : '' ?>" alt="">
+                <?php if (!empty($editItem['logo'])): ?>
+                  <label class="check">
+                    <input type="checkbox" name="remove_logo" value="1">
+                    <span data-i18n="admin_remove_logo"><?= e(__('admin_remove_logo', 'Loqonu sil')) ?></span>
+                  </label>
+                <?php endif; ?>
+              </div>
+            </div>
+
+            <div class="field" style="justify-content:flex-end">
+              <label class="check" style="margin-bottom:.45rem">
+                <input type="checkbox" name="item_visible" value="1"
+                  <?= ($editItem === null || !empty($editItem['visible'])) ? 'checked' : '' ?>>
+                <span data-i18n="admin_brand_visible_check"><?= e(__('admin_brand_visible_check', 'Bu brend saytda görünsün')) ?></span>
+              </label>
+              <span class="hint" data-i18n="admin_auto_open_hint"><?= e(__('admin_auto_open_hint', 'Görünən edildikdə bölmə də avtomatik açılır.')) ?></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <?= e($editItem !== null ? __('admin_save_changes', 'Dəyişiklikləri saxla') : __('partner_admin_add_btn', 'Brendi əlavə et')) ?>
+            </button>
+            <?php if ($editItem !== null): ?>
+              <a class="btn" href="index.php?tab=brands" data-i18n="admin_cancel"><?= e(__('admin_cancel', 'Ləğv et')) ?></a>
+            <?php endif; ?>
+          </div>
+        </form>
         <?php endif; ?>
       </div>
-    </form>
-    <?php endif; ?>
-  </div>
+    </section>
 
-  <!-- ── Brend siyahısı ── -->
-  <div class="admin-card">
-    <div class="admin-card-head">
-      <div>
-        <div class="admin-card-title"><span data-i18n="admin_brands_title"><?= e(__('admin_brands_title', 'Brendlər')) ?></span> (<?= count($items) ?>)</div>
-        <div class="admin-card-sub"><span data-i18n="admin_public_count"><?= e(__('admin_public_count', 'Saytda görünən:')) ?></span> <?= (int) $publicCount ?> <?= $sectionOn ? '' : '<span data-i18n="admin_section_hidden_zero">' . e(__('admin_section_hidden_zero', '— bölmə gizli olduğu üçün 0')) . '</span>' ?></div>
-      </div>
-      <div class="admin-muted mono">data/partners.json</div>
-    </div>
-
-    <?php if (!$items): ?>
-      <div class="admin-empty">
-        <span data-i18n="admin_empty_brands"><?= e(__('admin_empty_brands', 'Hələ brend yoxdur. Yuxarıdakı forma ilə ilk brendi əlavə edin.')) ?></span><br>
-        <span class="admin-muted" data-i18n="admin_empty_hint"><?= e(__('admin_empty_hint', 'Bölmə saytda yalnız o zaman görünəcək ki, görünürlük aktiv olsun və ən azı 1 aktiv brend olsun.')) ?></span>
-      </div>
-    <? else: ?>
-      <div class="admin-list">
-        <?php foreach ($items as $i => $item): ?>
-          <div class="admin-row <?= empty($item['visible']) ? 'is-off' : '' ?>">
-            <div class="admin-thumb">
-              <?php if (!empty($item['logo'])): ?>
-                <img src="../<?= e(sky_partner_logo_url((string) $item['logo'])) ?>" alt="">
-              <? else: ?>
-                <span class="admin-initials"><?= e(sky_partner_initials((string) $item['name'])) ?></span>
-              <?php endif; ?>
-            </div>
-
-            <div class="admin-row-main">
-              <div class="admin-row-name"><?= e((string) $item['name']) ?></div>
-              <div class="admin-row-meta">
-                <?php if (!empty($item['url'])): ?>
-                  <?= e((string) $item['url']) ?>
-                <? else: ?>
-                  <span class="admin-muted" data-i18n="admin_no_link"><?= e(__('admin_no_link', 'link yoxdur')) ?></span>
-                <?php endif; ?>
-              </div>
-              <div style="margin-top:.35rem">
-                <span class="admin-badge <?= !empty($item['visible']) ? 'on' : 'off' ?>">
-                  <?= e(!empty($item['visible']) ? __('admin_active', 'aktiv') : __('partner_admin_hidden_badge', 'gizli')) ?>
-                </span>
-                <?php if (!empty($item['owner'])): ?>
-                  <span class="admin-badge" style="font-size:.62rem;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);color:#c084fc;">
-                    <?= e(__('admin_owner', 'Sahib:') . ' ' . $item['owner']) ?>
-                  </span>
-                <?php endif; ?>
-              </div>
-            </div>
-
-            <div class="admin-row-actions">
-              <form method="post" style="display:inline">
-                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-                <input type="hidden" name="action" value="move_partner">
-                <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
-                <input type="hidden" name="dir" value="up">
-                <button type="submit" class="admin-btn admin-btn-sm" title="<?= e(__('admin_move_up', 'Yuxarı')) ?>" <?= $i === 0 ? 'disabled' : '' ?>>↑</button>
-              </form>
-              <form method="post" style="display:inline">
-                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-                <input type="hidden" name="action" value="move_partner">
-                <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
-                <input type="hidden" name="dir" value="down">
-                <button type="submit" class="admin-btn admin-btn-sm" title="<?= e(__('admin_move_down', 'Aşağı')) ?>" <?= $i === count($items) - 1 ? 'disabled' : '' ?>>↓</button>
-              </form>
-              <form method="post" style="display:inline">
-                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-                <input type="hidden" name="action" value="toggle_partner">
-                <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
-                <button type="submit" class="admin-btn admin-btn-sm" data-i18n="<?= !empty($item['visible']) ? 'partner_admin_hide_short' : 'partner_admin_show_short' ?>"><?= e(!empty($item['visible']) ? __('partner_admin_hide_short', 'Gizlət') : __('partner_admin_show_short', 'Göstər')) ?></button>
-              </form>
-              <a class="admin-btn admin-btn-sm" href="index.php?edit=<?= e(urlencode((string) $item['id'])) ?>" data-i18n="admin_edit"><?= e(__('admin_edit', 'Redaktə')) ?></a>
-              <form method="post" onsubmit="return confirm('<?= e(__('admin_delete_confirm', 'Bu brend silinsin?')) ?>');" style="display:inline">
-                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-                <input type="hidden" name="action" value="delete_partner">
-                <input type="hidden" name="id" value="<?= e((string) $item['id']) ?>">
-                <button type="submit" class="admin-btn admin-btn-sm admin-btn-danger" data-i18n="partner_admin_delete"><?= e(__('partner_admin_delete', 'Sil')) ?></button>
-              </form>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    <?php endif; ?>
-  </div>
-
-  <!-- ── Şifrə ── -->
-  <div class="admin-card">
-    <details style="cursor:pointer">
-      <summary style="font-weight:800;color:var(--admin-neon-cyan);font-size:.9rem;list-style:none" data-i18n="admin_change_password"><?= e(__('admin_change_password', '⚙️ Şifrəni dəyiş')) ?></summary>
-      <form method="post" style="margin-top:.9rem">
-        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="action" value="change_password">
-
-        <div class="admin-grid-2">
-          <div class="admin-field">
-            <label for="admin-current-password" data-i18n="admin_current_password"><?= e(__('admin_current_password', 'Cari şifrə')) ?></label>
-            <input type="password" id="admin-current-password" name="current_password" required autocomplete="current-password">
-          </div>
-          <div class="admin-field">
-            <label for="admin-new-password" data-i18n="admin_new_password"><?= e(__('admin_new_password', 'Yeni şifrə (min. 8 simvol)')) ?></label>
-            <input type="password" id="admin-new-password" name="new_password" required minlength="8" autocomplete="new-password">
-          </div>
-          <div class="admin-field">
-            <label for="admin-repeat-password" data-i18n="admin_repeat_password"><?= e(__('admin_repeat_password', 'Yeni şifrə (təkrar)')) ?></label>
-            <input type="password" id="admin-repeat-password" name="repeat_password" required minlength="8" autocomplete="new-password">
+    <!-- ══════════ TƏHLÜKƏSİZLİK ══════════ -->
+    <section class="tab-panel" data-panel="security">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="admin_change_password"><?= e(__('admin_change_password', 'Şifrəni dəyiş')) ?></div>
+            <div class="card-sub" data-i18n="admin_security_sub"><?= e(__('admin_security_sub', 'Güclü şifrə istifadə edin — ən azı 8 simvol, hərflər və rəqəmlər.')) ?></div>
           </div>
         </div>
+        <form method="post">
+          <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+          <input type="hidden" name="action" value="change_password">
+          <input type="hidden" name="tab" value="security">
 
-        <div class="admin-form-actions">
-          <button type="submit" class="admin-btn admin-btn-primary" data-i18n="admin_update_password"><?= e(__('admin_update_password', 'Şifrəni yenilə')) ?></button>
-        </div>
-      </form>
-    </details>
-  </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="admin-current-password" data-i18n="admin_current_password"><?= e(__('admin_current_password', 'Cari şifrə')) ?></label>
+              <input type="password" id="admin-current-password" name="current_password" required autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="admin-new-password" data-i18n="admin_new_password"><?= e(__('admin_new_password', 'Yeni şifrə (min. 8 simvol)')) ?></label>
+              <input type="password" id="admin-new-password" name="new_password" required minlength="8" autocomplete="new-password">
+              <div class="strength"><i id="pwBar"></i></div>
+              <div class="strength-txt" id="pwTxt"></div>
+            </div>
+            <div class="field">
+              <label for="admin-repeat-password" data-i18n="admin_repeat_password"><?= e(__('admin_repeat_password', 'Yeni şifrə (təkrar)')) ?></label>
+              <input type="password" id="admin-repeat-password" name="repeat_password" required minlength="8" autocomplete="new-password">
+            </div>
+          </div>
 
-  <p class="admin-muted" style="text-align:center;margin-top:2rem">
-    <?= e(SITE_NAME) ?> · <span data-i18n="admin_page_title"><?= e(__('admin_page_title', 'Admin Panel')) ?></span> · <span data-i18n="admin_footer_note"><?= e(__('admin_footer_note', 'Bölmə publik saytda default olaraq gizlidir.')) ?></span>
-  </p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="admin_update_password"><?= e(__('admin_update_password', 'Şifrəni yenilə')) ?></button>
+          </div>
+        </form>
+      </div>
+    </section>
 
-<?php endif; ?>
-
+    <p style="text-align:center;color:var(--muted);font-size:.72rem;margin-top:1.5rem">
+      <?= e(SITE_NAME) ?> · <span data-i18n="admin_page_title"><?= e(__('admin_page_title', 'Admin Panel')) ?></span>
+    </p>
+  </main>
 </div>
+
+<div class="modal" id="confirmModal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <h3 data-i18n="admin_confirm_title"><?= e(__('admin_confirm_title', 'Təsdiq')) ?></h3>
+    <p id="confirmText"><?= e(__('admin_delete_confirm', 'Bu brend silinsin?')) ?></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close data-i18n="admin_cancel_short"><?= e(__('admin_cancel', 'Ləğv et')) ?></button>
+      <button type="button" class="btn btn-danger" id="confirmOk" data-i18n="admin_confirm_ok"><?= e(__('admin_confirm_ok', 'Təsdiqlə')) ?></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Tabs ── */
+  var panels = document.querySelectorAll('.tab-panel');
+  var navItems = document.querySelectorAll('.nav-item');
+  var titles = {
+    dashboard: <?= json_encode(__('admin_nav_dashboard', 'İcmal')) ?>,
+    brands: <?= json_encode(__('admin_nav_brands', 'Brendlər')) ?>,
+    form: <?= json_encode($editItem !== null ? __('admin_edit_brand', 'Brendi redaktə et') : __('admin_nav_new', 'Yeni brend')) ?>,
+    security: <?= json_encode(__('admin_nav_security', 'Təhlükəsizlik')) ?>
+  };
+  var pageTitle = document.getElementById('pageTitle');
+
+  function showTab(name, push) {
+    if (!titles[name]) { name = 'dashboard'; }
+    panels.forEach(function (p) {
+      p.classList.toggle('is-active', p.dataset.panel === name);
+    });
+    navItems.forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.tab === name);
+    });
+    if (pageTitle) { pageTitle.textContent = titles[name]; }
+    if (push !== false) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('tab', name);
+      if (name !== 'form') { url.searchParams.delete('edit'); }
+      try { history.replaceState(null, '', url.toString()); } catch (e) {}
+    }
+    closeSide();
+  }
+
+  navItems.forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.dataset.tab); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.dataset.goto); });
+  });
+
+  /* ── Sidebar (mobile) ── */
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sideOverlay');
+  var menuBtn = document.getElementById('menuBtn');
+  function closeSide() {
+    if (sidebar) { sidebar.classList.remove('is-open'); }
+    if (overlay) { overlay.classList.remove('is-on'); }
+  }
+  if (menuBtn) { menuBtn.addEventListener('click', function () {
+    sidebar.classList.toggle('is-open');
+    overlay.classList.toggle('is-on');
+  }); }
+  if (overlay) { overlay.addEventListener('click', closeSide); }
+
+  showTab(<?= json_encode($activeTab) ?>, false);
+
+  /* ── Flash toast-ları ── */
+  document.querySelectorAll('.flash .x').forEach(function (x) {
+    x.addEventListener('click', function () { x.closest('.flash').remove(); });
+  });
+  setTimeout(function () {
+    document.querySelectorAll('#flashStack .flash').forEach(function (f, i) {
+      setTimeout(function () { f.style.transition = 'opacity .35s, transform .35s'; f.style.opacity = '0'; f.style.transform = 'translateY(-6px)'; setTimeout(function () { f.remove(); }, 380); }, i * 120);
+    });
+  }, 5200);
+
+  /* ── Axtarış + filtr ── */
+  var search = document.getElementById('brandSearch');
+  var list = document.getElementById('brandList');
+  var noResults = document.getElementById('noResults');
+  var chips = document.querySelectorAll('#filterChips .chip');
+  var filter = 'all';
+
+  function applyFilter() {
+    if (!list) { return; }
+    var q = (search ? search.value : '').trim().toLowerCase();
+    var shown = 0;
+    list.querySelectorAll('.row').forEach(function (row) {
+      var okText = !q || (row.dataset.name || '').indexOf(q) !== -1;
+      var okVis = filter === 'all' || (filter === 'on' && row.dataset.visible === '1') || (filter === 'off' && row.dataset.visible === '0');
+      var ok = okText && okVis;
+      row.style.display = ok ? '' : 'none';
+      if (ok) { shown++; }
+    });
+    if (noResults) { noResults.style.display = shown === 0 ? '' : 'none'; }
+  }
+  if (search) { search.addEventListener('input', applyFilter); }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('is-active'); });
+      c.classList.add('is-active');
+      filter = c.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* ── Toplu seçim ── */
+  var checks = document.querySelectorAll('.row-check');
+  var bulkBar = document.getElementById('bulkBar');
+  var selCount = document.getElementById('selCount');
+  var bulkMode = document.getElementById('bulkMode');
+
+  function syncBulk() {
+    var n = document.querySelectorAll('.row-check:checked').length;
+    if (selCount) { selCount.textContent = n; }
+    if (bulkBar) { bulkBar.classList.toggle('is-on', n > 0); }
+    document.querySelectorAll('.row').forEach(function (row) {
+      var ch = row.querySelector('.row-check');
+      row.classList.toggle('is-selected', !!(ch && ch.checked));
+    });
+  }
+  checks.forEach(function (ch) { ch.addEventListener('change', syncBulk); });
+
+  document.querySelectorAll('[data-bulk]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var mode = btn.dataset.bulk;
+      if (bulkMode) { bulkMode.value = mode; }
+      if (mode === 'delete') {
+        var text = btn.dataset.confirmText || 'Silinsin?';
+        e.preventDefault();
+        askConfirm(text, function () { document.getElementById('bulkForm').submit(); });
+      }
+    });
+  });
+
+  /* ── Təsdiq modalı ── */
+  var modal = document.getElementById('confirmModal');
+  var confirmTextEl = document.getElementById('confirmText');
+  var confirmOk = document.getElementById('confirmOk');
+  var pending = null;
+
+  function askConfirm(text, cb) {
+    if (!modal) { if (window.confirm(text)) { cb(); } return; }
+    confirmTextEl.textContent = text;
+    pending = cb;
+    modal.classList.add('is-open');
+  }
+  function closeConfirm() {
+    modal.classList.remove('is-open');
+    pending = null;
+  }
+  if (modal) {
+    modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeConfirm); });
+    confirmOk.addEventListener('click', function () {
+      var cb = pending;
+      closeConfirm();
+      if (cb) { cb(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) { closeConfirm(); }
+    });
+  }
+
+  document.querySelectorAll('form[data-confirm-text]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (form.dataset.confirmed === '1') { return; }
+      e.preventDefault();
+      askConfirm(form.dataset.confirmText, function () {
+        form.dataset.confirmed = '1';
+        form.submit();
+      });
+    });
+  });
+
+  /* ── Loqo önizləmə + drag&drop ── */
+  var logoInput = document.getElementById('admin-logo');
+  var dropzone = document.getElementById('dropzone');
+  var preview = document.getElementById('logoPreview');
+  var previewImg = document.getElementById('logoPreviewImg');
+  var dzText = dropzone ? dropzone.querySelector('b') : null;
+  var defaultDzText = dzText ? dzText.textContent : '';
+
+  if (logoInput) {
+    logoInput.addEventListener('change', function () {
+      var file = logoInput.files && logoInput.files[0];
+      if (!file) { return; }
+      if (dzText) { dzText.textContent = file.name; }
+      if (preview && previewImg) {
+        preview.style.display = '';
+        previewImg.src = URL.createObjectURL(file);
+      }
+    });
+  }
+  if (dropzone) {
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add('is-drag'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove('is-drag'); });
+    });
+  }
+
+  /* ── Şifrə gücü ── */
+  var pwNew = document.getElementById('admin-new-password');
+  var pwBar = document.getElementById('pwBar');
+  var pwTxt = document.getElementById('pwTxt');
+  function scorePw(v) {
+    var s = 0;
+    if (v.length >= 8) { s++; }
+    if (v.length >= 12) { s++; }
+    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) { s++; }
+    if (/\d/.test(v)) { s++; }
+    if (/[^A-Za-z0-9]/.test(v)) { s++; }
+    return Math.min(s, 4);
+  }
+  if (pwNew) {
+    pwNew.addEventListener('input', function () {
+      var s = scorePw(pwNew.value);
+      var colors = ['#ef4444', '#f59e0b', '#eab308', '#10b981'];
+      var labels = ['Zəif', 'Orta', 'Yaxşı', 'Güclü'];
+      if (pwBar) { pwBar.style.width = (s / 4 * 100) + '%'; pwBar.style.background = colors[Math.max(0, s - 1)] || '#ef4444'; }
+      if (pwTxt) { pwTxt.textContent = pwNew.value ? (labels[Math.max(0, s - 1)] || '') : ''; }
+    });
+  }
+
+  /* ── Şifrə göstər/gizlət ── */
+  var pwToggle = document.getElementById('pwToggle');
+  var pwInput = document.getElementById('admin-password');
+  if (pwToggle && pwInput) {
+    pwToggle.addEventListener('click', function () {
+      pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+    });
+  }
+
+  /* ── "/" klaviatura qısayolu ── */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      if (search) { e.preventDefault(); showTab('brands'); search.focus(); }
+    }
+  });
+})();
+</script>
+<?php endif; ?>
 </body>
 </html>

@@ -147,6 +147,14 @@ if (isLoggedIn()) redirect('');
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
       outline: none;
     }
+    .form-hint {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #94a3b8;
+    }
+    .form-hint strong { color: #7dd3fc; font-weight: 600; }
 
     /* Password Input & Eye Toggle */
     .input-wrapper {
@@ -431,10 +439,11 @@ if (isLoggedIn()) redirect('');
         <input type="text" id="reg-fullname" name="fullname" class="form-input" placeholder="Məs. Əli Əliyev" required autocomplete="name">
       </div>
       
-      <!-- Email -->
+      <!-- Gmail (məcburi) -->
       <div class="form-group">
-        <label class="form-label" for="reg-email" data-i18n="auth_email"><?= e(__('auth_email', 'E-poçt ünvanı')) ?></label>
-        <input type="email" id="reg-email" name="email" class="form-input" placeholder="ali@example.com" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email">
+        <label class="form-label" for="reg-email"><span data-i18n="auth_email"><?= e(__('auth_email', 'E-poçt ünvanı')) ?></span> <span style="color:#7dd3fc;font-weight:700;">(Gmail)</span></label>
+        <input type="email" id="reg-email" name="email" class="form-input" placeholder="ad@gmail.com" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" pattern="[^@\s]+@(gmail|googlemail)\.com">
+        <small class="form-hint" data-i18n="auth_email_gmail_hint"><?= e(__('auth_email_gmail_hint', 'Yalnız Gmail ünvanı qəbul olunur. Şifrəni unutsanız, bərpa kodu bu ünvana göndəriləcək.')) ?></small>
       </div>
       
       <!-- Phone -->
@@ -575,6 +584,15 @@ if (isLoggedIn()) redirect('');
         const btn = document.getElementById('btn-reg-submit');
         const originalContent = btn.innerHTML;
         
+        // Gmail yoxlaması (server tərəfdə də təkrarlanır)
+        const emailInput = document.getElementById('reg-email');
+        const emailVal = (emailInput ? emailInput.value : '').trim().toLowerCase();
+        if (!/^[^@\s]+@(gmail|googlemail)\.com$/.test(emailVal)) {
+          showToast(getMsg('auth_gmail_required', 'Qeydiyyat üçün yalnız Gmail ünvanı qəbul olunur (məs. ad@gmail.com).'), '❌');
+          if (emailInput) emailInput.focus();
+          return;
+        }
+
         // Passwords clientside matching check
         const pass = passInput.value;
         const passConfirm = confirmInput.value;

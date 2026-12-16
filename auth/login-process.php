@@ -7,6 +7,7 @@ ob_start(); // JSON endpoint: include-time warnings must never corrupt the body.
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/phone.php';
+require_once __DIR__ . '/../config/email-verification.php';
 
 // Discard anything printed while loading config/lang and keep JSON clean.
 while (ob_get_level() > $_sky_json_buffer_level) { ob_end_clean(); }
@@ -29,6 +30,41 @@ if (!csrf_verify($csrf)) {
 
 $email_or_phone = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
+
+/*
+ * Admin girisi — saytin "Daxil ol" formasi ile.
+ * Istifadeci adi SKY_ADMIN_USER ile eynidirse, admin paneline yonlendirir.
+ * Ziyaretci ucun hec bir melumat gorunmur (soz yalniz formanin daxilindedir).
+ */
+require_once __DIR__ . '/../config/admin.php';
+if ($email_or_phone !== '' && hash_equals(strtolower(SKY_ADMIN_USER), strtolower($email_or_phone))) {
+    if (sky_admin_is_locked()) {
+        echo json_encode(['success' => false, 'message' => sky_literal_translate('Cox sayda ugursuz cehd. Bir az sonra yeniden cehd edin.')]);
+        exit;
+    }
+    if ($password !== '' && sky_admin_verify_password($password)) {
+        sky_admin_login_session();
+        sky_admin_clear_failures();
+        $_SESSION['user_id'] = 0;
+        $_SESSION['user'] = [
+            'id'         => 0,
+            'fullname'   => SKY_ADMIN_USER,
+            'email'      => '',
+            'phone'      => '',
+            'role'       => 'admin',
+            'avatar_url' => '',
+        ];
+        echo json_encode([
+            'success'  => true,
+            'message'  => sky_literal_translate('Giris ugurla tamamlandi! Yonlendirilirsiniz...'),
+            'redirect' => rtrim(SITE_URL, '/') . '/admin/',
+        ]);
+        exit;
+    }
+    sky_admin_register_failure();
+    echo json_encode(['success' => false, 'message' => sky_literal_translate('E-poct/telefon ve ya sifre yanlisdir.')]);
+    exit;
+}
 
 if (empty($email_or_phone) || empty($password)) {
     echo json_encode(['success' => false, 'message' => sky_literal_translate('E-poçt / telefon və şifrə sahələrini doldurun.')]);
@@ -72,6 +108,29 @@ try {
 
     if (!$user) {
         echo json_encode(['success' => false, 'message' => sky_literal_translate('E-poçt/telefon və ya şifrə yanlışdır.')]);
+        exit;
+    }
+
+    // E-poçtu təsdiqlənməmiş hesab girişə buraxılmır — təsdiq ekranına yönləndirilir.
+    $isVerified = !isset($user['is_verified']) || (int) $user['is_verified'] === 1;
+    if (!$isVerified) {
+        $pendingEmail = strtolower(trim((string) $user['email']));
+        try {
+            sky_ev_ensure_schema($pdo);
+            if (sky_ev_resend_wait($pdo, $pendingEmail, 'register') === 0) {
+                sky_ev_send_code($pdo, $pendingEmail, 'register');
+            }
+        } catch (Throwable $e) {
+            error_log('[auth/login] verification resend: ' . $e->getMessage());
+        }
+        $_SESSION['pending_verify_email'] = $pendingEmail;
+        echo json_encode([
+            'success' => false,
+            'needs_verification' => true,
+            'email' => $pendingEmail,
+            'message' => __('auth_login_needs_verification', 'Hesabınız hələ təsdiqlənməyib. Gmail ünvanınıza göndərilən kodu daxil edin.'),
+            'redirect' => SITE_URL . '/auth/verify-email.php?email=' . rawurlencode($pendingEmail)
+        ]);
         exit;
     }
     
