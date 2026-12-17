@@ -230,11 +230,36 @@ require_once __DIR__ . '/config/config.php';
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> <?= SITE_NAME ?>. <span data-i18n="footer_rights"><?= __('footer_rights', 'Bütün hüquqlar qorunur.') ?></span></span>
       <div class="footer-bottom-links">
+        <?php $footerUser = currentUser(); if (($footerUser['role'] ?? '') === 'admin'): ?>
+        <a href="admin/" data-sky-nav class="footer-admin-link" rel="nofollow"><?= e(__('footer_admin_link', 'Admin')) ?></a>
+        <?php endif; ?>
       </div>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<style>
+#skyNavFade{position:fixed;inset:0;background:#080b12;opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:99999}
+#skyNavFade.is-on{opacity:1;pointer-events:all}
+</style>
+<div id="skyNavFade" aria-hidden="true"></div>
+<script>
+(function () {
+  var fade = document.getElementById('skyNavFade');
+  if (!fade) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-sky-nav]') : null;
+    if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    e.preventDefault();
+    fade.classList.add('is-on');
+    setTimeout(function () { window.location.href = href; }, 170);
+  });
+  window.addEventListener('pageshow', function () { fade.classList.remove('is-on'); });
+})();
+</script>
 </body>
 </html>

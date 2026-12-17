@@ -1280,11 +1280,11 @@ if ($loggedIn && $activeTab === 'mailbox') {
     <div class="side-sep"></div>
 
     <div class="side-links">
-      <a class="side-link" href="../index.php#partners" target="_blank" rel="noopener">
+      <a class="side-link" href="../index.php#partners" data-sky-nav>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
         <span data-i18n="admin_view_section"><?= e(__('admin_view_section', 'Saytda bölmə')) ?></span>
       </a>
-      <a class="side-link" href="../index.php">
+      <a class="side-link" href="../index.php" data-sky-nav>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
         <span data-i18n="admin_go_site"><?= e(__('admin_go_site', 'Sayta keç')) ?></span>
       </a>
@@ -1430,7 +1430,7 @@ if ($loggedIn && $activeTab === 'mailbox') {
             <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>
             <span data-i18n="admin_export"><?= e(__('admin_export', 'JSON ixrac')) ?></span>
           </a>
-          <a class="quick" href="../index.php#partners" target="_blank" rel="noopener">
+          <a class="quick" href="../index.php#partners" data-sky-nav>
             <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
             <span data-i18n="admin_view_section"><?= e(__('admin_view_section', 'Saytda bölmə')) ?></span>
           </a>
@@ -2159,5 +2159,27 @@ if ($loggedIn && $activeTab === 'mailbox') {
 })();
 </script>
 <?php endif; ?>
+<style>
+#skyNavFade{position:fixed;inset:0;background:#080b12;opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:99999}
+#skyNavFade.is-on{opacity:1;pointer-events:all}
+</style>
+<div id="skyNavFade" aria-hidden="true"></div>
+<script>
+(function () {
+  var fade = document.getElementById('skyNavFade');
+  if (!fade) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-sky-nav]') : null;
+    if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    e.preventDefault();
+    fade.classList.add('is-on');
+    setTimeout(function () { window.location.href = href; }, 170);
+  });
+  window.addEventListener('pageshow', function () { fade.classList.remove('is-on'); });
+})();
+</script>
 </body>
 </html>

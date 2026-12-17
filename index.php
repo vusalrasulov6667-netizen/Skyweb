@@ -306,7 +306,7 @@ $SKY_WEB_DEMOS = [
             <span class="user-fullname" style="max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><?= e($user['fullname']) ?></span>
           </span>
           <?php if (($user['role'] ?? '') === 'admin'): ?>
-            <a href="admin/" class="btn-login-nav" style="border-color: rgba(34,211,238,0.25); color: #22d3ee; background: rgba(34, 211, 238, 0.08);">
+            <a href="admin/" data-sky-nav class="btn-login-nav" style="border-color: rgba(34,211,238,0.25); color: #22d3ee; background: rgba(34, 211, 238, 0.08);">
               <span>⚙️ Admin Panel</span>
             </a>
           <?php endif; ?>
@@ -354,7 +354,7 @@ $SKY_WEB_DEMOS = [
           <?= e($user['fullname']) ?>
         </span>
         <?php if (($user['role'] ?? '') === 'admin'): ?>
-          <a href="admin/" style="border: 1px solid rgba(34,211,238,0.3); color: #22d3ee; background: rgba(34, 211, 238, 0.1); padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap:0.3rem;">⚙️ Admin</a>
+          <a href="admin/" data-sky-nav style="border: 1px solid rgba(34,211,238,0.3); color: #22d3ee; background: rgba(34, 211, 238, 0.1); padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap:0.3rem;">⚙️ Admin</a>
         <?php endif; ?>
         <a href="auth/logout.php" style="border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; background: rgba(239, 68, 68, 0.1); padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center;"><?= __('nav_logout', 'Çıxış') ?></a>
       </div>
@@ -4173,6 +4173,10 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <a href="privacy.php"><?= e(__('footer_privacy', 'Gizlilik')) ?></a>
         <a href="terms.php"><?= e(__('footer_terms', 'Şərtlər')) ?></a>
         <a href="#contact"><?= e(__('nav_contact', 'Əlaqə')) ?></a>
+        <?php $footerUser = currentUser(); if (($footerUser['role'] ?? '') === 'admin'): ?>
+        <a href="admin/" data-sky-nav class="footer-admin-link" rel="nofollow"><?= e(__('footer_admin_link', 'Admin')) ?></a>
+        <?php endif; ?>
+      
       </div>
     </div>
   </div>
@@ -6591,6 +6595,29 @@ function autobioReset() {
   window.skybotAutoResize    = skybotAutoResize;
   window.skybotSetLang       = skybotSetLang;
 
+})();
+</script>
+
+<style>
+#skyNavFade{position:fixed;inset:0;background:#080b12;opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:99999}
+#skyNavFade.is-on{opacity:1;pointer-events:all}
+</style>
+<div id="skyNavFade" aria-hidden="true"></div>
+<script>
+(function () {
+  var fade = document.getElementById('skyNavFade');
+  if (!fade) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-sky-nav]') : null;
+    if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    e.preventDefault();
+    fade.classList.add('is-on');
+    setTimeout(function () { window.location.href = href; }, 170);
+  });
+  window.addEventListener('pageshow', function () { fade.classList.remove('is-on'); });
 })();
 </script>
 
