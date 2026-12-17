@@ -1804,6 +1804,8 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
   backdrop-filter: blur(20px);
   z-index: 9999;
   transform: translateX(120%);
+  visibility: hidden;
+  pointer-events: none;
   transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
   display: flex;
   align-items: center;
@@ -1822,7 +1824,11 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
   color: #ffffff !important;
 }
 
-.toast.show { transform: translateX(0); }
+.toast.show {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
 .toast-icon { font-size: 1.1rem; }
 
 /* ── Waving Hand Animation ────────────────────────────────── */
@@ -2061,7 +2067,9 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
 
   .sky-modal-content,
   .sky-modal-content.glass-card {
-    padding: 3.6rem 1.1rem 1.25rem;
+    /* !important overrides inline padding on individual modals so the fixed
+       close button never overlaps modal content on phones. */
+    padding: 3.4rem 1rem 1.1rem !important;
     border-radius: 20px;
     background: #01202b;
     /* No backdrop-filter/transform here: they would trap the fixed close button */
@@ -2098,6 +2106,74 @@ h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .module-title, .cta-title {
   .sky-modal .sky-modal-close:active {
     background: rgba(15, 23, 42, 0.75);
     color: var(--neon-cyan);
+  }
+
+  /* Hide the floating SkyBot launcher while a modal is open so it never
+     covers form fields or the send button on phones. */
+  body.sky-modal-open #skybot-widget {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Compact mobile layout for the mail modal: all labels and text fit the
+   viewport on phones; the modal still scrolls if a translation is longer. */
+@media (max-width: 768px) {
+  #mail-modal .sky-modal-content,
+  #mail-modal .sky-modal-content.glass-card {
+    padding: 3rem 0.9rem 0.9rem !important;
+    border-radius: 18px;
+  }
+
+  #mail-modal .contact-info-title {
+    font-size: 1.05rem;
+    line-height: 1.28;
+    margin-bottom: 0.3rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  #mail-modal .sky-modal-content > p {
+    font-size: 0.78rem !important;
+    line-height: 1.45;
+    margin-bottom: 0.65rem !important;
+  }
+
+  #mail-modal .form-group {
+    gap: 0.25rem;
+    margin-bottom: 0.45rem !important;
+  }
+
+  #mail-modal .form-group:last-of-type {
+    margin-bottom: 0.75rem !important;
+  }
+
+  #mail-modal .form-label {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  #mail-modal .form-input {
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+    line-height: 1.25;
+    min-height: 40px;
+  }
+
+  #mail-modal .form-textarea {
+    height: 76px;
+    min-height: 76px;
+  }
+
+  #mail-modal .form-input::placeholder {
+    font-size: 0.85rem;
+  }
+
+  #mail-modal .btn-primary,
+  #mail-modal #mail-submit {
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem;
+    min-height: 40px;
   }
 }
 

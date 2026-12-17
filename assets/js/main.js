@@ -323,6 +323,7 @@
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('sky-modal-open');
     const firstInput = modal.querySelector('.form-input');
     if (firstInput) firstInput.focus();
   }
@@ -332,6 +333,9 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (!document.querySelector('.sky-modal.open')) {
+      document.body.classList.remove('sky-modal-open');
+    }
   }
 
   /* Expose for inline onclick handlers in index.php (demo order CTAs) */
@@ -397,6 +401,9 @@
     mailModal.classList.remove('open');
     mailModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (!document.querySelector('.sky-modal.open')) {
+      document.body.classList.remove('sky-modal-open');
+    }
   }
 
   function openMailModal(e) {
@@ -409,6 +416,7 @@
     mailModal.classList.add('open');
     mailModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('sky-modal-open');
     const first = mailModal.querySelector('.form-input');
     if (first) first.focus();
   }

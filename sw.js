@@ -3,7 +3,7 @@
 // language switcher long after it was removed from the source.
 // v4: Canlı Viktorina assets are part of the shell; bumping the name forces
 // phones with an old cache-first worker to drop their stale assets.
-const CACHE_NAME = 'skyweb-shell-v7';
+const CACHE_NAME = 'skyweb-shell-v8';
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './assets/css/sky.css',
