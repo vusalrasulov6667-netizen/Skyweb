@@ -132,6 +132,18 @@
 
   function tCurrent (key) { return t(activeLang, key); }
 
+  // Strict lookup: returns undefined when a key is missing from both the
+  // active and AZ dictionaries. applyLang() must then leave the server-rendered
+  // fallback text/placeholder untouched instead of replacing it with the raw
+  // key (which showed "mail_modal_title" etc. when the data asset was stale).
+  function tFound (lang, key) {
+    const d = DICTS[lang] || {};
+    if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+    const az = DICTS['az'] || {};
+    if (Object.prototype.hasOwnProperty.call(az, key)) return az[key];
+    return undefined;
+  }
+
   // ── Literal lookup (hardcoded / generated strings) ─────────────────
   function escRe (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
@@ -339,7 +351,8 @@
     activeLang = lang;
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      const val = t(lang, el.getAttribute('data-i18n'));
+      const val = tFound(lang, el.getAttribute('data-i18n'));
+      if (val === undefined) return;
       if (el.children.length === 0) {
         el.textContent = val;
       } else {
@@ -356,21 +369,28 @@
     });
 
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-      el.innerHTML = t(lang, el.getAttribute('data-i18n-html'));
+      const val = tFound(lang, el.getAttribute('data-i18n-html'));
+      if (val !== undefined) el.innerHTML = val;
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-      el.placeholder = t(lang, el.getAttribute('data-i18n-placeholder'));
+      const val = tFound(lang, el.getAttribute('data-i18n-placeholder'));
+      if (val !== undefined) el.placeholder = val;
     });
     document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
-      el.title = t(lang, el.getAttribute('data-i18n-title'));
+      const val = tFound(lang, el.getAttribute('data-i18n-title'));
+      if (val !== undefined) el.title = val;
     });
     document.querySelectorAll('[data-i18n-value]').forEach(function (el) {
-      el.value = t(lang, el.getAttribute('data-i18n-value'));
+      const val = tFound(lang, el.getAttribute('data-i18n-value'));
+      if (val !== undefined) el.value = val;
     });
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
         const parts = pair.split(':');
-        if (parts.length === 2) el.setAttribute(parts[0].trim(), t(lang, parts[1].trim()));
+        if (parts.length === 2) {
+          const val = tFound(lang, parts[1].trim());
+          if (val !== undefined) el.setAttribute(parts[0].trim(), val);
+        }
       });
     });
 
