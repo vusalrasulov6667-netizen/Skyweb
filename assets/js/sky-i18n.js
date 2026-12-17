@@ -246,6 +246,14 @@
         if (isSkippable(el)) return;
         TRACKED_ATTRS.forEach(function (attr) {
           if (!el.hasAttribute(attr)) return;
+          // Attributes driven by data-i18n-placeholder/title/value are owned
+          // by applyLang(); re-translating them here corrupts switches (e.g.
+          // a strict-mode TR placeholder stuck on a previous RU value).
+          if (el.hasAttribute('data-i18n-' + attr)) return;
+          if (el.hasAttribute('data-i18n-attr') &&
+              el.getAttribute('data-i18n-attr').split(';').some(function (pair) {
+                return pair.split(':')[0].trim() === attr;
+              })) return;
           let m = attrOriginals.get(el);
           if (!m) { m = {}; attrOriginals.set(el, m); }
           let applied = attrApplied.get(el);

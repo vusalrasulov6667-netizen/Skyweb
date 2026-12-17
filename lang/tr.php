@@ -1050,6 +1050,7 @@ return array (
   'mail_subject' => 'Konu',
   'mail_message' => 'Mesajınız',
   'mail_send_btn' => 'Mesajı gönder',
+  'mail_sending' => 'Gönderiliyor...',
   'mail_success' => 'Mesajınız gönderildi! En kısa sürede yanıtlayacağız.',
   'mail_required' => 'Tüm alanları doldurun ve geçerli bir e-posta girin.',
   'mail_error' => 'Bir hata oluştu. Lütfen tekrar deneyin.',

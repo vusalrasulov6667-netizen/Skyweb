@@ -1050,6 +1050,7 @@ return array (
   'mail_subject' => 'Mövzu',
   'mail_message' => 'Mesajınız',
   'mail_send_btn' => 'Məktubu göndər',
+  'mail_sending' => 'Göndərilir...',
   'mail_success' => 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.',
   'mail_required' => 'Bütün xanaları doldurun və e-poçt ünvanını düzgün yazın.',
   'mail_error' => 'Xəta baş verdi. Yenidən cəhd edin.',

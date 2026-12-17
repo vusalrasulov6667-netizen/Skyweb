@@ -1050,6 +1050,7 @@ return array (
   'mail_subject' => 'Subject',
   'mail_message' => 'Your message',
   'mail_send_btn' => 'Send message',
+  'mail_sending' => 'Sending...',
   'mail_success' => 'Your message has been sent! We will reply soon.',
   'mail_required' => 'Fill in all fields and enter a valid email address.',
   'mail_error' => 'Something went wrong. Please try again.',
