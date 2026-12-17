@@ -23,12 +23,12 @@ $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);
 if (!is_array($data)) {
     http_response_code(400);
-    die(json_encode(['success' => false, 'message' => __('mail_required', 'Bütün xanaları doldurun.')]));
+    die(json_encode(['success' => false, 'message' => __('mail_required', 'Bütün xanaları doldurun.'), 'message_key' => 'mail_required']));
 }
 
 if (!csrf_verify((string) ($data['csrf'] ?? ''))) {
     http_response_code(403);
-    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')]));
+    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.'), 'message_key' => 'mail_error']));
 }
 
 $name    = trim(strip_tags((string) ($data['name'] ?? '')));
@@ -39,18 +39,18 @@ $honeypot = trim((string) ($data['website'] ?? ''));
 
 if ($honeypot !== '') {
     // Bot — sükutla uğurlu cavab qaytarırıq.
-    echo json_encode(['success' => true, 'message' => __('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.')]);
+    echo json_encode(['success' => true, 'message' => __('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.'), 'message_key' => 'mail_success']);
     exit;
 }
 
 if ($name === '' || $subject === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
-    die(json_encode(['success' => false, 'message' => __('mail_required', 'Bütün xanaları doldurun və e-poçt ünvanını düzgün yazın.')]));
+    die(json_encode(['success' => false, 'message' => __('mail_required', 'Bütün xanaları doldurun və e-poçt ünvanını düzgün yazın.'), 'message_key' => 'mail_required']));
 }
 
 if (mb_strlen($name, 'UTF-8') > 120 || mb_strlen($subject, 'UTF-8') > 200 || mb_strlen($message, 'UTF-8') > 5000) {
     http_response_code(422);
-    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')]));
+    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.'), 'message_key' => 'mail_error']));
 }
 
 $to = defined('SITE_EMAIL') ? SITE_EMAIL : 'info@skyweb.az';
@@ -91,10 +91,11 @@ try {
 
 if (!$mailSent && !$stored) {
     http_response_code(500);
-    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')]));
+    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.'), 'message_key' => 'mail_error']));
 }
 
 echo json_encode([
     'success' => true,
     'message' => __('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.'),
+    'message_key' => 'mail_success',
 ]);

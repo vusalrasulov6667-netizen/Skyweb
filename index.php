@@ -4250,7 +4250,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
   <div class="sky-modal-overlay" tabindex="-1"></div>
   <div class="sky-modal-container" style="max-width:540px;">
     <div class="sky-modal-content glass-card" style="padding:1.75rem;">
-      <button class="sky-modal-close" id="btn-mail-modal-close" aria-label="<?= e(__('btn_close', 'Bağla')) ?>">&times;</button>
+      <button class="sky-modal-close" id="btn-mail-modal-close" aria-label="<?= e(__('btn_close', 'Bağla')) ?>" data-i18n-attr="aria-label:btn_close">&times;</button>
       <h3 class="contact-info-title" id="mail-modal-title" style="margin-bottom:.35rem">
         <span data-i18n="mail_modal_title"><?= e(__('mail_modal_title', 'info@skyweb.az ünvanına yaz')) ?></span>
       </h3>

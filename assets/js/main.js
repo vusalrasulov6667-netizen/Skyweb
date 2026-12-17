@@ -429,7 +429,11 @@
       e.preventDefault();
       const btn = document.getElementById('mail-submit');
       const original = btn ? btn.innerHTML : '';
-      const mt = (key, fallback) => (window.SkyI18n && typeof window.SkyI18n.t === 'function' && window.SkyI18n.t(key)) || fallback;
+      const mt = (key, fallback) => {
+        if (!window.SkyI18n || typeof window.SkyI18n.t !== 'function') return fallback;
+        const val = window.SkyI18n.t(key);
+        return (val && val !== key) ? val : fallback;
+      };
       const data = Object.fromEntries(new FormData(mailForm));
       if (!data.name || !data.email || !data.subject || !data.message) {
         skyToast(mt('mail_required', 'Bütün xanaları doldurun və e-poçt ünvanını düzgün yazın.'), '⚠️');
@@ -444,11 +448,11 @@
         });
         const json = await res.json();
         if (json.success) {
-          skyToast(json.message || 'Məktubunuz göndərildi!', '✅');
+          skyToast(mt(json.message_key || 'mail_success', json.message || mt('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.')), '✅');
           mailForm.reset();
           setTimeout(closeMailModal, 1400);
         } else {
-          skyToast(json.message || 'Xəta baş verdi.', '❌');
+          skyToast(mt(json.message_key || 'mail_error', json.message || mt('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.')), '❌');
         }
       } catch (err) {
         skyToast(mt('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.'), '❌');
