@@ -1044,6 +1044,7 @@ return array (
   // Direct message to info@skyweb.az from the site
   'mail_modal_title' => 'Write to info@skyweb.az',
   'mail_modal_sub' => 'Your message goes directly to the info@skyweb.az mailbox. We will reply soon.',
+  'mail_to' => 'To',
   'mail_name' => 'Your name',
   'mail_email' => 'Your email',
   'mail_subject' => 'Subject',

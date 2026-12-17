@@ -4261,6 +4261,10 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
         <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
         <div class="form-group" style="margin-bottom:.75rem">
+          <label class="form-label" for="mail-to" data-i18n="mail_to"><?= e(__('mail_to', 'Kimə')) ?></label>
+          <input class="form-input" id="mail-to" name="to" type="email" value="<?= e(SITE_EMAIL) ?>" readonly aria-readonly="true" style="opacity:.85;cursor:default">
+        </div>
+        <div class="form-group" style="margin-bottom:.75rem">
           <label class="form-label" for="mail-name" data-i18n="mail_name"><?= e(__('mail_name', 'Adınız')) ?></label>
           <input class="form-input" id="mail-name" name="name" type="text" required maxlength="120" data-i18n-placeholder="mail_name" placeholder="<?= e(__('mail_name', 'Adınız')) ?>">
         </div>

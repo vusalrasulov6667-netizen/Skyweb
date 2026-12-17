@@ -1044,6 +1044,7 @@ return array (
   // Saytdan info@skyweb.az ünvanına birbaşa mesaj
   'mail_modal_title' => 'info@skyweb.az ünvanına yaz',
   'mail_modal_sub' => 'Mesajınız birbaşa info@skyweb.az poçt qutusuna gedəcək. Tezliklə cavablandıracağıq.',
+  'mail_to' => 'Kimə',
   'mail_name' => 'Adınız',
   'mail_email' => 'E-poçt ünvanınız',
   'mail_subject' => 'Mövzu',

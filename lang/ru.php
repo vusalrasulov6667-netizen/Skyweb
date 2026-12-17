@@ -1044,6 +1044,7 @@ return array (
   // Прямое сообщение на info@skyweb.az с сайта
   'mail_modal_title' => 'Написать на info@skyweb.az',
   'mail_modal_sub' => 'Ваше сообщение будет отправлено прямо на почтовый ящик info@skyweb.az. Мы скоро ответим.',
+  'mail_to' => 'Кому',
   'mail_name' => 'Ваше имя',
   'mail_email' => 'Ваш e-mail',
   'mail_subject' => 'Тема',
