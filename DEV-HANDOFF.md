@@ -2108,3 +2108,12 @@ olduğunu orada paylaşsın, istəyən «Müraciət et» etsin.
 - Verified live: `health.php` reports `db_backend: sqlite-fallback`; mobile CDP probe gets HTTP 200; fresh registration succeeds and redirects to `/index.php` with no error toast.
 - Limitation: no Railway Volume is configured (`volume_path_set: false`), so new deployed registrations reset on redeploy until a Volume or DB service is added. Code will use a Volume automatically.
 - Commits pushed/deployed: `78a69f5`, `df6978c`, `c351b17`, `e165ec0`, `f676881`.
+
+
+## 2026-12-19 — Saytın mobil + desktop auditi və düzəlişlər ✅
+
+- **Server (Hosting.az):** bütün səhifələrdə 404 olan ssets/uploads/1b7acda823126b63d3350ccc5fe1bfe3.png (favicon/apple-touch/manifest) serverdə public_html/assets/uploads/ qovluğuna yükləndi; canlıda 200 qaytarır.
+- **demo-pharmacy.php:** 3 Unsplash şəkli 404 idi (Supradyn, Magne B6, Omez) — işlək şəkillərlə əvəzləndi; 320px-də nav səbət düyməsinin 2px daşması üçün mobil media düzəlişi əlavə edildi.
+- **demo-cafe.php:** 320px mobil görünüşdə 360px minmax səbəbindən üfüqi daşma (scrollW 384/320) + hero stats/toggle daşması düzəldildi (minmax(min(100%,360px),1fr), flex-wrap).
+- **demo-video.php / demo-realestate.php:** 320px-də kart gridlərinin 350/360px minmax daşması minmax(min(100%,...),1fr) ilə düzəldildi.
+- **Yoxlama:** CDP layout auditi 26 səhifə × 5 en (1440/1024/768/390/320) = 130 yoxlama, 0 problem; JS xətası/404/üzən element yoxdur.

@@ -262,7 +262,7 @@ $medicines = [
     'id' => 302,
     'cat' => 'vitamins',
     'price' => 28.00,
-    'image' => 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=600&auto=format&fit=crop&q=80',
+    'image' => 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=600&auto=format&fit=crop&q=80',
     'rx' => false,
     'in_stock' => true,
     'title' => [
@@ -342,7 +342,7 @@ $medicines = [
     'id' => 306,
     'cat' => 'vitamins',
     'price' => 16.80,
-    'image' => 'https://images.unsplash.com/photo-1576073719676-aa955fc6b549?w=600&auto=format&fit=crop&q=80',
+    'image' => 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80',
     'rx' => false,
     'in_stock' => true,
     'title' => [
@@ -362,7 +362,7 @@ $medicines = [
     'id' => 307,
     'cat' => 'pain',
     'price' => 8.50,
-    'image' => 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=600&auto=format&fit=crop&q=80',
+    'image' => 'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&auto=format&fit=crop&q=80',
     'rx' => false,
     'in_stock' => true,
     'title' => [
@@ -442,7 +442,7 @@ $medicines = [
     'id' => 311,
     'cat' => 'baby',
     'price' => 22.00,
-    'image' => 'https://images.unsplash.com/photo-1608248597359-58683526012c?w=600&auto=format&fit=crop&q=80',
+    'image' => 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&auto=format&fit=crop&q=80',
     'rx' => false,
     'in_stock' => true,
     'title' => [
@@ -1501,6 +1501,12 @@ $medicines = [
       .pharma-hero { padding-top: 30px; }
       .hotline-pill { display: none; }
     }
+    @media (max-width: 420px) {
+      .pharma-nav { padding: 12px 14px; }
+      .brand-box { gap: 8px; }
+      .brand-text { font-size: 18px; }
+      .cart-pharma-btn { padding: 8px 10px; font-size: 13px; gap: 6px; }
+    }
   </style>
   <link rel="stylesheet" href="assets/demo-kit.css">
   <?= render_i18n_script() ?>
@@ -1846,7 +1852,7 @@ $medicines = [
         inStock: true,
         stockCount: 40,
         price: 16.80,
-        image: 'https://images.unsplash.com/photo-1576073719676-aa955fc6b549?w=600&auto=format&fit=crop&q=80',
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80',
         rx: false
       },
       {
@@ -1856,7 +1862,7 @@ $medicines = [
         inStock: true,
         stockCount: 50,
         price: 8.50,
-        image: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=600&auto=format&fit=crop&q=80',
+        image: 'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&auto=format&fit=crop&q=80',
         rx: false
       },
       {

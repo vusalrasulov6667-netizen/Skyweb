@@ -515,7 +515,7 @@ $pastries = [
     /* Coffee Grid */
     .coffee-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
       gap: 28px;
       margin-bottom: 70px;
     }
@@ -813,7 +813,10 @@ $pastries = [
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 36px 20px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 36px 20px; }
+      .hero > div { min-width: 0; }
+      .hero-stats { flex-wrap: wrap; gap: 14px 22px; }
+      .service-toggle-wrap { flex-wrap: wrap; max-width: 100%; }
       .hero-photo-wrap { display: none; }
       .loyalty-section, .baristas-grid { grid-template-columns: 1fr; }
       .ambiance-grid { grid-template-columns: 1fr 1fr; }
