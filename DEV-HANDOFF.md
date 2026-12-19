@@ -2,7 +2,14 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-08 (yarımçıq işlər: blog məqalələri, admin footer i18n, mövzu normalizasiyası) ✅**
+Son yenilənmə: **2026-12-19 (avtobioqrafiya çap/PDF düzəlişi + mobil dəstək) ✅**
+
+## 2026-12-19 — Avtobioqrafiya: çap / PDF işləmir (masaüstü + telefon) ✅
+
+- **Səbəb:** `downloadAutobioPDF()` `await fetch`-dən sonra `window.open()` açırdı — popup bloklanırdı (xüsusən mobil brauzerdə), `printWindow` null olduğu üçün heç nə çap olunmurdu; `print()`-dən 400ms sonra `close()` mobil çap pəncərəsini də bağlayırdı.
+- **Düzəliş (`index.php`):** çap üçün gizli `#autobio-print-root` + `@media print` CSS (A4, Times New Roman, başlıq, paraqraflar, tarix/imza) və birbaşa `window.print()`; popup/iframe yoxdur → masaüstü və mobil Safari/Chrome-də işləyir. Mətn HTML-escape olunur; `afterprint` + fallback təmizləmə; TXT yükləmə də mobil üçün təhlükəsiz edildi; profanity fetch-ə 10s timeout.
+- **Əlavə (`config/profanity.php`):** söz yoxlaması substring əvəzinə tam söz/söz birləşməsi (`\p{L}\p{N}` sərhədi) ilə işləyir — «Maliyyə» (`mal`) və «pisləşdirmək» (`pis`) kimi legitim sözlər səhvən bloklanmır.
+- **Yoxlama:** CDP test: «Maliyyə» sektoru ilə generasiya PASS, `window.print()` 1 dəfə çağırıldı, print root 5 paraqraf + başlıq/imza ilə quruldu, JS xətası 0; API: «Maliyyə … pisləşdirmək» → success, ayrıca «pis» → 403.
 
 ## 2026-12-12 (2) — Video demo: CINESKY → SKYMEDIA + tedbir paketleri ✅
 

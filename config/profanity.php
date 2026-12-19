@@ -48,7 +48,14 @@ if (!defined('SKY_PROFANITY_LOADED')) {
         $textLower = mb_strtolower($text, 'UTF-8');
         foreach ($SKY_PROFANITY_WORDS as $bad) {
             $badLower = mb_strtolower($bad, 'UTF-8');
-            if (mb_stripos($textLower, $badLower) !== false) {
+            if ($badLower === '') {
+                continue;
+            }
+            // Match whole words/phrases only, so legitimate words such as
+            // "maliyyə" (contains "mal") or "pisləşdirmək" (contains "pis")
+            // are not falsely flagged as profanity.
+            $pattern = '/(?<![\p{L}\p{N}])' . preg_quote($badLower, '/') . '(?![\p{L}\p{N}])/iu';
+            if (preg_match($pattern, $textLower)) {
                 $matches[] = $bad;
             }
         }

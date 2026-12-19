@@ -2262,6 +2262,55 @@ $SKY_WEB_DEMOS = [
         to { opacity: 1; transform: translateY(0); }
       }
 
+      /* Print-only autobiography document (works on desktop + mobile browsers) */
+      #autobio-print-root { display: none; }
+      @media print {
+        @page { size: A4; margin: 2cm; }
+        html, body {
+          background: #fff !important;
+          color: #000 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+        body.sky-autobio-printing > *:not(#autobio-print-root) { display: none !important; }
+        body.sky-autobio-printing > #autobio-print-root {
+          display: block !important;
+          font-family: "Times New Roman", Times, serif;
+          font-size: 14pt;
+          line-height: 1.65;
+          color: #000;
+          background: #fff;
+        }
+        #autobio-print-root .ap-title {
+          text-align: center;
+          font-weight: bold;
+          font-size: 18pt;
+          margin: 0 0 2.2cm;
+          text-transform: uppercase;
+          letter-spacing: 1.5px;
+        }
+        #autobio-print-root .ap-para {
+          text-align: justify;
+          text-indent: 1.25cm;
+          margin: 0 0 0.6cm;
+          margin-top: 0;
+        }
+        #autobio-print-root .ap-footer {
+          margin-top: 2.5cm;
+          font-size: 12pt;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          page-break-inside: avoid;
+        }
+        #autobio-print-root .ap-footer-left { text-align: left; }
+        #autobio-print-root .ap-footer-right { text-align: right; line-height: 1.5; position: relative; min-width: 200px; }
+        #autobio-print-root .ap-sign-wrap { position: relative; min-height: 55px; }
+        #autobio-print-root .ap-sign-img { height: 55px; max-width: 150px; }
+      }
+
       /* Responsive styling for Web, WAP, iOS, Android */
       @media (max-width: 640px) {
         .autobio-modal {
@@ -5128,12 +5177,20 @@ function detectGender(firstName) {
 // Profanity check helper for Autobioqrafiya (CV Builder/Avtobioqrafiya
 // məzmunlarının təvhirli söz tapsılması və IP bloklanması yoxlanır).
 async function skyAutobioProfanityCheck(text) {
+  var ctrl = null;
+  var timer = null;
   try {
-    var checkResp = await fetch('<?= SITE_URL ?>/api/autobio-check.php', {
+    var opts = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: text })
-    });
+    };
+    if (typeof AbortController === 'function') {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function() { try { ctrl.abort(); } catch (e) {} }, 10000);
+    }
+    var checkResp = await fetch('<?= SITE_URL ?>/api/autobio-check.php', opts);
     var checkData = await checkResp.json();
     if (!checkData.success) {
       if (typeof skyToast === 'function') skyToast(checkData.message || 'Məzmun təsdiqlənmədi.', '❌');
@@ -5142,6 +5199,8 @@ async function skyAutobioProfanityCheck(text) {
   } catch (e) {
     if (typeof skyToast === 'function') skyToast('Məzmun yoxlanışında xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.', '❌');
     return false;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
   return true;
 }
@@ -5626,6 +5685,18 @@ function copyAutobio() {
   }
 }
 
+function skyEscHtml(v) {
+  return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+function cleanupAutobioPrint() {
+  document.body.classList.remove('sky-autobio-printing');
+  var old = document.getElementById('autobio-print-root');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+}
+
 async function downloadAutobio() {
   var text = document.getElementById('autobio-result-text').textContent;
   if (!text || text.trim() === '') {
@@ -5648,8 +5719,13 @@ async function downloadAutobio() {
   var a = document.createElement('a');
   a.href = url;
   a.download = name.replace(/\s+/g,'_') + '_' + abT('doc_title') + '.txt';
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(function() {
+    if (a.parentNode) a.parentNode.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
 async function downloadAutobioPDF() {
@@ -5671,57 +5747,88 @@ async function downloadAutobioPDF() {
   var lastname = (document.getElementById('autobio-lastname') ? document.getElementById('autobio-lastname').value.trim() : '');
   var patronymic = (document.getElementById('autobio-patronymic') ? document.getElementById('autobio-patronymic').value.trim() : '');
   var name = [firstname, lastname, patronymic].filter(Boolean).join(' ') || abT('doc_title');
-  
+
   // Format text to HTML paragraphs for clean styling
-  var paragraphs = text.split('\n\n');
+  var paragraphs = text.split(/\n{2,}/);
   var contentHtml = '';
-  
   paragraphs.forEach(function(para) {
     var pTrimmed = para.trim();
-    if (!pTrimmed.startsWith(dateLabel) && !pTrimmed.startsWith(signLabel) && !pTrimmed.startsWith('Tarix:') && !pTrimmed.startsWith('İmza:') && pTrimmed) {
-      contentHtml += '<p class="content-para">' + pTrimmed + '</p>';
+    if (pTrimmed && !pTrimmed.startsWith(dateLabel) && !pTrimmed.startsWith(signLabel) && !pTrimmed.startsWith('Tarix:') && !pTrimmed.startsWith('İmza:')) {
+      contentHtml += '<p class="ap-para">' + skyEscHtml(pTrimmed) + '</p>';
     }
   });
 
-  var printWindow = window.open('', '_blank', 'width=850,height=1100');
-  printWindow.document.write('<!DOCTYPE html><html lang="' + abLang() + '"><head><title>' + docTitle + ' - ' + name + '</title>');
-  printWindow.document.write('<style>');
-  printWindow.document.write('@page { size: A4; margin: 2.5cm 2cm; }');
-  printWindow.document.write('body { font-family: "Times New Roman", Times, serif; font-size: 14pt; line-height: 1.65; color: #000; background: #fff; padding: 0; margin: 0; }');
-  printWindow.document.write('.title { text-align: center; font-weight: bold; font-size: 18pt; margin-bottom: 2.2cm; text-transform: uppercase; letter-spacing: 1.5px; }');
-  printWindow.document.write('.content-para { text-align: justify; text-indent: 1.25cm; margin-bottom: 0.6cm; margin-top: 0; }');
-  printWindow.document.write('.footer-section { margin-top: 2.5cm; font-size: 12pt; display: flex; justify-content: space-between; align-items: flex-end; }');
-  printWindow.document.write('.footer-left { text-align: left; }');
-  printWindow.document.write('.footer-right { text-align: right; line-height: 1.5; position: relative; min-width: 200px; }');
-  printWindow.document.write('</style></head><body>');
-  printWindow.document.write('<div class="title">' + docTitle + '</div>');
-  printWindow.document.write('<div class="content">' + contentHtml + '</div>');
-  
   var dateStr = getFormattedDate();
-  printWindow.document.write('<div class="footer-section">');
-  printWindow.document.write('  <div class="footer-left"><strong>' + dateLabel + '</strong> ' + dateStr + '</div>');
-  
-  var signatureDataUrl = window.currentAutobioSignature;
+  var signatureDataUrl = window.currentAutobioSignature || '';
+  var footerRight = '';
   if (signatureDataUrl) {
-    printWindow.document.write('  <div class="footer-right">');
-    printWindow.document.write('    <div style="position: absolute; bottom: 22px; right: 25px; height: 50px;">');
-    printWindow.document.write('      <img src="' + signatureDataUrl + '" style="height: 55px; max-width: 150px;">');
-    printWindow.document.write('    </div>');
-    printWindow.document.write('    <strong>' + signLabel + '</strong> <span style="color: transparent;">____________________</span><br>(' + name + ')');
-    printWindow.document.write('  </div>');
+    footerRight = '<div class="ap-footer-right">' +
+      '<div class="ap-sign-wrap"><img class="ap-sign-img" src="' + skyEscHtml(signatureDataUrl) + '" alt=""></div>' +
+      '<strong>' + skyEscHtml(signLabel) + '</strong><br>(' + skyEscHtml(name) + ')</div>';
   } else {
-    printWindow.document.write('  <div class="footer-right"><strong>' + signLabel + '</strong> ____________________<br>(' + name + ')</div>');
+    footerRight = '<div class="ap-footer-right"><strong>' + skyEscHtml(signLabel) + '</strong> ____________________<br>(' + skyEscHtml(name) + ')</div>';
   }
-  printWindow.document.write('</div>');
-  
-  printWindow.document.write('</body></html>');
-  printWindow.document.close();
-  
-  printWindow.focus();
-  setTimeout(function() {
-    printWindow.print();
-    printWindow.close();
-  }, 400);
+
+  // Render the document into a hidden in-page print container and use
+  // window.print() directly. This avoids popup blockers (window.open after an
+  // async request is blocked) and works in mobile browsers (Safari/Chrome),
+  // where popups and iframe printing are unreliable.
+  cleanupAutobioPrint();
+  var root = document.createElement('div');
+  root.id = 'autobio-print-root';
+  root.setAttribute('aria-hidden', 'true');
+  root.innerHTML =
+    '<div class="ap-title">' + skyEscHtml(docTitle) + '</div>' +
+    '<div class="ap-content">' + contentHtml + '</div>' +
+    '<div class="ap-footer">' +
+      '<div class="ap-footer-left"><strong>' + skyEscHtml(dateLabel) + '</strong> ' + skyEscHtml(dateStr) + '</div>' +
+      footerRight +
+    '</div>';
+  document.body.appendChild(root);
+  document.body.classList.add('sky-autobio-printing');
+
+  var cleaned = false;
+  var cleanup = function() {
+    if (cleaned) return;
+    cleaned = true;
+    window.removeEventListener('afterprint', cleanup);
+    cleanupAutobioPrint();
+  };
+  window.addEventListener('afterprint', cleanup);
+  // Fallback for browsers that never fire afterprint (especially mobile).
+  setTimeout(cleanup, 60000);
+
+  var printed = false;
+  var doPrint = function() {
+    if (printed) return;
+    printed = true;
+    try {
+      window.focus();
+      window.print();
+    } catch (e) {
+      if (typeof skyToast === 'function') skyToast('Çap pəncərəsi açılmadı. Brauzerdən çap edin.', '❌');
+      cleanup();
+    }
+  };
+
+  var sigImg = root.querySelector('.ap-sign-img');
+  if (sigImg) {
+    var started = false;
+    var go = function() {
+      if (started) return;
+      started = true;
+      setTimeout(doPrint, 80);
+    };
+    if (sigImg.complete) {
+      setTimeout(doPrint, 80);
+    } else {
+      sigImg.addEventListener('load', go);
+      sigImg.addEventListener('error', go);
+      setTimeout(go, 700);
+    }
+  } else {
+    setTimeout(doPrint, 60);
+  }
 }
 
 function autobioReset() {
