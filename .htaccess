@@ -12,13 +12,6 @@
 </IfModule>
 # END cPanel-generated php ini directives, do not edit
 
-# php -- BEGIN cPanel-generated handler, do not edit
-# Set the "ea-php82" package as the default "PHP" programming language.
-<IfModule mime_module>
-  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
-</IfModule>
-# php -- END cPanel-generated handler, do not edit
-
 # === Skyweb security & SEO starter (added automatically) ===
 Options -Indexes
 <FilesMatch "(^|/)\.(htaccess|htpasswd|user\.ini|env|git)(\.|$)">
@@ -33,11 +26,32 @@ Options -Indexes
   RewriteRule ^config/ - [F,L]
   RewriteRule ^logs/ - [F,L]
 </IfModule>
-# Satış Elanları: uploads/classifieds altında skript icrasına icazə vermə
-<IfModule mod_rewrite.c>
-  RewriteRule ^uploads/.*\.(php|phtml|phar|php[0-9]|pl|py|cgi|asp|aspx|jsp|sh)$ - [F,L,NC]
-</IfModule>
 # === end Skyweb starter ===
+
+# === Skyweb HTTPS + canonical host redirect ===
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www -> non-www (https)
+  RewriteCond %{HTTP_HOST} ^www\.skyweb\.az$ [NC]
+  RewriteRule ^ https://skyweb.az%{REQUEST_URI} [L,R=301]
+
+  # http -> https (reverse-proxy aware)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+# === end Skyweb HTTPS redirect ===
+
+# === Skyweb security headers ===
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=15552000"
+</IfModule>
+# === end Skyweb security headers ===
 
 # sensitive json
 <FilesMatch "^(\.clwpos|composer\.(json|lock)|package(-lock)?\.json|secrets\.json|config\.json)$">
@@ -86,7 +100,7 @@ Options -Indexes
 
 # 3) Statik resurslar uzun müddət cache-lənsin (versiyalı URL-lər sayəsində təhlükəsiz).
 <IfModule mod_headers.c>
-  <FilesMatch "\.(?:css|js|mjs|json|png|jpe?g|webp|svg|ico|woff2?|wasm|task|tflite)$">
+  <FilesMatch "\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
@@ -95,12 +109,22 @@ Options -Indexes
   ExpiresActive On
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
-  ExpiresByType application/json "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/x-icon "access plus 30 days"
-  ExpiresByType font/woff2 "access plus 30 days"
-  ExpiresByType application/wasm "access plus 30 days"
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# Satış Elanları: uploads/classifieds altında skript icrasına icazə vermə
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^uploads/.*\.(php|phtml|phar|php[0-9]|pl|py|cgi|asp|aspx|jsp|sh)$ - [F,L,NC]
 </IfModule>

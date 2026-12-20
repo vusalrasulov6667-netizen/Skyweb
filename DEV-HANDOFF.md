@@ -14,7 +14,8 @@ Son yenilənmə: **2026-12-21 (SkyWeb Satış Elanları — ayrı elan platforma
 - **Upload təhlükəsizliyi:** `uploads/classifieds/.htaccess` — PHP/skript icrası qadağan; yükləmə `finfo` + `getimagesize`, JPG/PNG/WEBP/GIF, 5 MB, maks. 10, təsadüfi fayl adı.
 - **Test:** `php -l` bütün fayllar təmiz; `scratch/classifieds_smoke.php` 15/15 PASS; `scratch/classifieds_flow.php` (müvəqqəti istifadəçilərlə tam E2E, sonunda təmizlənir) ALL PASS; Chrome headless screenshot (`elanlar/` və ana səhifə linki) vizual olaraq qaydasındadır.
 - **Qeyd:** İstifadəçi sorğusunun «The publishing form must support:» hissəsi kəsilmişdi — standart elan sahələri (başlıq, təsvir, qiymət/valyuta/qiymət növü, vəziyyət, kateqoriya+alt kateqoriya, şəhər/ünvan, çatdırılma, 10 şəkil, əlaqə adı/telefon/e-poçt, telefonu göstər, mağaza altında yerləşdirmə) tətbiq edildi.
-- **Növbəti addım (istəyə bağlı):** demo elanlarla seed skripti və ya əlavə filtr sahələri; Hosting.az-a yükləmə istifadəçi tərəfindən əl ilə.
+- **Deploy:** 2026-12-21-də Hosting.az `public_html`-a FTP ilə yükləndi (`elanlar/*`, `auth/login.php`, `auth/login-process.php`, `index.php`, `database/*`, `uploads/classifieds/.htaccess`). Production `.htaccess` əvvəlcə backup alınıb, sonra HTTPS/canonical/security headers və uploads rewrite qoruması ilə birləşdirilib geri yazılıb (backup: `%LOCALAPPDATA%\Temp\opencode\skyweb-backups\classifieds_20261221_000956`). `scratch/classifieds_live_smoke.php` bütün canlı yoxlamalar PASS; `http://skyweb.az/elanlar/` → 301 HTTPS.
+- **Növbəti addım (istəyə bağlı):** demo elanlarla seed skripti və ya əlavə filtr sahələri.
 
 ## 2026-12-19 — Avtobioqrafiya: çap / PDF işləmir (masaüstü + telefon) ✅
 
