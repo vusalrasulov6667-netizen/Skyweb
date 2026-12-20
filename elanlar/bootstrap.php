@@ -871,7 +871,7 @@ function el_header(string $title, string $active = '', array $opts = []): void
     <div class="el-container el-topbar-inner">
       <span class="el-topbar-note">SkyWeb ekosisteminin elan platforması</span>
       <a class="el-backlink" href="<?= e(rtrim(SITE_URL, '/') . '/') ?>">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
         SkyWeb.az əsas saytına qayıt
       </a>
     </div>
@@ -1005,7 +1005,6 @@ function el_footer(): void
     <div class="el-footer-about">
       <a href="<?= e(el_url('index.php')) ?>" class="el-footer-logo"><span class="el-logo-sky">sky</span><span class="el-logo-web">web</span> <span class="el-logo-sub">Satış Elanları</span></a>
       <p>SkyWeb Satış Elanları — alqı-satqı üçün müasir, sürətli və pulsuz elan platforması. Elan yerləşdirmək üçün SkyWeb hesabınızla daxil olun.</p>
-      <a class="el-footer-back" href="<?= e(rtrim(SITE_URL, '/') . '/') ?>">← SkyWeb.az əsas saytına qayıt</a>
     </div>
     <div>
       <h4>Populyar kateqoriyalar</h4>

@@ -17,6 +17,7 @@
 > - **Təhlükəsizlik:** `uploads/classifieds/.htaccess` skript icrasını bloklayır; şəkil yoxlaması finfo + getimagesize, 5 MB, təsadüfi ad.
 > - **Yoxlama:** `scratch/classifieds_smoke.php` 15/15 PASS; `scratch/classifieds_flow.php` tam E2E (login return, elan+şəkil, axtarış/filtr, seçilmiş, mesaj, mağaza, redaktə, status, admin, CSRF) ALL PASS; `php -l` təmiz.
 > - **Deploy (2026-12-21):** Hosting.az (`public_html`) FTP ilə yeniləndi — `elanlar/*`, `auth/login.php`, `auth/login-process.php`, `index.php`, `database/*`, `uploads/classifieds/.htaccess`. `.htaccess` production versiyası (HTTPS/canonical/security headers + uploads qoruması) birləşdirilib saxlanıldı; `scratch/classifieds_live_smoke.php` bütün canlı yoxlamalar PASS (http→https 301 daxil).
+> - **Dublikat return linki (2026-12-21):** Classifieds footer-indəki ikinci «SkyWeb.az əsas saytına qayıt» linki (`el-footer-back`) silindi; yuxarı `el-backlink` daha görünən pill düyməyə çevrildi (46px topbar, 17px ikon, kontrast). Desktop/tablet/iPhone/Android/WAP ölçülərində overflow yoxdur. Lokal `.htaccess` HTTPS yönləndirməsi yalnız `skyweb.az` hostlarına məhdudlaşdırıldı (localhost HTTP işləyir).
 
 > ### 2026-12-12 (2, son) — Video demo SKYMEDIA + tedbir paketleri ✅
 > - `CINESKY` → **SKYMEDIA** (demo + index + 4 dil); yeni `#packages` bölmesi: toy/ad günü/nisan/diger tedbir paketleri,
