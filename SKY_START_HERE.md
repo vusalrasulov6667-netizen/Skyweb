@@ -3,7 +3,19 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-08 (yarımçıq işlər tamamlandı: blog məqalələri, admin footer i18n, 5 mövzu, bank sıxılması yoxlanıldı) ✅**
+> Son yenilənmə: **2026-12-21 (SkyWeb Satış Elanları — ayrı elan platforması `elanlar/`) ✅**
+
+> ### 2026-12-21 (ən son) — SkyWeb Satış Elanları (`elanlar/`) ✅
+>
+> - **Yeni platforma:** `elanlar/` — öz başlığı/naviqasiyası, 12 əsas kateqoriya (SVG ikonlar + alt kateqoriyalar),
+>   axtarış/filtrlər (kateqoriya, alt kateqoriya, şəhər, qiymət aralığı, vəziyyət, qiymət növü, sıralama, səhifələmə),
+>   elan detalı (qalereya, telefon açma, seçilmiş, mesaj), elan yerləşdirmə (login tələb olunur, 10 şəkilə qədər),
+>   redaktə/sil/satıldı/arxiv, hesab paneli, mesajlaşma, mağazalar (`magazalar.php`, `magaza.php`), admin moderasiyası (`admin.php`).
+> - **Auth:** mövcud SkyWeb login/registrasiya təkrar istifadə olunur; `auth/login.php` + `auth/login-process.php`-ə təhlükəsiz `return` yönləndirməsi əlavə edildi (açıq redirect bloklanır). Sessiya cookie paylaşıldığı üçün giriş iki platformada qalır.
+> - **Giriş linki:** `index.php`-də yalnız tagline ilə «Müştərilərə təklif olunan xidmətlərimiz» kartı arasındakı zolaqda «SkyWeb Satış Elanları» linki.
+> - **Baza:** `sky_ads`, `sky_ad_images`, `sky_favorites`, `sky_messages`, `sky_stores` — `elanlar/bootstrap.php` ilk sorğuda avtomatik yaradır; `database/classifieds_schema.sql`, `database/migrate_classifieds.php`.
+> - **Təhlükəsizlik:** `uploads/classifieds/.htaccess` skript icrasını bloklayır; şəkil yoxlaması finfo + getimagesize, 5 MB, təsadüfi ad.
+> - **Yoxlama:** `scratch/classifieds_smoke.php` 15/15 PASS; `scratch/classifieds_flow.php` tam E2E (login return, elan+şəkil, axtarış/filtr, seçilmiş, mesaj, mağaza, redaktə, status, admin, CSRF) ALL PASS; `php -l` təmiz.
 
 > ### 2026-12-12 (2, son) — Video demo SKYMEDIA + tedbir paketleri ✅
 > - `CINESKY` → **SKYMEDIA** (demo + index + 4 dil); yeni `#packages` bölmesi: toy/ad günü/nisan/diger tedbir paketleri,

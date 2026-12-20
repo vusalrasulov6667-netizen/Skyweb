@@ -9,15 +9,12 @@
  */
 require_once __DIR__ . '/config/i18n-payload.php';
 
-$json = json_encode(
-    sky_i18n_payload(),
-    JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
-);
+$json = sky_i18n_payload_json();
 
 header('Content-Type: application/javascript; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-if ($json === false) {
+if ($json === '' || $json[0] !== '{') {
     http_response_code(500);
     header('Cache-Control: no-store');
     echo "window.__SKY_I18N_DATA__ = {dicts:{},reverse:{},literals:{},ab:{}};\n"
@@ -27,7 +24,7 @@ if ($json === false) {
 
 $sig = md5($json);
 $etag = '"' . $sig . '"';
-$versioned = isset($_GET['v']) && is_string($_GET['v']) && preg_match('/^[a-f0-9]{32}$/', $_GET['v']);
+$versioned = isset($_GET['v']) && is_string($_GET['v']) && hash_equals(sky_i18n_signature(), $_GET['v']);
 header('ETag: ' . $etag);
 header('Cache-Control: ' . ($versioned ? 'public, max-age=31536000, immutable' : 'no-cache'));
 

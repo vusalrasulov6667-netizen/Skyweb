@@ -33,10 +33,10 @@ function sky_admin_take_flash(): array {
     return is_array($flash) ? $flash : [];
 }
 
-/** Aktiv tab (dashboard / mailbox / brands / form / security) */
+/** Aktiv tab (dashboard / mailbox / brands / form / users / security) */
 function sky_admin_current_tab(): string {
     $tab = (string) ($_POST['tab'] ?? $_GET['tab'] ?? 'dashboard');
-    $valid = ['dashboard', 'mailbox', 'brands', 'form', 'security'];
+    $valid = ['dashboard', 'mailbox', 'brands', 'form', 'users', 'security'];
     return in_array($tab, $valid, true) ? $tab : 'dashboard';
 }
 
@@ -309,6 +309,33 @@ if (sky_admin_is_post()) {
             $data['items'] = $kept;
             sky_partners_save($data);
             sky_admin_flash($removed ? 'success' : 'warning', $removed ? sky_partner_msg('admin_flash_deleted', 'Brend silindi.') : sky_partner_msg('partner_flash_not_found', 'Brend tapılmadı.'));
+            sky_admin_redirect();
+            break;
+
+case 'delete_user':
+            $uid   = (int) ($_POST['uid'] ?? 0);
+            // Sadece admin hər hansı istifadəçiyi sile bilər
+            if ($uid <= 0) {
+                sky_admin_flash('error', sky_partner_msg('admin_flash_not_found', 'İstifadəçi tapılmadı.'));
+                sky_admin_redirect();
+                break;
+            }
+            require_once __DIR__ . '/../config/database.php';
+            try {
+                $db = db();
+                $st = $db->prepare('DELETE FROM users WHERE id = :uid');
+                $st->bindValue(':uid', $uid, PDO::PARAM_INT);
+                $st->execute();
+                $rows = $st->rowCount();
+                if ($rows > 0) {
+                    sky_admin_flash('success', sky_partner_msg('admin_flash_deleted', 'İstifadəçi silindi.'));
+                } else {
+                    sky_admin_flash('warning', sky_partner_msg('admin_flash_not_found', 'İstifadəçi tapılmadı.'));
+                }
+            } catch (Throwable $ex) {
+                error_log('[admin/users/delete] ' . $ex->getMessage());
+                sky_admin_flash('error', __('admin_users_db_error', 'Verilənlər bazasından istifadəçi silinərkən xəta baş verdi.'));
+            }
             sky_admin_redirect();
             break;
 
@@ -627,6 +654,45 @@ if ($loggedIn && ((string) ($_GET['export'] ?? '')) === 'json') {
     exit;
 }
 
+/* ── AJAX: bütün istifadəçilərin adları (yalnız admin sessiyası) ── */
+if (((string) ($_GET['ajax'] ?? '')) === 'users') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    if (!$loggedIn) {
+        http_response_code(401);
+        echo json_encode(['ok' => false, 'error' => 'unauthorized']);
+        exit;
+    }
+    try {
+        require_once __DIR__ . '/../config/database.php';
+        $ajaxDb = db();
+        try {
+            $ajaxStmt  = $ajaxDb->query('SELECT fullname, email, created_at FROM users ORDER BY created_at DESC, id DESC LIMIT 1000');
+            $ajaxUsers = $ajaxStmt->fetchAll() ?: [];
+        } catch (Throwable $e1) {
+            error_log('[admin/users/ajax-full] ' . $e1->getMessage());
+            $ajaxStmt  = $ajaxDb->query('SELECT fullname, created_at FROM users ORDER BY created_at DESC, id DESC LIMIT 1000');
+            $ajaxUsers = $ajaxStmt->fetchAll() ?: [];
+        }
+        $ajaxTotal = (int) $ajaxDb->query('SELECT COUNT(*) FROM users')->fetchColumn();
+        $ajaxOut   = [];
+        foreach ($ajaxUsers as $ajaxRow) {
+            $ajaxName = trim((string) ($ajaxRow['fullname'] ?? ''));
+            $ajaxOut[] = [
+                'name'  => $ajaxName !== '' ? $ajaxName : __('admin_users_no_name', 'Adsız istifadəçi'),
+                'email' => trim((string) ($ajaxRow['email'] ?? '')),
+                'date'  => (string) ($ajaxRow['created_at'] ?? ''),
+            ];
+        }
+        echo json_encode(['ok' => true, 'total' => $ajaxTotal, 'users' => $ajaxOut], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    } catch (Throwable $ex) {
+        error_log('[admin/users/ajax] ' . $ex->getMessage());
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => __('admin_users_db_error', 'Verilənlər bazasından istifadəçi məlumatlarını oxumaq alınmadı.')], JSON_UNESCAPED_UNICODE);
+    }
+    exit;
+}
+
 $activeTab = sky_admin_current_tab();
 
 if ($loggedIn) {
@@ -690,6 +756,124 @@ if ($loggedIn && $mailCfg['enabled']) {
                 $_SESSION['sky_admin_mail_unseen'] = ['t' => time(), 'n' => $n];
             }
         }
+    }
+}
+
+/* ── İstifadəçi bazası (users cədvəli; yalnız "users" tabı açıq olduqda) ── */
+$users = [
+    'available' => false,
+    'error'     => '',
+    'total'     => 0,
+    'today'     => 0,
+    'week'      => 0,
+    'month'     => 0,
+    'list'      => [],
+    'filtered'  => 0,
+    'page'      => 1,
+    'perPage'   => 25,
+    'pages'     => 1,
+    'q'         => '',
+    'from'      => '',
+    'to'        => '',
+];
+
+if ($loggedIn && $activeTab === 'users') {
+    $users['q'] = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 100, 'UTF-8');
+
+    $validDate = static function (string $value): bool {
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            return false;
+        }
+        [$y, $m, $d] = array_map('intval', explode('-', $value));
+        return checkdate($m, $d, $y);
+    };
+    $fromRaw       = trim((string) ($_GET['from'] ?? ''));
+    $toRaw         = trim((string) ($_GET['to'] ?? ''));
+    $users['from'] = $validDate($fromRaw) ? $fromRaw : '';
+    $users['to']   = $validDate($toRaw) ? $toRaw : '';
+    $users['page'] = max(1, (int) ($_GET['p'] ?? 1));
+
+    require_once __DIR__ . '/../config/database.php';
+
+    try {
+        $db = db();
+
+        // Baza saatı ilə hesablanır — MySQL (lokal) və SQLite (UTC) üçün eyni nəticə.
+        $dbNow      = (string) $db->query('SELECT CURRENT_TIMESTAMP')->fetchColumn();
+        $todayStart = ($dbNow !== '' ? substr($dbNow, 0, 10) : date('Y-m-d')) . ' 00:00:00';
+        $weekStart  = date('Y-m-d 00:00:00', strtotime($todayStart . ' -6 days'));
+        $monthStart = date('Y-m-d 00:00:00', strtotime($todayStart . ' -29 days'));
+
+        $stat = $db->prepare(
+            'SELECT COUNT(*) AS total,'
+            . ' SUM(CASE WHEN created_at >= :today THEN 1 ELSE 0 END) AS today,'
+            . ' SUM(CASE WHEN created_at >= :week THEN 1 ELSE 0 END) AS week,'
+            . ' SUM(CASE WHEN created_at >= :month THEN 1 ELSE 0 END) AS month'
+            . ' FROM users'
+        );
+        $stat->execute([':today' => $todayStart, ':week' => $weekStart, ':month' => $monthStart]);
+        $statRow = $stat->fetch() ?: [];
+
+        $users['total'] = (int) ($statRow['total'] ?? 0);
+        $users['today'] = (int) ($statRow['today'] ?? 0);
+        $users['week']  = (int) ($statRow['week'] ?? 0);
+        $users['month'] = (int) ($statRow['month'] ?? 0);
+
+        $where  = [];
+        $params = [];
+        if ($users['q'] !== '') {
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $users['q']) . '%';
+            $where[] = "(fullname LIKE :q1 ESCAPE '!' OR email LIKE :q2 ESCAPE '!' OR phone LIKE :q3 ESCAPE '!')";
+            $params[':q1'] = $like;
+            $params[':q2'] = $like;
+            $params[':q3'] = $like;
+        }
+        if ($users['from'] !== '') {
+            $where[] = 'created_at >= :from';
+            $params[':from'] = $users['from'] . ' 00:00:00';
+        }
+        if ($users['to'] !== '') {
+            $where[]         = 'created_at < :to';
+            $params[':to']   = date('Y-m-d 00:00:00', strtotime($users['to'] . ' +1 day'));
+        }
+        $whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+
+        $countStmt = $db->prepare('SELECT COUNT(*) FROM users' . $whereSql);
+        $countStmt->execute($params);
+
+        $users['filtered'] = (int) $countStmt->fetchColumn();
+        $users['pages']    = max(1, (int) ceil($users['filtered'] / $users['perPage']));
+        $users['page']     = min($users['page'], $users['pages']);
+
+        $listSqlTail = ' FROM users' . $whereSql
+            . ' ORDER BY created_at DESC, id DESC LIMIT :limit OFFSET :offset';
+        $runUserList = static function (string $columns) use ($db, $listSqlTail, $params, $users): array {
+            $stmt = $db->prepare('SELECT ' . $columns . $listSqlTail);
+            foreach ($params as $paramKey => $paramValue) {
+                $stmt->bindValue($paramKey, $paramValue, PDO::PARAM_STR);
+            }
+            $stmt->bindValue(':limit', (int) $users['perPage'], PDO::PARAM_INT);
+            $stmt->bindValue(':offset', (int) (($users['page'] - 1) * $users['perPage']), PDO::PARAM_INT);
+            $stmt->execute();
+            return $stmt->fetchAll() ?: [];
+        };
+
+        try {
+            $users['list'] = $runUserList('id, fullname, email, phone, role, is_verified, is_active, created_at');
+        } catch (Throwable $colEx) {
+            // Köhnə bazada bəzi əlavə sütunlar olmaya bilər — adları yenə də göstər.
+            error_log('[admin/users/list-full] ' . $colEx->getMessage());
+            try {
+                $users['list'] = $runUserList('id, fullname, email, created_at');
+            } catch (Throwable $colEx2) {
+                error_log('[admin/users/list-min] ' . $colEx2->getMessage());
+                $users['list'] = $runUserList('id, fullname, created_at');
+            }
+        }
+        $users['available'] = true;
+    } catch (Throwable $ex) {
+        error_log('[admin/users] ' . $ex->getMessage());
+        $users['error'] = __('admin_users_db_error', 'Verilənlər bazasından istifadəçi məlumatlarını oxumaq alınmadı.');
     }
 }
 
@@ -774,7 +958,7 @@ if ($loggedIn && $activeTab === 'mailbox') {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <?= render_i18n_script() ?>
-<script src="../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
+<script defer src="../assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -954,6 +1138,32 @@ if ($loggedIn && $activeTab === 'mailbox') {
   .stat.amber::after{background:radial-gradient(circle,rgba(245,158,11,.18),transparent 70%)}
   .stat.violet .stat-ico{background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.3);color:#d8c9ff}
   .stat.violet::after{background:radial-gradient(circle,rgba(139,92,246,.24),transparent 70%)}
+  .stat-link{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+  .stat-link:hover,.stat-link:focus-visible{border-color:rgba(34,211,238,.55);transform:translateY(-2px);box-shadow:0 14px 32px -20px rgba(34,211,238,.65);outline:none}
+  .stat-link-hint{display:inline-block;margin-top:.45rem;font-size:.7rem;font-weight:700;color:#7dd3fc;letter-spacing:.2px}
+  .stat-link:hover .stat-link-hint{text-decoration:underline}
+
+  /* ── İstifadəçi siyahısı modalı ── */
+  .users-modal-card{max-width:560px;max-height:86vh;display:flex;flex-direction:column;padding:1.25rem}
+  .users-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.8rem}
+  .users-modal-head h3{margin-bottom:.2rem}
+  .users-modal-head p{font-size:.76rem;color:var(--muted);margin:0}
+  .users-modal-close{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1.05rem;line-height:1;flex:0 0 auto}
+  .users-modal-close:hover{border-color:rgba(34,211,238,.5);color:#a5f3fc}
+  .users-modal-search{margin-bottom:.7rem}
+  .users-modal-search input{width:100%;padding:.62rem .8rem;border-radius:11px;border:1px solid var(--line-2);background:rgba(3,7,16,.55);color:var(--text);font:inherit;font-size:.84rem}
+  .users-modal-list{overflow-y:auto;display:flex;flex-direction:column;gap:.4rem;min-height:80px;margin-bottom:.9rem;padding-right:.15rem}
+  .users-modal-row{display:flex;align-items:center;gap:.6rem;padding:.55rem .65rem;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .users-modal-avatar{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:.7rem;font-weight:800;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.24);color:#a5f3fc;flex:0 0 auto}
+  .users-modal-main{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+  .users-modal-main b{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .users-modal-main small{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .users-modal-date{font-size:.7rem;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+  .users-modal-empty{padding:1.6rem .8rem;text-align:center;color:var(--muted);font-size:.82rem}
+  @media (max-width:560px){
+    .users-modal-card{padding:1rem;max-height:90vh}
+    .users-modal-date{display:none}
+  }
 
   .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}
   .quick{
@@ -1085,6 +1295,25 @@ if ($loggedIn && $activeTab === 'mailbox') {
   .mini-row{display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
   .mini-row .thumb{width:40px;height:32px;border-radius:8px}
   .mini-name{font-size:.82rem;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── İstifadəçi bazası ── */
+.user-filters{display:flex;align-items:flex-end;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.user-filters .field{flex:0 1 170px}
+.user-filters .field.user-filter-q{flex:1 1 240px}
+.user-filter-actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.user-filters .input[type=date]{padding:.6rem .7rem;font-size:.82rem}
+.row.user-row{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.user-date{font-size:.72rem;color:var(--muted);white-space:nowrap;text-align:right;line-height:1.35}
+.user-date b{display:block;font-size:.83rem;font-weight:800;color:var(--text)}
+.user-pager{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.user-pager .pinfo{margin-right:auto;font-size:.75rem;color:var(--muted);font-weight:700}
+@media (max-width:860px){
+  .row.user-row{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .user-date{grid-column:2;text-align:left;white-space:normal;margin-top:.1rem}
+}
+@media (max-width:560px){
+  .user-filters .field{flex:1 1 100%}
+}
 
   /* ═════════ Flash / toast ═════════ */
   .flash-stack{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
@@ -1266,6 +1495,13 @@ if ($loggedIn && $activeTab === 'mailbox') {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
         <span data-i18n="admin_nav_brands"><?= e(__('admin_nav_brands', 'Brendlər')) ?></span>
         <span class="nav-count"><?= count($items) ?></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.8c0-2.3-1.9-4.2-4.2-4.2H7.2C4.9 14 3 15.9 3 18.2V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 20v-1.8c0-2-1.4-3.6-3.3-4M16.5 4.2a3.5 3.5 0 010 6.6"/></svg>
+        <span data-i18n="admin_nav_users"><?= e(__('admin_nav_users', 'İstifadəçi bazası')) ?></span>
+        <?php if ($users['available']): ?>
+          <span class="nav-count"><?= (int) $users['total'] ?></span>
+        <?php endif; ?>
       </button>
       <button type="button" class="nav-item" data-tab="form">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
@@ -1869,6 +2105,148 @@ if ($loggedIn && $activeTab === 'mailbox') {
       </div>
     </section>
 
+    <!-- ══════════ İSTİFADƏÇİ BAZASI ══════════ -->
+    <section class="tab-panel" data-panel="users">
+      <?php if ($users['error'] !== ''): ?>
+        <div class="flash error" style="margin-bottom:1rem">
+          <span><?= e($users['error']) ?></span>
+        </div>
+      <?php endif; ?>
+
+      <div class="stat-grid">
+        <a class="stat stat-link" href="#user-list" aria-controls="user-list" title="<?= e(__('admin_view_all', 'Hamısına bax')) ?>">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.8c0-2.3-1.9-4.2-4.2-4.2H7.2C4.9 14 3 15.9 3 18.2V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 20v-1.8c0-2-1.4-3.6-3.3-4M16.5 4.2a3.5 3.5 0 010 6.6"/></svg></div>
+          <div class="stat-value"><?= (int) $users['total'] ?></div>
+          <div class="stat-label" data-i18n="admin_users_total"><?= e(__('admin_users_total', 'Ümumi istifadəçi')) ?></div>
+          <span class="stat-link-hint" data-i18n="admin_view_all"><?= e(__('admin_view_all', 'Hamısına bax')) ?></span>
+        </a>
+        <div class="stat green">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div class="stat-value"><?= (int) $users['today'] ?></div>
+          <div class="stat-label" data-i18n="admin_users_today"><?= e(__('admin_users_today', 'Bugün qeydiyyat')) ?></div>
+        </div>
+        <div class="stat amber">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+          <div class="stat-value"><?= (int) $users['week'] ?></div>
+          <div class="stat-label" data-i18n="admin_users_week"><?= e(__('admin_users_week', 'Son 7 gün')) ?></div>
+        </div>
+        <div class="stat violet">
+          <div class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-7 4 4"/><path d="M3 21h18"/></svg></div>
+          <div class="stat-value"><?= (int) $users['month'] ?></div>
+          <div class="stat-label" data-i18n="admin_users_month"><?= e(__('admin_users_month', 'Son 30 gün')) ?></div>
+        </div>
+      </div>
+
+      <div class="card" id="user-list">
+        <div class="card-head">
+          <div>
+            <div class="card-title"><span data-i18n="admin_users_title"><?= e(__('admin_users_title', 'İstifadəçi bazası')) ?></span></div>
+            <div class="card-sub" data-i18n="admin_users_sub"><?= e(__('admin_users_sub', 'skyweb.az saytında qeydiyyatdan keçmiş istifadəçilər')) ?></div>
+          </div>
+          <div class="mono admin-muted" style="font-size:.7rem;color:var(--muted)">users</div>
+        </div>
+
+        <form method="get" action="index.php" class="user-filters">
+          <input type="hidden" name="tab" value="users">
+          <div class="field user-filter-q">
+            <label for="userQ" data-i18n="admin_users_search_ph"><?= e(__('admin_users_search_ph', 'Ad, e-poçt və ya telefon üzrə axtar')) ?></label>
+            <input type="search" id="userQ" name="q" value="<?= e($users['q']) ?>" placeholder="<?= e(__('admin_users_search_ph', 'Ad, e-poçt və ya telefon üzrə axtar')) ?>" maxlength="100" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="userFrom" data-i18n="admin_users_from"><?= e(__('admin_users_from', 'Tarixdən')) ?></label>
+            <input class="input" type="date" id="userFrom" name="from" value="<?= e($users['from']) ?>">
+          </div>
+          <div class="field">
+            <label for="userTo" data-i18n="admin_users_to"><?= e(__('admin_users_to', 'Tarixə qədər')) ?></label>
+            <input class="input" type="date" id="userTo" name="to" value="<?= e($users['to']) ?>">
+          </div>
+          <div class="user-filter-actions">
+            <button type="submit" class="btn btn-primary btn-sm" data-i18n="admin_users_apply"><?= e(__('admin_users_apply', 'Filtrlə')) ?></button>
+            <a class="btn btn-sm" href="index.php?tab=users" data-i18n="admin_users_reset"><?= e(__('admin_users_reset', 'Sıfırla')) ?></a>
+          </div>
+        </form>
+
+        <div class="card-sub" style="margin-bottom:.85rem">
+          <span data-i18n="admin_users_found"><?= e(__('admin_users_found', 'Tapıldı')) ?></span>:
+          <b><?= (int) $users['filtered'] ?></b> / <?= (int) $users['total'] ?>
+        </div>
+
+        <?php if (!$users['list']): ?>
+          <div class="empty">
+            <b data-i18n="admin_users_empty"><?= e(__('admin_users_empty', 'Seçilmiş filtrlər üzrə istifadəçi tapılmadı.')) ?></b>
+          </div>
+        <?php else: ?>
+          <div class="list">
+            <?php foreach ($users['list'] as $userRow): ?>
+              <?php
+                $userName  = trim((string) $userRow['fullname']) !== ''
+                    ? (string) $userRow['fullname']
+                    : __('admin_users_no_name', 'Adsız istifadəçi');
+                $userEmail = trim((string) ($userRow['email'] ?? ''));
+                $userPhone = trim((string) ($userRow['phone'] ?? ''));
+                $userRole  = (string) ($userRow['role'] ?? 'user');
+                $userIsAdm = ($userRole === 'admin');
+                $regTs     = strtotime((string) $userRow['created_at']);
+                $regDate   = $regTs ? date('d.m.Y', $regTs) : '';
+                $regTime   = $regTs ? date('H:i', $regTs) : (string) $userRow['created_at'];
+              ?>
+              <div class="row user-row">
+                <div class="thumb"><span class="thumb-initials"><?= e(mb_strtoupper(mb_substr($userName, 0, 2, 'UTF-8'), 'UTF-8')) ?></span></div>
+                <div class="row-main">
+                  <div class="row-name"><?= e($userName) ?></div>
+                  <div class="row-meta">
+                    <?php if ($userEmail !== ''): ?>
+                      <span dir="ltr"><?= e($userEmail) ?></span>
+                    <?php else: ?>
+                      <span data-i18n="admin_users_no_email"><?= e(__('admin_users_no_email', 'e-poçt yoxdur')) ?></span>
+                    <?php endif; ?>
+                    <?php if ($userPhone !== ''): ?>
+                      <span dir="ltr"> · <?= e($userPhone) ?></span>
+                    <?php endif; ?>
+                  </div>
+                  <div class="row-tags">
+                    <span class="badge <?= $userIsAdm ? 'owner' : '' ?>"><?= e($userIsAdm ? __('admin_users_role_admin', 'admin') : __('admin_users_role_user', 'istifadəçi')) ?></span>
+                    <?php if (!empty($userRow['is_verified'])): ?>
+                      <span class="badge on" data-i18n="admin_users_verified"><?= e(__('admin_users_verified', 'təsdiqlənmiş')) ?></span>
+                    <?php else: ?>
+                      <span class="badge off" data-i18n="admin_users_unverified"><?= e(__('admin_users_unverified', 'təsdiqlənməmiş')) ?></span>
+                    <?php endif; ?>
+                    <?php if (isset($userRow['is_active']) && !(int) $userRow['is_active']): ?>
+                      <span class="badge off" data-i18n="admin_users_inactive"><?= e(__('admin_users_inactive', 'deaktiv')) ?></span>
+                    <?php endif; ?>
+                    <a class="btn btn-danger btn-sm delete-user" data-uid="<?= (int) $userRow['id'] ?>" href="javascript:void(0)" data-i18n="admin_users_delete"><?= e(__('admin_users_delete', 'Sil')) ?></a>
+                  </div>
+                </div>
+                <div class="user-date">
+                  <b><?= e($regDate) ?></b>
+                  <span><?= e($regTime) ?></span>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <?php
+            $usersPageBase = ['tab' => 'users', 'q' => $users['q'], 'from' => $users['from'], 'to' => $users['to']];
+            $usersPageUrl  = static function (int $number) use ($usersPageBase): string {
+                return 'index.php?' . http_build_query(array_merge($usersPageBase, ['p' => $number]));
+            };
+          ?>
+          <div class="user-pager">
+            <span class="pinfo">
+              <span data-i18n="admin_users_page"><?= e(__('admin_users_page', 'Səhifə')) ?></span>
+              <?= (int) $users['page'] ?> / <?= (int) $users['pages'] ?>
+            </span>
+            <?php if ($users['page'] > 1): ?>
+              <a class="btn btn-sm" href="<?= e($usersPageUrl($users['page'] - 1)) ?>">&larr; <span data-i18n="admin_users_prev"><?= e(__('admin_users_prev', 'Əvvəlki')) ?></span></a>
+            <?php endif; ?>
+            <?php if ($users['page'] < $users['pages']): ?>
+              <a class="btn btn-sm" href="<?= e($usersPageUrl($users['page'] + 1)) ?>"><span data-i18n="admin_users_next"><?= e(__('admin_users_next', 'Sonrakı')) ?></span> &rarr;</a>
+            <?php endif; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+    </section>
+
     <!-- ══════════ TƏHLÜKƏSİZLİK ══════════ -->
     <section class="tab-panel" data-panel="security">
       <div class="card">
@@ -1925,6 +2303,26 @@ if ($loggedIn && $activeTab === 'mailbox') {
   </div>
 </div>
 
+<div class="modal" id="usersModal" aria-hidden="true">
+  <div class="modal-bg" data-users-close></div>
+  <div class="modal-card users-modal-card" role="dialog" aria-modal="true" aria-labelledby="usersModalTitle">
+    <div class="users-modal-head">
+      <div>
+        <h3 id="usersModalTitle" data-i18n="admin_users_title"><?= e(__('admin_users_title', 'İstifadəçi bazası')) ?></h3>
+        <p id="usersModalSub"><?= e(__('admin_users_sub', 'skyweb.az saytında qeydiyyatdan keçmiş istifadəçilər')) ?></p>
+      </div>
+      <button type="button" class="users-modal-close" data-users-close aria-label="<?= e(__('admin_cancel', 'Ləğv et')) ?>">&times;</button>
+    </div>
+    <div class="users-modal-search">
+      <input type="search" id="usersModalQ" placeholder="<?= e(__('admin_users_search_ph', 'Ad, e-poçt və ya telefon üzrə axtar')) ?>" data-i18n-placeholder="admin_users_search_ph" autocomplete="off" maxlength="100">
+    </div>
+    <div class="users-modal-list" id="usersModalList"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-users-close data-i18n="admin_cancel_short"><?= e(__('admin_cancel', 'Ləğv et')) ?></button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1936,6 +2334,7 @@ if ($loggedIn && $activeTab === 'mailbox') {
     dashboard: <?= json_encode(__('admin_nav_dashboard', 'İcmal')) ?>,
     mailbox: <?= json_encode(__('admin_nav_mailbox', 'Poçt qutusu')) ?>,
     brands: <?= json_encode(__('admin_nav_brands', 'Brendlər')) ?>,
+    users: <?= json_encode(__('admin_nav_users', 'İstifadəçi bazası')) ?>,
     form: <?= json_encode($editItem !== null ? __('admin_edit_brand', 'Brendi redaktə et') : __('admin_nav_new', 'Yeni brend')) ?>,
     security: <?= json_encode(__('admin_nav_security', 'Təhlükəsizlik')) ?>
   };
@@ -1982,6 +2381,34 @@ if ($loggedIn && $activeTab === 'mailbox') {
 
   showTab(<?= json_encode($activeTab) ?>, false);
 
+  /* ── İstifadəçi silme handler ── */
+  document.querySelectorAll('.delete-user').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var uid = btn.getAttribute('data-uid');
+      if (!window.confirm('<?= json_encode(__('admin_users_delete', 'Sil')) ?>')) { return; }
+      fetch('index.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: 'tab=users&action=delete_user&uid=' + uid + '&csrf=' + <?= json_encode(csrf_token()) ?>
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.ok) {
+          sky_admin_flash('success', data.msg || '<?= json_encode(__('admin_users_delete', 'Sil')) ?>');
+          location.reload();
+        } else {
+          sky_admin_flash('error', data.error || '<?= json_encode(__('admin_users_db_error', 'Verilənlər bazasından istifadəçi silinərkən xəta baş verdi.')) ?>');
+        }
+      })
+      .catch(function () {
+        sky_admin_flash('error', '<?= json_encode(__('admin_users_db_error', 'Verilənlər bazasından istifadəçi silinərkən xəta baş Verdi.')) ?>');
+      });
+    });
+  });
+
   /* ── Flash toast-ları ── */
   document.querySelectorAll('.flash .x').forEach(function (x) {
     x.addEventListener('click', function () { x.closest('.flash').remove(); });
@@ -1991,6 +2418,148 @@ if ($loggedIn && $activeTab === 'mailbox') {
       setTimeout(function () { f.style.transition = 'opacity .35s, transform .35s'; f.style.opacity = '0'; f.style.transform = 'translateY(-6px)'; setTimeout(function () { f.remove(); }, 380); }, i * 120);
     });
   }, 5200);
+
+  /* ── İstifadəçi axtarışı: adı yazdıqca nəticələr avtomatik çıxır ── */
+  var userForm = document.querySelector('.user-filters');
+  if (userForm) {
+    var userQ = document.getElementById('userQ');
+    var userTimer = null;
+    var lastUserQ = userQ ? userQ.value : '';
+    if (userQ) {
+      userQ.addEventListener('input', function () {
+        clearTimeout(userTimer);
+        userTimer = setTimeout(function () {
+          if (userQ.value === lastUserQ) { return; }
+          userForm.submit();
+        }, 450);
+      });
+      if (lastUserQ !== '') {
+        userQ.focus({ preventScroll: true });
+        try { userQ.setSelectionRange(userQ.value.length, userQ.value.length); } catch (e) {}
+      }
+    }
+    userForm.querySelectorAll('input[type=date]').forEach(function (d) {
+      d.addEventListener('change', function () { userForm.submit(); });
+    });
+  }
+
+  /* ── "Hamısına bax" → bütün istifadəçilərin adları modalı ── */
+  var usersModal = document.getElementById('usersModal');
+  var usersModalList = document.getElementById('usersModalList');
+  var usersModalSub = document.getElementById('usersModalSub');
+  var usersModalQ = document.getElementById('usersModalQ');
+  var usersCache = null;
+  var usersSubBase = usersModalSub ? usersModalSub.textContent : '';
+  var usersTxt = {
+    noName: <?= json_encode(__('admin_users_no_name', 'Adsız istifadəçi')) ?>,
+    noEmail: <?= json_encode(__('admin_users_no_email', 'e-poçt yoxdur')) ?>,
+    empty: <?= json_encode(__('admin_users_empty', 'Seçilmiş filtrlər üzrə istifadəçi tapılmadı.')) ?>,
+    error: <?= json_encode(__('admin_users_db_error', 'Verilənlər bazasından istifadəçi məlumatlarını oxumaq alınmadı.')) ?>,
+    loading: <?= json_encode(__('admin_loading', 'Yüklənir…')) ?>
+  };
+
+  function usersInitials(name) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    var out = '';
+    for (var i = 0; i < parts.length && out.length < 2; i++) { out += parts[i].charAt(0).toLocaleUpperCase(); }
+    return out || '?';
+  }
+  function usersDate(value) {
+    var s = String(value || '');
+    if (s.length >= 16) { return s.substr(8, 2) + '.' + s.substr(5, 2) + '.' + s.substr(0, 4) + ' ' + s.substr(11, 5); }
+    return s;
+  }
+  function renderUsersModal() {
+    if (!usersModalList || !usersCache) { return; }
+    var q = (usersModalQ ? usersModalQ.value : '').trim().toLowerCase();
+    var all = usersCache.users || [];
+    var rows = all.filter(function (u) {
+      if (!q) { return true; }
+      return String(u.name || '').toLowerCase().indexOf(q) !== -1 || String(u.email || '').toLowerCase().indexOf(q) !== -1;
+    });
+    if (usersModalSub) { usersModalSub.textContent = usersSubBase + ' — ' + rows.length + ' / ' + (usersCache.total || 0); }
+    usersModalList.textContent = '';
+    if (!rows.length) {
+      var emptyEl = document.createElement('div');
+      emptyEl.className = 'users-modal-empty';
+      emptyEl.textContent = usersTxt.empty;
+      usersModalList.appendChild(emptyEl);
+      return;
+    }
+    rows.forEach(function (u) {
+      var row = document.createElement('div');
+      row.className = 'users-modal-row';
+      var av = document.createElement('span');
+      av.className = 'users-modal-avatar';
+      av.textContent = usersInitials(u.name);
+      var main = document.createElement('span');
+      main.className = 'users-modal-main';
+      var nm = document.createElement('b');
+      nm.textContent = u.name || usersTxt.noName;
+      var em = document.createElement('small');
+      em.textContent = u.email || usersTxt.noEmail;
+      if (u.email) { em.setAttribute('dir', 'ltr'); }
+      main.appendChild(nm);
+      main.appendChild(em);
+      var dt = document.createElement('span');
+      dt.className = 'users-modal-date';
+      dt.textContent = usersDate(u.date);
+      row.appendChild(av);
+      row.appendChild(main);
+      row.appendChild(dt);
+      usersModalList.appendChild(row);
+    });
+  }
+  function loadUsersModal() {
+    if (!usersModalList) { return; }
+    if (usersCache) { renderUsersModal(); return; }
+    usersModalList.textContent = '';
+    var loadEl = document.createElement('div');
+    loadEl.className = 'users-modal-empty';
+    loadEl.textContent = usersTxt.loading;
+    usersModalList.appendChild(loadEl);
+    fetch('index.php?ajax=users', { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) { throw new Error((data && data.error) || usersTxt.error); }
+        usersCache = data;
+        renderUsersModal();
+      })
+      .catch(function (err) {
+        usersModalList.textContent = '';
+        var errEl = document.createElement('div');
+        errEl.className = 'users-modal-empty';
+        errEl.textContent = (err && err.message) ? err.message : usersTxt.error;
+        usersModalList.appendChild(errEl);
+      });
+  }
+  function openUsersModal() {
+    if (!usersModal) { window.location.hash = 'user-list'; return; }
+    usersModal.classList.add('is-open');
+    usersModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (usersModalQ) { usersModalQ.value = ''; }
+    loadUsersModal();
+    if (usersModalQ) { usersModalQ.focus(); }
+  }
+  function closeUsersModal() {
+    if (!usersModal) { return; }
+    usersModal.classList.remove('is-open');
+    usersModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  if (usersModal) {
+    document.querySelectorAll('a.stat-link[href="#user-list"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openUsersModal(); });
+    });
+    usersModal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-users-close]')) { closeUsersModal(); }
+    });
+    if (usersModalQ) { usersModalQ.addEventListener('input', renderUsersModal); }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && usersModal.classList.contains('is-open')) { closeUsersModal(); }
+    });
+  }
 
   /* ── Axtarış + filtr ── */
   var search = document.getElementById('brandSearch');

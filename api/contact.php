@@ -56,6 +56,15 @@ try {
         ':message' => $message ?: null,
     ]);
 
+    // Cavabı dərhal göndər; e-poçt bildirişi cavab bağlandıqdan sonra icra olunur.
+    echo json_encode(['success' => true, 'message' => __('contact_success', 'Müraciətiniz uğurla göndərildi!')]);
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    if (function_exists('fastcgi_finish_request')) {
+        @fastcgi_finish_request();
+    } elseif (function_exists('litespeed_finish_request')) {
+        @litespeed_finish_request();
+    }
+
     // Admin paneldəki info@skyweb.az poçt qutusuna da bildiriş göndər.
     try {
         $mailBody = "Saytın əlaqə formundan yeni müraciət\n"
@@ -65,8 +74,6 @@ try {
     } catch (Throwable $e) {
         error_log('[Contact API] mail: ' . $e->getMessage());
     }
-
-    echo json_encode(['success' => true, 'message' => __('contact_success', 'Müraciətiniz uğurla göndərildi!')]);
 
 } catch (Throwable $e) {
     error_log('[Contact API] ' . $e->getMessage());

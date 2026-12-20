@@ -2,7 +2,19 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-19 (avtobioqrafiya çap/PDF düzəlişi + mobil dəstək) ✅**
+Son yenilənmə: **2026-12-21 (SkyWeb Satış Elanları — ayrı elan platforması `elanlar/`) ✅**
+
+## 2026-12-21 — SkyWeb Satış Elanları (`elanlar/`) ✅
+
+- **Məqsəd:** SkyWeb daxilində ayrı, tam funksional satış elanları platforması (Tap.az funksional/visual referans, orijinal SkyWeb dizaynı).
+- **Yeni fayllar:** `elanlar/` — `bootstrap.php` (sxem, kateqoriyalar/ikonlar, helper-lər, header/footer, kart komponenti), `index.php` (hero+axtarış, 12 kateqoriya, son/seçilmiş elanlar, mağazalar, addımlar, CTA), `elanlar.php` (axtarış+filtrlər+sıralama+səhifələmə), `elan.php` (qalereya, təsvir, xüsusiyyətlər, telefon reveal, seçilmiş, mesaj, bənzər elanlar), `ad-lib.php` (validasiya), `yerlesdir.php` (elan yerləşdirmə, login tələb olunur, 10 şəkilə qədər drag&drop), `redakte.php` (redaktə/şəkilləri sil/əlavə et/sil), `hesabim.php` (statistika, elanlarım, seçilmişlər, mağaza; satıldı/arxiv/aktiv/sil), `mesajlar.php` (söhbətlər + cavab), `magazalar.php` (mağaza kataloqu + yarat/redaktə), `magaza.php` (publik mağaza vitrini), `admin.php` (moderasiya: təsdiq/rədd/seçilmiş/sil, mağaza blok/sil), `ajax.php` (seçilmiş toggle JSON), `assets/classifieds.css`, `assets/classifieds.js`.
+- **Auth dəyişikliyi (minimal):** `auth/login.php` `return` parametrini təhlükəsiz yoxlayır və hidden input kimi ötürür; `auth/login-process.php` uğurlu girişdə `return` varsa oraya yönləndirir (`/` ilə başlayan lokal yol və ya `SITE_URL/...`; `//` və `\` rədd olunur). Admin girişi və email verification axını dəyişməyib.
+- **Ana səhifə:** `index.php`-də yalnız tagline ilə `hero-main-row` arasında «SkyWeb Satış Elanları» link zolağı (inline `<style>` ilə, digər bölmələrə toxunulmayıb).
+- **Baza:** 5 yeni cədvəl (`sky_ads`, `sky_ad_images`, `sky_favorites`, `sky_messages`, `sky_stores`) avtomatik `el_ensure_schema()` ilə; `database/classifieds_schema.sql` + `database/migrate_classifieds.php`; `sky_stores.email` üçün yüngül ALTER migrasiyası.
+- **Upload təhlükəsizliyi:** `uploads/classifieds/.htaccess` — PHP/skript icrası qadağan; yükləmə `finfo` + `getimagesize`, JPG/PNG/WEBP/GIF, 5 MB, maks. 10, təsadüfi fayl adı.
+- **Test:** `php -l` bütün fayllar təmiz; `scratch/classifieds_smoke.php` 15/15 PASS; `scratch/classifieds_flow.php` (müvəqqəti istifadəçilərlə tam E2E, sonunda təmizlənir) ALL PASS; Chrome headless screenshot (`elanlar/` və ana səhifə linki) vizual olaraq qaydasındadır.
+- **Qeyd:** İstifadəçi sorğusunun «The publishing form must support:» hissəsi kəsilmişdi — standart elan sahələri (başlıq, təsvir, qiymət/valyuta/qiymət növü, vəziyyət, kateqoriya+alt kateqoriya, şəhər/ünvan, çatdırılma, 10 şəkil, əlaqə adı/telefon/e-poçt, telefonu göstər, mağaza altında yerləşdirmə) tətbiq edildi.
+- **Növbəti addım (istəyə bağlı):** demo elanlarla seed skripti və ya əlavə filtr sahələri; Hosting.az-a yükləmə istifadəçi tərəfindən əl ilə.
 
 ## 2026-12-19 — Avtobioqrafiya: çap / PDF işləmir (masaüstü + telefon) ✅
 

@@ -103,26 +103,31 @@ $GLOBAL_TRANSLATIONS = array_merge($translations_fallback, $translations_current
 
 /**
  * Literal translation layer — covers hardcoded strings that never received keys.
- * Loaded once; also exposed to JavaScript by render_i18n_script().
+ * Loaded lazily so pages/APIs in AZ (or endpoints that never translate
+ * literals) do not parse the ~260 KB dictionary on every request.
  */
-$SKY_EXTRA_I18N = [];
-$_extra_file = dirname(__DIR__) . '/config/i18n-literals.php';
-if (file_exists($_extra_file)) {
-    $SKY_EXTRA_I18N = require $_extra_file;
+$SKY_EXTRA_I18N = null;
+function sky_extra_i18n(): array {
+    global $SKY_EXTRA_I18N;
+    if (is_array($SKY_EXTRA_I18N)) return $SKY_EXTRA_I18N;
+    $file = dirname(__DIR__) . '/config/i18n-literals.php';
+    $loaded = is_file($file) ? require $file : [];
+    $SKY_EXTRA_I18N = is_array($loaded) ? $loaded : [];
+    return $SKY_EXTRA_I18N;
 }
-unset($_extra_file);
 
 /**
  * Translate a raw Azerbaijani literal using the extra literal dictionary.
  * Exact match first, then a match against AZ dictionary values (reverse lookup).
  */
 function sky_literal_translate(string $text, ?string $lang = null): string {
-    global $SKY_EXTRA_I18N, $translations_fallback, $GLOBAL_TRANSLATIONS;
+    global $translations_fallback, $GLOBAL_TRANSLATIONS;
     $lang = $lang ?: CURRENT_LANG;
     if ($lang === 'az') return $text;
 
     $key = trim($text);
-    $literals = $SKY_EXTRA_I18N['literals'] ?? [];
+    $extra = sky_extra_i18n();
+    $literals = $extra['literals'] ?? [];
     if (isset($literals[$key]) && is_array($literals[$key])) {
         return $literals[$key][$lang] ?? $literals[$key]['az'] ?? $text;
     }
@@ -142,9 +147,12 @@ function sky_literal_translate(string $text, ?string $lang = null): string {
 
 /** Build the AZ → active-language literal map used by both SSR and client-facing helpers. */
 function sky_literal_map(?string $lang = null): array {
-    global $SKY_EXTRA_I18N, $translations_fallback, $GLOBAL_TRANSLATIONS;
+    global $translations_fallback, $GLOBAL_TRANSLATIONS;
     $lang = $lang ?: CURRENT_LANG;
     if ($lang === 'az') return [];
+
+    static $mapCache = [];
+    if (isset($mapCache[$lang])) return $mapCache[$lang];
 
     // Helpers may be called with an explicit language that differs from the
     // request language (saved-CV translation, CLI tests). Load that dictionary
@@ -160,8 +168,9 @@ function sky_literal_map(?string $lang = null): array {
         $targetDict = $GLOBAL_TRANSLATIONS;
     }
 
+    $extra = sky_extra_i18n();
     $map = [];
-    foreach (($SKY_EXTRA_I18N['literals'] ?? []) as $az => $row) {
+    foreach (($extra['literals'] ?? []) as $az => $row) {
         if (is_array($row) && isset($row[$lang]) && $row[$lang] !== $az) $map[$az] = $row[$lang];
     }
     foreach (($translations_fallback ?? []) as $key => $az) {
@@ -171,7 +180,7 @@ function sky_literal_map(?string $lang = null): array {
         $to = $targetDict[$key];
         if (is_string($to) && $to !== '' && $to !== $az) $map[$az] = $to;
     }
-    return $map;
+    return $mapCache[$lang] = $map;
 }
 
 /**
@@ -233,7 +242,7 @@ function sky_translate_document_html(string $html, ?string $lang = null): string
     if (!$map) return $html;
 
     $protected = [];
-    $html = preg_replace_callback(
+    $protectedResult = preg_replace_callback(
         '/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*>|<!--[\s\S]*?-->|<([a-zA-Z][\w:-]*)\b[^>]*\bdata-sky-no-translate\b[^>]*>[\s\S]*?<\/\1>/i',
         static function (array $m) use (&$protected): string {
             $token = '@@SKY_PROTECTED_' . count($protected) . '@@';
@@ -242,45 +251,49 @@ function sky_translate_document_html(string $html, ?string $lang = null): string
         },
         $html
     );
+    if ($protectedResult === null) return $html;
+    $sourceHtml = $protectedResult;
 
-    $sourceHtml = $html;
-    $html = sky_literal_replace($sourceHtml, $map);
+    // Single pass over the document instead of one preg_match_all +
+    // preg_replace per dictionary key (previously >1000 full-page regex runs).
+    $used = [];
+    foreach ($map as $az => $to) {
+        if (is_string($az) && $az !== '' && strpos($sourceHtml, $az) !== false) $used[$az] = $to;
+    }
 
-    // Record the exact AZ source that produced each translated string on THIS
-    // page. Clients use this page-specific reverse map to restore the right
-    // wording when several AZ phrases share one translation (e.g. "Order").
-    // Only keys actually present on the page are considered, longest first, and
-    // matching uses the same letter-boundary rule as sky_literal_replace().
-    $keys = array_keys($map);
-    usort($keys, static function ($a, $b): int {
-        return mb_strlen((string)$b, 'UTF-8') <=> mb_strlen((string)$a, 'UTF-8');
-    });
-    $counts = [];
-    $work = $sourceHtml;
-    foreach ($keys as $az) {
-        if (!is_string($az) || $az === '' || strpos($work, $az) === false) continue;
-        $pattern = '/(?<!\p{L})' . preg_quote($az, '/') . '(?!\p{L})/u';
-        $n = preg_match_all($pattern, $work);
-        if (!$n) continue;
-        $target = $map[$az];
-        if (!isset($counts[$target])) $counts[$target] = [];
-        $counts[$target][$az] = $n;
-        // Mask this match so shorter keys inside it are not counted again.
-        $work = preg_replace_callback($pattern, static function (array $m): string {
-            return str_repeat("\x01", strlen($m[0]));
-        }, $work) ?? $work;
+    $html = $sourceHtml;
+    $reverse = [];
+    if ($used) {
+        uksort($used, static function ($a, $b): int {
+            return mb_strlen((string)$b, 'UTF-8') <=> mb_strlen((string)$a, 'UTF-8');
+        });
+        $parts = [];
+        foreach ($used as $az => $to) {
+            $parts[] = preg_quote((string)$az, '/');
+        }
+        $pattern = '/(?<!\p{L})(?:' . implode('|', $parts) . ')(?!\p{L})/u';
+        $counts = [];
+        $translated = preg_replace_callback($pattern, static function (array $m) use ($used, &$counts): string {
+            $az = $m[0];
+            $target = (string)($used[$az] ?? $az);
+            if (!isset($counts[$target])) $counts[$target] = [];
+            $counts[$target][$az] = ($counts[$target][$az] ?? 0) + 1;
+            return $target;
+        }, $sourceHtml);
+        if ($translated !== null) $html = $translated;
+
+        // Page-specific target → source map; longest/most frequent AZ source wins.
+        foreach ($counts as $target => $sources) {
+            arsort($sources);
+            $reverse[$target] = array_key_first($sources);
+        }
     }
 
     if ($protected) $html = strtr($html, $protected);
 
     // Expose the page-specific target → source map to sky-i18n.js. It is added
     // after translation, so it never becomes part of the translated text.
-    if ($counts) {
-        $reverse = [];
-        foreach ($counts as $target => $sources) {
-            arsort($sources);
-            $reverse[$target] = array_key_first($sources);
-        }
+    if ($reverse) {
         $payload = json_encode(
             ['lang' => $lang, 'map' => $reverse],
             JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
@@ -377,18 +390,24 @@ function sky_is_homepage(): bool {
 function render_i18n_script(): string {
     require_once __DIR__ . '/i18n-payload.php';
 
-    $json = json_encode(
-        sky_i18n_payload(),
-        JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
-    );
-    $sig = $json === false ? '0' : md5($json);
+    // Content signature is derived from file metadata; no need to load all
+    // dictionaries and JSON-encode 500+ KB just to render a script tag.
+    $sig = sky_i18n_signature();
     $base = defined('SITE_URL') ? rtrim(SITE_URL, '/') : '';
 
-    // Served dynamically from lang/*.php with a content-signature version.
-    // This cannot go stale on deployment (the old generated file was ignored
-    // by git and often stayed without the mail_* keys, causing raw keys to be
-    // written over the server-rendered modal labels).
-    return '<script src="' . e($base . '/i18n-data.php?v=' . $sig) . '"></script>';
+    $fontsUrl = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900'
+              . '&family=Outfit:wght@300;400;500;600;700;800;900'
+              . '&family=JetBrains+Mono:wght@400;600&display=swap';
+
+    // Fonts load asynchronously (preload → stylesheet) instead of a blocking
+    // @import chain inside sky.css. Dictionary scripts are deferred so they
+    // never block first paint.
+    return '<link rel="preconnect" href="https://fonts.googleapis.com">'
+         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         . '<link rel="preload" as="style" href="' . e($fontsUrl) . '"'
+         . ' onload="this.onload=null;this.rel=\'stylesheet\'">'
+         . '<noscript><link rel="stylesheet" href="' . e($fontsUrl) . '"></noscript>'
+         . '<script defer src="' . e($base . '/i18n-data.php?v=' . $sig) . '"></script>';
 }
 
 /**

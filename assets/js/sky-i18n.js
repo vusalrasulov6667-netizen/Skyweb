@@ -252,8 +252,10 @@
     translating = true;
     try {
       walkTextNodes(root || document.body, lang, from);
-      const scope = root && root.nodeType === 1 ? [root].concat(Array.prototype.slice.call(root.querySelectorAll('*'))) :
-        Array.prototype.slice.call(document.querySelectorAll('body *'));
+      const attrSelector = '[placeholder],[title],[aria-label],[alt],[value]';
+      const scope = root && root.nodeType === 1
+        ? (root.matches && root.matches(attrSelector) ? [root] : []).concat(Array.prototype.slice.call(root.querySelectorAll(attrSelector)))
+        : Array.prototype.slice.call(document.querySelectorAll(attrSelector));
       scope.forEach(function (el) {
         if (isSkippable(el)) return;
         TRACKED_ATTRS.forEach(function (attr) {
@@ -291,9 +293,15 @@
 
   // Watch for dynamically created content (SkyBot bubbles, CV preview, toasts…)
   let obsTimer = null;
-  function observeDynamicContent () {
+  let dynamicObserver = null;
+  function observeDynamicContent (lang) {
     if (!('MutationObserver' in window)) return;
-    const obs = new MutationObserver(function (mutations) {
+    if (lang === 'az') {
+      if (dynamicObserver) { dynamicObserver.disconnect(); dynamicObserver = null; }
+      return;
+    }
+    if (dynamicObserver) return;
+    dynamicObserver = new MutationObserver(function (mutations) {
       if (translating || activeLang === 'az') return;
       let changed = false;
       for (let i = 0; i < mutations.length; i++) {
@@ -305,25 +313,27 @@
       if (!changed) return;
       if (obsTimer) clearTimeout(obsTimer);
       obsTimer = setTimeout(function () {
+        const langNow = activeLang;
+        if (langNow === 'az') return;
         mutations.forEach(function (m) {
           if (m.type === 'characterData' && m.target && m.target.parentElement) {
-            applyLiterals(m.target.parentElement, activeLang);
+            applyLiterals(m.target.parentElement, langNow);
           }
           if (m.type === 'attributes' && m.target && m.target.nodeType === 1) {
-            applyLiterals(m.target, activeLang);
+            applyLiterals(m.target, langNow);
           }
           Array.prototype.forEach.call(m.addedNodes || [], function (node) {
             if (!node) return;
             if (node.nodeType === 3) {
-              if (node.parentElement) applyLiterals(node.parentElement, activeLang);
+              if (node.parentElement) applyLiterals(node.parentElement, langNow);
               return;
             }
-            if (node.nodeType === 1) applyLiterals(node, activeLang);
+            if (node.nodeType === 1) applyLiterals(node, langNow);
           });
         });
-      }, 40);
+      }, 80);
     });
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TRACKED_ATTRS });
+    dynamicObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TRACKED_ATTRS });
   }
 
   // ── Document title ─────────────────────────────────────────────────
@@ -412,6 +422,7 @@
 
     applyLiterals(document.body, lang, from);
     renderedLang = lang;
+    observeDynamicContent(lang);
     document.dispatchEvent(new CustomEvent('sky-lang-changed', { detail: { lang: lang } }));
   }
 
@@ -494,17 +505,22 @@
 
   function switchLang (lang) {
     if (!SUPPORTED.includes(lang) || lang === activeLang) return;
-    withFade(function () {
-      applyLang(lang, renderedLang);
-      updateSwitcherUI(lang);
-      syncUrl(lang);
-      persist(lang);
-      document.querySelectorAll('#sky-lang-selector').forEach(function (dd) {
-        dd.classList.remove('open');
-        const btn = dd.querySelector('.sky-lang-btn');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
+    // Apply immediately: the old 120 ms fade delay only made the switch feel
+    // frozen while the page was already blocked by DOM translation work.
+    applyLang(lang, renderedLang);
+    updateSwitcherUI(lang);
+    syncUrl(lang);
+    persist(lang);
+    document.querySelectorAll('#sky-lang-selector').forEach(function (dd) {
+      dd.classList.remove('open');
+      const btn = dd.querySelector('.sky-lang-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     });
+    const body = document.body;
+    if (body) {
+      body.style.transition = '';
+      body.style.opacity = '';
+    }
   }
 
   // ── Hard scope guard: no legacy language pills anywhere ───────────
@@ -545,9 +561,18 @@
     activeLang = lang;
     renderedLang = lang;
     localStorage.setItem('sky_lang', lang);
-    applyLang(lang, lang);
+    // The server already rendered the page in the detected language. On a
+    // fresh load there is nothing to re-translate; walking the whole DOM and
+    // all text nodes here was the main startup freeze. Only apply when the
+    // document has no SSR language marker.
+    const htmlLang = document.documentElement.lang;
+    if (!htmlLang || !SUPPORTED.includes(htmlLang) || htmlLang !== lang) {
+      applyLang(lang, lang);
+    } else {
+      document.documentElement.lang = lang;
+      observeDynamicContent(lang);
+    }
     updateSwitcherUI(lang);
-    observeDynamicContent();
 
     document.addEventListener('click', function (e) {
       const target = e.target.closest('.sky-lang-option, .sky-lang-mobile-item, [data-sky-lang-switch]');

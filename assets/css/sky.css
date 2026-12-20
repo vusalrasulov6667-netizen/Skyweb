@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* ── Google Fonts ─────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
 
 /* ── CSS Dəyişənləri (Design Tokens) ─────────────────────── */
 :root {
@@ -45,7 +45,10 @@
 /* ── Reset & Base ─────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   font-family: var(--font-main);
@@ -4884,4 +4887,34 @@ select:-webkit-autofill:focus {
   .navbar .logo-icon { height: 30px; }
   .navbar .logo-text { font-size: 1.18rem; }
   .navbar .hamburger { padding: 0.4rem 0.25rem; }
+}
+
+/* ── Performance guards (mobile / reduced motion) ─────────────── */
+@media (max-width: 768px) {
+  .navbar, .mobile-nav, .skyweb-slider-flow, .toast, .glass-card,
+  .sky-lang-menu, .custom-options-container, .hero-btn-tooltip,
+  .payment-overlay, .hud-metric-pill, .sky-demos-modal-overlay,
+  .sky-demo-media-badge, .sky-demo-live, .autobio-modal-overlay,
+  #svc-info-popup-overlay, .walkthrough-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .navbar { background: rgba(8, 13, 26, 0.94) !important; }
+  .skyweb-slider-flow { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .navbar, .mobile-nav, .skyweb-slider-flow, .toast, .glass-card,
+  .sky-lang-menu, .custom-options-container, .hero-btn-tooltip,
+  .payment-overlay, .hud-metric-pill, .sky-demos-modal-overlay,
+  .sky-demo-media-badge, .sky-demo-live, .autobio-modal-overlay,
+  #svc-info-popup-overlay, .walkthrough-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }

@@ -47,6 +47,55 @@ if (!function_exists('sky_i18n_payload')) {
     }
 }
 
+if (!function_exists('sky_i18n_signature')) {
+    /**
+     * Cheap version signature based on source file metadata. Changes whenever
+     * any language dictionary or literal file is deployed.
+     */
+    function sky_i18n_signature(): string {
+        $root = dirname(__DIR__);
+        $parts = [];
+        foreach (['lang/az.php', 'lang/en.php', 'lang/ru.php', 'lang/tr.php', 'config/i18n-literals.php'] as $rel) {
+            $p = $root . '/' . $rel;
+            $parts[] = $rel . ':' . (@filemtime($p) ?: 0) . ':' . (@filesize($p) ?: 0);
+        }
+        return md5(implode('|', $parts));
+    }
+}
+
+if (!function_exists('sky_i18n_payload_json')) {
+    /**
+     * Cached JSON payload. The dictionaries + literals are parsed and encoded
+     * once per deployment/version and then served from a disk cache instead of
+     * rebuilding a 550+ KB payload on every request.
+     */
+    function sky_i18n_payload_json(): string {
+        $sig = sky_i18n_signature();
+        $cacheDir = __DIR__ . '/cache';
+        $cacheFile = $cacheDir . '/i18n-payload-' . $sig . '.json';
+        $cached = @file_get_contents($cacheFile);
+        if (is_string($cached) && $cached !== '') return $cached;
+        if (!function_exists('sky_i18n_payload')) return '{"dicts":{},"reverse":{},"literals":{},"ab":{}}';
+
+        $json = json_encode(
+            sky_i18n_payload(),
+            JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
+        );
+        if ($json === false) return '{"dicts":{},"reverse":{},"literals":{},"ab":{}}';
+
+        if (!is_dir($cacheDir)) @mkdir($cacheDir, 0775, true);
+        $tmp = $cacheFile . '.' . getmypid() . '.tmp';
+        if (@file_put_contents($tmp, $json, LOCK_EX) !== false) {
+            @rename($tmp, $cacheFile);
+            // Remove payloads from older versions to keep disk usage bounded.
+            foreach ((array) @glob($cacheDir . '/i18n-payload-*.json') as $old) {
+                if ($old !== $cacheFile) @unlink($old);
+            }
+        }
+        return $json;
+    }
+}
+
 if (!function_exists('sky_i18n_assign_js')) {
     function sky_i18n_assign_js(): string {
         return 'window.__SKY_I18N__ = window.__SKY_I18N_DATA__.dicts;'

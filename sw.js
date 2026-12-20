@@ -1,9 +1,9 @@
-﻿// sw.js — app-shell cache for static assets only.
-// HTML/PHP pages are NEVER cached: a cached demo page could replay an old
-// language switcher long after it was removed from the source.
-// v4: Canlı Viktorina assets are part of the shell; bumping the name forces
-// phones with an old cache-first worker to drop their stale assets.
-const CACHE_NAME = 'skyweb-shell-v8';
+﻿// sw.js — bounded static-asset cache for same-origin assets only.
+// HTML/PHP pages are NEVER cached: a cached page could replay stale markup or
+// an old language switcher. Cross-origin responses (Unsplash, flagcdn, fonts)
+// are never stored, so Cache Storage cannot grow without limit.
+const CACHE_NAME = 'skyweb-shell-v9';
+const MAX_CACHE_ENTRIES = 80;
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './assets/css/sky.css',
@@ -11,6 +11,15 @@ const ASSETS_TO_CACHE = [
   './assets/js/auth-ajax.js',
   './assets/js/sky-i18n.js'
 ];
+
+function trimCache(cache) {
+  return cache.keys().then((keys) => {
+    if (keys.length <= MAX_CACHE_ENTRIES) return;
+    return Promise.all(
+      keys.slice(0, keys.length - MAX_CACHE_ENTRIES).map((req) => cache.delete(req))
+    );
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -32,28 +41,35 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  const url = new URL(request.url);
+  if (request.method !== 'GET') return;
 
-  if (request.method !== 'GET' || !url.protocol.startsWith('http')) {
-    return;
-  }
+  let url;
+  try { url = new URL(request.url); } catch (e) { return; }
 
-  // Never intercept documents — always go to the network so visitors see the
-  // current HTML (no stale pills, no stale markup of any kind).
+  // Only cache same-origin static assets under /assets/ (and the root icon).
+  if (url.origin !== self.location.origin) return;
+  if (!/\/(?:assets|icon\.svg)(?:\/|$)/.test(url.pathname)) return;
+
+  // Never intercept documents or PHP endpoints.
   const acceptsHtml = (request.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (request.mode === 'navigate' || acceptsHtml || /\.php(?:[?#]|$)/.test(url.pathname)) {
     return;
   }
 
   event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response && response.status === 200 && (response.type === 'basic' || response.type === 'cors')) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(request).then((cached) => {
+        const network = fetch(request)
+          .then((response) => {
+            if (response && response.status === 200 && response.type === 'basic') {
+              const copy = response.clone();
+              cache.put(request, copy).then(() => trimCache(cache)).catch(() => {});
+            }
+            return response;
+          })
+          .catch(() => cached || Response.error());
+        return cached || network;
       })
-      .catch(() => caches.match(request).then((cached) => cached || Response.error()))
+    )
   );
 });

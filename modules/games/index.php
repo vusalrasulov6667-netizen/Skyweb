@@ -23,7 +23,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
   <?= render_i18n_script() ?>
-  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
+  <script defer src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <style>
     .games-page { padding-top: 90px; min-height: 100vh; }
     .games-back-link { color:var(--text-muted);text-decoration:none;font-size:0.85rem;display:flex;align-items:center;gap:0.4rem;white-space:nowrap;flex-shrink:0; }
@@ -1253,7 +1253,7 @@ var quizAuth = <?= json_encode([
 
   (function loadQuizBank() {
     if (!quizAuth.bankUrl || typeof fetch !== 'function') return;
-    fetch(quizAuth.bankUrl, { cache: 'no-cache', credentials: 'same-origin' })
+    fetch(quizAuth.bankUrl, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (Array.isArray(data) && data.length >= QUIZ_SESSION) quizBank = data;
@@ -1623,7 +1623,7 @@ var riddleAuth = <?= json_encode([
 
   (function loadRiddleBank() {
     if (!riddleAuth.bankUrl || typeof fetch !== 'function') return;
-    fetch(riddleAuth.bankUrl, { cache: 'no-cache', credentials: 'same-origin' })
+    fetch(riddleAuth.bankUrl, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!Array.isArray(data) || !data.length) return;

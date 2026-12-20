@@ -21,7 +21,7 @@ ob_start(static function (string $html): string { return sky_translate_document_
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
   <?= render_i18n_script() ?>
-  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
+  <script defer src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <style>
     /* ── Base ── */
     *, *::before, *::after { box-sizing: border-box; }
@@ -2655,31 +2655,62 @@ function processPhotoFile(file) {
 
   const reader = new FileReader();
   reader.onload = function(e) {
-    currentPhotoDataUrl = e.target.result;
-    
-    // Update preview in 3x4 upload box
-    const previewImg = document.getElementById('cv-photo-preview-img');
-    const placeholder = document.getElementById('cv-photo-placeholder');
-    const overlay = document.getElementById('cv-photo-overlay');
-    const uploaderBox = document.getElementById('cvPhotoBox');
-    
-    if (previewImg) {
-      previewImg.src = currentPhotoDataUrl;
-      previewImg.style.display = 'block';
-    }
-    if (placeholder) placeholder.style.display = 'none';
-    if (overlay) overlay.classList.add('has-image');
-    if (uploaderBox) {
-      uploaderBox.style.borderColor = 'var(--neon-amber)';
-      uploaderBox.style.boxShadow = '0 0 25px rgba(245, 158, 11, 0.3)';
-    }
+    const rawUrl = e.target.result;
+    const applyPhoto = function(dataUrl) {
+      currentPhotoDataUrl = dataUrl;
 
-    if (typeof skyToast === 'function') {
-      skyToast('3x4 Profil şəkli uğurla əlavə edildi!', '📸', 2500);
-    }
+      // Update preview in 3x4 upload box
+      const previewImg = document.getElementById('cv-photo-preview-img');
+      const placeholder = document.getElementById('cv-photo-placeholder');
+      const overlay = document.getElementById('cv-photo-overlay');
+      const uploaderBox = document.getElementById('cvPhotoBox');
 
-    // Refresh live preview
-    updateSimulatedCv();
+      if (previewImg) {
+        previewImg.src = currentPhotoDataUrl;
+        previewImg.style.display = 'block';
+      }
+      if (placeholder) placeholder.style.display = 'none';
+      if (overlay) overlay.classList.add('has-image');
+      if (uploaderBox) {
+        uploaderBox.style.borderColor = 'var(--neon-amber)';
+        uploaderBox.style.boxShadow = '0 0 25px rgba(245, 158, 11, 0.3)';
+      }
+
+      if (typeof skyToast === 'function') {
+        skyToast('3x4 Profil şəkli uğurla əlavə edildi!', '📸', 2500);
+      }
+
+      // Refresh live preview
+      updateSimulatedCv();
+    };
+
+    // Downscale + JPEG-compress before storing as base64, so the CV payload
+    // stays small instead of embedding multi-megabyte images.
+    const img = new Image();
+    img.onload = function() {
+      try {
+        const maxW = 360, maxH = 480;
+        let w = img.naturalWidth || img.width || maxW;
+        let h = img.naturalHeight || img.height || maxH;
+        if (w > maxW || h > maxH) {
+          const scale = Math.min(maxW / w, maxH / h);
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+        }
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const cctx = c.getContext('2d');
+        cctx.fillStyle = '#ffffff';
+        cctx.fillRect(0, 0, w, h);
+        cctx.drawImage(img, 0, 0, w, h);
+        applyPhoto(c.toDataURL('image/jpeg', 0.82));
+      } catch (err) {
+        applyPhoto(rawUrl);
+      }
+    };
+    img.onerror = function() { applyPhoto(rawUrl); };
+    img.src = rawUrl;
   };
   reader.readAsDataURL(file);
 }

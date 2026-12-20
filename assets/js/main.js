@@ -10,13 +10,28 @@
   const canvas = document.getElementById('sky-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    let W, H, particles = [], animId;
-
-        const PARTICLE_COUNT = window.innerWidth < 600 ? 35 : 70; // Daha çox partikul—parlaq mesh effekti
+    const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let W = 0, H = 0, particles = [], animId = 0, running = false, resizeRaf = 0;
+    const isMobile = window.innerWidth < 600;
+    const PARTICLE_COUNT = isMobile ? 24 : 50;
+    const LINE_DIST = isMobile ? 105 : 135;
+    const DOT_COLORS = ['#00E5FF', '#00BFFF', '#4fc3f7', '#7c3aed', '#a855f7', '#c084fc', '#38bdf8', '#0ea5e9'];
+    // Precomputed line colours per vertical bucket (top=purple → bottom=cyan).
+    const LINE_COLORS = [];
+    for (let k = 0; k <= 24; k++) {
+      LINE_COLORS.push('hsl(' + Math.round(270 - (k / 24) * 84) + ',100%,75%)');
+    }
 
     function resize() {
-      W = canvas.width  = window.innerWidth;
-      H = canvas.height = window.innerHeight;
+      const w = window.innerWidth, h = window.innerHeight;
+      if (w === W && h === H) return;
+      W = canvas.width = w;
+      H = canvas.height = h;
+      // Keep particles inside the viewport instead of rebuilding on resize.
+      for (let i = 0; i < particles.length; i++) {
+        if (particles[i].x > W) particles[i].x = Math.random() * W;
+        if (particles[i].y > H) particles[i].y = Math.random() * H;
+      }
     }
 
     class Particle {
@@ -25,13 +40,11 @@
       reset(init = false) {
         this.x  = Math.random() * W;
         this.y  = init ? Math.random() * H : H + 10;
-        this.r  = Math.random() * 1.8 + 0.4;          // bir az daha böyük partikullar
+        this.r  = Math.random() * 1.8 + 0.4;
         this.vx = (Math.random() - 0.5) * 0.15;
         this.vy = -(Math.random() * 0.22 + 0.05);
-        this.alpha = Math.random() * 0.50 + 0.15;     // daha parlaq
-        // Midnight purple → electric cyan palitra
-        const palette = ['#00E5FF', '#00BFFF', '#4fc3f7', '#7c3aed', '#a855f7', '#c084fc', '#38bdf8', '#0ea5e9'];
-        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.alpha = Math.random() * 0.50 + 0.15;
+        this.color = DOT_COLORS[(Math.random() * DOT_COLORS.length) | 0];
       }
 
       update() {
@@ -50,56 +63,100 @@
       }
     }
 
-    // Connection lines — glowing digital mesh
+    // Connection lines — glowing digital mesh.
     function drawLines() {
-      const maxDist = 140;
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxDist) {
-            const alpha = 0.18 * (1 - dist / maxDist);
-            // Y position determines color: top=purple, bottom=cyan
-            const avgY = (particles[i].y + particles[j].y) / 2;
-            const t = Math.min(1, Math.max(0, avgY / (H || 1)));
-            // Interpolate hue: purple(270) → cyan(186)
-            const hue = Math.round(270 - t * 84);
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `hsla(${hue}, 100%, 75%, ${alpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
+      const n = particles.length;
+      const maxD2 = LINE_DIST * LINE_DIST;
+      const hDen = H || 1;
+      for (let i = 0; i < n; i++) {
+        const pi = particles[i];
+        for (let j = i + 1; j < n; j++) {
+          const pj = particles[j];
+          const dx = pi.x - pj.x;
+          if (dx > LINE_DIST || dx < -LINE_DIST) continue;
+          const dy = pi.y - pj.y;
+          if (dy > LINE_DIST || dy < -LINE_DIST) continue;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= maxD2) continue;
+          const dist = Math.sqrt(d2);
+          const alpha = 0.18 * (1 - dist / LINE_DIST);
+          let t = ((pi.y + pj.y) * 0.5) / hDen;
+          if (t < 0) t = 0; else if (t > 1) t = 1;
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = LINE_COLORS[Math.round(t * 24)];
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(pi.x, pi.y);
+          ctx.lineTo(pj.x, pj.y);
+          ctx.stroke();
         }
       }
+      ctx.globalAlpha = 1;
     }
 
-    function init() {
-      resize();
-      particles = Array.from({ length: PARTICLE_COUNT }, () => new Particle());
-    }
-
-    function loop() {
+    function drawStatic() {
+      if (!ctx) return;
       ctx.clearRect(0, 0, W, H);
-      drawLines();
-      particles.forEach(p => { p.update(); p.draw(); });
-      animId = requestAnimationFrame(loop);
+      particles.forEach(p => p.draw());
     }
 
-    window.addEventListener('resize', () => { resize(); });
-    init();
-    loop();
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      if (!isMobile) drawLines();
+      particles.forEach(p => { p.update(); p.draw(); });
+      animId = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (running || reduceMotion || document.hidden) return;
+      running = true;
+      animId = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      if (animId) cancelAnimationFrame(animId);
+      animId = 0;
+    }
+
+    function scheduleResize() {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        resize();
+        if (reduceMotion) drawStatic();
+      });
+    }
+
+    window.addEventListener('resize', scheduleResize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else if (!reduceMotion) start();
+      else drawStatic();
+    });
+
+    resize();
+    particles = Array.from({ length: PARTICLE_COUNT }, () => new Particle());
+    if (reduceMotion) drawStatic();
+    else start();
   }
 
   /* ── 2. NAVBAR SCROLL EFFECT ────────────────────────────── */
   const navbar = document.getElementById('main-navbar');
   if (navbar) {
-    window.addEventListener('scroll', () => {
+    let navTick = false;
+    const syncNavbar = () => {
+      navTick = false;
       if (window.scrollY > 20) navbar.classList.add('scrolled');
       else navbar.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', () => {
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(syncNavbar);
     }, { passive: true });
+    syncNavbar();
   }
 
   /* ── 3. MOBILE MENU ─────────────────────────────────────── */
@@ -572,15 +629,39 @@
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
 
   if (sections.length && navLinks.length) {
-    window.addEventListener('scroll', () => {
+    let sectionTops = [];
+    const measureSections = () => {
+      sectionTops = Array.prototype.map.call(sections, sec => ({
+        id: sec.id,
+        top: sec.offsetTop
+      }));
+    };
+    measureSections();
+    let measurePending = false;
+    window.addEventListener('resize', () => {
+      if (measurePending) return;
+      measurePending = true;
+      requestAnimationFrame(() => { measurePending = false; measureSections(); });
+    }, { passive: true });
+
+    let spyTick = false;
+    const syncSpy = () => {
+      spyTick = false;
       let current = '';
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
-      });
+      const y = window.scrollY;
+      for (let i = 0; i < sectionTops.length; i++) {
+        if (y >= sectionTops[i].top - 100) current = sectionTops[i].id;
+      }
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === '#' + current);
       });
+    };
+    window.addEventListener('scroll', () => {
+      if (spyTick) return;
+      spyTick = true;
+      requestAnimationFrame(syncSpy);
     }, { passive: true });
+    syncSpy();
   }
 
   /* ── 10. SMOOTH REVEAL for Hero (init) ──────────────────── */
@@ -598,8 +679,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register(skyBasePath + '/sw.js', { scope: skyBasePath + '/', updateViaCache: 'none' })
-        .then((reg) => console.log('Service Worker qeydiyyatdan keçdi.', reg))
-        .catch((err) => console.error('Service Worker xətası:', err));
+        .catch(() => { /* service worker is optional */ });
     });
   }
 

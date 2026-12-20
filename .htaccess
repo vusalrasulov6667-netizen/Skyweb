@@ -33,6 +33,10 @@ Options -Indexes
   RewriteRule ^config/ - [F,L]
   RewriteRule ^logs/ - [F,L]
 </IfModule>
+# Satış Elanları: uploads/classifieds altında skript icrasına icazə vermə
+<IfModule mod_rewrite.c>
+  RewriteRule ^uploads/.*\.(php|phtml|phar|php[0-9]|pl|py|cgi|asp|aspx|jsp|sh)$ - [F,L,NC]
+</IfModule>
 # === end Skyweb starter ===
 
 # sensitive json
@@ -82,7 +86,7 @@ Options -Indexes
 
 # 3) Statik resurslar uzun müddət cache-lənsin (versiyalı URL-lər sayəsində təhlükəsiz).
 <IfModule mod_headers.c>
-  <FilesMatch "\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$">
+  <FilesMatch "\.(?:css|js|mjs|json|png|jpe?g|webp|svg|ico|woff2?|wasm|task|tflite)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
@@ -91,9 +95,12 @@ Options -Indexes
   ExpiresActive On
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType application/json "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType application/wasm "access plus 30 days"
 </IfModule>

@@ -39,7 +39,7 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
   <?= render_i18n_script() ?>
-  <script src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
+  <script defer src="<?= SITE_URL ?>/assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322d3ee'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3Cpath d='M18 18a20 20 0 0 0 0 28M46 18a20 20 0 0 1 0 28' stroke='url(%23g)' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root { --lq-bg:#080b16; --lq-card:rgba(20,26,48,.82); --lq-line:rgba(148,163,184,.16); --lq-text:#eef2ff; --lq-muted:#98a2b8; }
@@ -641,13 +641,30 @@ foreach (sky_live_questions() as $sqIndex => $sq) {
     } else if (token) {
       renderViewer(state);
     }
+    if (state && state.status === 'finished') stopPoll();
+  }
+
+  function stopPoll() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   }
 
   function startPoll() {
-    if (pollTimer) clearInterval(pollTimer);
+    stopPoll();
     refresh();
-    pollTimer = setInterval(refresh, 2000);
+    // Poll only while the tab is visible; finished rooms stop refreshing.
+    if (!document.hidden) {
+      pollTimer = setInterval(function () {
+        if (!document.hidden) refresh();
+      }, 3000);
+    }
   }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!code || !token) return;
+    if (document.hidden) stopPoll();
+    else if (!state || state.status !== 'finished') startPoll();
+  });
+  window.addEventListener('pagehide', stopPoll);
 
   async function answer(i) {
     if (!code || !token || !state || state.status !== 'live') return;

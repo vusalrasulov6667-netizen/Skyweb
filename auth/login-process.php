@@ -145,10 +145,24 @@ try {
         'avatar_url' => $user['avatar_url']
     ];
     
+    // Təhlükəsiz "return" yönləndirməsi (yalnız sayt daxilindəki yol və ya SITE_URL altındakı ünvan)
+    $skyRedirect = SITE_URL . '/index.php';
+    $skyReturn = isset($_POST['return']) && is_string($_POST['return']) ? trim($_POST['return']) : '';
+    if ($skyReturn !== '') {
+        $skySiteBase = rtrim(SITE_URL, '/');
+        $skyLocalPath = ($skyReturn[0] === '/' && !str_starts_with($skyReturn, '//') && !str_contains($skyReturn, '\\'));
+        $skyFullPath = ($skySiteBase !== '' && str_starts_with($skyReturn, $skySiteBase . '/'));
+        if ($skyLocalPath && $skySiteBase !== '') {
+            $skyRedirect = $skySiteBase . $skyReturn;
+        } elseif ($skyFullPath) {
+            $skyRedirect = $skyReturn;
+        }
+    }
+
     echo json_encode([
         'success' => true,
         'message' => sky_literal_translate('Giriş uğurla tamamlandı! Yönləndirilirsiniz...'),
-        'redirect' => SITE_URL . '/index.php'
+        'redirect' => $skyRedirect
     ]);
     
 } catch (Throwable $e) {

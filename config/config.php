@@ -53,7 +53,7 @@ define('SKY_LINK_APPLE', 'https://www.apple.com/app-store/');
 
 // Versiya
 define('APP_VERSION',   '1.0.0');
-define('APP_ENV',       'development'); // 'production'
+define('APP_ENV',       'production'); // 'production' | 'development'
 
 // Komisiya faizi (Freelance iş)
 define('COMMISSION_PCT', 15.0);
@@ -63,8 +63,8 @@ define('MAX_UPLOAD_MB',  10);
 
 // Session konfiqurasiyası
 ini_set('session.cookie_httponly', 1);
-ini_set('session.cookie_secure', 0);
-ini_set('session.use_strict_mode', 0);
+ini_set('session.cookie_secure', $skyScheme === 'https' ? 1 : 0);
+ini_set('session.use_strict_mode', 1);
 // Sessiyanı layihə içindəki yazıla bilən qovluqda saxla — bu sayתה
 // refresh olduqda sessiya silinməz və istifadəçi daxil olmaqla qalır.
 $sessionSaveDir = dirname(__DIR__) . '/sessions';
@@ -81,7 +81,15 @@ ini_set('session.cookie_path', '/');
 ini_set('session.cookie_samesite', 'Lax');
 
 if (session_status() === PHP_SESSION_NONE) {
+    // Private/auth/API endpoints stay no-store. Public pages use no-cache so
+    // the browser can still keep them in the back-forward cache (bfcache).
+    $skyScriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+    $skyPrivateArea = (bool) preg_match('#/(?:admin|auth|api)(?:/|$)#i', $skyScriptName);
+    session_cache_limiter($skyPrivateArea ? 'nocache' : '');
     session_start();
+    if (!$skyPrivateArea && !headers_sent()) {
+        header('Cache-Control: no-cache, must-revalidate');
+    }
 }
 
 // Xəta bildirimi (dev mode)
@@ -90,7 +98,8 @@ if (APP_ENV === 'development') {
     error_reporting(E_ALL);
 } else {
     ini_set('display_errors', 0);
-    error_reporting(0);
+    ini_set('log_errors', 1);
+    error_reporting(E_ALL);
 }
 
 // Zaman zonası

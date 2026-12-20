@@ -64,11 +64,7 @@ $mailBody = "Saytdan yeni mesaj\n"
     . "----------------------------------------\n\n"
     . $message . "\n";
 
-// 1) E-poçtla göndər (SMTP / mail() fallback)
-$result = sky_mail_send($to, $mailSubject, $mailBody);
-$mailSent = !empty($result['ok']) && (($result['via'] ?? '') !== 'log');
-
-// 2) Bazaya da yaz (admin paneldə itməsin)
+// 1) Əvvəlcə bazaya yaz (admin paneldə itməsin)
 $stored = false;
 try {
     $pdo = db();
@@ -89,13 +85,38 @@ try {
     error_log('[Message API] DB: ' . $e->getMessage());
 }
 
-if (!$mailSent && !$stored) {
-    http_response_code(500);
-    die(json_encode(['success' => false, 'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.'), 'message_key' => 'mail_error']));
-}
-
-echo json_encode([
+// 2) Cavabı dərhal göndər, sonra SMTP göndərişini tamamla (timeout istifadəçini bloklamasın).
+$successPayload = json_encode([
     'success' => true,
     'message' => __('mail_success', 'Məktubunuz göndərildi! Tezliklə cavab verəcəyik.'),
     'message_key' => 'mail_success',
 ]);
+$failPayload = json_encode([
+    'success' => false,
+    'message' => __('mail_error', 'Xəta baş verdi. Yenidən cəhd edin.'),
+    'message_key' => 'mail_error',
+]);
+
+if ($stored) {
+    echo $successPayload;
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    if (function_exists('fastcgi_finish_request')) {
+        @fastcgi_finish_request();
+    } elseif (function_exists('litespeed_finish_request')) {
+        @litespeed_finish_request();
+    }
+    try {
+        sky_mail_send($to, $mailSubject, $mailBody);
+    } catch (Throwable $e) {
+        error_log('[Message API] mail: ' . $e->getMessage());
+    }
+} else {
+    $result = sky_mail_send($to, $mailSubject, $mailBody);
+    $mailSent = !empty($result['ok']) && (($result['via'] ?? '') !== 'log');
+    if (!$mailSent) {
+        http_response_code(500);
+        echo $failPayload;
+    } else {
+        echo $successPayload;
+    }
+}

@@ -210,7 +210,7 @@ $SKY_WEB_DEMOS = [
   <!-- Custom CSS -->
   <link rel="stylesheet" href="assets/css/sky.css?v=<?= sky_asset_ver('assets/css/sky.css') ?>">
   <?= render_i18n_script() ?>
-  <script src="assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
+  <script defer src="assets/js/sky-i18n.js?v=<?= sky_asset_ver('assets/js/sky-i18n.js') ?>"></script>
 
   <!-- Favicon (inline SVG) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 10 62 76'%3E%3Cdefs%3E%3ClinearGradient id='skySGradFav' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z' fill='url(%23skySGradFav)'/%3E%3C/svg%3E">
@@ -2466,11 +2466,25 @@ $SKY_WEB_DEMOS = [
         (function() {
           var card = document.getElementById('azLogoCard');
           if (!card) return;
-          var autoFlipInterval = setInterval(function() {
-            card.classList.toggle('flipped');
-          }, 5000);
+          var autoFlipInterval = null;
+          var autoFlipStopped = false;
+          function startAutoFlip() {
+            if (autoFlipStopped || autoFlipInterval) return;
+            autoFlipInterval = setInterval(function() {
+              if (!document.hidden) card.classList.toggle('flipped');
+            }, 5000);
+          }
+          startAutoFlip();
+          document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+              if (autoFlipInterval) { clearInterval(autoFlipInterval); autoFlipInterval = null; }
+            } else {
+              startAutoFlip();
+            }
+          });
           card.addEventListener('click', function() {
-            clearInterval(autoFlipInterval);
+            autoFlipStopped = true;
+            if (autoFlipInterval) { clearInterval(autoFlipInterval); autoFlipInterval = null; }
             card.classList.toggle('flipped');
           });
         })();
@@ -2480,6 +2494,40 @@ $SKY_WEB_DEMOS = [
         <?= __('hero_slogan', 'Biznesinizi <span style="color: var(--neon-cyan); font-weight: 700; text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);">Skyweb</span> ilə inkişaf etdirib, nəticələri özünüz analiz edin.') ?>
       </p>
     </div><!-- /.hero-layout-center -->
+
+    <!-- SkyWeb Satış Elanları — giriş linki -->
+    <style>
+      .sky-elanlar-entry { max-width: 860px; margin: 0 auto 18px; }
+      .sky-elanlar-entry a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 20px; border-radius: 16px; text-decoration: none; background: linear-gradient(120deg, rgba(14,165,233,.16), rgba(255,122,26,.14)); border: 1px solid rgba(56,189,248,.38); box-shadow: 0 10px 28px rgba(2,132,199,.16), inset 0 1px 0 rgba(255,255,255,.08); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+      .sky-elanlar-entry a:hover { transform: translateY(-2px); border-color: rgba(56,189,248,.75); box-shadow: 0 14px 34px rgba(2,132,199,.28), inset 0 1px 0 rgba(255,255,255,.12); }
+      .sky-elanlar-entry .sel-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .sky-elanlar-entry .sel-badge { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; box-shadow: 0 6px 16px rgba(2,132,199,.35); }
+      .sky-elanlar-entry .sel-text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+      .sky-elanlar-entry .sel-title { font-size: 1.02rem; font-weight: 800; color: #fff; letter-spacing: -.2px; line-height: 1.25; }
+      .sky-elanlar-entry .sel-sub { font-size: .8rem; color: rgba(226,242,255,.78); line-height: 1.4; }
+      .sky-elanlar-entry .sel-cta { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 800; color: #0b1b33; background: linear-gradient(135deg, #7dd3fc, #38bdf8); padding: 8px 14px; border-radius: 10px; white-space: nowrap; }
+      @media (max-width: 640px) {
+        .sky-elanlar-entry a { padding: 11px 14px; gap: 10px; }
+        .sky-elanlar-entry .sel-sub { display: none; }
+        .sky-elanlar-entry .sel-cta { padding: 7px 11px; font-size: .78rem; }
+      }
+    </style>
+    <div class="sky-elanlar-entry">
+      <a href="elanlar/" aria-label="SkyWeb Satış Elanları — elan platformasına keç">
+        <span class="sel-left">
+          <span class="sel-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>
+          </span>
+          <span class="sel-text">
+            <span class="sel-title">SkyWeb Satış Elanları</span>
+            <span class="sel-sub">Daşınmaz əmlak, telefonlar, nəqliyyat, iş elanları və daha çoxu — pulsuz elan platforması</span>
+          </span>
+        </span>
+        <span class="sel-cta">Elanlara keç
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
 
     <!-- ══════════════════════════════════════════════
          HERO MAIN ROW: Sky 1 (Left) & Sky 2 / Sky 3 (Right)
