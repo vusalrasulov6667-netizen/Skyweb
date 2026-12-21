@@ -476,9 +476,9 @@ function el_cities(): array
         'Yevlax', 'Masallı', 'Zaqatala', 'Xaçmaz', 'Ağdam',
         'Abşeron', 'Ağcabədi', 'Ağdaş', 'Ağstafa', 'Ağsu', 'Astara', 'Babək',
         'Balakən', 'Bərdə', 'Cəbrayıl', 'Cəlilabad', 'Culfa', 'Daşkəsən',
-        'Füzuli', 'Gədəbəy', 'Hacıqabul', 'Kəlbəcər', 'Kəngərli', 'Kürdəmir',
+        'Füzuli', 'Gədəbəy', 'Göyçay', 'Hacıqabul', 'Kəlbəcər', 'Kəngərli', 'Kürdəmir',
         'Laçın', 'Lerik', 'Naftalan', 'Neftçala', 'Oğuz', 'Ordubad', 'Qobustan',
-        'Sabirabad', 'Salyan', 'Sədərək', 'Şahbuz', 'Şuşa', 'Xankəndi',
+        'Sabirabad', 'Salyan', 'Sədərək', 'Şahbuz', 'Şuşa', 'Ucar', 'Xankəndi',
         'Zəngilan', 'Zərdab',
         'Digər',
     ];
