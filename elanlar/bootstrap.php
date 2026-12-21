@@ -473,13 +473,14 @@ function el_cities(): array
     return [
         'Bakı', 'Sumqayıt', 'Gəncə', 'Naxçıvan', 'Xırdalan', 'Lənkəran',
         'Mingəçevir', 'Şəki', 'Quba', 'Qəbələ', 'Şamaxı', 'Şirvan',
-        'Yevlax', 'Masallı', 'Zaqatala', 'Xaçmaz', 'Ağdam', 'Digär',
-        'Abşeron', 'Agcabadi', 'Ağdaş', 'Ağstafa', 'Ağsu', 'Astara', 'Babək',
+        'Yevlax', 'Masallı', 'Zaqatala', 'Xaçmaz', 'Ağdam',
+        'Abşeron', 'Ağcabədi', 'Ağdaş', 'Ağstafa', 'Ağsu', 'Astara', 'Babək',
         'Balakən', 'Bərdə', 'Cəbrayıl', 'Cəlilabad', 'Culfa', 'Daşkəsən',
         'Füzuli', 'Gədəbəy', 'Hacıqabul', 'Kəlbəcər', 'Kəngərli', 'Kürdəmir',
-        'Laçın', 'Lerik', 'Neftçala', 'Oğuz', 'Ordubad', 'Qobustan', 'Sabirabad',
-        'Sədərək', 'Şahbuz', 'Salyan', 'Şuşa', 'Zəngilan', 'Zərdab',
-        'Naftalan', 'Xankəndi',
+        'Laçın', 'Lerik', 'Naftalan', 'Neftçala', 'Oğuz', 'Ordubad', 'Qobustan',
+        'Sabirabad', 'Salyan', 'Sədərək', 'Şahbuz', 'Şuşa', 'Xankəndi',
+        'Zəngilan', 'Zərdab',
+        'Digər',
     ];
 }
 
