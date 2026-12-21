@@ -230,7 +230,7 @@ el_header('Elan yerləşdir', 'post');
         </div>
         <?php if ($userStore): ?>
           <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--el-line);">
-            <label class="el-check"><input type="checkbox" name="as_store" value="1"<?= $asStoreChecked ? ' checked' : '' ?>> Bu elanı “<?= e((string) $userStore['name']) ?>” mağazamın altında yerləşdir</label>
+            <label class="el-check"><input type="checkbox" name="as_store" value="1"<?= $asStoreChecked ? ' checked' : '' ?>> Bu elanı “<span data-sky-no-translate><?= e((string) $userStore['name']) ?></span>” mağazamın altında yerləşdir</label>
           </div>
         <?php endif; ?>
         <div style="margin-top:16px;">

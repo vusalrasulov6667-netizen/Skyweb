@@ -119,9 +119,11 @@ try {
 } catch (Throwable $e) {
     $similar = [];
 }
+el_preload_ad_images($similar);
+el_preload_favorites($similar, $user ? (int) $user['id'] : null);
 
 $metaDesc = mb_substr(trim(preg_replace('/\s+/', ' ', (string) $ad['description'])), 0, 160, 'UTF-8');
-el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]);
+el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc, 'raw_title' => true, 'raw_description' => true]);
 ?>
 
 <div class="el-container">
@@ -136,7 +138,7 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
       <a href="<?= e(el_url('elanlar.php?cat=' . rawurlencode($catSlug) . '&sub=' . rawurlencode((string) $ad['subcategory']))) ?>"><?= e($subName) ?></a>
     <?php endif; ?>
     <span class="sep">/</span>
-    <span><?= e((string) $ad['title']) ?></span>
+    <span data-sky-no-translate><?= e((string) $ad['title']) ?></span>
   </nav>
 
   <?php if ($status === 'sold'): ?>
@@ -149,7 +151,7 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
     <div>
       <div class="el-detail-card" style="margin-bottom:16px;">
         <div class="el-detail-head">
-          <h1><?= e((string) $ad['title']) ?></h1>
+          <h1 data-sky-no-translate><?= e((string) $ad['title']) ?></h1>
           <div class="el-detail-meta">
             <span>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -170,7 +172,7 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
         <div class="el-gallery" data-gallery="<?= e(json_encode($imageUrls, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>">
           <div class="el-gallery-main">
             <?php if ($imageUrls): ?>
-              <img src="<?= e($imageUrls[0]) ?>" alt="<?= e((string) $ad['title']) ?>" data-gallery-main>
+              <img src="<?= e($imageUrls[0]) ?>" alt="<?= e((string) $ad['title']) ?>" data-gallery-main data-sky-notr-attrs="alt">
             <?php else: ?>
               <span class="el-card-placeholder el-ph-<?= e($catSlug) ?>">
                 <?= el_cat_icon($catSlug) ?>
@@ -196,7 +198,7 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
 
         <div class="el-detail-section">
           <h2>Təsvir</h2>
-          <div class="el-detail-desc"><?= e((string) $ad['description']) ?></div>
+          <div class="el-detail-desc" data-sky-no-translate><?= e((string) $ad['description']) ?></div>
         </div>
 
         <div class="el-detail-section">
@@ -207,7 +209,7 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
             <div class="el-spec"><span>Vəziyyəti</span><span><?= e(el_condition_label((string) $ad['condition_type'])) ?></span></div>
             <div class="el-spec"><span>Qiymət növü</span><span><?= e(el_price_type_label((string) $ad['price_type'])) ?></span></div>
             <div class="el-spec"><span>Şəhər</span><span><?= e((string) $ad['city']) ?></span></div>
-            <div class="el-spec"><span>Ünvan / rayon</span><span><?= e((string) ($ad['address'] !== '' ? $ad['address'] : '—')) ?></span></div>
+            <div class="el-spec"><span>Ünvan / rayon</span><span data-sky-no-translate><?= e((string) ($ad['address'] !== '' ? $ad['address'] : '—')) ?></span></div>
             <div class="el-spec"><span>Çatdırılma</span><span><?= !empty($ad['delivery']) ? 'Var' : 'Yoxdur' ?></span></div>
             <div class="el-spec"><span>Yerləşdirilmə tarixi</span><span><?= e(el_date((string) $ad['created_at'])) ?></span></div>
           </div>
@@ -272,17 +274,17 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
 
       <div class="el-seller-card">
         <div class="el-seller-top">
-          <span class="el-seller-avatar"><?= e(el_initials($sellerName)) ?></span>
+          <span class="el-seller-avatar" data-sky-no-translate><?= e(el_initials($sellerName)) ?></span>
           <div>
-            <div class="el-seller-name"><?= e($sellerName) ?></div>
-            <div class="el-seller-since"><?= (int) $sellerAdsCount ?> aktiv elan<?= $sellerSince !== '' ? ' · ' . e(date('Y', strtotime($sellerSince))) . '-dən üzv' : '' ?></div>
+            <div class="el-seller-name" data-sky-no-translate><?= e($sellerName) ?></div>
+            <div class="el-seller-since"><?= e(el_t('{count} aktiv elan', ['count' => (int) $sellerAdsCount])) ?><?= $sellerSince !== '' ? ' · ' . e(el_t('{year}-dən üzv', ['year' => date('Y', strtotime($sellerSince))])) : '' ?></div>
           </div>
         </div>
 
         <?php if ($sellerStore): ?>
-          <a class="el-seller-store" href="<?= e(el_url('magaza.php?slug=' . rawurlencode((string) $sellerStore['slug']))) ?>">
+          <a class="el-seller-store" href="<?= e(el_url('magaza.php?slug=' . rawurlencode((string) $sellerStore['slug']))) ?>" data-sky-no-translate>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 5 3h14l2 6"/><path d="M4 9v11h16V9"/><path d="M9 20v-5h6v5"/></svg>
-            <?= e((string) $sellerStore['name']) ?> mağazası
+            <?= e(el_t('{name} mağazası', ['name' => (string) $sellerStore['name']])) ?>
           </a>
         <?php endif; ?>
 
@@ -294,7 +296,7 @@ el_header((string) $ad['title'], 'cat:' . $catSlug, ['description' => $metaDesc]
             </button>
           </div>
         <?php elseif (!empty($ad['contact_email'])): ?>
-          <a class="el-btn el-btn-primary el-btn-block" href="mailto:<?= e((string) $ad['contact_email']) ?>">E-poçt yaz</a>
+          <a class="el-btn el-btn-primary el-btn-block" href="mailto:<?= e((string) $ad['contact_email']) ?>" data-sky-no-translate><?= e((string) $ad['contact_email']) ?></a>
         <?php endif; ?>
 
         <div class="el-safety-note">

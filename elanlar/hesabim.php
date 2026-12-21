@@ -120,6 +120,13 @@ try {
 } catch (Throwable $e) {
     // ignore
 }
+if ($myAds) {
+    el_preload_ad_images($myAds);
+}
+if ($favorites) {
+    el_preload_ad_images($favorites);
+    el_preload_favorites($favorites, $userId);
+}
 
 $storeAdsCount = 0;
 if ($store) {
@@ -137,8 +144,8 @@ el_header('Hesabım', 'account');
 
 <div class="el-container">
   <div class="el-account-head">
-    <span class="el-account-avatar"><?= e(el_initials((string) ($user['fullname'] ?? 'User'))) ?></span>
-    <div>
+    <span class="el-account-avatar" data-sky-no-translate><?= e(el_initials((string) ($user['fullname'] ?? 'User'))) ?></span>
+    <div data-sky-no-translate>
       <h1><?= e((string) ($user['fullname'] ?? 'İstifadəçi')) ?></h1>
       <p><?= e((string) ($user['email'] ?? '')) ?><?= !empty($user['phone']) ? ' · ' . e((string) $user['phone']) : '' ?></p>
     </div>
@@ -186,7 +193,7 @@ el_header('Hesabım', 'account');
               <?php if ($img): ?><img src="<?= e(el_upload_url($img)) ?>" alt="" loading="lazy"><?php else: ?><?= el_cat_icon((string) $ad['category']) ?><?php endif; ?>
             </a>
             <div style="min-width:0;">
-              <a class="el-adrow-title" href="<?= e(el_url('elan.php?id=' . (int) $ad['id'])) ?>"><?= e((string) $ad['title']) ?></a>
+              <a class="el-adrow-title" href="<?= e(el_url('elan.php?id=' . (int) $ad['id'])) ?>" data-sky-no-translate><?= e((string) $ad['title']) ?></a>
               <div class="el-adrow-meta">
                 <span class="el-status el-status-<?= e($st) ?>"><?= e(el_status_label($st)) ?></span>
                 <span><?= el_format_price($ad) ?></span>
@@ -261,17 +268,17 @@ el_header('Hesabım', 'account');
   <?php elseif ($tab === 'store'): ?>
     <?php if ($store): ?>
       <div class="el-form-card">
-        <h2><?= e((string) $store['name']) ?></h2>
-        <p class="el-hint">Mağaza ünvanı: <a href="<?= e(el_store_url($store)) ?>" style="color:var(--el-primary-dark); font-weight:700;"><?= e(el_store_url($store)) ?></a></p>
+        <h2 data-sky-no-translate><?= e((string) $store['name']) ?></h2>
+        <p class="el-hint">Mağaza ünvanı: <a href="<?= e(el_store_url($store)) ?>" style="color:var(--el-primary-dark); font-weight:700;" data-sky-no-translate><?= e(el_store_url($store)) ?></a></p>
         <div class="el-specs" style="margin-bottom:16px;">
           <div class="el-spec"><span>Kateqoriya</span><span><?= e(el_cat_name((string) $store['category'])) ?></span></div>
           <div class="el-spec"><span>Şəhər</span><span><?= e((string) $store['city']) ?></span></div>
-          <div class="el-spec"><span>Telefon</span><span><?= e((string) ($store['phone'] ?: '—')) ?></span></div>
-          <div class="el-spec"><span>E-poçt</span><span><?= e((string) ($store['email'] ?: '—')) ?></span></div>
-          <div class="el-spec"><span>Ünvan</span><span><?= e((string) ($store['address'] ?: '—')) ?></span></div>
+          <div class="el-spec"><span>Telefon</span><span data-sky-no-translate><?= e((string) ($store['phone'] ?: '—')) ?></span></div>
+          <div class="el-spec"><span>E-poçt</span><span data-sky-no-translate><?= e((string) ($store['email'] ?: '—')) ?></span></div>
+          <div class="el-spec"><span>Ünvan</span><span data-sky-no-translate><?= e((string) ($store['address'] ?: '—')) ?></span></div>
           <div class="el-spec"><span>Aktiv elanlar</span><span><?= (int) $storeAdsCount ?></span></div>
         </div>
-        <p style="white-space:pre-line; color:var(--el-ink-2);"><?= e((string) ($store['description'] ?: 'Təsvir əlavə edilməyib.')) ?></p>
+        <p style="white-space:pre-line; color:var(--el-ink-2);"<?= (string) $store['description'] !== '' ? ' data-sky-no-translate' : '' ?>><?= e((string) ($store['description'] ?: 'Təsvir əlavə edilməyib.')) ?></p>
         <div class="el-form-actions" style="justify-content:flex-start; margin-top:18px;">
           <a class="el-btn el-btn-primary" href="<?= e(el_store_url($store)) ?>">Mağazaya keç</a>
           <a class="el-btn el-btn-ghost" href="<?= e(el_url('magazalar.php?edit=1')) ?>">Mağazanı redaktə et</a>

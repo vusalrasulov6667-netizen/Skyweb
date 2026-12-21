@@ -193,12 +193,68 @@ function sky_literal_map(?string $lang = null): array {
  * such as " ədəd" still match after a digit). Only keys actually present in the
  * subject are compiled, which keeps the pattern small on large pages.
  */
-function sky_literal_replace(string $subject, array $map): string {
-    if (!$map) return $subject;
+/** Build (once per language) the first-two-character key index for fast literal lookup. */
+function sky_literal_index(?string $lang = null): array {
+    global $SKY_LITERAL_INDEXES;
+    $lang = $lang ?: CURRENT_LANG;
+    if (isset($SKY_LITERAL_INDEXES[$lang])) return $SKY_LITERAL_INDEXES[$lang];
+    $pairs = [];
+    $single = [];
+    foreach (sky_literal_map($lang) as $az => $to) {
+        $az = (string) $az;
+        if ($az === '') continue;
+        if (mb_strlen($az, 'UTF-8') < 2) {
+            $single[] = $az;
+        } else {
+            $pairs[mb_substr($az, 0, 2, 'UTF-8')][] = $az;
+        }
+    }
+    return $SKY_LITERAL_INDEXES[$lang] = ['pairs' => $pairs, 'single' => $single];
+}
+
+/**
+ * Collect map entries whose key literally occurs in $subject.
+ * With a prebuilt index only keys sharing a bigram with the subject are probed.
+ */
+function sky_literal_used_keys(string $subject, array $map, ?array $index = null): array {
     $used = [];
+    if ($index !== null) {
+        if (!function_exists('mb_str_split')) {
+            $chars = preg_split('//u', $subject, -1, PREG_SPLIT_NO_EMPTY);
+        } else {
+            $chars = mb_str_split($subject, 1, 'UTF-8');
+        }
+        if (is_array($chars)) {
+            $n = count($chars);
+            $seen = [];
+            for ($i = 0; $i + 1 < $n; $i++) {
+                $pair = $chars[$i] . $chars[$i + 1];
+                if (isset($seen[$pair])) continue;
+                $seen[$pair] = true;
+                if (!isset($index['pairs'][$pair])) continue;
+                foreach ($index['pairs'][$pair] as $az) {
+                    if (!isset($used[$az]) && isset($map[$az]) && strpos($subject, $az) !== false) {
+                        $used[$az] = $map[$az];
+                    }
+                }
+            }
+            foreach ($index['single'] as $az) {
+                if (!isset($used[$az]) && isset($map[$az]) && strpos($subject, $az) !== false) {
+                    $used[$az] = $map[$az];
+                }
+            }
+            return $used;
+        }
+    }
     foreach ($map as $az => $to) {
         if (is_string($az) && $az !== '' && strpos($subject, $az) !== false) $used[$az] = $to;
     }
+    return $used;
+}
+
+function sky_literal_replace(string $subject, array $map, ?array $index = null): string {
+    if (!$map) return $subject;
+    $used = sky_literal_used_keys($subject, $map, $index);
     if (!$used) return $subject;
 
     uksort($used, static function ($a, $b): int {
@@ -227,7 +283,7 @@ function sky_translate_html_literals(string $html, ?string $lang = null): string
     $lang = $lang ?: CURRENT_LANG;
     if ($lang === 'az') return $html;
     $map = sky_literal_map($lang);
-    return $map ? sky_literal_replace($html, $map) : $html;
+    return $map ? sky_literal_replace($html, $map, sky_literal_index($lang)) : $html;
 }
 
 /**
@@ -413,9 +469,9 @@ function render_i18n_script(): string {
 /**
  * Render Language Switcher HTML (Desktop Header)
  */
-function render_language_switcher(string $custom_class = ''): string {
-    // Homepage only — other pages inherit the selected language silently.
-    if (!sky_is_homepage()) {
+function render_language_switcher(string $custom_class = '', bool $force = false): string {
+    // Homepage only by default — other pages can opt in explicitly (e.g. Classifieds).
+    if (!$force && !sky_is_homepage()) {
         return '';
     }
     $current  = current_lang();
@@ -477,9 +533,9 @@ function render_language_switcher(string $custom_class = ''): string {
 /**
  * Render Mobile Language Selector HTML
  */
-function render_mobile_language_selector(): string {
-    // Homepage only — mobile bar follows the same rule as the desktop menu.
-    if (!sky_is_homepage()) {
+function render_mobile_language_selector(bool $force = false): string {
+    // Homepage only by default — mobile bar follows the same rule as the desktop menu.
+    if (!$force && !sky_is_homepage()) {
         return '';
     }
     $current   = current_lang();

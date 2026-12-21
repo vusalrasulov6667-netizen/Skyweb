@@ -44,6 +44,10 @@ $SKY_LITERAL_I18N = [
     'Təhlükəsizlik xətası (CSRF). Səhifəni yeniləyin.' => ['az'=>'Təhlükəsizlik xətası (CSRF). Səhifəni yeniləyin.','en'=>'Security error (CSRF). Please refresh the page.','ru'=>'Ошибка безопасности (CSRF). Обновите страницу.','tr'=>'Güvenlik hatası (CSRF). Sayfayı yenileyin.'],
     'E-poçt / telefon və şifrə sahələrini doldurun.' => ['az'=>'E-poçt / telefon və şifrə sahələrini doldurun.','en'=>'Please fill in the email / phone and password fields.','ru'=>'Заполните поля электронной почты / телефона и пароля.','tr'=>'E-posta / telefon ve şifre alanlarını doldurun.'],
     'E-poçt/telefon və ya şifrə yanlışdır.' => ['az'=>'E-poçt/telefon və ya şifrə yanlışdır.','en'=>'Incorrect email/phone or password.','ru'=>'Неверная почта/телефон или пароль.','tr'=>'E-posta/telefon veya şifre yanlış.'],
+    'Cox sayda ugursuz cehd. Bir az sonra yeniden cehd edin.' => ['az'=>'Çox sayda uğursuz cəhd. Bir az sonra yenidən cəhd edin.','en'=>'Too many failed attempts. Please try again later.','ru'=>'Слишком много неудачных попыток. Попробуйте позже.','tr'=>'Çok fazla başarısız deneme. Lütfen daha sonra tekrar deneyin.'],
+    'Giris ugurla tamamlandi! Yonlendirilirsiniz...' => ['az'=>'Giriş uğurla tamamlandı! Yönləndirilirsiniz...','en'=>'Login successful! Redirecting...','ru'=>'Вход выполнен успешно! Перенаправляем...','tr'=>'Giriş başarıyla tamamlandı! Yönlendiriliyorsunuz...'],
+    'Giris ugurla tamamlandi! Yönləndirilirsiniz...' => ['az'=>'Giriş uğurla tamamlandı! Yönləndirilirsiniz...','en'=>'Login successful! Redirecting...','ru'=>'Вход выполнен успешно! Перенаправляем...','tr'=>'Giriş başarıyla tamamlandı! Yönlendiriliyorsunuz...'],
+    'E-poct/telefon ve ya sifre yanlisdir.' => ['az'=>'E-poçt/telefon və ya şifrə yanlışdır.','en'=>'Incorrect email/phone or password.','ru'=>'Неверный email/телефон или пароль.','tr'=>'E-posta/telefon veya şifre yanlış.'],
     'Giriş uğurla tamamlandı! Yönləndirilirsiniz...' => ['az'=>'Giriş uğurla tamamlandı! Yönləndirilirsiniz...','en'=>'Login successful! Redirecting...','ru'=>'Вход выполнен! Перенаправление...','tr'=>'Giriş başarılı! Yönlendiriliyorsunuz...'],
     'Zəhmət olmasa bütün məcburi sahələri doldurun.' => ['az'=>'Zəhmət olmasa bütün məcburi sahələri doldurun.','en'=>'Please fill in all required fields.','ru'=>'Пожалуйста, заполните все обязательные поля.','tr'=>'Lütfen tüm zorunlu alanları doldurun.'],
     'Düzgün e-poçt ünvanı daxil edin.'      => ['az'=>'Düzgün e-poçt ünvanı daxil edin.','en'=>'Please enter a valid email address.','ru'=>'Введите корректный адрес электронной почты.','tr'=>'Geçerli bir e-posta adresi girin.'],
@@ -1234,6 +1238,30 @@ $SKY_LITERAL_I18N = [
 ];
 
 /** Autobiography sentence templates. Placeholders: {name} {day} {month} {year} {age} {a} {b} {list} {last} {child} {note} {school} {start} {end} {sector} {services} {job} {item} {date} */
+/* ── Classifieds (elanlar/) literals ───────────────────────────────── */
+foreach ([
+    'i18n-literals-ui.php',
+    'i18n-literals-catalog.php',
+    'i18n-literals-forms.php',
+    'i18n-literals-extra.php',
+] as $elLiteralFile) {
+    $elLiteralPath = dirname(__DIR__) . '/elanlar/' . $elLiteralFile;
+    if (is_file($elLiteralPath)) {
+        $elLiteralRows = require $elLiteralPath;
+        if (is_array($elLiteralRows)) {
+            foreach ($elLiteralRows as $elAz => $elRow) {
+                if (!is_array($elRow)) {
+                    continue;
+                }
+                if (!isset($elRow['az'])) {
+                    $elRow['az'] = (string) $elAz;
+                }
+                $SKY_LITERAL_I18N[$elAz] = $elRow;
+            }
+        }
+    }
+}
+
 $SKY_AB_I18N = [
     'az' => [
         'doc_title'=>'Avtobioqrafiya','date_label'=>'Tarix:','signature_label'=>'İmza:','copied'=>'Kopyalandı!','copy'=>'Kopyala','date_suffix'=>'-ci il',

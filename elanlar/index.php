@@ -35,6 +35,10 @@ try {
 } catch (Throwable $e) {
     $stores = [];
 }
+$elPreloadUser = el_user();
+$elPreloadAds = array_merge($featured, $latest);
+el_preload_ad_images($elPreloadAds);
+el_preload_favorites($elPreloadAds, $elPreloadUser ? (int) $elPreloadUser['id'] : null);
 
 $suggestions = [
     ['cat' => 'dasinmaz-emlak', 'sub' => 'menziller', 'label' => 'Mənzillər'],
@@ -55,10 +59,10 @@ el_header('', 'home');
     <div>
       <span class="el-hero-eyebrow">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>
-        SkyWeb Satış Elanları
+        SkyWeb Elan Mərkəzi
       </span>
-      <h1>Nə axtarırsınız? <span>Tapın, satın, satın.</span></h1>
-      <p class="el-hero-lead">Daşınmaz əmlak, telefonlar, məişət texnikası, iş elanları və daha çoxu — hamısı bir yerdə. Elan yerləşdirmək pulsuzdur.</p>
+      <h1>Axtardığınız hər şey <span>bir siqnal uzaqlığında.</span></h1>
+      <p class="el-hero-lead">Daşınmaz əmlak, texnika, iş və daha çoxu — SkyWeb hesabınızla tək platformada. Elan yerləşdirmək pulsuzdur.</p>
 
       <form class="el-hero-search" action="<?= e(el_url('elanlar.php')) ?>" method="get" role="search">
         <label class="el-field">
@@ -89,8 +93,8 @@ el_header('', 'home');
 
     <div class="el-hero-side">
       <div class="el-hero-promo">
-        <h2>Bir neçə dəqiqədə elan yerləşdirin</h2>
-        <p>SkyWeb hesabınızla daxil olun, şəkilləri əlavə edin və elanınız dərhal minlərlə alıcıya görünsün.</p>
+        <h2>Elanınızı SkyWeb-a çıxarın</h2>
+        <p>Hesabınızla daxil olun, şəkilləri əlavə edin — elanınız dərhal alıcıların qarşısında olsun.</p>
         <a class="el-btn el-btn-accent" href="<?= e(el_url('yerlesdir.php')) ?>">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Pulsuz elan yerləşdir
@@ -237,8 +241,8 @@ el_header('', 'home');
 
   <div class="el-cta-banner">
     <div>
-      <h2>Satmaq istədiyiniz nə var?</h2>
-      <p>İstifadə etmədiyiniz əşyaları satın və ya axtardığınız məhsulu tapın. Elan yerləşdirmək tamamilə pulsuzdur.</p>
+      <h2>Nə satmaq istəyirsiniz?</h2>
+      <p>İstifadə etmədiyiniz əşyaları satışa çıxarın və ya axtardığınız məhsulu tapın. Elan yerləşdirmək tamamilə pulsuzdur.</p>
     </div>
     <a class="el-btn el-btn-accent el-btn-lg" href="<?= e(el_url('yerlesdir.php')) ?>">Elan yerləşdir</a>
   </div>

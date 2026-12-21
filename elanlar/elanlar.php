@@ -95,6 +95,9 @@ if ($page > $totalPages) {
     $page = $totalPages;
 }
 $ads = el_fetch_ads($whereSql, $params, $orderSql, $perPage, ($page - 1) * $perPage);
+$elPreloadUser = el_user();
+el_preload_ad_images($ads);
+el_preload_favorites($ads, $elPreloadUser ? (int) $elPreloadUser['id'] : null);
 
 // Base filter params for links
 $filterParams = [];
@@ -118,15 +121,17 @@ function el_list_url(array $params, array $override = [], array $remove = []): s
 
 $heading = 'Bütün elanlar';
 $subheading = 'SkyWeb Satış Elanları platformasındakı bütün aktiv təkliflər';
+$headingIsRaw = false;
 if ($q !== '') {
-    $heading = '“' . $q . '” üzrə axtarış';
+    $heading = el_t('“{q}” üzrə axtarış', ['q' => $q]);
+    $headingIsRaw = true;
     $subheading = 'Axtarışınıza uyğun elanlar';
 } elseif ($cat !== '') {
     $heading = el_cat_name($cat) . ($sub !== '' ? ' · ' . el_sub_name($cat, $sub) : '');
     $subheading = $cats[$cat]['desc'] ?? '';
 }
 
-el_header($heading, $cat !== '' ? 'cat:' . $cat : 'listings');
+el_header($heading, $cat !== '' ? 'cat:' . $cat : 'listings', $headingIsRaw ? ['raw_title' => true] : []);
 ?>
 
 <div class="el-container">
@@ -146,7 +151,7 @@ el_header($heading, $cat !== '' ? 'cat:' . $cat : 'listings');
 
   <div class="el-pagehead">
     <div>
-      <h1><?= e($heading) ?></h1>
+      <h1<?= $headingIsRaw ? ' data-sky-no-translate' : '' ?>><?= e($heading) ?></h1>
       <p><?= e($subheading) ?></p>
     </div>
     <?php if ($cat !== ''): ?>

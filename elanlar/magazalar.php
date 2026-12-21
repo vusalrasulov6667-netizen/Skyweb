@@ -190,13 +190,13 @@ el_header('Mağazalar', 'stores');
       <?php foreach ($stores as $st): ?>
         <a class="el-storecard" href="<?= e(el_store_url($st)) ?>">
           <div class="el-store-top">
-            <span class="el-store-logo"><?= e(el_initials((string) $st['name'])) ?></span>
+            <span class="el-store-logo" data-sky-no-translate><?= e(el_initials((string) $st['name'])) ?></span>
             <span>
-              <span class="el-store-name"><?= e((string) $st['name']) ?></span>
+              <span class="el-store-name" data-sky-no-translate><?= e((string) $st['name']) ?></span>
               <span class="el-store-meta"><?= e(el_cat_name((string) $st['category'])) ?> · <?= e((string) $st['city']) ?></span>
             </span>
           </div>
-          <p class="el-store-desc"><?= e((string) ($st['description'] ?: 'Mağaza təsviri əlavə edilməyib.')) ?></p>
+          <p class="el-store-desc"<?= $st['description'] ? ' data-sky-no-translate' : '' ?>><?= e((string) ($st['description'] ?: 'Mağaza təsviri əlavə edilməyib.')) ?></p>
           <span class="el-store-foot"><?= (int) $st['ad_count'] ?> aktiv elan · Mağazaya keç →</span>
         </a>
       <?php endforeach; ?>

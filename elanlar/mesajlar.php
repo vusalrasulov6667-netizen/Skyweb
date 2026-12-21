@@ -147,9 +147,9 @@ el_header('Mesajlar', 'messages');
           <?php if ($tImg): ?><img src="<?= e(el_upload_url($tImg)) ?>" alt="" loading="lazy"><?php else: ?><?= el_cat_icon((string) $threadAd['category']) ?><?php endif; ?>
         </a>
         <div style="min-width:0; flex:1;">
-          <a class="el-adrow-title" href="<?= e(el_url('elan.php?id=' . (int) $threadAd['id'])) ?>"><?= e((string) $threadAd['title']) ?></a>
+          <a class="el-adrow-title" href="<?= e(el_url('elan.php?id=' . (int) $threadAd['id'])) ?>" data-sky-no-translate><?= e((string) $threadAd['title']) ?></a>
           <div class="el-adrow-meta">
-            <span>Söhbət: <strong><?= e((string) $otherUser['fullname']) ?></strong></span>
+            <span>Söhbət: <strong data-sky-no-translate><?= e((string) $otherUser['fullname']) ?></strong></span>
             <span><?= el_format_price($threadAd) ?></span>
           </div>
         </div>
@@ -158,7 +158,7 @@ el_header('Mesajlar', 'messages');
       <div class="el-thread-body" id="threadBody">
         <?php if ($thread): foreach ($thread as $m): $out = ((int) $m['sender_id'] === $userId); ?>
           <div class="el-bubble <?= $out ? 'out' : 'in' ?>">
-            <?= e((string) $m['body']) ?>
+            <span data-sky-no-translate><?= e((string) $m['body']) ?></span>
             <time><?= e(el_date((string) $m['created_at'])) ?></time>
           </div>
         <?php endforeach; else: ?>
@@ -188,12 +188,12 @@ el_header('Mesajlar', 'messages');
           </span>
           <div style="min-width:0;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:14.5px;"><?= e((string) ($t['other_name'] ?: 'İstifadəçi')) ?></strong>
+              <strong style="font-size:14.5px;"<?= (string) $t['other_name'] !== '' ? ' data-sky-no-translate' : '' ?>><?= e((string) ($t['other_name'] ?: 'İstifadəçi')) ?></strong>
               <?php if ($unread > 0): ?><span class="el-badge" style="margin-left:0;"><?= $unread ?></span><?php endif; ?>
               <span style="font-size:12px; color:var(--el-muted);"><?= e(el_time_ago((string) $t['created_at'])) ?></span>
             </div>
-            <div style="font-size:13px; color:var(--el-primary-dark); font-weight:600; margin-bottom:2px;"><?= e((string) $t['ad_title']) ?></div>
-            <p class="el-msg-preview"><?= $isOut ? 'Siz: ' : '' ?><?= e((string) $t['body']) ?></p>
+            <div style="font-size:13px; color:var(--el-primary-dark); font-weight:600; margin-bottom:2px;" data-sky-no-translate><?= e((string) $t['ad_title']) ?></div>
+            <p class="el-msg-preview"><?= $isOut ? e(el_t('Siz:')) . ' ' : '' ?><span data-sky-no-translate><?= e((string) $t['body']) ?></span></p>
           </div>
         </a>
       <?php endforeach; ?>

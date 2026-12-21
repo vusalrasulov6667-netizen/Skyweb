@@ -277,7 +277,7 @@ el_header('Elanı redaktə et', 'account');
         </div>
         <?php if ($userStore && (int) $ad['user_id'] === (int) $user['id']): ?>
           <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--el-line);">
-            <label class="el-check"><input type="checkbox" name="as_store" value="1"<?= (int) $ad['store_id'] === (int) $userStore['id'] ? ' checked' : '' ?>> Bu elanı “<?= e((string) $userStore['name']) ?>” mağazamın altında yerləşdir</label>
+            <label class="el-check"><input type="checkbox" name="as_store" value="1"<?= (int) $ad['store_id'] === (int) $userStore['id'] ? ' checked' : '' ?>> Bu elanı “<span data-sky-no-translate><?= e((string) $userStore['name']) ?></span>” mağazamın altında yerləşdir</label>
           </div>
         <?php endif; ?>
       </div>

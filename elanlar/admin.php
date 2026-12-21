@@ -196,17 +196,17 @@ el_header('Elan idarəetməsi', 'admin');
             <?php foreach ($ads as $ad): $st = (string) $ad['status']; ?>
               <tr>
                 <td style="min-width:220px;">
-                  <a href="<?= e(el_url('elan.php?id=' . (int) $ad['id'])) ?>" style="font-weight:700; color:var(--el-primary-dark);"><?= e((string) $ad['title']) ?></a>
+                  <a href="<?= e(el_url('elan.php?id=' . (int) $ad['id'])) ?>" style="font-weight:700; color:var(--el-primary-dark);" data-sky-no-translate><?= e((string) $ad['title']) ?></a>
                   <div style="font-size:12px; color:var(--el-muted); margin-top:3px;">
                     №<?= (int) $ad['id'] ?> · <?= (int) $ad['views'] ?> baxış · <?= (int) $ad['image_count'] ?> şəkil
                     <?= !empty($ad['is_featured']) ? ' · <strong style="color:#c2410c;">Seçilmiş</strong>' : '' ?>
-                    <?php if (!empty($ad['store_name'])): ?> · <?= e((string) $ad['store_name']) ?><?php endif; ?>
+                    <?php if (!empty($ad['store_name'])): ?> · <span data-sky-no-translate><?= e((string) $ad['store_name']) ?></span><?php endif; ?>
                   </div>
                 </td>
                 <td style="min-width:150px;">
-                  <div style="font-weight:600;"><?= e((string) ($ad['seller_name'] ?: '—')) ?></div>
-                  <div style="font-size:12px; color:var(--el-muted);"><?= e((string) ($ad['seller_email'] ?? '')) ?></div>
-                  <?php if (!empty($ad['seller_phone'])): ?><div style="font-size:12px; color:var(--el-muted);"><?= e((string) $ad['seller_phone']) ?></div><?php endif; ?>
+                  <div style="font-weight:600;" data-sky-no-translate><?= e((string) ($ad['seller_name'] ?: '—')) ?></div>
+                  <div style="font-size:12px; color:var(--el-muted);" data-sky-no-translate><?= e((string) ($ad['seller_email'] ?? '')) ?></div>
+                  <?php if (!empty($ad['seller_phone'])): ?><div style="font-size:12px; color:var(--el-muted);" data-sky-no-translate><?= e((string) $ad['seller_phone']) ?></div><?php endif; ?>
                 </td>
                 <td>
                   <div><?= e(el_cat_name((string) $ad['category'])) ?></div>
@@ -297,12 +297,12 @@ el_header('Elan idarəetməsi', 'admin');
             <?php foreach ($stores as $s): $sst = (string) $s['status']; ?>
               <tr>
                 <td>
-                  <a href="<?= e(el_store_url($s)) ?>" style="font-weight:700; color:var(--el-primary-dark);"><?= e((string) $s['name']) ?></a>
-                  <div style="font-size:12px; color:var(--el-muted);">/<?= e((string) $s['slug']) ?></div>
+                  <a href="<?= e(el_store_url($s)) ?>" style="font-weight:700; color:var(--el-primary-dark);" data-sky-no-translate><?= e((string) $s['name']) ?></a>
+                  <div style="font-size:12px; color:var(--el-muted);" data-sky-no-translate>/<?= e((string) $s['slug']) ?></div>
                 </td>
                 <td>
-                  <div style="font-weight:600;"><?= e((string) ($s['owner_name'] ?: '—')) ?></div>
-                  <div style="font-size:12px; color:var(--el-muted);"><?= e((string) ($s['owner_email'] ?? '')) ?></div>
+                  <div style="font-weight:600;" data-sky-no-translate><?= e((string) ($s['owner_name'] ?: '—')) ?></div>
+                  <div style="font-size:12px; color:var(--el-muted);" data-sky-no-translate><?= e((string) ($s['owner_email'] ?? '')) ?></div>
                 </td>
                 <td><?= e(el_cat_name((string) $s['category'])) ?> · <?= e((string) $s['city']) ?></td>
                 <td><?= (int) $s['ad_count'] ?></td>

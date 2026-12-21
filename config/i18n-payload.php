@@ -55,7 +55,12 @@ if (!function_exists('sky_i18n_signature')) {
     function sky_i18n_signature(): string {
         $root = dirname(__DIR__);
         $parts = [];
-        foreach (['lang/az.php', 'lang/en.php', 'lang/ru.php', 'lang/tr.php', 'config/i18n-literals.php'] as $rel) {
+        foreach ([
+            'lang/az.php', 'lang/en.php', 'lang/ru.php', 'lang/tr.php',
+            'config/i18n-literals.php',
+            'elanlar/i18n-literals-ui.php', 'elanlar/i18n-literals-catalog.php',
+            'elanlar/i18n-literals-forms.php', 'elanlar/i18n-literals-extra.php',
+        ] as $rel) {
             $p = $root . '/' . $rel;
             $parts[] = $rel . ':' . (@filemtime($p) ?: 0) . ':' . (@filesize($p) ?: 0);
         }

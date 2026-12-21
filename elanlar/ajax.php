@@ -9,7 +9,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['ok' => false, 'error' => 'Yalnız POST sorğuları qəbul olunur.']);
+    echo json_encode(['ok' => false, 'error' => el_t('Yalnız POST sorğuları qəbul olunur.')]);
     exit;
 }
 
@@ -17,7 +17,7 @@ $action = (string) ($_POST['action'] ?? '');
 $csrf = (string) ($_POST['csrf'] ?? '');
 if (!csrf_verify($csrf)) {
     http_response_code(403);
-    echo json_encode(['ok' => false, 'error' => 'Təhlükəsizlik xətası. Səhifəni yeniləyin.']);
+    echo json_encode(['ok' => false, 'error' => el_t('Təhlükəsizlik xətası. Səhifəni yeniləyin.')]);
     exit;
 }
 
@@ -35,13 +35,13 @@ try {
     if ($action === 'favorite') {
         $adId = (int) ($_POST['ad_id'] ?? 0);
         if ($adId <= 0) {
-            echo json_encode(['ok' => false, 'error' => 'Elan tapılmadı.']);
+            echo json_encode(['ok' => false, 'error' => el_t('Elan tapılmadı.')]);
             exit;
         }
         $st = $pdo->prepare("SELECT id FROM sky_ads WHERE id = ? AND status IN ('active','sold') LIMIT 1");
         $st->execute([$adId]);
         if (!$st->fetchColumn()) {
-            echo json_encode(['ok' => false, 'error' => 'Elan tapılmadı.']);
+            echo json_encode(['ok' => false, 'error' => el_t('Elan tapılmadı.')]);
             exit;
         }
         $st = $pdo->prepare('SELECT id FROM sky_favorites WHERE user_id = ? AND ad_id = ? LIMIT 1');
@@ -60,9 +60,9 @@ try {
         exit;
     }
 
-    echo json_encode(['ok' => false, 'error' => 'Naməlum əməliyyat.']);
+    echo json_encode(['ok' => false, 'error' => el_t('Naməlum əməliyyat.')]);
 } catch (Throwable $e) {
     error_log('[elanlar/ajax] ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'Sistem xətası baş verdi.']);
+    echo json_encode(['ok' => false, 'error' => el_t('Sistem xətası baş verdi.')]);
 }

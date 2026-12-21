@@ -12,6 +12,7 @@ if (!defined('SKY_ELANLAR')) {
 require_once dirname(__DIR__) . '/config/config.php';
 require_once dirname(__DIR__) . '/config/database.php';
 require_once dirname(__DIR__) . '/config/phone.php';
+require_once __DIR__ . '/i18n.php';
 
 /* -------------------------------------------------------------------------
  * Database schema (created automatically on first request)
@@ -485,16 +486,37 @@ function el_cat(string $slug): ?array
 function el_cat_name(string $slug): string
 {
     $c = el_cat($slug);
-    return $c ? $c['name'] : $slug;
+    return $c ? el_t((string) $c['name']) : $slug;
 }
 
 function el_sub_name(string $catSlug, string $subSlug): string
 {
     $c = el_cat($catSlug);
     if ($c && $subSlug !== '' && isset($c['subs'][$subSlug])) {
-        return $c['subs'][$subSlug];
+        return el_t((string) $c['subs'][$subSlug]);
     }
     return $subSlug;
+}
+
+/**
+ * Categories with display names/descriptions translated for the current
+ * language (slugs and saved values stay untouched). Used for JS data.
+ */
+function el_categories_localized(): array
+{
+    $out = [];
+    foreach (el_categories() as $slug => $cat) {
+        $subs = [];
+        foreach (($cat['subs'] ?? []) as $ss => $sn) {
+            $subs[$ss] = el_t((string) $sn);
+        }
+        $out[$slug] = [
+            'name' => el_t((string) $cat['name']),
+            'desc' => el_t((string) ($cat['desc'] ?? '')),
+            'subs' => $subs,
+        ];
+    }
+    return $out;
 }
 
 function el_cat_icon(string $slug, string $class = ''): string
@@ -530,17 +552,17 @@ function el_format_price(array $ad): string
 {
     $type = (string) ($ad['price_type'] ?? 'fixed');
     if ($type === 'free') {
-        return 'Pulsuz';
+        return el_t('Pulsuz');
     }
     if ($type === 'exchange') {
-        return 'Dəyişdirilir';
+        return el_t('Dəyişdirilir');
     }
     $price = $ad['price'] ?? null;
     if ($price === null || $price === '' || (float) $price <= 0) {
         if ($type === 'negotiable') {
-            return 'Razılaşma yolu ilə';
+            return el_t('Razılaşma yolu ilə');
         }
-        return 'Qiymət göstərilməyib';
+        return el_t('Qiymət göstərilməyib');
     }
     $num = (float) $price;
     $decimals = (abs($num - round($num)) > 0.001) ? 2 : 0;
@@ -551,7 +573,7 @@ function el_format_price(array $ad): string
     }
     $out = $formatted . ' ' . $symbol;
     if ($type === 'negotiable') {
-        $out .= ' <span class="el-price-note">razılaşma ilə</span>';
+        $out .= ' <span class="el-price-note">' . e(el_t('razılaşma ilə')) . '</span>';
     }
     return $out;
 }
@@ -572,19 +594,19 @@ function el_time_ago(?string $datetime): string
     }
     $diff = time() - $ts;
     if ($diff < 60) {
-        return 'indi';
+        return el_t('indi');
     }
     if ($diff < 3600) {
-        return (int) floor($diff / 60) . ' dəq əvvəl';
+        return (int) floor($diff / 60) . ' ' . el_t('dəq əvvəl');
     }
     if ($diff < 86400) {
-        return (int) floor($diff / 3600) . ' saat əvvəl';
+        return (int) floor($diff / 3600) . ' ' . el_t('saat əvvəl');
     }
     if ($diff < 172800) {
-        return 'dünən';
+        return el_t('dünən');
     }
     if ($diff < 604800) {
-        return (int) floor($diff / 86400) . ' gün əvvəl';
+        return (int) floor($diff / 86400) . ' ' . el_t('gün əvvəl');
     }
     return date('d.m.Y', $ts);
 }
@@ -600,7 +622,7 @@ function el_date(?string $datetime): string
 
 function el_condition_label(string $c): string
 {
-    return $c === 'new' ? 'Yeni' : 'İşlənmiş';
+    return el_t($c === 'new' ? 'Yeni' : 'İşlənmiş');
 }
 
 function el_price_type_label(string $t): string
@@ -611,7 +633,7 @@ function el_price_type_label(string $t): string
         'free' => 'Pulsuz',
         'exchange' => 'Dəyişdirilir',
     ];
-    return $map[$t] ?? 'Sabit qiymət';
+    return el_t($map[$t] ?? 'Sabit qiymət');
 }
 
 function el_status_label(string $s): string
@@ -624,7 +646,7 @@ function el_status_label(string $s): string
         'rejected' => 'Rədd edildi',
         'deleted' => 'Silindi',
     ];
-    return $map[$s] ?? $s;
+    return el_t($map[$s] ?? $s);
 }
 
 function el_initials(string $name): string
@@ -646,9 +668,49 @@ function el_ad_images(int $adId): array
     return $stmt->fetchAll();
 }
 
-function el_ad_main_image(array $ad): ?string
+function &el_ad_main_image_cache(): array
 {
     static $cache = [];
+    return $cache;
+}
+
+/**
+ * Batch-load main image paths for a list of ads (one query instead of N).
+ */
+function el_preload_ad_images(array $ads): void
+{
+    $cache = &el_ad_main_image_cache();
+    $missing = [];
+    foreach ($ads as $ad) {
+        $id = (int) ($ad['id'] ?? 0);
+        if ($id > 0 && !array_key_exists($id, $cache)) {
+            $missing[$id] = $id;
+        }
+    }
+    if (!$missing) {
+        return;
+    }
+    foreach ($missing as $id) {
+        $cache[$id] = null;
+    }
+    try {
+        $in = implode(',', array_fill(0, count($missing), '?'));
+        $stmt = el_db()->prepare("SELECT ad_id, file_path FROM sky_ad_images WHERE ad_id IN ($in) ORDER BY ad_id ASC, sort_order ASC, id ASC");
+        $stmt->execute(array_values($missing));
+        foreach ($stmt->fetchAll() as $row) {
+            $id = (int) $row['ad_id'];
+            if ($id > 0 && $cache[$id] === null) {
+                $cache[$id] = (string) $row['file_path'];
+            }
+        }
+    } catch (Throwable $e) {
+        // Keep null placeholders; cards fall back to the category placeholder.
+    }
+}
+
+function el_ad_main_image(array $ad): ?string
+{
+    $cache = &el_ad_main_image_cache();
     $id = (int) ($ad['id'] ?? 0);
     if ($id <= 0) {
         return null;
@@ -678,14 +740,59 @@ function el_user_store(int $userId): ?array
     return $row ?: null;
 }
 
-function el_is_favorite(int $adId, ?int $userId): bool
+function &el_favorite_cache(): array
+{
+    static $cache = [];
+    return $cache;
+}
+
+/**
+ * Batch-load favorite flags for a list of ads (one query instead of N).
+ */
+function el_preload_favorites(array $ads, ?int $userId): void
 {
     if (!$userId) {
+        return;
+    }
+    $cache = &el_favorite_cache();
+    $missing = [];
+    foreach ($ads as $ad) {
+        $id = (int) ($ad['id'] ?? 0);
+        if ($id > 0 && !array_key_exists($userId . ':' . $id, $cache)) {
+            $missing[$id] = $id;
+        }
+    }
+    if (!$missing) {
+        return;
+    }
+    foreach ($missing as $id) {
+        $cache[$userId . ':' . $id] = false;
+    }
+    try {
+        $in = implode(',', array_fill(0, count($missing), '?'));
+        $stmt = el_db()->prepare("SELECT ad_id FROM sky_favorites WHERE user_id = ? AND ad_id IN ($in)");
+        $stmt->execute(array_merge([$userId], array_values($missing)));
+        foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $adId) {
+            $cache[$userId . ':' . (int) $adId] = true;
+        }
+    } catch (Throwable $e) {
+        // Keep false placeholders on query failure.
+    }
+}
+
+function el_is_favorite(int $adId, ?int $userId): bool
+{
+    if (!$userId || $adId <= 0) {
         return false;
     }
-    $stmt = el_db()->prepare('SELECT 1 FROM sky_favorites WHERE user_id = ? AND ad_id = ? LIMIT 1');
-    $stmt->execute([$userId, $adId]);
-    return (bool) $stmt->fetchColumn();
+    $cache = &el_favorite_cache();
+    $key = $userId . ':' . $adId;
+    if (!array_key_exists($key, $cache)) {
+        $stmt = el_db()->prepare('SELECT 1 FROM sky_favorites WHERE user_id = ? AND ad_id = ? LIMIT 1');
+        $stmt->execute([$userId, $adId]);
+        $cache[$key] = (bool) $stmt->fetchColumn();
+    }
+    return $cache[$key];
 }
 
 function el_favorite_count(int $adId): int
@@ -736,7 +843,7 @@ function el_user_name(int $userId): string
     $stmt = el_db()->prepare('SELECT fullname FROM users WHERE id = ? LIMIT 1');
     $stmt->execute([$userId]);
     $n = $stmt->fetchColumn();
-    return $n ? (string) $n : 'İstifadəçi';
+    return $n ? (string) $n : el_t('İstifadəçi');
 }
 
 /* -------------------------------------------------------------------------
@@ -783,7 +890,7 @@ function el_handle_image_uploads(int $adId, array $files, int $startOrder = 0, i
             continue;
         }
         if ($existing + $result['saved'] >= $maxImages) {
-            $result['errors'][] = 'Maksimum ' . $maxImages . ' şəkil yükləmək olar.';
+            $result['errors'][] = el_t('Maksimum {n} şəkil yükləmək olar.', ['n' => (string) $maxImages]);
             break;
         }
         if (($files['error'][$i] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
@@ -847,23 +954,29 @@ function el_delete_ad_image(array $img): void
  * ---------------------------------------------------------------------- */
 function el_header(string $title, string $active = '', array $opts = []): void
 {
+    el_output_start();
     $user = el_user();
     $q = trim((string) ($_GET['q'] ?? ''));
-    $fullTitle = $title !== '' ? $title . ' — SkyWeb Satış Elanları' : 'SkyWeb Satış Elanları';
+    $siteTitle = el_t('SkyWeb Satış Elanları');
+    $titleText = !empty($opts['raw_title']) ? $title : el_t($title);
+    $fullTitle = $title !== '' ? $titleText . ' — ' . $siteTitle : $siteTitle;
     $bodyClass = (string) ($opts['body_class'] ?? '');
     $cats = el_categories();
     $unread = $user ? el_unread_messages((int) $user['id']) : 0;
     $favActive = $active === 'favorites';
+    $metaDesc = (string) ($opts['description'] ?? 'SkyWeb Satış Elanları — Azərbaycanda pulsuz elanlar platforması: daşınmaz əmlak, telefonlar, məişət texnikası, iş elanları və daha çoxu.');
+    $metaDescText = !empty($opts['raw_description']) ? $metaDesc : el_t($metaDesc);
     ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="<?= e(CURRENT_LANG) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($fullTitle) ?></title>
-  <meta name="description" content="<?= e((string) ($opts['description'] ?? 'SkyWeb Satış Elanları — Azərbaycanda pulsuz elanlar platforması: daşınmaz əmlak, telefonlar, məişət texnikası, iş elanları və daha çoxu.')) ?>">
+  <meta name="description" content="<?= e($metaDescText) ?>">
   <link rel="icon" href="<?= e(rtrim(SITE_URL, '/') . '/icon.svg') ?>" type="image/svg+xml">
   <link rel="stylesheet" href="<?= e(el_asset('assets/classifieds.css')) ?>">
+  <?= render_i18n_script() ?>
 </head>
 <body class="el-body <?= e($bodyClass) ?>">
 <header class="el-header">
@@ -880,21 +993,60 @@ function el_header(string $title, string $active = '', array $opts = []): void
   <div class="el-mainhead">
     <div class="el-container el-mainhead-inner">
       <a href="<?= e(el_url('index.php')) ?>" class="el-logo" aria-label="SkyWeb Satış Elanları ana səhifə">
-        <span class="el-logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="logo-icon" aria-hidden="true">
+          <svg class="sky-logo-svg" viewBox="0 0 142 96" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="elLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
+              <linearGradient id="skySGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
               </linearGradient>
+              <filter id="skyLogoGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
             </defs>
-            <path d="M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z" fill="url(#elLogoGrad)"/>
+            <path d="M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z" fill="url(#skySGrad)" />
+            <g filter="url(#skyLogoGlow)">
+              <path d="M48,20 Q64,13 80,13 L110,13" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="13" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M54,32 Q70,30 84,30 L110,30" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="30" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M60,48 L110,48" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="48" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M54,64 Q70,66 84,66 L110,66" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="66" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M48,76 Q64,83 80,83 L110,83" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="83" r="2.2" fill="var(--neon-cyan)" />
+              <g transform="translate(122, 5)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M2.5,12 h10 a2.5,2.5 0 0,0 2.2,-3.7 a3.5,3.5 0 0,0 -6.2,-2.3 a3,3 0,0,0 -5.3,1.5 a2,2 0 0,0 -0.7,4.5 z" />
+              </g>
+              <g transform="translate(122, 22)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <rect x="1" y="2" width="13" height="4.5" rx="1" />
+                <rect x="1" y="8.5" width="13" height="4.5" rx="1" />
+                <circle cx="3.5" cy="4.25" r="0.5" fill="var(--neon-cyan)" />
+                <circle cx="3.5" cy="10.75" r="0.5" fill="var(--neon-cyan)" />
+              </g>
+              <g transform="translate(122, 40)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M1,2 L7.5,0.5 L14,2 L14,6 C14,10 11,12.5 7.5,14.5 C4,12.5 1,10 1,6 Z" />
+                <path d="M4.5,7.5 L6.5,9.5 L10.5,5.5" />
+              </g>
+              <g transform="translate(122, 58.5)" stroke="var(--neon-cyan)" stroke-width="1.5" fill="none">
+                <circle cx="7.5" cy="7.5" r="7" />
+                <ellipse cx="7.5" cy="7.5" rx="2.5" ry="7" />
+                <line x1="0.5" y1="7.5" x2="14.5" y2="7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(122, 75.5)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 7.5,0 L 14,3.5 L 14,11.5 L 7.5,15 L 1,11.5 L 1,3.5 Z" />
+                <path d="M 1,3.5 L 7.5,7.5 L 14,3.5" />
+                <path d="M 7.5,7.5 L 7.5,15" />
+              </g>
+            </g>
           </svg>
-        </span>
-        <span class="el-logo-text">
-          <span class="el-logo-name"><span class="el-logo-sky">sky</span><span class="el-logo-web">web</span></span>
-          <span class="el-logo-sub">Satış Elanları</span>
-        </span>
+        </div>
+        <span class="logo-text"><span class="logo-sky">sky</span><span class="logo-web">web</span><span class="dot-az">.az</span></span>
       </a>
 
       <form class="el-headsearch" action="<?= e(el_url('elanlar.php')) ?>" method="get" role="search">
@@ -910,18 +1062,19 @@ function el_header(string $title, string $active = '', array $opts = []): void
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>Elan yerləşdir</span>
         </a>
-        <a class="el-iconbtn<?= $favActive ? ' is-active' : '' ?>" href="<?= e(el_url('hesabim.php?tab=favorites')) ?>" title="Seçilmişlər" aria-label="Seçilmiş elanlar">
+        <a class="el-iconbtn<?= $favActive ? ' is-active' : '' ?>" href="<?= e(el_url('hesabim.php?tab=favorites')) ?>" title="<?= e(el_t('Seçilmişlər')) ?>" aria-label="<?= e(el_t('Seçilmiş elanlar')) ?>">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
         </a>
+        <?= render_language_switcher('el-lang-switch', true) ?>
         <?php if ($user): ?>
           <details class="el-usermenu">
             <summary>
-              <span class="el-avatar"><?= e(el_initials((string) ($user['fullname'] ?? 'User'))) ?></span>
-              <span class="el-usermenu-name"><?= e((string) ($user['fullname'] ?? '')) ?></span>
+              <span class="el-avatar" data-sky-no-translate><?= e(el_initials((string) ($user['fullname'] ?? 'User'))) ?></span>
+              <span class="el-usermenu-name" data-sky-no-translate><?= e((string) ($user['fullname'] ?? '')) ?></span>
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="el-usermenu-pop">
-              <div class="el-usermenu-head">
+              <div class="el-usermenu-head" data-sky-no-translate>
                 <strong><?= e((string) ($user['fullname'] ?? '')) ?></strong>
                 <span><?= e((string) ($user['email'] ?? '')) ?></span>
               </div>
@@ -976,6 +1129,7 @@ function el_header(string $title, string $active = '', array $opts = []): void
         <?php endforeach; ?>
         <a href="<?= e(rtrim(SITE_URL, '/') . '/') ?>">← SkyWeb.az əsas sayt</a>
       </div>
+      <div class="el-mobilelang"><?= render_mobile_language_selector(true) ?></div>
     </div>
   </div>
 </header>
@@ -1003,7 +1157,66 @@ function el_footer(): void
 <footer class="el-footer">
   <div class="el-container el-footer-grid">
     <div class="el-footer-about">
-      <a href="<?= e(el_url('index.php')) ?>" class="el-footer-logo"><span class="el-logo-sky">sky</span><span class="el-logo-web">web</span> <span class="el-logo-sub">Satış Elanları</span></a>
+      <a href="<?= e(el_url('index.php')) ?>" class="el-footer-logo logo" aria-label="SkyWeb Satış Elanları ana səhifə">
+        <div class="logo-icon" aria-hidden="true" style="height:36px;">
+          <svg class="sky-logo-svg" viewBox="0 0 142 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyLogoGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="var(--neon-cyan)" />
+              </linearGradient>
+              <linearGradient id="skySGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+              <filter id="skyLogoGlowFooter" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path d="M12,74 L42,74 C50,74 54,70 54,64 C54,58 48,54 40,52 L26,48 C16,45 10,39 10,30 C10,20 18,14 30,14 L56,14 L52,22 L30,22 C26,22 22,25 22,30 C22,35 26,37 30,39 L44,43 C54,46 64,51 64,64 C64,75 56,82 43,82 L12,82 Z" fill="url(#skySGradFooter)" />
+            <g filter="url(#skyLogoGlowFooter)">
+              <path d="M48,20 Q64,13 80,13 L110,13" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="13" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M54,32 Q70,30 84,30 L110,30" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="30" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M60,48 L110,48" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="48" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M54,64 Q70,66 84,66 L110,66" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="66" r="2.2" fill="var(--neon-cyan)" />
+              <path d="M48,76 Q64,83 80,83 L110,83" stroke="var(--neon-cyan)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+              <circle cx="110" cy="83" r="2.2" fill="var(--neon-cyan)" />
+              <g transform="translate(122, 5)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M2.5,12 h10 a2.5,2.5 0 0,0 2.2,-3.7 a3.5,3.5 0 0,0 -6.2,-2.3 a3,3 0 0,0 -5.3,1.5 a2,2 0 0,0 -0.7,4.5 z" />
+              </g>
+              <g transform="translate(122, 22)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <rect x="1" y="2" width="13" height="4.5" rx="1" />
+                <rect x="1" y="8.5" width="13" height="4.5" rx="1" />
+                <circle cx="3.5" cy="4.25" r="0.5" fill="var(--neon-cyan)" />
+                <circle cx="3.5" cy="10.75" r="0.5" fill="var(--neon-cyan)" />
+              </g>
+              <g transform="translate(122, 40)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M1,2 L7.5,0.5 L14,2 L14,6 C14,10 11,12.5 7.5,14.5 C4,12.5 1,10 1,6 Z" />
+                <path d="M4.5,7.5 L6.5,9.5 L10.5,5.5" />
+              </g>
+              <g transform="translate(122, 58.5)" stroke="var(--neon-cyan)" stroke-width="1.5" fill="none">
+                <circle cx="7.5" cy="7.5" r="7" />
+                <ellipse cx="7.5" cy="7.5" rx="2.5" ry="7" />
+                <line x1="0.5" y1="7.5" x2="14.5" y2="7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(122, 75.5)" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 7.5,0 L 14,3.5 L 14,11.5 L 7.5,15 L 1,11.5 L 1,3.5 Z" />
+                <path d="M 1,3.5 L 7.5,7.5 L 14,3.5" />
+                <path d="M 7.5,7.5 L 7.5,15" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span class="logo-text" style="font-size:1.2rem;"><span class="logo-sky">sky</span><span class="logo-web">web</span><span class="dot-az">.az</span></span>
+      </a>
       <p>SkyWeb Satış Elanları — alqı-satqı üçün müasir, sürətli və pulsuz elan platforması. Elan yerləşdirmək üçün SkyWeb hesabınızla daxil olun.</p>
     </div>
     <div>
@@ -1043,10 +1256,12 @@ function el_footer(): void
   window.EL_CSRF = <?= json_encode(csrf_token()) ?>;
   window.EL_AJAX = <?= json_encode(el_url('ajax.php')) ?>;
 </script>
+<script defer src="<?= e(rtrim(SITE_URL, '/') . '/assets/js/sky-i18n.js?v=' . sky_asset_ver('assets/js/sky-i18n.js')) ?>" data-sync-url="<?= e(rtrim(SITE_URL, '/') . '/api/set-lang.php') ?>"></script>
 <script src="<?= e(el_asset('assets/classifieds.js')) ?>" defer></script>
 </body>
 </html>
 <?php
+    el_output_end();
 }
 
 /* -------------------------------------------------------------------------
@@ -1063,10 +1278,10 @@ function el_render_ad_card(array $ad, array $opts = []): void
     $status = (string) ($ad['status'] ?? 'active');
     $compact = !empty($opts['compact']);
     ?>
-<article class="el-card<?= $compact ? ' el-card-compact' : '' ?><?= $status === 'sold' ? ' is-sold' : '' ?>" data-ad-id="<?= (int) $ad['id'] ?>">
-  <a class="el-card-media" href="<?= e(el_ad_url($ad)) ?>" aria-label="<?= e($title) ?>">
+<article class="el-card el-card-cat-<?= e($catSlug) ?><?= $compact ? ' el-card-compact' : '' ?><?= $status === 'sold' ? ' is-sold' : '' ?>" data-ad-id="<?= (int) $ad['id'] ?>">
+  <a class="el-card-media" href="<?= e(el_ad_url($ad)) ?>" aria-label="<?= e($title) ?>" data-sky-notr-attrs="aria-label">
     <?php if ($img): ?>
-      <img src="<?= e(el_upload_url($img)) ?>" alt="<?= e($title) ?>" loading="lazy">
+      <img src="<?= e(el_upload_url($img)) ?>" alt="<?= e($title) ?>" loading="lazy" data-sky-notr-attrs="alt">
     <?php else: ?>
       <span class="el-card-placeholder el-ph-<?= e($catSlug) ?>">
         <?= el_cat_icon($catSlug) ?>
@@ -1081,7 +1296,7 @@ function el_render_ad_card(array $ad, array $opts = []): void
   </a>
   <div class="el-card-body">
     <div class="el-card-top">
-      <a class="el-card-title" href="<?= e(el_ad_url($ad)) ?>"><?= e($title) ?></a>
+      <a class="el-card-title" href="<?= e(el_ad_url($ad)) ?>" data-sky-no-translate><?= e($title) ?></a>
       <?php if ($user): ?>
         <button type="button" class="el-fav<?= $isFav ? ' is-active' : '' ?>" data-fav-ad="<?= (int) $ad['id'] ?>" aria-label="<?= $isFav ? 'Seçilmişlərdən çıxar' : 'Seçilmişlərə əlavə et' ?>" aria-pressed="<?= $isFav ? 'true' : 'false' ?>">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="<?= $isFav ? 'currentColor' : 'none' ?>" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>

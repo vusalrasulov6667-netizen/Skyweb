@@ -2,6 +2,39 @@
 (function () {
   'use strict';
 
+  /* ---------- Translation helper (dynamic strings) ---------- */
+  function T(text) {
+    if (window.SkyI18n && typeof window.SkyI18n.tr === 'function') {
+      return window.SkyI18n.tr(text);
+    }
+    return text;
+  }
+
+  /* ---------- Language dropdown ---------- */
+  var langDropdown = document.getElementById('sky-lang-selector');
+  if (langDropdown) {
+    var langBtn = langDropdown.querySelector('.sky-lang-btn');
+    if (langBtn) {
+      langBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = langDropdown.classList.toggle('open');
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (!langDropdown.contains(e.target)) {
+        langDropdown.classList.remove('open');
+        if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && langDropdown.classList.contains('open')) {
+        langDropdown.classList.remove('open');
+        if (langBtn) { langBtn.setAttribute('aria-expanded', 'false'); langBtn.focus(); }
+      }
+    });
+  }
+
   /* ---------- Mobile navigation ---------- */
   var burger = document.getElementById('elBurger');
   var mobileNav = document.getElementById('elMobileNav');
@@ -33,7 +66,7 @@
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (form && form.getAttribute && form.getAttribute('data-confirm')) {
-      if (!window.confirm(form.getAttribute('data-confirm'))) {
+      if (!window.confirm(T(form.getAttribute('data-confirm')))) {
         e.preventDefault();
       }
     }
@@ -77,7 +110,7 @@
           window.location.href = res.login_url || 'auth/login.php';
           return;
         }
-        window.elToast((res && res.error) || 'Xəta baş verdi', 'error');
+        window.elToast((res && res.error) || T('Xəta baş verdi'), 'error');
         return;
       }
       var active = !!res.favorited;
@@ -88,13 +121,16 @@
         if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
         if (b.classList.contains('el-fav-btn')) {
           var label = b.querySelector('span');
-          if (label) label.textContent = active ? 'Seçilmişlərdə' : 'Seçilmişlərə əlavə et';
+          if (label) label.textContent = active ? T('Seçilmişlərdə') : T('Seçilmişlərə əlavə et');
+        }
+        if (b.classList.contains('el-fav')) {
+          b.setAttribute('aria-label', active ? T('Seçilmişlərdən çıxar') : T('Seçilmişlərə əlavə et'));
         }
       });
-      window.elToast(active ? 'Seçilmişlərə əlavə edildi' : 'Seçilmişlərdən çıxarıldı', 'success');
+      window.elToast(active ? T('Seçilmişlərə əlavə edildi') : T('Seçilmişlərdən çıxarıldı'), 'success');
     }).catch(function () {
       btn.disabled = false;
-      window.elToast('Şəbəkə xətası. Yenidən cəhd edin.', 'error');
+      window.elToast(T('Şəbəkə xətası. Yenidən cəhd edin.'), 'error');
     });
   });
 
@@ -151,9 +187,9 @@
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy-link') || window.location.href;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { window.elToast('Link kopyalandı', 'success'); });
+        navigator.clipboard.writeText(text).then(function () { window.elToast(T('Link kopyalandı'), 'success'); });
       } else {
-        window.prompt('Linki kopyalayın:', text);
+        window.prompt(T('Linki kopyalayın:'), text);
       }
     });
   });
@@ -169,7 +205,7 @@
       subSelect.innerHTML = '';
       var first = document.createElement('option');
       first.value = '';
-      first.textContent = 'Alt kateqoriya seçin';
+      first.textContent = T('Alt kateqoriya seçin');
       subSelect.appendChild(first);
       Object.keys(subs).forEach(function (slug) {
         var o = document.createElement('option');
@@ -229,7 +265,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.innerHTML = '×';
-        btn.setAttribute('aria-label', 'Şəkli sil');
+        btn.setAttribute('aria-label', T('Şəkli sil'));
         btn.addEventListener('click', function () {
           selected.splice(i, 1);
           syncInput();
@@ -240,18 +276,18 @@
         previews.appendChild(box);
       });
     }
-    function addFiles(files) {
+      function addFiles(files) {
       Array.prototype.slice.call(files).forEach(function (f) {
         if (selected.length >= maxFiles) {
-          window.elToast('Maksimum ' + maxFiles + ' şəkil əlavə etmək olar', 'error');
+          window.elToast(T('Maksimum {n} şəkil əlavə etmək olar').replace('{n}', maxFiles), 'error');
           return;
         }
         if (!/^image\/(jpeg|png|webp|gif)$/.test(f.type)) {
-          window.elToast('Yalnız JPG, PNG, WEBP və GIF şəkilləri', 'error');
+          window.elToast(T('Yalnız JPG, PNG, WEBP və GIF şəkilləri'), 'error');
           return;
         }
         if (f.size > 5 * 1024 * 1024) {
-          window.elToast('Şəklin ölçüsü 5 MB-dan çox olmamalıdır', 'error');
+          window.elToast(T('Şəklin ölçüsü 5 MB-dan çox olmamalıdır'), 'error');
           return;
         }
         selected.push(f);
@@ -284,7 +320,7 @@
     filterToggle.addEventListener('click', function () {
       var collapsed = sidebar.classList.toggle('is-collapsed');
       filterToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      filterToggle.querySelector('span').textContent = collapsed ? 'Filtrləri göstər' : 'Filtrləri gizlət';
+      filterToggle.querySelector('span').textContent = collapsed ? T('Filtrləri göstər') : T('Filtrləri gizlət');
     });
   }
 })();

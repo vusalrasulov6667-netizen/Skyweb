@@ -264,6 +264,13 @@
           // by applyLang(); re-translating them here corrupts switches (e.g.
           // a strict-mode TR placeholder stuck on a previous RU value).
           if (el.hasAttribute('data-i18n-' + attr)) return;
+          // Never translate user-entered form values (UGC) through the literal layer.
+          if (attr === 'value' && /^(INPUT|TEXTAREA|SELECT|OPTION|BUTTON)$/.test(el.tagName)) return;
+          // Attributes holding user-generated content (ad titles, names) opt out.
+          if (el.hasAttribute('data-sky-notr-attrs')) {
+            const notr = el.getAttribute('data-sky-notr-attrs').toLowerCase().split(/[\s,]+/);
+            if (notr.indexOf(attr) !== -1) return;
+          }
           if (el.hasAttribute('data-i18n-attr') &&
               el.getAttribute('data-i18n-attr').split(';').some(function (pair) {
                 return pair.split(':')[0].trim() === attr;
