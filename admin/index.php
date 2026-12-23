@@ -17,6 +17,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/admin.php';
 require_once __DIR__ . '/../config/partners.php';
 require_once __DIR__ . '/../config/imap.php';
+require_once __DIR__ . '/../config/feedback.php';
 
 header('X-Robots-Tag: noindex, nofollow', true);
 header('Referrer-Policy: same-origin', true);
@@ -36,7 +37,7 @@ function sky_admin_take_flash(): array {
 /** Aktiv tab (dashboard / mailbox / brands / form / users / security) */
 function sky_admin_current_tab(): string {
     $tab = (string) ($_POST['tab'] ?? $_GET['tab'] ?? 'dashboard');
-    $valid = ['dashboard', 'mailbox', 'brands', 'form', 'users', 'security'];
+    $valid = ['dashboard', 'mailbox', 'feedback', 'brands', 'form', 'users', 'security'];
     return in_array($tab, $valid, true) ? $tab : 'dashboard';
 }
 
@@ -625,6 +626,58 @@ case 'delete_user':
             sky_admin_redirect('index.php?tab=mailbox&folder=' . rawurlencode($folderKey));
             break;
 
+        /* ── Şikayət və Təkliflər (iki tərəfli yazışma) ─────── */
+        case 'feedback_reply':
+            $threadId = (int) ($_POST['thread'] ?? 0);
+            $adminId  = (int) ($_SESSION['user']['id'] ?? 0);
+            $res = sky_feedback_admin_reply($threadId, $adminId, (string) ($_POST['body'] ?? ''));
+            if (!empty($res['ok'])) {
+                sky_admin_flash('success', __('admin_fb_replied', 'Cavab göndərildi.'));
+            } else {
+                $errKey = (string) ($res['error'] ?? 'fb_err_db');
+                sky_admin_flash('error', __($errKey, __('fb_err_db', 'Xəta baş verdi. Yenidən cəhd edin.')));
+            }
+            sky_admin_redirect($threadId > 0 ? 'index.php?tab=feedback&thread=' . $threadId : 'index.php?tab=feedback');
+            break;
+
+        case 'feedback_status':
+            $threadId = (int) ($_POST['thread'] ?? 0);
+            $status   = (string) ($_POST['status'] ?? '');
+            if (!in_array($status, ['open', 'closed'], true)) {
+                sky_admin_flash('error', __('fb_err_db', 'Xəta baş verdi. Yenidən cəhd edin.'));
+                sky_admin_redirect('index.php?tab=feedback');
+            }
+            $res = sky_feedback_admin_set_status($threadId, $status);
+            if (!empty($res['ok'])) {
+                sky_admin_flash('success', __('admin_fb_status_updated', 'Status yeniləndi.'));
+            } else {
+                sky_admin_flash('error', __('admin_fb_thread_missing', 'Müraciət tapılmadı.'));
+            }
+            sky_admin_redirect($threadId > 0 ? 'index.php?tab=feedback&thread=' . $threadId : 'index.php?tab=feedback');
+            break;
+
+        case 'feedback_unread':
+            $threadId = (int) ($_POST['thread'] ?? 0);
+            $res = sky_feedback_admin_mark_unread($threadId);
+            if (!empty($res['ok'])) {
+                sky_admin_flash('success', __('admin_fb_marked_unread', 'Oxunmamış kimi işarələndi.'));
+            } else {
+                sky_admin_flash('error', __('admin_fb_thread_missing', 'Müraciət tapılmadı.'));
+            }
+            sky_admin_redirect($threadId > 0 ? 'index.php?tab=feedback&thread=' . $threadId : 'index.php?tab=feedback');
+            break;
+
+        case 'feedback_delete':
+            $threadId = (int) ($_POST['thread'] ?? 0);
+            $res = sky_feedback_admin_delete($threadId);
+            if (!empty($res['ok'])) {
+                sky_admin_flash('success', __('admin_fb_deleted', 'Müraciət silindi.'));
+            } else {
+                sky_admin_flash('error', __('admin_fb_thread_missing', 'Müraciət tapılmadı.'));
+            }
+            sky_admin_redirect('index.php?tab=feedback');
+            break;
+
         default:
             sky_admin_flash('error', sky_partner_msg('partner_flash_unknown', 'Naməlum əməliyyat.'));
             sky_admin_redirect();
@@ -875,6 +928,50 @@ if ($loggedIn && $activeTab === 'users') {
         error_log('[admin/users] ' . $ex->getMessage());
         $users['error'] = __('admin_users_db_error', 'Verilənlər bazasından istifadəçi məlumatlarını oxumaq alınmadı.');
     }
+}
+
+/* ── Şikayət və Təkliflər (yalnız admin tabı açıq olduqda yüklənir) ── */
+$fbUnread = 0;
+$fbFilter = 'all';
+$fbQ      = '';
+$fbList   = [];
+$fbViewId = 0;
+$fbView   = null;
+$fbMissing = false;
+
+if ($loggedIn) {
+    try {
+        $fbUnread = sky_feedback_admin_unread_total();
+    } catch (Throwable $fbEx) {
+        error_log('[admin/feedback/unread] ' . $fbEx->getMessage());
+        $fbUnread = 0;
+    }
+}
+
+if ($loggedIn && $activeTab === 'feedback') {
+    $fbRawFilter = $_GET['f'] ?? 'all';
+    $fbRawFilter = is_scalar($fbRawFilter) ? strtolower(trim((string) $fbRawFilter)) : 'all';
+    if (!in_array($fbRawFilter, ['all', 'unread', 'open', 'answered', 'closed'], true)) {
+        $fbRawFilter = 'all';
+    }
+    $fbFilter = $fbRawFilter;
+
+    $fbRawQ = $_GET['q'] ?? '';
+    $fbRawQ = is_scalar($fbRawQ) ? trim((string) $fbRawQ) : '';
+    $fbQ    = mb_substr($fbRawQ, 0, 100, 'UTF-8');
+
+    $fbList   = sky_feedback_admin_list($fbFilter, $fbQ);
+
+    $fbRawThread = $_GET['thread'] ?? 0;
+    $fbViewId = is_scalar($fbRawThread) ? max(0, (int) $fbRawThread) : 0;
+    if ($fbViewId > 0) {
+        $fbView = sky_feedback_admin_thread($fbViewId, true);
+        if ($fbView === null) {
+            $fbMissing = true;
+        }
+    }
+    // Oxundu işarələndikdən sonra sidebar sayğacını yenilə
+    $fbUnread = sky_feedback_admin_unread_total();
 }
 
 if ($loggedIn && $activeTab === 'mailbox') {
@@ -1396,6 +1493,34 @@ if ($loggedIn && $activeTab === 'mailbox') {
     .mail-subj{grid-column:2/-1}
     .mail-date{grid-column:3;grid-row:1}
   }
+  /* ═════════ Şikayət və Təkliflər ═════════ */
+  .fb-admin-search{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+  .fb-admin-search .input{width:auto;min-width:200px;padding:.5rem .7rem;font-size:.8rem}
+  .fb-admin-msgs{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1rem}
+  .fb-admin-msg{padding:.65rem .8rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .fb-admin-msg.user{border-color:rgba(34,211,238,.28);background:rgba(34,211,238,.055)}
+  .fb-admin-msg.admin{border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.07);margin-left:auto;width:min(100%,88%)}
+  .fb-admin-msg-head{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.7rem;color:var(--muted);margin-bottom:.25rem}
+  .fb-admin-msg-head b{color:var(--text);font-size:.76rem}
+  .fb-admin-msg-body{font-size:.85rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+  .fb-admin-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--line)}
+  .fb-admin-actions form{display:inline-flex}
+  .row.fb-admin-row{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .row.fb-admin-row.is-unread{border-color:rgba(34,211,238,.42);background:linear-gradient(90deg,rgba(34,211,238,.085),rgba(255,255,255,.015))}
+  .fb-admin-preview{font-size:.78rem;color:var(--muted);margin-top:.3rem;overflow-wrap:anywhere}
+  .fb-admin-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
+  .badge.unread{color:#04202b;background:var(--cyan);border-color:transparent;text-transform:none;letter-spacing:0}
+  .fb-counter{font-size:.72rem;font-weight:800;color:#8be9ff}
+  .fb-counter.is-over{color:#ff8b8b}
+  .fb-reply-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+  @media (max-width:560px){
+    .row.fb-admin-row{grid-template-columns:1fr}
+    .row.fb-admin-row .row-actions{justify-content:flex-start}
+    .fb-admin-msg.admin{width:100%}
+    .fb-admin-search{width:100%}
+    .fb-admin-search .input{flex:1 1 140px;min-width:0;width:auto}
+  }
+
   .side-overlay{display:none}
   @media (max-width:860px){
     .side-overlay{display:block;position:fixed;inset:0;background:rgba(2,5,12,.6);backdrop-filter:blur(3px);z-index:45;opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -1489,6 +1614,13 @@ if ($loggedIn && $activeTab === 'mailbox') {
         <span data-i18n="admin_nav_mailbox"><?= e(__('admin_nav_mailbox', 'Poçt qutusu')) ?></span>
         <?php if ($mailUnseen > 0): ?>
           <span class="nav-count" style="background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.45);color:#8be9ff"><?= (int) $mailUnseen ?></span>
+        <?php endif; ?>
+      </button>
+      <button type="button" class="nav-item" data-tab="feedback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H7l-4 3V12a8 8 0 018-8h2a8 8 0 018 8z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>
+        <span data-i18n="admin_nav_feedback"><?= e(__('admin_nav_feedback', 'Şikayət və Təkliflər')) ?></span>
+        <?php if ($fbUnread > 0): ?>
+          <span class="nav-count"><?= (int) $fbUnread ?></span>
         <?php endif; ?>
       </button>
       <button type="button" class="nav-item" data-tab="brands">
@@ -2105,6 +2237,216 @@ if ($loggedIn && $activeTab === 'mailbox') {
       </div>
     </section>
 
+    <!-- ══════════ ŞİKAYƏT VƏ TƏKLİFLƏR ══════════ -->
+    <section class="tab-panel" data-panel="feedback">
+      <?php
+        $fbFilterLabels = [
+            'all'      => ['admin_fb_all', 'Hamısı'],
+            'unread'   => ['admin_fb_unread', 'Oxunmamış'],
+            'open'     => ['fb_status_open', 'Açıq'],
+            'answered' => ['fb_status_answered', 'Cavablanıb'],
+            'closed'   => ['fb_status_closed', 'Bağlanıb'],
+        ];
+      ?>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="admin_fb_title"><?= e(__('admin_fb_title', 'Şikayət və Təkliflər')) ?></div>
+            <div class="card-sub" data-i18n="admin_fb_sub"><?= e(__('admin_fb_sub', 'İstifadəçilərdən gələn müraciətləri oxuyun və cavablandırın.')) ?></div>
+          </div>
+          <form method="get" action="index.php" class="fb-admin-search">
+            <input type="hidden" name="tab" value="feedback">
+            <input type="hidden" name="f" value="<?= e($fbFilter) ?>">
+            <input class="input" type="search" name="q" value="<?= e($fbQ) ?>" maxlength="100"
+                   placeholder="<?= e(__('admin_fb_search_ph', 'İstifadəçi, e-poçt və ya mətn üzrə axtar')) ?>"
+                   aria-label="<?= e(__('admin_fb_search_ph', 'İstifadəçi, e-poçt və ya mətn üzrə axtar')) ?>">
+            <button type="submit" class="btn btn-sm btn-primary" data-i18n="admin_fb_filter_btn"><?= e(__('admin_fb_filter_btn', 'Filtrlə')) ?></button>
+            <?php if ($fbQ !== '' || $fbFilter !== 'all'): ?>
+              <a class="btn btn-sm" href="index.php?tab=feedback" data-i18n="admin_fb_reset"><?= e(__('admin_fb_reset', 'Sıfırla')) ?></a>
+            <?php endif; ?>
+          </form>
+        </div>
+
+        <div class="chips" style="margin-bottom:1rem">
+          <?php foreach ($fbFilterLabels as $fbKey => $fbLbl): ?>
+            <?php
+              $fbChipUrl = 'index.php?' . http_build_query(array_filter([
+                  'tab' => 'feedback',
+                  'f'   => $fbKey === 'all' ? '' : $fbKey,
+                  'q'   => $fbQ,
+              ], static function ($v) { return $v !== ''; }));
+            ?>
+            <a class="chip<?= $fbFilter === $fbKey ? ' is-active' : '' ?>" href="<?= e($fbChipUrl) ?>">
+              <span data-i18n="<?= e($fbLbl[0]) ?>"><?= e(__($fbLbl[0], $fbLbl[1])) ?></span>
+              <?php if ($fbKey === 'unread' && $fbUnread > 0): ?><b><?= (int) $fbUnread ?></b><?php endif; ?>
+            </a>
+          <?php endforeach; ?>
+        </div>
+
+        <?php if (!$fbList): ?>
+          <div class="empty">
+            <b data-i18n="admin_fb_empty"><?= e(__('admin_fb_empty', 'Hələ müraciət yoxdur.')) ?></b>
+          </div>
+        <?php else: ?>
+          <div class="list">
+            <?php foreach ($fbList as $fbRow): ?>
+              <?php
+                $fbRowId     = (int) $fbRow['id'];
+                $fbRowType   = (string) $fbRow['type'];
+                $fbRowStatus = (string) $fbRow['status'];
+                $fbRowUnread = (int) $fbRow['admin_unread'];
+                $fbRowName   = trim((string) ($fbRow['user_name'] ?? ''));
+                if ($fbRowName === '') {
+                    $fbRowName = __('admin_fb_no_name', 'Adsız istifadəçi');
+                }
+                $fbRowEmail  = trim((string) ($fbRow['user_email'] ?? ''));
+                $fbRowBody   = trim((string) ($fbRow['last_body'] ?? ''));
+                if (mb_strlen($fbRowBody, 'UTF-8') > 110) {
+                    $fbRowBody = mb_substr($fbRowBody, 0, 110, 'UTF-8') . '…';
+                }
+                $fbRowRole   = (string) ($fbRow['last_role'] ?? 'user');
+                $fbRowUrl    = 'index.php?' . http_build_query([
+                    'tab'    => 'feedback',
+                    'thread' => $fbRowId,
+                    'f'      => $fbFilter === 'all' ? '' : $fbFilter,
+                    'q'      => $fbQ,
+                ]);
+              ?>
+              <div class="row fb-admin-row<?= $fbRowUnread > 0 ? ' is-unread' : '' ?>">
+                <div class="row-main">
+                  <div class="row-name"><?= e($fbRowName) ?></div>
+                  <div class="row-meta">
+                    <?php if ($fbRowEmail !== ''): ?><span dir="ltr"><?= e($fbRowEmail) ?></span> · <?php endif; ?>
+                    <span><?= e(sky_feedback_format_time((string) ($fbRow['last_message_at'] ?? $fbRow['created_at'] ?? ''))) ?></span>
+                  </div>
+                  <div class="fb-admin-tags">
+                    <span class="badge <?= $fbRowType === 'complaint' ? 'off' : 'owner' ?>" data-i18n="<?= e(sky_feedback_type_key($fbRowType)) ?>"><?= e($fbRowType === 'complaint' ? __('fb_type_complaint', 'Şikayət') : __('fb_type_suggestion', 'Təklif')) ?></span>
+                    <span class="badge <?= $fbRowStatus === 'answered' ? 'on' : ($fbRowStatus === 'closed' ? '' : 'owner') ?>" data-i18n="<?= e(sky_feedback_status_key($fbRowStatus)) ?>"><?= e($fbRowStatus === 'answered' ? __('fb_status_answered', 'Cavablanıb') : ($fbRowStatus === 'closed' ? __('fb_status_closed', 'Bağlanıb') : __('fb_status_open', 'Açıq'))) ?></span>
+                    <?php if ($fbRowUnread > 0): ?>
+                      <span class="badge unread"><?= $fbRowUnread ?> <span data-i18n="admin_fb_unread_badge"><?= e(__('admin_fb_unread_badge', 'oxunmamış')) ?></span></span>
+                    <?php endif; ?>
+                  </div>
+                  <div class="fb-admin-preview">
+                    <b><?= e($fbRowRole === 'admin' ? __('fb_admin_label', 'Administrator') : $fbRowName) ?>:</b>
+                    <?= e($fbRowBody !== '' ? $fbRowBody : '—') ?>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <a class="btn btn-sm" href="<?= e($fbRowUrl) ?>#fbAdminThread" data-i18n="admin_fb_view"><?= e(__('admin_fb_view', 'Bax')) ?></a>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+
+      <?php if ($fbView): ?>
+        <?php
+          $fbVId     = (int) $fbView['id'];
+          $fbVType   = (string) $fbView['type'];
+          $fbVStatus = (string) $fbView['status'];
+          $fbVName   = trim((string) ($fbView['user_name'] ?? ''));
+          if ($fbVName === '') {
+              $fbVName = __('admin_fb_no_name', 'Adsız istifadəçi');
+          }
+          $fbVEmail  = trim((string) ($fbView['user_email'] ?? ''));
+          $fbBackUrl = 'index.php?' . http_build_query(array_filter([
+              'tab' => 'feedback',
+              'f'   => $fbFilter === 'all' ? '' : $fbFilter,
+              'q'   => $fbQ,
+          ], static function ($v) { return $v !== ''; }));
+        ?>
+        <div class="card" id="fbAdminThread">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><?= e($fbVName) ?></div>
+              <div class="card-sub">
+                <?php if ($fbVEmail !== ''): ?><span dir="ltr"><?= e($fbVEmail) ?></span> · <?php endif; ?>
+                <span data-i18n="admin_fb_created"><?= e(__('admin_fb_created', 'Tarix')) ?></span>:
+                <?= e(sky_feedback_format_time((string) $fbView['created_at'])) ?>
+              </div>
+            </div>
+            <a class="btn btn-sm" href="<?= e($fbBackUrl) ?>" data-i18n="admin_fb_back"><?= e(__('admin_fb_back', 'Siyahıya qayıt')) ?></a>
+          </div>
+
+          <div class="fb-admin-tags" style="margin:0 0 .85rem">
+            <span class="badge <?= $fbVType === 'complaint' ? 'off' : 'owner' ?>" data-i18n="<?= e(sky_feedback_type_key($fbVType)) ?>"><?= e($fbVType === 'complaint' ? __('fb_type_complaint', 'Şikayət') : __('fb_type_suggestion', 'Təklif')) ?></span>
+            <span class="badge <?= $fbVStatus === 'answered' ? 'on' : ($fbVStatus === 'closed' ? '' : 'owner') ?>" data-i18n="<?= e(sky_feedback_status_key($fbVStatus)) ?>"><?= e($fbVStatus === 'answered' ? __('fb_status_answered', 'Cavablanıb') : ($fbVStatus === 'closed' ? __('fb_status_closed', 'Bağlanıb') : __('fb_status_open', 'Açıq'))) ?></span>
+          </div>
+
+          <div class="fb-admin-msgs">
+            <?php foreach ($fbView['messages'] as $fbMsg): ?>
+              <?php $fbMsgAdmin = (string) $fbMsg['sender_role'] === 'admin'; ?>
+              <div class="fb-admin-msg <?= $fbMsgAdmin ? 'admin' : 'user' ?>">
+                <div class="fb-admin-msg-head">
+                  <b><?= e($fbMsgAdmin ? __('fb_admin_label', 'Administrator') : $fbVName) ?></b>
+                  <span><?= e(sky_feedback_format_time((string) $fbMsg['created_at'])) ?></span>
+                </div>
+                <div class="fb-admin-msg-body"><?= e((string) $fbMsg['body']) ?></div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <?php if ($fbVStatus !== 'closed'): ?>
+            <form method="post" action="index.php?tab=feedback" class="fb-form" style="display:flex;flex-direction:column;gap:.55rem">
+              <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+              <input type="hidden" name="tab" value="feedback">
+              <input type="hidden" name="action" value="feedback_reply">
+              <input type="hidden" name="thread" value="<?= $fbVId ?>">
+              <label class="fb-label" for="fbAdminReply" style="font-size:.76rem;font-weight:700;color:var(--muted)" data-i18n="admin_fb_reply_label"><?= e(__('admin_fb_reply_label', 'Cavab yazın')) ?></label>
+              <textarea id="fbAdminReply" name="body" required maxlength="200" rows="3"
+                        style="width:100%;padding:.65rem .8rem;border-radius:11px;border:1px solid var(--line-2);background:rgba(3,7,16,.55);color:var(--text);font:inherit;font-size:.86rem;resize:vertical"
+                        placeholder="<?= e(__('admin_fb_reply_ph', 'Cavabınızı yazın (maks. 200 simvol)')) ?>"
+                        data-fb-admin-input="fbAdminReplyCounter" data-fb-over="<?= e(__('fb_err_long', 'Mesaj 200 simvoldan çox ola bilməz.')) ?>"></textarea>
+              <div class="fb-reply-row">
+                <span id="fbAdminReplyCounter" class="fb-counter" aria-live="polite">0/200</span>
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="admin_fb_send_reply"><?= e(__('admin_fb_send_reply', 'Cavabı göndər')) ?></button>
+              </div>
+            </form>
+          <?php else: ?>
+            <div class="flash warning" style="margin-bottom:.25rem"><span data-i18n="fb_status_closed"><?= e(__('fb_status_closed', 'Bağlanıb')) ?></span></div>
+          <?php endif; ?>
+
+          <div class="fb-admin-actions">
+            <form method="post" action="index.php?tab=feedback">
+              <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+              <input type="hidden" name="tab" value="feedback">
+              <input type="hidden" name="action" value="feedback_status">
+              <input type="hidden" name="thread" value="<?= $fbVId ?>">
+              <?php if ($fbVStatus === 'closed'): ?>
+                <input type="hidden" name="status" value="open">
+                <button type="submit" class="btn btn-sm" data-i18n="admin_fb_reopen"><?= e(__('admin_fb_reopen', 'Yenidən aç')) ?></button>
+              <?php else: ?>
+                <input type="hidden" name="status" value="closed">
+                <button type="submit" class="btn btn-sm" data-i18n="admin_fb_close"><?= e(__('admin_fb_close', 'Bağla')) ?></button>
+              <?php endif; ?>
+            </form>
+            <form method="post" action="index.php?tab=feedback">
+              <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+              <input type="hidden" name="tab" value="feedback">
+              <input type="hidden" name="action" value="feedback_unread">
+              <input type="hidden" name="thread" value="<?= $fbVId ?>">
+              <button type="submit" class="btn btn-sm" data-i18n="admin_fb_mark_unread"><?= e(__('admin_fb_mark_unread', 'Oxunmamış et')) ?></button>
+            </form>
+            <form method="post" action="index.php?tab=feedback" onsubmit="return confirm(<?= e(json_encode(__('admin_fb_delete_confirm', 'Bu müraciət silinsin?'), JSON_UNESCAPED_UNICODE)) ?>)">
+              <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+              <input type="hidden" name="tab" value="feedback">
+              <input type="hidden" name="action" value="feedback_delete">
+              <input type="hidden" name="thread" value="<?= $fbVId ?>">
+              <button type="submit" class="btn btn-danger btn-sm" data-i18n="admin_fb_delete"><?= e(__('admin_fb_delete', 'Sil')) ?></button>
+            </form>
+          </div>
+        </div>
+      <?php elseif ($fbMissing): ?>
+        <div class="card">
+          <div class="flash error" style="margin-bottom:.75rem">
+            <span data-i18n="admin_fb_thread_missing"><?= e(__('admin_fb_thread_missing', 'Müraciət tapılmadı.')) ?></span>
+          </div>
+          <a class="btn btn-sm" href="<?= e('index.php?tab=feedback') ?>" data-i18n="admin_fb_back"><?= e(__('admin_fb_back', 'Siyahıya qayıt')) ?></a>
+        </div>
+      <?php endif; ?>
+    </section>
+
     <!-- ══════════ İSTİFADƏÇİ BAZASI ══════════ -->
     <section class="tab-panel" data-panel="users">
       <?php if ($users['error'] !== ''): ?>
@@ -2333,6 +2675,7 @@ if ($loggedIn && $activeTab === 'mailbox') {
   var titles = {
     dashboard: <?= json_encode(__('admin_nav_dashboard', 'İcmal')) ?>,
     mailbox: <?= json_encode(__('admin_nav_mailbox', 'Poçt qutusu')) ?>,
+    feedback: <?= json_encode(__('admin_nav_feedback', 'Şikayət və Təkliflər')) ?>,
     brands: <?= json_encode(__('admin_nav_brands', 'Brendlər')) ?>,
     users: <?= json_encode(__('admin_nav_users', 'İstifadəçi bazası')) ?>,
     form: <?= json_encode($editItem !== null ? __('admin_edit_brand', 'Brendi redaktə et') : __('admin_nav_new', 'Yeni brend')) ?>,
@@ -2750,5 +3093,39 @@ if ($loggedIn && $activeTab === 'mailbox') {
   window.addEventListener('pageshow', function () { fade.classList.remove('is-on'); });
 })();
 </script>
+<?php if ($loggedIn): ?>
+<script>
+(function () {
+  'use strict';
+  var max = 200;
+  function count(v) { return Array.from(String(v || '')).length; }
+  var el = document.querySelector('[data-fb-admin-input]');
+  if (!el) { return; }
+  var counter = document.getElementById(el.getAttribute('data-fb-admin-input'));
+  var overMsg = el.getAttribute('data-fb-over') || 'Max 200';
+  function update() {
+    var n = count(el.value);
+    if (counter) {
+      counter.textContent = n + '/' + max;
+      counter.classList.toggle('is-over', n > max);
+    }
+    el.setCustomValidity(n > max ? overMsg : '');
+  }
+  el.addEventListener('input', update);
+  update();
+  var form = el.closest('form');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      if (count(el.value) > max) {
+        ev.preventDefault();
+        el.setCustomValidity(overMsg);
+        if (typeof el.reportValidity === 'function') { el.reportValidity(); }
+        el.focus();
+      }
+    });
+  }
+})();
+</script>
+<?php endif; ?>
 </body>
 </html>

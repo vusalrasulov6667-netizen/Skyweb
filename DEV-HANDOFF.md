@@ -2,7 +2,18 @@
 
 > Bu fayl sessiya davamlılığı üçündür. «sky» yazanda buradan başla.
 
-Son yenilənmə: **2026-12-21 (SkyWeb Satış Elanları — ayrı elan platforması `elanlar/`) ✅**
+Son yenilənmə: **2026-12-23 (Şikayət və Təklif — ikitərəfli yazışma sistemi) ✅**
+
+## 2026-12-23 — Şikayət və Təklif (Feedback & Suggestions) ✅
+
+- **Məqsəd:** qeydiyyatlı istifadəçinin administratora şikayət/təklif yazması və ikitərəfli şəxsi yazışma aparması.
+- **Yeni fayllar:** `config/feedback.php` (sxem + user/admin funksiyaları), `database/feedback_schema.sql`, `database/migrate_feedback.php`.
+- **Baza:** `sky_feedback_threads` (user_id, type, status, user_unread, admin_unread, tarixlər) və `sky_feedback_messages` (thread_id, sender_id, sender_role, body 200 simvol, is_read, created_at) — `sky_feedback_ensure_schema()` `CREATE TABLE IF NOT EXISTS` ilə yaradır (MySQL/MariaDB + SQLite). Mövcud məlumat silinmir.
+- **`index.php`:** `#feedback` bölməsi (başlıq, müraciət formu: Şikayət/Təklif radio, 200 simvol sayğacı, göndər), «Müraciətlərim» siyahısı (status/növ nişanları, oxunmamış, son mesaj önizləməsi), thread görünüşü (mesajlar, cavab forması, bağlanıbsa bildiriş), footer-də keçid. Giriş etməyənə login düyməsi göstərilir. POST server-side CSRF + `isLoggedIn()` yoxlaması ilə.
+- **`admin/index.php`:** yeni `feedback` tabı (navbarda oxunmamış sayğacı), filtr (`all/unread/open/answered/closed`), axtarış (ad/e-poçt/mesaj), thread görünüşü, cavab, bağla/yenidən aç, oxunmamış kimi işarələ, sil. Bütün əməliyyatlar CSRF + `sky_feedback_admin_*` funksiyaları ilə.
+- **Tərcümə:** `lang/{az,en,ru,tr}.php` — 74 açar hər dildə (fb_*, admin_fb_*); `parity.php` 0/0/0. Dinamik açarlar (`fb_type_*`, `fb_status_*`) audit üçün açıq açarlarla yazıldı.
+- **Yoxlama:** `php -l` (config/feedback.php, migrate_feedback.php, index.php, admin/index.php, lang/*.php) təmiz; `php database/migrate_feedback.php` → `OK: feedback schema ready (mysql)`; `scratch/feedback_e2e.php` 35/35 PASS (validasiya, yaratma, izolyasiya, cavab, filtr/axtarış, status, oxunmamış, silmə); `scratch/feedback_http_e2e.php` 15/15 PASS (real HTTP login → müraciət → user cavabı → admin tab → admin cavabı → bağlama → silmə); `index.php` 4 dildə 200, warning 0; `pages_smoke.php` digər səhifələr ALL PASS (admin unauth halı əvvəlcədən köhnə test gözləntisidir); `i18n_audit.php` yalnız əvvəlki `admin_loading` missing.
+- **Qeyd:** testlər müvəqqəti istifadəçi/thread yaradıb `finally`-də silir; real məlumat dəyişmir. `elanlar/bootstrap_original.php` və `i18n_audit_output.txt` əvvəlki sessiyadan qalan köməkçi fayllardır, bu commit-ə daxil edilməyib.
 
 ## 2026-12-21 — SkyWeb Satış Elanları (`elanlar/`) ✅
 

@@ -3,9 +3,27 @@
 > **İstifadəçi «sky» yazanda ilk olaraq bu faylı oxu.**
 > Sonra dəyişiklik tarixçəsi üçün `DEV-HANDOFF.md`-yə bax və işə buradan davam et.
 >
-> Son yenilənmə: **2026-12-21 (SkyWeb Satış Elanları — ayrı elan platforması `elanlar/`) ✅**
+> Son yenilənmə: **2026-12-23 (Şikayət və Təklif — ikitərəfli yazışma sistemi) ✅**
 
-> ### 2026-12-21 (ən son) — SkyWeb Satış Elanları (`elanlar/`) ✅
+> ### 2026-12-23 (ən son) — Şikayət və Təklif (Feedback & Suggestions) ✅
+>
+> - **Modul:** `config/feedback.php` — qeydiyyatlı istifadəçi ilə admin arasında **gizli ikitərəfli yazışma**
+>   (şikayət/təklif), statuslar `open / answered / closed`, oxunmamış sayğacları, CSRF + sessiya + mövcud DB.
+> - **Baza:** `sky_feedback_threads`, `sky_feedback_messages` — `sky_feedback_ensure_schema()` avtomatik
+>   yaradır (MySQL + SQLite fallback); `database/feedback_schema.sql`, `database/migrate_feedback.php`.
+> - **İstifadəçi (`index.php`):** ana səhifədə `#feedback` bölməsi — müraciət formu (növ seçimi, 200 simvol
+>   sayğacı), öz müraciətləri siyahısı, thread görünüşü və cavab yazma; footer-də «Şikayət və Təklif» linki.
+>   Giriş etməyən istifadəçi login çağırışı görür.
+> - **Admin (`admin/index.php`):** yeni **«Şikayət və Təkliflər»** tabı — oxunmamış nişanı, filtr
+>   (`all/unread/open/answered/closed`), axtarış (ad/e-poçt/mesaj), thread görünüşü, cavab yazma,
+>   bağlama/yenidən açma, oxunmamış kimi işarələmə, silmə.
+> - **Tərcümə:** `lang/{az,en,ru,tr}.php` — 74 yeni açar × 4 dil; `parity.php` 0/0/0.
+> - **Yoxlama:** `php -l` təmiz; `migrate_feedback.php` OK (mysql); `scratch/feedback_e2e.php` **35/35 PASS**;
+>   `scratch/feedback_http_e2e.php` **15/15 PASS** (login → müraciət → cavab → admin tab → admin cavabı →
+>   bağlama → silmə); `index.php` 4 dildə 200, xəbərdarlıq 0; `pages_smoke` digər səhifələr PASS
+>   (admin unauth testi əvvəldən köhnəlmişdir); i18n auditdə yeni missing yoxdur (yalnız əvvəlki `admin_loading`).
+
+> ### 2026-12-21 — SkyWeb Satış Elanları (`elanlar/`) ✅
 >
 > - **Yeni platforma:** `elanlar/` — öz başlığı/naviqasiyası, 12 əsas kateqoriya (SVG ikonlar + alt kateqoriyalar),
 >   axtarış/filtrlər (kateqoriya, alt kateqoriya, şəhər, qiymət aralığı, vəziyyət, qiymət növü, sıralama, səhifələmə),

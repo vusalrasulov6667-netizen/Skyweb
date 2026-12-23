@@ -5,7 +5,56 @@
  */
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/feedback.php';
 ob_start(static function (string $html): string { return sky_translate_document_html($html); });
+
+/* ────────────────────────────────────────────────────────────────
+   ŞİKAYƏT VƏ TƏKLİF — form POST emalı (server-side icazə yoxlaması)
+   ──────────────────────────────────────────────────────────────── */
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['fb_action'])) {
+    $fbAction = (string) $_POST['fb_action'];
+    $fbThreadId = (int) ($_POST['thread'] ?? 0);
+
+    if (!csrf_verify((string) ($_POST['csrf'] ?? ''))) {
+        sky_feedback_flash_set('error', 'fb_err_csrf');
+        sky_feedback_redirect($fbAction === 'reply' && $fbThreadId > 0 ? $fbThreadId : null);
+    }
+    if (!isLoggedIn()) {
+        sky_feedback_flash_set('error', 'fb_err_login');
+        sky_feedback_redirect();
+    }
+
+    $fbSessionUser = currentUser();
+    $fbUserId = (int) ($fbSessionUser['id'] ?? 0);
+
+    if ($fbAction === 'create') {
+        $fbResult = sky_feedback_create_thread(
+            $fbUserId,
+            (string) ($_POST['type'] ?? ''),
+            (string) ($_POST['body'] ?? '')
+        );
+        if (!empty($fbResult['ok'])) {
+            sky_feedback_flash_set('success', 'fb_thread_created');
+            sky_feedback_redirect((int) $fbResult['thread_id']);
+        }
+        sky_feedback_flash_set('error', (string) ($fbResult['error'] ?? 'fb_err_db'));
+        sky_feedback_redirect();
+    }
+
+    if ($fbAction === 'reply') {
+        $fbResult = sky_feedback_user_reply($fbUserId, $fbThreadId, (string) ($_POST['body'] ?? ''));
+        if (!empty($fbResult['ok'])) {
+            sky_feedback_flash_set('success', 'fb_reply_sent');
+            sky_feedback_redirect($fbThreadId);
+        }
+        $fbErr = (string) ($fbResult['error'] ?? 'fb_err_db');
+        sky_feedback_flash_set('error', $fbErr);
+        sky_feedback_redirect($fbErr === 'fb_err_closed' ? $fbThreadId : null);
+    }
+
+    sky_feedback_flash_set('error', 'fb_err_db');
+    sky_feedback_redirect();
+}
 
 
 
@@ -3985,6 +4034,356 @@ const videoConfig = {
   });
 </script>
 
+<!-- ════════════════════════════════════════════════════════════
+     ŞİKAYƏT VƏ TƏKLİF (iki tərəfli şəxsi yazışma)
+════════════════════════════════════════════════════════════ -->
+<?php
+$fbUser        = isLoggedIn() ? currentUser() : null;
+$fbUserId      = (int) ($fbUser['id'] ?? 0);
+$fbThreads     = $fbUserId > 0 ? sky_feedback_user_threads($fbUserId) : [];
+$fbRawThread  = $_GET['fb_thread'] ?? 0;
+$fbActiveId    = is_scalar($fbRawThread) ? max(0, (int) $fbRawThread) : 0;
+$fbThread      = null;
+$fbThreadMissing = false;
+if ($fbUserId > 0 && $fbActiveId > 0) {
+    $fbThread = sky_feedback_user_thread($fbUserId, $fbActiveId, true);
+    if ($fbThread === null) {
+        $fbThreadMissing = true;
+    }
+}
+$fbUnreadTotal = $fbUserId > 0 ? sky_feedback_user_unread_total($fbUserId) : 0;
+$fbFlash       = sky_feedback_flash_take();
+$fbOverMsg     = __('fb_err_long', 'Mesaj 200 simvoldan çox ola bilməz.');
+?>
+<section id="feedback" class="fb-section" aria-labelledby="fb-title">
+<style>
+  .fb-section{position:relative;z-index:2;padding:2.2rem 0 2.6rem}
+  .fb-shell{
+    position:relative;background:linear-gradient(160deg,rgba(6,32,42,.86),rgba(2,17,24,.94));
+    border:1px solid var(--sky-border,rgba(0,255,255,.15));border-radius:calc(var(--radius-md,18px) * 1.1);
+    padding:clamp(1rem,2.6vw,1.6rem);box-shadow:0 16px 42px rgba(0,8,12,.55);
+    overflow:hidden
+  }
+  .fb-shell::before{
+    content:'';position:absolute;left:0;top:0;width:100%;height:2px;
+    background:linear-gradient(90deg,#00f0ff,#38bdf8 55%,#c084fc)
+  }
+  .fb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+  .fb-title{margin:0;font-size:clamp(1.1rem,2.3vw,1.35rem);font-weight:800;color:var(--text-primary,#f0fefe);letter-spacing:-.01em}
+  .fb-sub{margin:.25rem 0 0;font-size:.82rem;line-height:1.5;color:var(--text-secondary,#c7d9d9);max-width:62ch}
+  .fb-unread-total{
+    display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .6rem;border-radius:999px;
+    background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.45);color:#8be9ff;
+    font-size:.72rem;font-weight:800;white-space:nowrap
+  }
+  .fb-flash{
+    display:flex;align-items:center;gap:.5rem;padding:.62rem .8rem;border-radius:11px;font-size:.82rem;
+    margin-bottom:.9rem;border:1px solid var(--sky-border,rgba(0,255,255,.15));background:rgba(255,255,255,.04)
+  }
+  .fb-flash.success{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.12);color:#b9ffe4}
+  .fb-flash.error{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12);color:#ffd0d0}
+  .fb-login{
+    display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+    padding:.9rem 1rem;border:1px dashed var(--sky-border,rgba(0,255,255,.15));border-radius:14px;
+    background:rgba(255,255,255,.02)
+  }
+  .fb-login p{margin:0;font-size:.84rem;color:var(--text-secondary,#c7d9d9)}
+  .fb-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:1rem;align-items:start}
+  .fb-card{
+    background:rgba(0,12,18,.46);border:1px solid var(--sky-border,rgba(0,255,255,.15));
+    border-radius:14px;padding:1rem;min-width:0
+  }
+  .fb-card-title{margin:0;font-size:.9rem;font-weight:800;color:var(--text-primary,#f0fefe)}
+  .fb-field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.8rem}
+  .fb-label{font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--text-secondary,#9fb8b8)}
+  .fb-types{display:flex;gap:.5rem;flex-wrap:wrap}
+  .fb-type{position:relative;cursor:pointer;flex:1 1 120px}
+  .fb-type input{position:absolute;opacity:0;width:0;height:0}
+  .fb-type span{
+    display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.55rem .7rem;border-radius:10px;
+    border:1px solid var(--sky-border,rgba(0,255,255,.15));background:rgba(255,255,255,.025);
+    font-size:.82rem;font-weight:700;color:var(--text-secondary,#c7d9d9);transition:all .16s ease;text-align:center
+  }
+  .fb-type input:checked + span{
+    border-color:rgba(34,211,238,.7);color:#eafcff;background:rgba(34,211,238,.14);
+    box-shadow:0 0 0 2px rgba(34,211,238,.12) inset
+  }
+  .fb-type input:focus-visible + span{outline:2px solid rgba(34,211,238,.65);outline-offset:2px}
+  .fb-textarea{
+    width:100%;box-sizing:border-box;resize:vertical;min-height:84px;padding:.65rem .75rem;border-radius:11px;
+    border:1px solid var(--sky-border,rgba(0,255,255,.15));background:rgba(0,8,12,.55);
+    color:var(--text-primary,#f0fefe);font:inherit;font-size:.86rem;line-height:1.5
+  }
+  .fb-textarea:focus{outline:none;border-color:rgba(34,211,238,.7);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+  .fb-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.7rem}
+  .fb-note{color:var(--text-secondary,#8aa3a3);line-height:1.4}
+  .fb-counter{font-weight:800;color:#8be9ff;white-space:nowrap}
+  .fb-counter.is-over{color:#ff8b8b}
+  .fb-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.62rem 1.05rem;border-radius:11px;
+    border:1px solid var(--sky-border,rgba(0,255,255,.15));background:rgba(255,255,255,.05);color:var(--text-primary,#f0fefe);
+    font:inherit;font-size:.83rem;font-weight:800;text-decoration:none;cursor:pointer;transition:all .16s ease
+  }
+  .fb-btn:hover{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.12);color:#eafcff}
+  .fb-btn-primary{
+    background:linear-gradient(135deg,#22d3ee,#6366f1);border-color:transparent;color:#03151c;
+    box-shadow:0 10px 24px -14px rgba(34,211,238,.9)
+  }
+  .fb-btn-primary:hover{color:#03151c;filter:brightness(1.07)}
+  .fb-list-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+  .fb-count{font-size:.7rem;font-weight:800;color:#8be9ff}
+  .fb-list{display:flex;flex-direction:column;gap:.45rem;max-height:320px;overflow:auto;padding-right:.1rem}
+  .fb-item{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .6rem;padding:.62rem .7rem;border-radius:11px;
+    border:1px solid var(--sky-border,rgba(0,255,255,.15));background:rgba(255,255,255,.025);
+    text-decoration:none;color:inherit;transition:all .15s ease
+  }
+  .fb-item:hover,.fb-item:focus-visible{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.07)}
+  .fb-item.is-unread{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.075)}
+  .fb-item-top{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+  .fb-item-preview{grid-column:1/-1;font-size:.78rem;color:var(--text-secondary,#b9cdcd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fb-item-date{font-size:.68rem;color:var(--text-secondary,#8aa3a3);white-space:nowrap;align-self:center}
+  .fb-badge{
+    display:inline-flex;align-items:center;gap:.25rem;padding:.08rem .45rem;border-radius:999px;
+    font-size:.62rem;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
+    border:1px solid var(--sky-border,rgba(0,255,255,.15));color:var(--text-secondary,#c7d9d9);white-space:nowrap
+  }
+  .fb-badge.complaint{border-color:rgba(239,68,68,.5);color:#ffc4c4;background:rgba(239,68,68,.12)}
+  .fb-badge.suggestion{border-color:rgba(34,211,238,.5);color:#a5f3fc;background:rgba(34,211,238,.12)}
+  .fb-badge.is-unread{border-color:transparent;color:#03151c;background:#22d3ee;text-transform:none;letter-spacing:0}
+  .fb-badge.status-open{border-color:rgba(245,158,11,.5);color:#fde3a7;background:rgba(245,158,11,.12)}
+  .fb-badge.status-answered{border-color:rgba(16,185,129,.5);color:#a8f5d4;background:rgba(16,185,129,.12)}
+  .fb-badge.status-closed{border-color:rgba(148,163,184,.45);color:#cbd5e1;background:rgba(148,163,184,.12)}
+  .fb-empty{padding:1.1rem .6rem;text-align:center;font-size:.82rem;color:var(--text-secondary,#8aa3a3);border:1px dashed var(--sky-border,rgba(0,255,255,.15));border-radius:11px}
+  .fb-thread-card{
+    margin-top:1rem;background:rgba(0,12,18,.5);border:1px solid rgba(34,211,238,.28);
+    border-radius:14px;padding:1rem;scroll-margin-top:84px
+  }
+  .fb-thread-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem}
+  .fb-thread-tags{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+  .fb-back{font-size:.76rem;font-weight:700;color:#8be9ff;text-decoration:none}
+  .fb-back:hover{text-decoration:underline}
+  .fb-messages{display:flex;flex-direction:column;gap:.55rem;margin-bottom:.85rem}
+  .fb-msg{padding:.6rem .75rem;border-radius:12px;border:1px solid var(--sky-border,rgba(0,255,255,.15));background:rgba(255,255,255,.025);max-width:100%}
+  .fb-msg.is-user{border-color:rgba(34,211,238,.32);background:rgba(34,211,238,.06);margin-left:auto;width:min(100%,88%)}
+  .fb-msg.is-admin{border-color:rgba(139,92,246,.38);background:rgba(139,92,246,.08);margin-right:auto;width:min(100%,88%)}
+  .fb-msg-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.68rem;color:var(--text-secondary,#9fb8b8);margin-bottom:.25rem}
+  .fb-msg-head b{font-size:.72rem;color:#dffafa;letter-spacing:.2px}
+  .fb-msg-body{font-size:.85rem;line-height:1.55;color:var(--text-primary,#f0fefe);overflow-wrap:anywhere;white-space:pre-wrap}
+  .fb-reply-form{display:flex;flex-direction:column;gap:.5rem}
+  .fb-reply-actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+  .fb-closed{padding:.6rem .75rem;border-radius:11px;border:1px solid rgba(148,163,184,.4);background:rgba(148,163,184,.09);font-size:.8rem;color:#cbd5e1}
+  @media (max-width:820px){
+    .fb-grid{grid-template-columns:1fr}
+    .fb-list{max-height:260px}
+  }
+  @media (max-width:480px){
+    .fb-section{padding:1.5rem 0 1.9rem}
+    .fb-shell{padding:.85rem;border-radius:14px}
+    .fb-card{padding:.8rem}
+    .fb-thread-card{padding:.8rem}
+    .fb-msg.is-user,.fb-msg.is-admin{width:100%}
+    .fb-login{flex-direction:column;align-items:stretch;text-align:center}
+    .fb-login .fb-btn{width:100%}
+    .fb-reply-actions .fb-btn{width:100%}
+  }
+</style>
+<div class="container">
+  <div class="fb-shell">
+    <div class="fb-head">
+      <div>
+        <h2 id="fb-title" class="fb-title" data-i18n="fb_title"><?= e(__('fb_title', 'Şikayət və Təklif')) ?></h2>
+        <p class="fb-sub" data-i18n="fb_sub"><?= e(__('fb_sub', 'Şikayətinizi bildirin və ya təklif verin — administrator şəxsən cavablandıracaq.')) ?></p>
+      </div>
+      <?php if ($fbUnreadTotal > 0): ?>
+        <span class="fb-unread-total" title="<?= e(__('fb_unread', 'Oxunmamış')) ?>">
+          <span><?= (int) $fbUnreadTotal ?></span>
+          <span data-i18n="fb_unread"><?= e(__('fb_unread', 'Oxunmamış')) ?></span>
+        </span>
+      <?php endif; ?>
+    </div>
+
+    <?php if ($fbFlash): ?>
+      <div class="fb-flash <?= $fbFlash['type'] === 'success' ? 'success' : 'error' ?>" role="status">
+        <span data-i18n="<?= e($fbFlash['key']) ?>"><?= e(__($fbFlash['key'], $fbFlash['key'])) ?></span>
+      </div>
+    <?php endif; ?>
+
+    <?php if (!$fbUser || $fbUserId <= 0): ?>
+      <div class="fb-login">
+        <p data-i18n="fb_login_required"><?= e(__('fb_login_required', 'Müraciət göndərmək və yazışmalarınızı görmək üçün hesabınıza daxil olun.')) ?></p>
+        <a class="fb-btn fb-btn-primary" href="auth/login.php" data-i18n="fb_login_btn"><?= e(__('fb_login_btn', 'Daxil ol')) ?></a>
+      </div>
+    <?php else: ?>
+      <div class="fb-grid">
+        <div class="fb-card">
+          <form method="post" action="index.php#feedback" data-fb-form>
+            <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+            <input type="hidden" name="fb_action" value="create">
+            <div class="fb-field">
+              <span class="fb-label" id="fb-type-label" data-i18n="fb_type_label"><?= e(__('fb_type_label', 'Müraciətin növü')) ?></span>
+              <div class="fb-types" role="radiogroup" aria-labelledby="fb-type-label">
+                <label class="fb-type">
+                  <input type="radio" name="type" value="complaint" required>
+                  <span data-i18n="fb_type_complaint"><?= e(__('fb_type_complaint', 'Şikayət')) ?></span>
+                </label>
+                <label class="fb-type">
+                  <input type="radio" name="type" value="suggestion" checked required>
+                  <span data-i18n="fb_type_suggestion"><?= e(__('fb_type_suggestion', 'Təklif')) ?></span>
+                </label>
+              </div>
+            </div>
+            <div class="fb-field">
+              <label class="fb-label" for="fb-body" data-i18n="fb_message_label"><?= e(__('fb_message_label', 'Mesajınız')) ?></label>
+              <textarea id="fb-body" name="body" class="fb-textarea" rows="3" maxlength="200" required
+                        placeholder="<?= e(__('fb_message_ph', 'Mesajınızı yazın (maks. 200 simvol)')) ?>"
+                        data-fb-input data-fb-counter="#fb-counter" data-fb-over="<?= e($fbOverMsg) ?>"></textarea>
+              <div class="fb-meta">
+                <span class="fb-note" data-i18n="fb_private_note"><?= e(__('fb_private_note', 'Bu yazışma yalnız sizinlə administrator arasındadır.')) ?></span>
+                <span id="fb-counter" class="fb-counter" aria-live="polite">0/200</span>
+              </div>
+            </div>
+            <button type="submit" class="fb-btn fb-btn-primary" data-i18n="fb_submit"><?= e(__('fb_submit', 'Göndər')) ?></button>
+          </form>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-list-head">
+            <h3 class="fb-card-title" data-i18n="fb_my_threads"><?= e(__('fb_my_threads', 'Müraciətlərim')) ?></h3>
+            <span class="fb-count"><?= count($fbThreads) ?></span>
+          </div>
+          <?php if (!$fbThreads): ?>
+            <div class="fb-empty" data-i18n="fb_empty_threads"><?= e(__('fb_empty_threads', 'Hələ müraciətiniz yoxdur.')) ?></div>
+          <?php else: ?>
+            <div class="fb-list">
+              <?php foreach ($fbThreads as $fbRow): ?>
+                <?php
+                  $fbRowId      = (int) $fbRow['id'];
+                  $fbRowType    = (string) $fbRow['type'];
+                  $fbRowStatus  = (string) $fbRow['status'];
+                  $fbRowUnread  = (int) $fbRow['user_unread'];
+                  $fbRowPreview = trim((string) ($fbRow['last_body'] ?? ''));
+                  if (mb_strlen($fbRowPreview, 'UTF-8') > 80) {
+                      $fbRowPreview = mb_substr($fbRowPreview, 0, 80, 'UTF-8') . '…';
+                  }
+                  if ($fbRowPreview === '') {
+                      $fbRowPreview = '—';
+                  }
+                ?>
+                <a class="fb-item<?= $fbRowUnread > 0 ? ' is-unread' : '' ?>" href="index.php?fb_thread=<?= $fbRowId ?>#fb-thread">
+                  <span class="fb-item-top">
+                    <span class="fb-badge <?= $fbRowType === 'complaint' ? 'complaint' : 'suggestion' ?>" data-i18n="<?= e(sky_feedback_type_key($fbRowType)) ?>"><?= e($fbRowType === 'complaint' ? __('fb_type_complaint', 'Şikayət') : __('fb_type_suggestion', 'Təklif')) ?></span>
+                    <span class="fb-badge status-<?= e($fbRowStatus) ?>" data-i18n="<?= e(sky_feedback_status_key($fbRowStatus)) ?>"><?= e($fbRowStatus === 'answered' ? __('fb_status_answered', 'Cavablanıb') : ($fbRowStatus === 'closed' ? __('fb_status_closed', 'Bağlanıb') : __('fb_status_open', 'Açıq'))) ?></span>
+                    <?php if ($fbRowUnread > 0): ?>
+                      <span class="fb-badge is-unread"><?= $fbRowUnread ?> <span data-i18n="fb_unread"><?= e(__('fb_unread', 'Oxunmamış')) ?></span></span>
+                    <?php endif; ?>
+                  </span>
+                  <span class="fb-item-date"><?= e(sky_feedback_format_time((string) $fbRow['last_message_at'])) ?></span>
+                  <span class="fb-item-preview"><?php if ((string) ($fbRow['last_role'] ?? '') === 'admin'): ?><b data-i18n="fb_admin_label"><?= e(__('fb_admin_label', 'Administrator')) ?>:</b> <?php else: ?><b data-i18n="fb_you_label"><?= e(__('fb_you_label', 'Siz')) ?>:</b> <?php endif; ?> <?= e($fbRowPreview) ?></span>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>
+
+      <?php if ($fbThread): ?>
+        <?php
+          $fbTType   = (string) $fbThread['type'];
+          $fbTStatus = (string) $fbThread['status'];
+        ?>
+        <div class="fb-thread-card" id="fb-thread">
+          <div class="fb-thread-head">
+            <div class="fb-thread-tags">
+              <span class="fb-badge <?= $fbTType === 'complaint' ? 'complaint' : 'suggestion' ?>" data-i18n="<?= e(sky_feedback_type_key($fbTType)) ?>"><?= e($fbTType === 'complaint' ? __('fb_type_complaint', 'Şikayət') : __('fb_type_suggestion', 'Təklif')) ?></span>
+              <span class="fb-badge status-<?= e($fbTStatus) ?>" data-i18n="<?= e(sky_feedback_status_key($fbTStatus)) ?>"><?= e($fbTStatus === 'answered' ? __('fb_status_answered', 'Cavablanıb') : ($fbTStatus === 'closed' ? __('fb_status_closed', 'Bağlanıb') : __('fb_status_open', 'Açıq'))) ?></span>
+              <span class="fb-item-date"><?= e(sky_feedback_format_time((string) $fbThread['created_at'])) ?></span>
+            </div>
+            <a class="fb-back" href="index.php#feedback">&larr; <span data-i18n="fb_back"><?= e(__('fb_back', 'Geri')) ?></span></a>
+          </div>
+          <div class="fb-messages">
+            <?php foreach ($fbThread['messages'] as $fbMsg): ?>
+              <?php $fbIsAdmin = (string) $fbMsg['sender_role'] === 'admin'; ?>
+              <div class="fb-msg <?= $fbIsAdmin ? 'is-admin' : 'is-user' ?>">
+                <div class="fb-msg-head">
+                  <b data-i18n="<?= $fbIsAdmin ? 'fb_admin_label' : 'fb_you_label' ?>"><?= e($fbIsAdmin ? __('fb_admin_label', 'Administrator') : __('fb_you_label', 'Siz')) ?></b>
+                  <span><?= e(sky_feedback_format_time((string) $fbMsg['created_at'])) ?></span>
+                </div>
+                <div class="fb-msg-body"><?= nl2br(e((string) $fbMsg['body'])) ?></div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <?php if ($fbTStatus !== 'closed'): ?>
+            <form method="post" action="index.php#fb-thread" class="fb-reply-form" data-fb-form>
+              <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+              <input type="hidden" name="fb_action" value="reply">
+              <input type="hidden" name="thread" value="<?= (int) $fbThread['id'] ?>">
+              <label class="fb-label" for="fb-reply-body" data-i18n="fb_reply_label"><?= e(__('fb_reply_label', 'Cavab yazın')) ?></label>
+              <textarea id="fb-reply-body" name="body" class="fb-textarea" rows="2" maxlength="200" required
+                        placeholder="<?= e(__('fb_reply_ph', 'Cavabınızı yazın (maks. 200 simvol)')) ?>"
+                        data-fb-input data-fb-counter="#fb-reply-counter" data-fb-over="<?= e($fbOverMsg) ?>"></textarea>
+              <div class="fb-reply-actions">
+                <span id="fb-reply-counter" class="fb-counter" aria-live="polite">0/200</span>
+                <button type="submit" class="fb-btn fb-btn-primary" data-i18n="fb_reply_btn"><?= e(__('fb_reply_btn', 'Cavabı göndər')) ?></button>
+              </div>
+            </form>
+          <?php else: ?>
+            <div class="fb-closed" data-i18n="fb_err_closed"><?= e(__('fb_err_closed', 'Bu müraciət bağlanıb.')) ?></div>
+          <?php endif; ?>
+        </div>
+      <?php elseif ($fbThreadMissing): ?>
+        <div class="fb-thread-card" id="fb-thread">
+          <div class="fb-flash error" role="alert">
+            <span data-i18n="fb_err_thread"><?= e(__('fb_err_thread', 'Müraciət tapılmadı və ya icazəniz yoxdur.')) ?></span>
+          </div>
+          <a class="fb-back" href="index.php#feedback">&larr; <span data-i18n="fb_back"><?= e(__('fb_back', 'Geri')) ?></span></a>
+        </div>
+      <?php endif; ?>
+    <?php endif; ?>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var max = 200;
+  function charCount(value) {
+    return Array.from(String(value || '')).length;
+  }
+  document.querySelectorAll('[data-fb-input]').forEach(function (el) {
+    var counterSel = el.getAttribute('data-fb-counter');
+    var counter = counterSel ? document.querySelector(counterSel) : null;
+    var overMsg = el.getAttribute('data-fb-over') || 'Max 200';
+    function update() {
+      var n = charCount(el.value);
+      if (counter) {
+        counter.textContent = n + '/' + max;
+        counter.classList.toggle('is-over', n > max);
+      }
+      if (n > max) {
+        el.setCustomValidity(overMsg);
+      } else {
+        el.setCustomValidity('');
+      }
+    }
+    el.addEventListener('input', update);
+    update();
+  });
+  document.querySelectorAll('form[data-fb-form]').forEach(function (form) {
+    form.addEventListener('submit', function (ev) {
+      var ta = form.querySelector('[data-fb-input]');
+      if (!ta) { return; }
+      if (charCount(ta.value) > max) {
+        ev.preventDefault();
+        ta.setCustomValidity(ta.getAttribute('data-fb-over') || 'Max 200');
+        if (typeof ta.reportValidity === 'function') { ta.reportValidity(); }
+        ta.focus();
+      }
+    });
+  });
+})();
+</script>
+</section>
+
 </main>
 
 <?php
@@ -4196,6 +4595,7 @@ $skyPartnerFlash   = $skyPartnerAdmin ? sky_partners_take_flash() : [];
         <h4 class="footer-col-title"><?= e(__('nav_about', 'Haqqımızda')) ?></h4>
         <ul class="footer-col-links">
           <li><a href="#contact"><?= e(__('nav_contact', 'Əlaqə')) ?></a></li>
+          <li><a href="#feedback" data-i18n="fb_nav"><?= e(__('fb_nav', 'Şikayət və Təklif')) ?></a></li>
           <li><a href="#services" onclick="if(typeof openWebServicesModal==='function'){openWebServicesModal();return false;}"><?= e(__('footer_link_projects', 'Layihələrimiz')) ?></a></li>
           <li><a href="privacy.php"><?= e(__('footer_privacy', 'Gizlilik Siyasəti')) ?></a></li>
           <li><a href="terms.php"><?= e(__('footer_terms', 'İstifadə Şərtləri')) ?></a></li>
