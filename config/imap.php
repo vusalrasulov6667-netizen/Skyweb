@@ -32,12 +32,37 @@ if (!function_exists('sky_imap_config')) {
             ? (string) SKY_SECRET_IMAP_PASS
             : (defined('SKY_SECRET_SMTP_PASS') ? (string) SKY_SECRET_SMTP_PASS : '');
 
+        $timeout = 6;
+        if (defined('SKY_SECRET_IMAP_TIMEOUT')) {
+            $t = (int) SKY_SECRET_IMAP_TIMEOUT;
+            if ($t >= 2 && $t <= 30) {
+                $timeout = $t;
+            }
+        }
+        $listTtl = 45;
+        if (defined('SKY_SECRET_IMAP_CACHE_TTL')) {
+            $t = (int) SKY_SECRET_IMAP_CACHE_TTL;
+            if ($t >= 5 && $t <= 600) {
+                $listTtl = $t;
+            }
+        }
+        $msgTtl = 300;
+        if (defined('SKY_SECRET_IMAP_MESSAGE_TTL')) {
+            $t = (int) SKY_SECRET_IMAP_MESSAGE_TTL;
+            if ($t >= 10 && $t <= 3600) {
+                $msgTtl = $t;
+            }
+        }
+
         return [
             'host' => $host,
             'port' => $port,
             'user' => $user,
             'pass' => $pass,
             'enabled' => ($host !== '' && $user !== '' && $pass !== ''),
+            'timeout' => $timeout,
+            'cache_ttl' => $listTtl,
+            'message_ttl' => $msgTtl,
             'folders' => [
                 'inbox'   => 'INBOX',
                 'archive' => 'INBOX.Archive',
@@ -129,29 +154,31 @@ if (!function_exists('sky_imap_open')) {
                 'allow_self_signed' => true,
             ],
         ]);
+        $timeout = max(2, (int) ($cfg['timeout'] ?? 6));
         $errno = 0;
         $errstr = '';
-        $fp = @stream_socket_client('ssl://' . $cfg['host'] . ':' . $cfg['port'], $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $ctx);
+        $fp = @stream_socket_client('ssl://' . $cfg['host'] . ':' . $cfg['port'], $errno, $errstr, $timeout, STREAM_CLIENT_CONNECT, $ctx);
         if (!$fp) {
             $error = 'IMAP qoşulma alınmadı: ' . $errstr . ($errno ? ' (' . $errno . ')' : '');
             return null;
         }
-        stream_set_timeout($fp, 10);
+        stream_set_timeout($fp, $timeout);
 
+        // IMAP greeting is a single untagged line (e.g. "* OK [CAPABILITY ...]").
+        // Read only the first complete line; waiting for a second line used to
+        // stall every connection until the socket read timeout expired.
         $greet = '';
-        while (($line = fgets($fp, 4096)) !== false) {
-            $greet .= $line;
-            if (strlen($line) < 4 || $line[3] === ' ') {
-                break;
-            }
+        $line = fgets($fp, 4096);
+        if ($line !== false) {
+            $greet = $line;
         }
-        if (stripos($greet, '* OK') !== 0) {
+        if (!preg_match('/^\*\s+(OK|PREAUTH)\b/i', $greet)) {
             @fclose($fp);
-            $error = 'IMAP server cavabı: ' . trim($greet);
+            $error = 'IMAP server cavabı: ' . trim($greet !== '' ? $greet : 'bağlantı cavabsız qaldı');
             return null;
         }
 
-        $st = ['fp' => $fp, 'tag' => 0, 'caps' => []];
+        $st = ['fp' => $fp, 'tag' => 0, 'caps' => [], 'selected' => null, 'selected_info' => null];
         $res = sky_imap_cmd($st, 'LOGIN ' . sky_imap_quote($cfg['user']) . ' ' . sky_imap_quote($cfg['pass']), $error);
         if (!$res['ok']) {
             @fclose($fp);
@@ -181,11 +208,277 @@ if (!function_exists('sky_imap_close')) {
     }
 }
 
+if (!function_exists('sky_imap_cache_dir')) {
+    /**
+     * Writable, web-inaccessible cache directory for mailbox lists/messages.
+     * The directory is gitignored (/cache/); nothing here holds credentials.
+     */
+    function sky_imap_cache_dir(): string
+    {
+        static $dir = null;
+        if ($dir !== null) {
+            return $dir;
+        }
+        $root = dirname(__DIR__) . '/cache';
+        $dir  = $root . '/mailbox';
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        if (!is_dir($root)) {
+            @mkdir($root, 0775, true);
+        }
+        $ht = $root . '/.htaccess';
+        if (!is_file($ht)) {
+            @file_put_contents($ht, "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n");
+        }
+        return $dir;
+    }
+}
+
+if (!function_exists('sky_imap_cache_read')) {
+    function sky_imap_cache_read(string $name, int $ttl = 0, bool $allowStale = false): ?array
+    {
+        $file = sky_imap_cache_dir() . '/' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $name) . '.json';
+        if (!is_file($file)) {
+            return null;
+        }
+        if ($ttl > 0) {
+            $mtime = @filemtime($file);
+            if ($mtime === false || (time() - $mtime) > $ttl) {
+                if (!$allowStale) {
+                    return null;
+                }
+            }
+        }
+        $raw = @file_get_contents($file);
+        if ($raw === false || $raw === '') {
+            return null;
+        }
+        $data = json_decode($raw, true);
+        return is_array($data) ? $data : null;
+    }
+}
+
+if (!function_exists('sky_imap_cache_write')) {
+    function sky_imap_cache_write(string $name, array $data): bool
+    {
+        $dir  = sky_imap_cache_dir();
+        $file = $dir . '/' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $name) . '.json';
+        $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if (!is_string($json)) {
+            return false;
+        }
+        $tmp = $file . '.' . getmypid() . '.tmp';
+        if (@file_put_contents($tmp, $json, LOCK_EX) === false) {
+            return false;
+        }
+        if (!@rename($tmp, $file)) {
+            @unlink($tmp);
+            return false;
+        }
+        // Occasional cleanup of old cache files (max 200 files, older than 1 day).
+        if (random_int(1, 50) === 1) {
+            $files = @glob($dir . '/*.json') ?: [];
+            if (count($files) > 200) {
+                $cutoff = time() - 86400;
+                foreach ($files as $f) {
+                    $m = @filemtime($f);
+                    if ($m !== false && $m < $cutoff) {
+                        @unlink($f);
+                    }
+                }
+            }
+        }
+        return true;
+    }
+}
+
+if (!function_exists('sky_imap_cache_delete')) {
+    function sky_imap_cache_delete(string $name): void
+    {
+        $file = sky_imap_cache_dir() . '/' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $name) . '.json';
+        if (is_file($file)) {
+            @unlink($file);
+        }
+    }
+}
+
+if (!function_exists('sky_imap_cache_scope')) {
+    /** Cache namespace tied to the configured IMAP account (never stores the password). */
+    function sky_imap_cache_scope(): string
+    {
+        $cfg = sky_imap_config();
+        return substr(hash('sha256', $cfg['host'] . '|' . $cfg['port'] . '|' . $cfg['user']), 0, 12);
+    }
+}
+
+if (!function_exists('sky_imap_list_cache_name')) {
+    function sky_imap_list_cache_name(string $folderKey, int $page, int $perPage): string
+    {
+        return 'list_' . preg_replace('/[^a-z0-9_]/i', '', $folderKey) . '_' . sky_imap_cache_scope() . '_p' . max(1, $page) . '_' . max(1, $perPage);
+    }
+}
+
+if (!function_exists('sky_imap_message_cache_name')) {
+    function sky_imap_message_cache_name(string $folderKey, int $uid): string
+    {
+        return 'msg_' . preg_replace('/[^a-z0-9_]/i', '', $folderKey) . '_' . sky_imap_cache_scope() . '_' . max(0, $uid);
+    }
+}
+
+if (!function_exists('sky_imap_clear_list_cache')) {
+    function sky_imap_clear_list_cache(?string $folderKey = null): void
+    {
+        $dir = sky_imap_cache_dir();
+        $prefix = $folderKey === null || $folderKey === ''
+            ? 'list_'
+            : 'list_' . preg_replace('/[^a-z0-9_]/i', '', $folderKey) . '_';
+        $files = @glob($dir . '/' . $prefix . '*.json') ?: [];
+        foreach ($files as $f) {
+            @unlink($f);
+        }
+    }
+}
+
+if (!function_exists('sky_imap_update_list_cache_seen')) {
+    /** Updates cached list items' read state in place (keeps back-navigation instant). */
+    function sky_imap_update_list_cache_seen(string $folderKey, int $uid, bool $seen = true): void
+    {
+        $dir = sky_imap_cache_dir();
+        $prefix = 'list_' . preg_replace('/[^a-z0-9_]/i', '', $folderKey) . '_' . sky_imap_cache_scope() . '_';
+        foreach (@glob($dir . '/' . $prefix . '*.json') ?: [] as $file) {
+            $raw = @file_get_contents($file);
+            $data = $raw !== false ? json_decode($raw, true) : null;
+            if (!is_array($data) || !isset($data['items']) || !is_array($data['items'])) {
+                continue;
+            }
+            $changed = false;
+            foreach ($data['items'] as $k => $item) {
+                if ((int) ($item['uid'] ?? 0) !== $uid) {
+                    continue;
+                }
+                $flags = is_array($item['flags'] ?? null) ? $item['flags'] : [];
+                if ($seen) {
+                    if (!in_array('\\Seen', $flags, true)) {
+                        $flags[] = '\\Seen';
+                    }
+                } else {
+                    $flags = array_values(array_filter($flags, static function ($f) {
+                        return strcasecmp((string) $f, '\\Seen') !== 0;
+                    }));
+                }
+                $data['items'][$k]['flags'] = $flags;
+                $data['items'][$k]['seen'] = $seen;
+                $changed = true;
+            }
+            if ($changed) {
+                sky_imap_cache_write(basename($file, '.json'), $data);
+            }
+        }
+    }
+}
+
+if (!function_exists('sky_imap_clear_message_cache')) {
+    function sky_imap_clear_message_cache(string $folderKey, ?int $uid = null): void
+    {
+        $dir = sky_imap_cache_dir();
+        $f = preg_replace('/[^a-z0-9_]/i', '', $folderKey);
+        $prefix = 'msg_' . $f . '_' . sky_imap_cache_scope() . '_';
+        if ($uid !== null) {
+            @unlink($dir . '/' . $prefix . max(0, $uid) . '.json');
+            return;
+        }
+        foreach (@glob($dir . '/' . $prefix . '*.json') ?: [] as $file) {
+            @unlink($file);
+        }
+    }
+}
+
+if (!function_exists('sky_imap_unseen_cache_get')) {
+    function sky_imap_unseen_cache_get(): ?int
+    {
+        $data = sky_imap_cache_read('unseen_' . sky_imap_cache_scope(), 0, true);
+        if (is_array($data) && isset($data['n'])) {
+            return max(0, (int) $data['n']);
+        }
+        return null;
+    }
+}
+
+if (!function_exists('sky_imap_unseen_cache_set')) {
+    function sky_imap_unseen_cache_set(int $count): void
+    {
+        $count = max(0, $count);
+        sky_imap_cache_write('unseen_' . sky_imap_cache_scope(), ['n' => $count, 't' => time()]);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION['sky_admin_mail_unseen'] = ['t' => time(), 'n' => $count];
+        }
+    }
+}
+
+if (!function_exists('sky_imap_unseen_cache_invalidate')) {
+    function sky_imap_unseen_cache_invalidate(): void
+    {
+        sky_imap_cache_delete('unseen_' . sky_imap_cache_scope());
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION['sky_admin_mail_unseen']);
+        }
+    }
+}
+
+if (!function_exists('sky_imap_unseen_cached')) {
+    /**
+     * Cached unseen count for INBOX.
+     * With $allowNetwork=false this never touches the network (used by
+     * non-mailbox admin pages so an unavailable IMAP server cannot freeze them).
+     */
+    function sky_imap_unseen_cached(bool $allowNetwork = false, bool $force = false, ?string &$error = null): ?int
+    {
+        $cfg = sky_imap_config();
+        if (!$cfg['enabled']) {
+            return null;
+        }
+        $file = sky_imap_cache_dir() . '/unseen_' . sky_imap_cache_scope() . '.json';
+        $fresh = false;
+        $cached = sky_imap_unseen_cache_get();
+        if ($cached !== null && is_file($file)) {
+            $m = @filemtime($file);
+            $fresh = $m !== false && (time() - $m) <= (int) $cfg['cache_ttl'];
+        }
+        if (!$force && $fresh) {
+            return $cached;
+        }
+        if (!$allowNetwork) {
+            return $cached;
+        }
+        $st = sky_imap_open($error);
+        if (!$st) {
+            return $cached;
+        }
+        try {
+            $n = sky_imap_unseen($st, $cfg['folders']['inbox']);
+            if ($n !== null) {
+                sky_imap_unseen_cache_set($n);
+                return $n;
+            }
+            return $cached;
+        } finally {
+            sky_imap_close($st);
+        }
+    }
+}
+
 if (!function_exists('sky_imap_select')) {
     function sky_imap_select(array &$st, string $folder, ?array &$info = null, ?string &$error = null): bool
     {
+        if (($st['selected'] ?? null) === $folder && is_array($st['selected_info'] ?? null)) {
+            $info = $st['selected_info'];
+            return true;
+        }
         $res = sky_imap_cmd($st, 'SELECT ' . sky_imap_quote($folder), $error);
         if (!$res['ok']) {
+            $st['selected'] = null;
+            $st['selected_info'] = null;
             return false;
         }
         $info = ['exists' => 0, 'unseen' => null, 'uidvalidity' => 0];
@@ -198,6 +491,8 @@ if (!function_exists('sky_imap_select')) {
         if (preg_match('/\*\s+OK\s+\[UIDVALIDITY\s+(\d+)\]/i', $res['resp'], $m)) {
             $info['uidvalidity'] = (int) $m[1];
         }
+        $st['selected'] = $folder;
+        $st['selected_info'] = $info;
         return true;
     }
 }
@@ -503,6 +798,245 @@ if (!function_exists('sky_imap_fetch_summary')) {
     }
 }
 
+if (!function_exists('sky_imap_parse_fetch_blocks')) {
+    /**
+     * Splits a multi-response UID FETCH reply into individual
+     * "* N FETCH (...)" blocks. Literal payloads ({size}\r\n + bytes) are
+     * skipped byte-exact so parentheses/braces inside headers cannot break
+     * block boundaries.
+     */
+    function sky_imap_parse_fetch_blocks(string $resp): array
+    {
+        $blocks = [];
+        $len = strlen($resp);
+        $pos = 0;
+        while ($pos < $len) {
+            if (!preg_match('/\*\s+\d+\s+FETCH\s+/i', $resp, $m, PREG_OFFSET_CAPTURE, $pos)) {
+                break;
+            }
+            $start = (int) $m[0][1];
+            $i = $start + strlen((string) $m[0][0]);
+            $depth = 0;
+            $end = $len;
+            while ($i < $len) {
+                $ch = $resp[$i];
+                if ($ch === '{') {
+                    if (preg_match('/\G\{(\d+)\}\r?\n/', $resp, $lm, 0, $i)) {
+                        $n = (int) $lm[1];
+                        $litStart = $i + strlen($lm[0]);
+                        $i = $litStart + $n;
+                        continue;
+                    }
+                }
+                if ($ch === '(') {
+                    $depth++;
+                } elseif ($ch === ')') {
+                    $depth--;
+                    if ($depth <= 0) {
+                        $end = $i + 1;
+                        break;
+                    }
+                } elseif ($ch === "\n" && $depth <= 0) {
+                    $end = $i;
+                    break;
+                }
+                $i++;
+            }
+            $blocks[] = substr($resp, $start, max(0, $end - $start));
+            $pos = max($end, $start + 1);
+        }
+        return $blocks;
+    }
+}
+
+if (!function_exists('sky_imap_parse_summary_block')) {
+    function sky_imap_parse_summary_block(string $block): ?array
+    {
+        if (!preg_match('/\bUID\s+(\d+)/i', $block, $um)) {
+            return null;
+        }
+        $uid = (int) $um[1];
+        if ($uid <= 0) {
+            return null;
+        }
+        $flags = [];
+        if (preg_match('/\bFLAGS\s+\(([^)]*)\)/i', $block, $fm)) {
+            $flags = array_values(array_filter(preg_split('/\s+/', trim($fm[1])), static function ($v) {
+                return $v !== '';
+            }));
+        }
+        $headerRaw = null;
+        if (preg_match('/BODY\[HEADER\.FIELDS[^\]]*\]\s*\{(\d+)\}\r?\n/i', $block, $bm, PREG_OFFSET_CAPTURE)) {
+            $need = (int) $bm[1][0];
+            $start = (int) $bm[0][1] + strlen((string) $bm[0][0]);
+            $headerRaw = substr($block, $start, $need);
+        }
+        $h = $headerRaw !== null ? sky_imap_parse_headers($headerRaw) : [];
+        [$fromName, $fromEmail] = sky_imap_parse_address((string) ($h['from'] ?? ''));
+        return [
+            'uid' => $uid,
+            'flags' => $flags,
+            'seen' => in_array('\\Seen', $flags, true),
+            'from_name' => $fromName,
+            'from_email' => $fromEmail,
+            'from' => sky_imap_decode_header((string) ($h['from'] ?? '')),
+            'to' => sky_imap_decode_header((string) ($h['to'] ?? '')),
+            'subject' => sky_imap_decode_header((string) ($h['subject'] ?? '')),
+            'date' => sky_imap_decode_header((string) ($h['date'] ?? '')),
+        ];
+    }
+}
+
+if (!function_exists('sky_imap_fetch_summaries')) {
+    /**
+     * Fetches headers+flags for multiple UIDs in a single IMAP command
+     * (instead of one round-trip per message). Returns [uid => summary].
+     */
+    function sky_imap_fetch_summaries(array &$st, string $folder, array $uids, ?string &$error = null): array
+    {
+        $clean = [];
+        foreach ($uids as $u) {
+            $u = (int) $u;
+            if ($u > 0) {
+                $clean[$u] = $u;
+            }
+        }
+        $clean = array_values($clean);
+        if (!$clean) {
+            return [];
+        }
+        if (!sky_imap_select($st, $folder, $info, $error)) {
+            return [];
+        }
+        $set = implode(',', $clean);
+        $res = sky_imap_cmd($st, 'UID FETCH ' . $set . ' (UID FLAGS BODY.PEEK[HEADER.FIELDS (FROM TO SUBJECT DATE)])', $error);
+        $out = [];
+        if ($res['ok']) {
+            $error = null;
+            foreach (sky_imap_parse_fetch_blocks($res['resp']) as $block) {
+                $sum = sky_imap_parse_summary_block($block);
+                if ($sum !== null) {
+                    $out[$sum['uid']] = $sum;
+                }
+            }
+        }
+        // Compatibility fallback if server rejected the batched syntax or a
+        // message item could not be parsed.
+        if (count($out) < count($clean)) {
+            foreach ($clean as $uid) {
+                if (isset($out[$uid])) {
+                    continue;
+                }
+                $oneErr = null;
+                $sum = sky_imap_fetch_summary($st, $uid, $oneErr);
+                if ($sum !== null) {
+                    $out[$uid] = $sum;
+                }
+            }
+        }
+        if (count($out) >= count($clean)) {
+            $error = null;
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('sky_imap_list_folder_cached')) {
+    /**
+     * Cached folder listing (UID list + one batched summary fetch for the
+     * requested page). A fresh cache hit performs no IMAP connection at all.
+     *
+     * @return array{ok:bool,items:array,total:int,cached:bool,unseen:?int,error:string}
+     */
+    function sky_imap_list_folder_cached(string $folderKey, int $page, int $perPage, ?string &$error = null, bool $force = false): array
+    {
+        $cfg = sky_imap_config();
+        if (!$cfg['enabled']) {
+            $error = 'IMAP konfiqurasiya olunmayıb (config/secrets.php).';
+            return ['ok' => false, 'items' => [], 'total' => 0, 'cached' => false, 'unseen' => null, 'error' => (string) $error];
+        }
+        $page = max(1, $page);
+        $perPage = max(1, min(100, $perPage));
+        if (!isset($cfg['folders'][$folderKey])) {
+            $folderKey = 'inbox';
+        }
+        $folder = $cfg['folders'][$folderKey];
+        $cacheName = sky_imap_list_cache_name($folderKey, $page, $perPage);
+
+        if (!$force) {
+            $cached = sky_imap_cache_read($cacheName, (int) $cfg['cache_ttl']);
+            if (is_array($cached) && isset($cached['items']) && is_array($cached['items'])) {
+                return [
+                    'ok' => true,
+                    'items' => $cached['items'],
+                    'total' => (int) ($cached['total'] ?? count($cached['items'])),
+                    'cached' => true,
+                    'unseen' => sky_imap_unseen_cache_get(),
+                    'error' => '',
+                ];
+            }
+        }
+
+        $openErr = null;
+        $st = sky_imap_open($openErr);
+        if (!$st) {
+            $error = (string) $openErr;
+            return ['ok' => false, 'items' => [], 'total' => 0, 'cached' => false, 'unseen' => sky_imap_unseen_cache_get(), 'error' => (string) $openErr];
+        }
+
+        $err = null;
+        try {
+            $uids = sky_imap_uids($st, $folder, $err);
+            if ($err !== null && $err !== '') {
+                $error = $err;
+                return ['ok' => false, 'items' => [], 'total' => count($uids), 'cached' => false, 'unseen' => sky_imap_unseen_cache_get(), 'error' => $err];
+            }
+            $total = count($uids);
+            $desc = array_reverse($uids);
+            $slice = array_slice($desc, ($page - 1) * $perPage, $perPage);
+            $items = [];
+            if ($slice) {
+                $fetchErr = null;
+                $sums = sky_imap_fetch_summaries($st, $folder, $slice, $fetchErr);
+                if ($fetchErr !== null && $fetchErr !== '' && !$sums) {
+                    $error = $fetchErr;
+                    return ['ok' => false, 'items' => [], 'total' => $total, 'cached' => false, 'unseen' => sky_imap_unseen_cache_get(), 'error' => $fetchErr];
+                }
+                foreach ($slice as $u) {
+                    if (isset($sums[$u])) {
+                        $items[] = $sums[$u];
+                    }
+                }
+            }
+            // Refresh INBOX unseen count on the same connection (cheap, no extra login).
+            $unseen = null;
+            $uErr = null;
+            $unseen = sky_imap_unseen($st, $cfg['folders']['inbox']);
+            if ($unseen !== null) {
+                sky_imap_unseen_cache_set($unseen);
+            } else {
+                $unseen = sky_imap_unseen_cache_get();
+            }
+            sky_imap_cache_write($cacheName, [
+                'items' => $items,
+                'total' => $total,
+                'folder' => $folder,
+                'folderKey' => $folderKey,
+                'page' => $page,
+                'perPage' => $perPage,
+                'uidvalidity' => (int) ($st['selected_info']['uidvalidity'] ?? 0),
+            ]);
+            $error = '';
+            return ['ok' => true, 'items' => $items, 'total' => $total, 'cached' => false, 'unseen' => $unseen, 'error' => ''];
+        } catch (Throwable $e) {
+            $error = $e->getMessage();
+            return ['ok' => false, 'items' => [], 'total' => 0, 'cached' => false, 'unseen' => sky_imap_unseen_cache_get(), 'error' => (string) $error];
+        } finally {
+            sky_imap_close($st);
+        }
+    }
+}
+
 if (!function_exists('sky_imap_fetch_message')) {
     function sky_imap_fetch_message(array &$st, string $folder, int $uid, bool $markSeen = true, ?string &$error = null): ?array
     {
@@ -547,6 +1081,105 @@ if (!function_exists('sky_imap_fetch_message')) {
             'text' => (string) $parsed['text'],
             'raw' => $raw,
         ];
+    }
+}
+
+if (!function_exists('sky_imap_fetch_message_cached')) {
+    /**
+     * Cached full-message fetch. Only an actual email open triggers a full
+     * BODY.PEEK[] download; repeat opens within message_ttl are served from
+     * the local cache. Marking an unseen cached message as read still uses a
+     * short IMAP connection, and gracefully falls back to cache on failure.
+     */
+    function sky_imap_fetch_message_cached(string $folderKey, int $uid, bool $markSeen = true, ?string &$error = null, bool $force = false): ?array
+    {
+        $cfg = sky_imap_config();
+        if (!$cfg['enabled']) {
+            $error = 'IMAP konfiqurasiya olunmayıb (config/secrets.php).';
+            return null;
+        }
+        if (!isset($cfg['folders'][$folderKey])) {
+            $folderKey = 'inbox';
+        }
+        $folder = $cfg['folders'][$folderKey];
+        if ($uid <= 0) {
+            $error = 'Mesaj seçilmədi.';
+            return null;
+        }
+        $cacheName = sky_imap_message_cache_name($folderKey, $uid);
+
+        if (!$force) {
+            $cached = sky_imap_cache_read($cacheName, (int) $cfg['message_ttl']);
+            if (is_array($cached) && isset($cached['text'])) {
+                $cached['raw'] = (string) ($cached['raw'] ?? '');
+                $cached['uid'] = $uid;
+                $seen = !empty($cached['seen']);
+                if (!$markSeen || $seen) {
+                    $cached['was_seen'] = $seen;
+                    $cached['seen'] = $seen;
+                    $error = '';
+                    return $cached;
+                }
+                // Cached message is still unseen and caller wants it marked read.
+                $markErr = null;
+                $st = sky_imap_open($markErr);
+                if ($st) {
+                    try {
+                        if (sky_imap_flag($st, $folder, $uid, true, $markErr)) {
+                            $cached['seen'] = true;
+                            $cached['was_seen'] = false;
+                            $toStore = $cached;
+                            $toStore['seen'] = true;
+                            $toStore['was_seen'] = true;
+                            $toStore['raw'] = '';
+                            sky_imap_cache_write($cacheName, $toStore);
+                            sky_imap_update_list_cache_seen($folderKey, $uid, true);
+                            $error = '';
+                            return $cached;
+                        }
+                    } finally {
+                        sky_imap_close($st);
+                    }
+                }
+                // Graceful fallback: return cached content even if marking failed.
+                error_log('[imap] mark seen failed for ' . $folderKey . ' uid ' . $uid . ': ' . (string) $markErr);
+                $cached['seen'] = false;
+                $cached['was_seen'] = false;
+                $error = '';
+                return $cached;
+            }
+        }
+
+        $openErr = null;
+        $st = sky_imap_open($openErr);
+        if (!$st) {
+            $error = (string) $openErr;
+            return null;
+        }
+        try {
+            $fetchErr = null;
+            $msg = sky_imap_fetch_message($st, $folder, $uid, $markSeen, $fetchErr);
+            if ($msg === null) {
+                $error = $fetchErr ?: 'Mesaj tapılmadı.';
+                return null;
+            }
+            $toStore = $msg;
+            // Future opens see the post-open state; was_seen only matters for
+            // the current request (to decrement the unseen counter once).
+            $toStore['was_seen'] = !empty($msg['seen']);
+            $toStore['raw'] = '';
+            sky_imap_cache_write($cacheName, $toStore);
+            if ($markSeen && empty($msg['was_seen'])) {
+                sky_imap_update_list_cache_seen($folderKey, $uid, true);
+            }
+            $error = '';
+            return $msg;
+        } catch (Throwable $e) {
+            $error = $e->getMessage();
+            return null;
+        } finally {
+            sky_imap_close($st);
+        }
     }
 }
 
@@ -682,7 +1315,9 @@ if (!function_exists('sky_imap_send_mail')) {
         if ($st) {
             $raw = sky_imap_build_raw_mail($mailCfg['from'], $mailCfg['from_name'], $to, $subject, $body);
             $appErr = null;
-            sky_imap_append($st, $cfg['folders']['sent'], $raw, $appErr);
+            if (sky_imap_append($st, $cfg['folders']['sent'], $raw, $appErr)) {
+                sky_imap_clear_list_cache('sent');
+            }
             sky_imap_close($st);
         }
         return true;

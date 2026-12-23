@@ -40,6 +40,19 @@ function sky_feedback_ensure_schema(?PDO $pdo = null): PDO
     }
 
     $driver = strtolower((string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME));
+    $marker = null;
+    $cacheRoot = dirname(__DIR__) . '/cache';
+    $schemaKey = hash('sha256', $driver . '|' . (defined('DB_HOST') ? DB_HOST : '') . '|' . (defined('DB_PORT') ? DB_PORT : '') . '|' . (defined('DB_NAME') ? DB_NAME : ''));
+    $marker = $cacheRoot . '/fb_schema_' . substr($schemaKey, 0, 12) . '.ok';
+    if (is_file($marker)) {
+        $mtime = @filemtime($marker);
+        if ($mtime !== false && (time() - $mtime) < 21600) {
+            $ready = true;
+            return $pdo;
+        }
+    } elseif (!is_dir($cacheRoot)) {
+        @mkdir($cacheRoot, 0775, true);
+    }
     if ($driver === 'sqlite') {
         $sql = [
             "CREATE TABLE IF NOT EXISTS sky_feedback_threads (
@@ -107,6 +120,7 @@ function sky_feedback_ensure_schema(?PDO $pdo = null): PDO
     }
 
     $ready = true;
+    @file_put_contents($marker, date('c'));
     return $pdo;
 }
 
